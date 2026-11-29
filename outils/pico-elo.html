@@ -485,6 +485,7 @@ footer{text-align:center;padding:2.5rem 2rem;color:var(--muted);font-size:.78rem
     <label>Classe / niveau de cette grille <span style="font-size:.6rem;color:var(--gold-ink);font-weight:700">(renseigne la colonne « Classe »)</span></label>
     <select id="tournoi-classe" style="width:100%">
      <option value="">— Ne pas renseigner —</option>
+     <option value="CP">CP</option>
      <option value="CE">CE</option>
      <option value="CM">CM</option>
      <option value="Collèges">Collèges</option>
@@ -1152,7 +1153,7 @@ function parseGrilleHTML(html){
 }
 
 // Devine la classe (CE / CM / Collèges) d'après le nom du fichier ou son titre.
-const _detectClasse=s=>{s=(s||'').toLowerCase();if(/coll[eè]ge/.test(s))return 'Collèges';if(/\bcm\b|cm1|cm2/.test(s))return 'CM';if(/\bce\b|ce1|ce2/.test(s))return 'CE';return '';};
+const _detectClasse=s=>{s=(s||'').toLowerCase();if(/coll[eè]ge/.test(s))return 'Collèges';if(/\bcp\b|cp1|\bgs\b/.test(s))return 'CP';if(/\bcm\b|cm1|cm2/.test(s))return 'CM';if(/\bce\b|ce1|ce2/.test(s))return 'CE';return '';};
 // "PICO D'OCTOBRE" -> "Pico D'Octobre"
 const _joliTitre=s=>(s||'').toLowerCase().replace(/[\p{L}][\p{L}']*/gu,m=>m.charAt(0).toUpperCase()+m.slice(1));
 
@@ -1751,7 +1752,7 @@ function buildAfficheHTML(){
   const tournois=loadTournois();const last=tournois.length?tournois[tournois.length-1]:null;
   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const medals=['🥇','🥈','🥉'];
-  const cc={'Collèges':'#1E3A5F','College':'#1E3A5F','CM':'#2E7D57','CE':'#B8963C'};
+  const cc={'Collèges':'#1E3A5F','College':'#1E3A5F','CM':'#2E7D57','CE':'#B8963C','CP':'#6D4C9F'};
   const classesPresentes=[...new Set(rows.map(r=>r.classe).filter(Boolean))];
   const trs=rows.map(r=>{
     const rk=r.rang<=3?' class="rank-'+r.rang+'"':'';
@@ -1763,7 +1764,7 @@ function buildAfficheHTML(){
       '<td class="vdn v">'+r.v+'</td><td class="vdn d">'+r.d+'</td><td class="vdn n">'+r.n+'</td></tr>';
   }).join('');
   const chipsClasses=classesPresentes.map(c=>'<span class="chip">'+esc(c)+' <b>'+rows.filter(r=>r.classe===c).length+'</b></span>').join('');
-  const sousTitre=(last&&last.date?'Classement au '+esc(last.date):'Classement interne');
+  const sousTitre=(last&&last.date?'Classement après le '+esc(last.date):'Classement interne');
   const dateEd=new Date().toLocaleDateString('fr-FR');
   return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Classement Pico Elo</title>'+
   '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Inter:wght@400;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">'+
