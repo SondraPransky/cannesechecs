@@ -52,7 +52,7 @@ get_header(); ?>
             <!-- PICO sept -->
             <div class="card-hover agenda-event" data-cat="tournois">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">19</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Sep</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Septembre 2026</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Entrée libre</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Septembre 2026</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Gratuit</div></div>
               <div class="badge badge-gold" style="font-size:11px;flex-shrink:0">Tournois</div>
             </div>
 
@@ -66,7 +66,7 @@ get_header(); ?>
             <!-- PICO oct -->
             <div class="card-hover agenda-event" data-cat="tournois">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">10</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Oct</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Octobre 2026</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Entrée libre</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Octobre 2026</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Gratuit</div></div>
               <div class="badge badge-gold" style="font-size:11px;flex-shrink:0">Tournois</div>
             </div>
 
@@ -80,7 +80,7 @@ get_header(); ?>
             <!-- PICO nov -->
             <div class="card-hover agenda-event" data-cat="tournois">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">14</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Nov</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Novembre 2026</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Entrée libre</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Novembre 2026</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Gratuit</div></div>
               <div class="badge badge-gold" style="font-size:11px;flex-shrink:0">Tournois</div>
             </div>
 
@@ -94,7 +94,7 @@ get_header(); ?>
             <!-- PICO déc -->
             <div class="card-hover agenda-event" data-cat="tournois">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">12</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Déc</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Décembre 2026</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Entrée libre</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Décembre 2026</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Gratuit</div></div>
               <div class="badge badge-gold" style="font-size:11px;flex-shrink:0">Tournois</div>
             </div>
 
@@ -108,7 +108,7 @@ get_header(); ?>
             <!-- PICO jan -->
             <div class="card-hover agenda-event" data-cat="tournois">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">09</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Jan</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Janvier 2027</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Entrée libre</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Janvier 2027</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Gratuit</div></div>
               <div class="badge badge-gold" style="font-size:11px;flex-shrink:0">Tournois</div>
             </div>
 
@@ -129,7 +129,7 @@ get_header(); ?>
             <!-- PICO mars -->
             <div class="card-hover agenda-event" data-cat="tournois">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">13</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Mar</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Mars 2027</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Entrée libre</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Mars 2027</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Gratuit</div></div>
               <div class="badge badge-gold" style="font-size:11px;flex-shrink:0">Tournois</div>
             </div>
 
@@ -143,7 +143,7 @@ get_header(); ?>
             <!-- PICO avr -->
             <div class="card-hover agenda-event" data-cat="tournois">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">10</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Avr</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Avril 2027</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Entrée libre</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Avril 2027</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Gratuit</div></div>
               <div class="badge badge-gold" style="font-size:11px;flex-shrink:0">Tournois</div>
             </div>
 
@@ -157,7 +157,7 @@ get_header(); ?>
             <!-- PICO mai -->
             <div class="card-hover agenda-event" data-cat="tournois">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">08</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Mai</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Mai 2027</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Entrée libre</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Mai 2027</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Gratuit</div></div>
               <div class="badge badge-gold" style="font-size:11px;flex-shrink:0">Tournois</div>
             </div>
 
@@ -171,7 +171,7 @@ get_header(); ?>
             <!-- PICO juin -->
             <div class="card-hover agenda-event" data-cat="tournois">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">12</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Jun</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Juin 2027</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Entrée libre</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Tournoi · 13h30</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">PICO — Juin 2027</div><div style="font-size:13px;color:var(--muted)">5 rondes · Membres uniquement · Gratuit</div></div>
               <div class="badge badge-gold" style="font-size:11px;flex-shrink:0">Tournois</div>
             </div>
 

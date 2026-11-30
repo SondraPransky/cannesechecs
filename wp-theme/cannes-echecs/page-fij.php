@@ -59,8 +59,8 @@ get_header(); ?>
                 <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
                 <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Dotation — 6 000 €</div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">1 800 €</span></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2ème</span><span style="font-weight:600;color:var(--bleu)">1 200 €</span></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3ème</span><span style="font-weight:600;color:var(--bleu)">700 €</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">1 200 €</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3e</span><span style="font-weight:600;color:var(--bleu)">700 €</span></div>
                 <div style="border-top:1px solid var(--border);margin:12px 0 10px"></div>
                 <div style="font-size:11px;color:#8B6914;font-weight:600">✦ Normes MI / GMI possibles</div>
               </div>
@@ -81,8 +81,8 @@ get_header(); ?>
                 <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
                 <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Dotation — 3 000 €</div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">600 €</span></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2ème</span><span style="font-weight:600;color:var(--bleu)">500 €</span></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3ème</span><span style="font-weight:600;color:var(--bleu)">400 €</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">500 €</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3e</span><span style="font-weight:600;color:var(--bleu)">400 €</span></div>
               </div>
             </div>
 
@@ -101,8 +101,8 @@ get_header(); ?>
                 <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
                 <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Dotation — 1 000 €</div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">300 €</span></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2ème</span><span style="font-weight:600;color:var(--bleu)">200 €</span></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3ème</span><span style="font-weight:600;color:var(--bleu)">100 €</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">200 €</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3e</span><span style="font-weight:600;color:var(--bleu)">100 €</span></div>
                 <div style="border-top:1px solid var(--border);margin:12px 0 10px"></div>
                 <div style="font-size:11px;color:var(--muted)">Idéal pour progresser en compétition</div>
               </div>

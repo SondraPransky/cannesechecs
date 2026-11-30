@@ -28,17 +28,17 @@ get_header(); ?>
         <div style="text-align:center;padding:32px 24px;position:relative;z-index:1">
           <div style="width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--noir);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 0 8px rgba(201,168,76,.15)">1</div>
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:8px">Choisir votre formule</h3>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6">Enfant, ado, adulte loisir ou compétition — sélectionnez le tarif adapté à votre profil.</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6">Selon l'âge et l'envie : cours, compétition ou accès libre.</p>
         </div>
         <div style="text-align:center;padding:32px 24px;position:relative;z-index:1">
           <div style="width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--noir);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 0 8px rgba(201,168,76,.15)">2</div>
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:8px">Régler en ligne</h3>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6">Paiement sécurisé CB via HelloAsso. Paiement en 3 fois sans frais disponible.</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6">Par carte bancaire sur HelloAsso, en une fois ou en trois fois sans frais.</p>
         </div>
         <div style="text-align:center;padding:32px 24px;position:relative;z-index:1">
           <div style="width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--noir);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 0 8px rgba(201,168,76,.15)">3</div>
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:8px">Venir au club !</h3>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6">Confirmation par email immédiate. Présentez-vous au club dès le prochain cours.</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6">Vous recevez une confirmation par e-mail : il ne reste qu'à venir au prochain cours.</p>
         </div>
       </div>
     </div>
@@ -60,7 +60,7 @@ get_header(); ?>
             <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">200€</div>
           </div>
           <ul style="list-style:none;margin-bottom:20px">
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">✓ 1h atelier ludique / semaine</li>
+            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">✓ 1 h d'atelier ludique par semaine</li>
             <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">✓ Licence FFE incluse</li>
             <li style="font-size:13px;color:var(--text);padding:5px 0">✓ Mercredi 13h30–14h30</li>
           </ul>
@@ -88,8 +88,8 @@ get_header(); ?>
             <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">290€</div>
           </div>
           <ul style="list-style:none;margin-bottom:20px">
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">✓ 1h cours collectif / semaine</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">✓ 1h pratique encadrée</li>
+            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">✓ 1 h de cours collectif par semaine</li>
+            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">✓ 1 h de pratique encadrée</li>
             <li style="font-size:13px;color:var(--text);padding:5px 0">✓ Licence FFE incluse</li>
           </ul>
           <button class="btn btn-gold btn-full" onclick="haOpen(HELLOASSO.adhesion,'_blank','noopener,noreferrer')">S'inscrire via HelloAsso →</button>

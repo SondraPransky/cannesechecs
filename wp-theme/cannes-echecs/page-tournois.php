@@ -33,9 +33,9 @@ get_header(); ?>
         <div>
           <div class="badge badge-gold" style="margin-bottom:14px">Mensuel · Membres</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Tournois PICO</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Le rendez-vous compétitif mensuel du club. 5 rondes rapides dans une ambiance conviviale, ouvert à tous les membres, toutes catégories.</p>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Le tournoi mensuel du club : cinq rondes rapides dans une ambiance conviviale, pour tous les membres, toutes catégories.</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Parties rapides 15+10</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">15 min + 10 sec/coup</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">5 rondes · après-midi</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Accès</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Membres uniquement</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Tarif</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Gratuit · HelloAsso</div></div>
@@ -113,7 +113,7 @@ get_header(); ?>
         <div style="text-align:center;max-width:640px;margin:0 auto 28px">
           <div class="badge badge-gold" style="margin-bottom:14px">Mis à jour chaque mois</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:10px">Classement Pico Elo</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8">Le classement interne des jeunes du club, recalculé après chaque tournoi PICO. Chaque victoire fait progresser, chaque partie compte.</p>
+          <p style="font-size:15px;color:var(--text);line-height:1.8">Le classement interne des jeunes du club, recalculé après chaque tournoi PICO.</p>
         </div>
         <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--sh-sm);background:var(--ivoire)">
           <iframe id="pico-classement-frame" src="classement.html" title="Classement Pico Elo — Cannes Échecs" loading="lazy" scrolling="no" onload="fitPicoFrame(this)" style="display:block;width:100%;height:900px;border:0"></iframe>
@@ -163,7 +163,7 @@ get_header(); ?>
         <div>
           <div class="badge badge-gold" style="margin-bottom:14px">Annuel · Ouvert à tous</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Open de Pâques</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Tournoi ouvert à tous les joueurs licenciés FFE. Cadence classique, homologation Elo FIDE. Idéal pour accumuler des parties homologuées pendant les vacances.</p>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Tournoi ouvert à tous les joueurs licenciés FFE. Cadence classique, homologation Elo FIDE. Six parties homologuées en trois jours.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
             <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Format</div><div style="font-size:13px;color:var(--bleu);font-weight:600">45 min + 15 sec/coup</div></div>
             <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Rondes</div><div style="font-size:13px;color:var(--bleu);font-weight:600">6 rondes · 3 jours</div></div>
@@ -195,12 +195,12 @@ get_header(); ?>
         <div>
           <div class="badge badge-gold" style="margin-bottom:14px">Mensuel · Sans inscription</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Rapide du vendredi</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Un vendredi par mois, la veille du PICO, soirée parties rapides ouverte à tous les membres. Présentez-vous directement au club à 20h — aucune inscription nécessaire.</p>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Un vendredi par mois, la veille du PICO, les membres se retrouvent au club pour une soirée de parties rapides.</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">10 min + 5 sec/coup</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">4–5 selon présents</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">4 ou 5 selon le nombre de joueurs</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Horaire</div><div style="font-size:14px;color:var(--bleu);font-weight:600">20h00 · sur place</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Tarif</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Gratuit membres</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Tarif</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Gratuit pour les membres</div></div>
           </div>
           <div style="background:var(--ivoire2);border:1px solid var(--border);border-radius:8px;padding:14px 18px">
             <div style="font-size:14px;color:var(--bleu);font-weight:600">Aucune inscription préalable.</div>
@@ -286,7 +286,7 @@ get_header(); ?>
 
   <!-- Renvoi scolaire — regroupé dans Activités › Les échecs à l'école -->
   <div class="container" style="padding:8px 0 44px;text-align:center">
-    <p style="font-size:13px;color:var(--muted)">Tournois et interventions scolaires sont désormais réunis dans <a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-scolaire" style="color:var(--gold-text);font-weight:600;cursor:pointer">Activités › Les échecs à l'école →</a></p>
+    <p style="font-size:13px;color:var(--muted)">Vous cherchez les tournois ou interventions scolaires ? Voir <a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-scolaire" style="color:var(--gold-text);font-weight:600;cursor:pointer">Activités › Les échecs à l'école →</a></p>
   </div>
 
 </div><!-- fin page-tournois -->

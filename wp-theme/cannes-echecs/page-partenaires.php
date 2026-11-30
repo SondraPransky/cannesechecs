@@ -47,7 +47,7 @@ get_header(); ?>
         <div class="partner-card" style="background:var(--ivoire);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:13px">
           <div class="p-crest"><span class="p-mono" style="font-size:30px">06</span></div>
           <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu)">Département Alpes-Maritimes</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu)">Département des Alpes-Maritimes</div>
           <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)">Partenaire Départemental</div>
           <p style="font-size:13px;color:var(--muted);line-height:1.6">Soutien aux clubs sportifs et aux actions jeunesse</p>
         </div>

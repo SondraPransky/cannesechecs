@@ -28,7 +28,7 @@ get_header(); ?>
   <div class="tab-panel tab-panel-active" id="tab-cours" style="padding:var(--sp-8) 0;background:var(--ivoire)">
     <div class="container">
       <div class="section-header" style="margin-bottom:32px"><span class="surtitre">Tous niveaux · Tous âges</span><h2 style="font-size:var(--fs-h2);color:var(--bleu)">Cours & Formation</h2></div>
-      <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:680px;margin-bottom:28px">Cannes Échecs propose des cours encadrés pour tous les âges, du tout-petit à l'adulte confirmé. Trouvez le créneau adapté à votre niveau.</p>
+      <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:680px;margin-bottom:28px">Chaque groupe a son créneau : trouvez le vôtre selon l'âge et le niveau.</p>
 
       <!-- Grille des créneaux — Enfants & jeunes / Adultes -->
       <div class="cours-creneaux" style="margin-bottom:24px">
@@ -52,8 +52,8 @@ get_header(); ?>
       <div style="background:var(--bleu);border-radius:14px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
         <div>
           <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Saison 2026–2027 · Inscriptions ouvertes</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;font-weight:700">Un doute sur le groupe adapté ?</div>
-          <div style="font-size:13px;color:rgba(255,255,255,.6);margin-top:6px">Contactez-nous pour un cours d'essai ou pour placer votre enfant au bon niveau.</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;font-weight:700">Quel groupe choisir ?</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.6);margin-top:6px">Écrivez-nous : nous vous orienterons vers le bon niveau ou conviendrons d'un cours d'essai.</div>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <button class="btn btn-gold btn-sm" onclick="goTo('adhesion')">S'inscrire →</button>
@@ -137,7 +137,7 @@ get_header(); ?>
 
       </div>
       <div style="margin-top:24px;text-align:center">
-        <button class="btn btn-outline-dark btn-sm" onclick="goTo('contact')">Être informé en priorité →</button>
+        <button class="btn btn-outline-dark btn-sm" onclick="goTo('contact')">Être prévenu des prochains stages →</button>
       </div>
     </div>
   </div>
@@ -150,7 +150,7 @@ get_header(); ?>
           <span class="surtitre">Depuis 1994 · Saison 2026–2027</span>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:16px">Les échecs<br>à l'école</h2>
           <div class="gold-bar"></div>
-          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:16px">Cannes Échecs intervient dans les établissements scolaires du bassin cannois depuis plus de 30 ans. Nos formateurs agréés par l'Éducation Nationale dispensent des séances hebdomadaires d'initiation aux échecs.</p>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:16px">Cannes Échecs intervient dans les établissements scolaires du bassin cannois depuis plus de 30 ans. Nos formateurs agréés par l'Éducation nationale dispensent des séances hebdomadaires d'initiation aux échecs.</p>
           <div style="display:flex;gap:20px;margin:24px 0;flex-wrap:wrap">
             <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700">12</div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Écoles partenaires</div></div>
             <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700">600+</div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Élèves/an</div></div>
@@ -167,7 +167,7 @@ get_header(); ?>
             <div style="background:rgba(201,168,76,.18);border-radius:8px;padding:12px 16px"><div style="font-size:13px;font-weight:600;color:var(--gold-pale)"><svg class="ic" style="color:var(--gold-pale)" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg> Ville de Cannes — 130 enfants · 5 catégories</div></div>
             <div style="background:rgba(201,168,76,.12);border-radius:8px;padding:12px 16px"><div style="font-size:13px;font-weight:600;color:var(--gold-pale)"><svg class="ic" style="color:var(--gold-pale)" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> Sainte-Marie — Championne d'Académie · qualifiée nationale</div></div>
             <div style="background:rgba(255,255,255,.07);border-radius:8px;padding:12px 16px"><div style="font-size:13px;font-weight:600;color:#fff"><svg class="ic" style="color:var(--gold-pale)" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> Stanislas — Champion Académique collèges</div></div>
-            <div style="background:rgba(255,255,255,.07);border-radius:8px;padding:12px 16px"><div style="font-size:13px;font-weight:600;color:#fff"><svg class="ic" style="color:var(--gold-pale)" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> Stanislas — Champion Départ. écoles & collèges</div></div>
+            <div style="background:rgba(255,255,255,.07);border-radius:8px;padding:12px 16px"><div style="font-size:13px;font-weight:600;color:#fff"><svg class="ic" style="color:var(--gold-pale)" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> Stanislas — Champion départemental écoles et collèges</div></div>
           </div>
           <button class="btn btn-outline-white btn-sm btn-full" style="margin-top:18px" onclick="goTo('actualites')">Voir tous les résultats →</button>
         </div>

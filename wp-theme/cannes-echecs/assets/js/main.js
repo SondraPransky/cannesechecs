@@ -338,11 +338,11 @@ function sendContact(e) {
   if (honey && honey.value) { e.target.reset(); return; } // champ piège rempli → bot, on ignore
   // Validation
   const errors = [];
-  if (!nom.value.trim())     errors.push('Veuillez indiquer votre nom.');
+  if (!nom.value.trim())     errors.push('Indiquez votre nom.');
   if (!email.value.trim() || !/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(email.value))
-    errors.push('Veuillez indiquer une adresse email valide.');
-  if (!message.value.trim()) errors.push('Veuillez écrire un message.');
-  if (!rgpd.checked)         errors.push('Veuillez accepter la politique de données.');
+    errors.push('Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.');
+  if (!message.value.trim()) errors.push('Écrivez votre message.');
+  if (!rgpd.checked)         errors.push('Cochez la case pour nous autoriser à utiliser vos données afin de vous répondre.');
   // Champs en erreur : signalés aux lecteurs d'écran, focus sur le premier
   var invalides = [];
   [[nom, !nom.value.trim()],
@@ -394,7 +394,7 @@ function sendContact(e) {
     fb.style.background = '#fef2f2';
     fb.style.border = '1px solid #fca5a5';
     fb.style.color = '#b91c1c';
-    fb.innerHTML = 'L\'envoi a échoué. Contactez-nous directement : <a href="mailto:info@cannes-echecs.fr" style="color:var(--bleu)">info@cannes-echecs.fr</a>';
+    fb.innerHTML = 'Votre message n\'est pas parti. Réessayez, ou écrivez-nous à <a href="mailto:info@cannes-echecs.fr" style="color:var(--bleu)">info@cannes-echecs.fr</a>';
   }).finally(function() {
     btn.textContent = 'Envoyer mon message →';
     btn.disabled = false;
@@ -669,7 +669,7 @@ function applyArchiveFilters() {
     msg.className = 'filtre-empty';
     msg.style.cssText = 'text-align:center;color:var(--muted);font-style:italic;padding:48px 0;font-size:15px';
     msg.textContent = q
-      ? 'Aucun article ne correspond à votre recherche.'
+      ? 'Aucun article trouvé. Essayez un autre mot ou choisissez « Toutes ».'
       : 'Aucun article dans cette catégorie pour le moment.';
     grid.parentElement.insertBefore(msg, grid.nextSibling);
   }
@@ -792,7 +792,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 // ── HERO WIDGET ─────────────────────────────────────
 const HERO_WIDGETS = {
   fij: () => `
-    <div class="fij-hero-card-label">♟ Tournois d'Échecs · FIJ 2027</div>
+    <div class="fij-hero-card-label">♟ Tournois d'échecs · FIJ 2027</div>
     <h2>Festival International <br>des Jeux — Cannes</h2>
     <div class="cd-title">Ouverture des inscriptions dans</div>
     <div class="cd cd-sm" style="margin-bottom:20px">

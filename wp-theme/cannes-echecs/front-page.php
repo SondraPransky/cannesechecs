@@ -16,7 +16,7 @@ get_header(); ?>
 
           <h1>Cannes <em>Échecs</em></h1>
           <p class="sub">Club d'excellence depuis 1985</p>
-          <p class="desc">Plus de 200 membres, 10 titres de Champion de France Jeunes, 30 ans d'intervention scolaire. Le club de référence de la Côte d'Azur, en plein cœur de Cannes.</p>
+          <p class="desc">Des cours pour enfants et adultes, des tournois toute la saison et une équipe jeunes dix fois championne de France. Un club de plus de 200 membres, en plein cœur de Cannes.</p>
           <div class="home-hero-btns">
             <a class="btn btn-gold" href="<?php echo esc_url(home_url('/adhesion/')); ?>">Rejoindre le club →</a>
             <a class="btn btn-outline-white" href="<?php echo esc_url(home_url('/club/')); ?>">Découvrir le club</a>
@@ -24,7 +24,7 @@ get_header(); ?>
         </div>
         <div>
           <div class="fij-hero-card" id="hero-widget">
-            <div class="fij-hero-card-label">♟ Tournois d'Échecs · FIJ 2027</div>
+            <div class="fij-hero-card-label">♟ Tournois d'échecs · FIJ 2027</div>
             <h3>Festival International <br>des Jeux — Cannes</h3>
             <div class="cd-title">Ouverture des inscriptions dans</div>
             <div class="cd-row">
@@ -129,7 +129,7 @@ get_header(); ?>
     <div class="container" style="position:relative;z-index:1">
       <div class="section-header center light">
         <span class="surtitre">Pourquoi nous rejoindre</span>
-        <h2 style="font-size:42px;color:#fff">Un club d'exception</h2>
+        <h2 style="font-size:42px;color:#fff">Apprendre, jouer, progresser</h2>
       </div>
       <div class="forces-grid">
         <div class="force-card"><span class="force-icon">🏆</span><span class="force-num">10×</span><div class="force-label">Champion de France Jeunes</div><p class="force-desc">Un palmarès qui témoigne de l'excellence de notre formation</p></div>
@@ -148,7 +148,7 @@ get_header(); ?>
       <p>Inscription en ligne sécurisée via HelloAsso. Dès 60€/an, licence FFE incluse. Tous niveaux, tous âges.</p>
       <div class="cta-btns">
         <a class="btn btn-gold btn-lg" href="<?php echo esc_url(home_url('/adhesion/')); ?>">S'inscrire maintenant →</a>
-        <a class="btn btn-outline-white btn-lg" href="<?php echo esc_url(home_url('/club/')); ?>">En savoir plus</a>
+        <a class="btn btn-outline-white btn-lg" href="<?php echo esc_url(home_url('/club/')); ?>">Découvrir le club</a>
       </div>
       <p class="cta-note">Paiement sécurisé · Confirmation immédiate · Annulation possible</p>
     </div>

@@ -22,11 +22,11 @@ get_header(); ?>
       <div class="club-histoire-grid">
         <div class="club-histoire-text">
           <span class="surtitre">Notre histoire</span>
-          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:20px">Un club fondé<br>sur la passion</h2>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:20px">Les échecs à Cannes<br>depuis 1985</h2>
           <div class="gold-bar"></div>
-          <p>Fondé en 1985, Cannes Échecs s'est imposé comme l'un des clubs de référence du sud de la France. Installé en plein cœur de Cannes depuis 2006 dans des locaux entièrement rénovés, le club conjugue tradition et modernité.</p>
-          <p>Notre philosophie : rendre les échecs accessibles à tous, du débutant de 5 ans au joueur classé, en passant par les scolaires que nous accompagnons depuis plus de trois décennies.</p>
-          <p>Aujourd'hui, avec plus de 200 membres actifs et un palmarès national exceptionnel, Cannes Échecs reste un club vivant, ambitieux et profondément ancré dans le tissu culturel cannois.</p>
+          <p>Fondé en 1985, Cannes Échecs est installé depuis 2006 en plein cœur de Cannes, dans des locaux entièrement rénovés.</p>
+          <p>Nous accueillons aussi bien les enfants qui découvrent le jeu que les joueurs classés, et nous enseignons les échecs dans les écoles depuis plus de trente ans.</p>
+          <p>Plus de 200 membres et dix titres de champion de France jeunes plus tard, notre ambition reste la même : rendre les échecs accessibles à tous.</p>
         </div>
         <div class="club-histoire-img" aria-hidden="true"><span class="chi-king">♚</span><span class="chi-cap">Cannes · depuis 1985</span></div>
       </div>
@@ -88,8 +88,8 @@ get_header(); ?>
   <section class="section-cta">
     <div class="cta-inner">
       <div class="badge badge-event" style="margin-bottom:20px">Rejoignez-nous</div>
-      <h2>Faire partie de<br><em>l'aventure</em></h2>
-      <p>Toutes les formules d'adhésion pour la saison 2026–2027 sont disponibles en ligne sur HelloAsso.</p>
+      <h2>Venez jouer<br><em>avec nous</em></h2>
+      <p>Enfants, adultes, compétiteurs : trouvez la formule qui vous convient pour la saison 2026–2027.</p>
       <div class="cta-btns">
         <button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">Voir les formules d'adhésion →</button>
       </div>
