@@ -239,24 +239,24 @@ function downloadICS() {
   const loc   = '3 Avenue du Petit Juas\\, 06400 Cannes';
   const events = [
     { start:'20260909T073000Z', end:'20260909T173000Z', summary:'Reprise des cours — Cannes Échecs', desc:'Rentrée de la saison 2026-2027, accueil des nouveaux membres' },
-    { start:'20260918T180000Z', end:'20260918T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20260918T180000Z', end:'20260918T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
     { start:'20260919T113000Z', end:'20260919T163000Z', summary:'PICO Septembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20261009T180000Z', end:'20261009T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20261009T180000Z', end:'20261009T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
     { start:'20261010T113000Z', end:'20261010T163000Z', summary:'PICO Octobre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20261113T190000Z', end:'20261113T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20261113T190000Z', end:'20261113T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
     { start:'20261114T123000Z', end:'20261114T173000Z', summary:'PICO Novembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20261211T190000Z', end:'20261211T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20261211T190000Z', end:'20261211T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
     { start:'20261212T123000Z', end:'20261212T173000Z', summary:'PICO Décembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20270108T190000Z', end:'20270108T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20270108T190000Z', end:'20270108T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
     { start:'20270109T123000Z', end:'20270109T173000Z', summary:'PICO Janvier — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
     { start:'20270201T090000Z', end:'20270205T180000Z', summary:'FIJ 2027 — Tournois Cannes Échecs', desc:'Festival International des Jeux, tournois A, B et C, Palais des Festivals' },
-    { start:'20270312T190000Z', end:'20270312T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20270312T190000Z', end:'20270312T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
     { start:'20270313T123000Z', end:'20270313T173000Z', summary:'PICO Mars — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20270409T180000Z', end:'20270409T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20270409T180000Z', end:'20270409T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
     { start:'20270410T113000Z', end:'20270410T163000Z', summary:'PICO Avril — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20270507T180000Z', end:'20270507T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20270507T180000Z', end:'20270507T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
     { start:'20270508T113000Z', end:'20270508T163000Z', summary:'PICO Mai — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20270611T180000Z', end:'20270611T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20270611T180000Z', end:'20270611T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
     { start:'20270612T113000Z', end:'20270612T163000Z', summary:'PICO Juin — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' }
   ];
   let ics = 'BEGIN:VCALENDAR' + CRLF
@@ -819,11 +819,11 @@ const HERO_WIDGETS = {
       <div class="fij-hs"><div class="n">Dès 60€</div><div class="l">/saison</div></div>
     </div>`,
   pico: () => `
-    <div class="fij-hero-card-label">PICO, tournoi mensuel homologué</div>
+    <div class="fij-hero-card-label">PICO, tournoi mensuel</div>
     <h2 style="font-size:22px">Prochain PICO<br>Cannes Échecs</h2>
     <div class="cd-title" style="margin-bottom:10px">Prochaine date</div>
     <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda</div>
-    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi homologué FFE, tous niveaux, dès 13h30<br>Gratuit pour les membres, 5 € sinon (premier tournoi offert)</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Ouvert à tous les niveaux, dès 13h30<br>Gratuit pour les membres, 5 € sinon (premier tournoi offert)</div>
     <button class="btn btn-gold btn-full btn-sm" onclick="goTo('tournois')">Voir les PICO</button>
     <div class="fij-hero-stats">
       <div class="fij-hs"><div class="n">9</div><div class="l">dates / saison</div></div>

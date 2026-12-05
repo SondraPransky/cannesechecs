@@ -45,7 +45,7 @@ get_header(); ?>
             <!-- Rapide sept -->
             <div class="card-hover agenda-event" data-cat="soirees">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">18</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Sep</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, gratuit pour les membres, la veille du PICO</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO</div></div>
               <div class="badge badge-bleu" style="font-size:11px;flex-shrink:0">Soirées</div>
             </div>
 
@@ -59,7 +59,7 @@ get_header(); ?>
             <!-- Rapide oct -->
             <div class="card-hover agenda-event" data-cat="soirees">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">09</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Oct</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, gratuit pour les membres, la veille du PICO</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO</div></div>
               <div class="badge badge-bleu" style="font-size:11px;flex-shrink:0">Soirées</div>
             </div>
 
@@ -73,7 +73,7 @@ get_header(); ?>
             <!-- Rapide nov -->
             <div class="card-hover agenda-event" data-cat="soirees">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">13</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Nov</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, gratuit pour les membres, la veille du PICO</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO</div></div>
               <div class="badge badge-bleu" style="font-size:11px;flex-shrink:0">Soirées</div>
             </div>
 
@@ -87,7 +87,7 @@ get_header(); ?>
             <!-- Rapide déc -->
             <div class="card-hover agenda-event" data-cat="soirees">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">11</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Déc</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, gratuit pour les membres, la veille du PICO</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO</div></div>
               <div class="badge badge-bleu" style="font-size:11px;flex-shrink:0">Soirées</div>
             </div>
 
@@ -101,7 +101,7 @@ get_header(); ?>
             <!-- Rapide jan -->
             <div class="card-hover agenda-event" data-cat="soirees">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">08</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Jan</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, gratuit pour les membres, la veille du PICO</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO</div></div>
               <div class="badge badge-bleu" style="font-size:11px;flex-shrink:0">Soirées</div>
             </div>
 
@@ -122,7 +122,7 @@ get_header(); ?>
             <!-- Rapide mars -->
             <div class="card-hover agenda-event" data-cat="soirees">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">12</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Mar</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, gratuit pour les membres, la veille du PICO</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO</div></div>
               <div class="badge badge-bleu" style="font-size:11px;flex-shrink:0">Soirées</div>
             </div>
 
@@ -136,7 +136,7 @@ get_header(); ?>
             <!-- Rapide avr -->
             <div class="card-hover agenda-event" data-cat="soirees">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">09</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Avr</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, gratuit pour les membres, la veille du PICO</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO</div></div>
               <div class="badge badge-bleu" style="font-size:11px;flex-shrink:0">Soirées</div>
             </div>
 
@@ -150,7 +150,7 @@ get_header(); ?>
             <!-- Rapide mai -->
             <div class="card-hover agenda-event" data-cat="soirees">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">07</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Mai</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, gratuit pour les membres, la veille du PICO</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO</div></div>
               <div class="badge badge-bleu" style="font-size:11px;flex-shrink:0">Soirées</div>
             </div>
 
@@ -164,7 +164,7 @@ get_header(); ?>
             <!-- Rapide juin -->
             <div class="card-hover agenda-event" data-cat="soirees">
               <div style="background:var(--bleu);color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">11</span><span style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Jun</span></div>
-              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, gratuit pour les membres, la veille du PICO</div></div>
+              <div style="flex:1"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Soirée · 20h00</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">Rapide du vendredi</div><div style="font-size:13px;color:var(--muted)">Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO</div></div>
               <div class="badge badge-bleu" style="font-size:11px;flex-shrink:0">Soirées</div>
             </div>
 
