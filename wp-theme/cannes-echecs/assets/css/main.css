@@ -925,6 +925,32 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   }
 }
 
+/* ═══ Passe mobile (2026-12-05) ═══ */
+@media(max-width:768px){
+  /* FIJ — bandeau doré des chiffres : 2 × 2 compact au lieu de 4 lignes géantes */
+  #fij-details{padding:18px 0 !important}
+  #page-fij #fij-details > .container{grid-template-columns:1fr 1fr !important;gap:18px 10px !important}
+  #fij-details > .container > div > div:first-child{font-size:30px !important}
+  #fij-details > .container > div > div:last-child{font-size:11px !important;letter-spacing:.06em !important;margin-top:4px}
+  /* FIJ — cartes A/B/C : en-tête sur une ligne (Open A · 2 100 Elo et +) */
+  #page-fij [style*="linear-gradient(150deg"]{display:flex !important;align-items:center;gap:10px;padding:14px 18px !important;text-align:left !important}
+  #page-fij [style*="linear-gradient(150deg"] > div[style*="position:absolute"]{display:none}
+  #page-fij [style*="linear-gradient(150deg"] > div[style*="font-size:58px"]{font-size:36px !important}
+  #page-fij [style*="linear-gradient(150deg"] > div[style*="display:inline-block"]{margin:0 0 0 auto !important}
+  #page-fij [style*="linear-gradient(150deg"] > div:nth-child(2){margin:0 !important}
+  /* FIJ — chiffres répétés dans le bloc du compte à rebours (déjà dans le bandeau doré) */
+  .fij-cd-dup{display:none !important}
+  /* Actualités — filtres + recherche (172 px) : ne restent plus collés en haut pendant le défilement */
+  .archive-filtres{position:static}
+  /* Partenaires — 4 cartes en 2 × 2 au lieu d'une colonne de 1 300 px */
+  #page-partenaires [style*="grid-template-columns:repeat(4"]{grid-template-columns:1fr 1fr !important;gap:10px !important}
+  #page-partenaires .partner-card{padding:18px 10px !important;gap:8px !important}
+  #page-partenaires .partner-card .p-crest{transform:scale(.8);margin:-6px 0}
+  #page-partenaires .partner-card > div[style*="Cormorant"]{font-size:17px !important;line-height:1.15 !important}
+  #page-partenaires .partner-card > div[style*="letter-spacing:.1em"]{font-size:10.5px !important;letter-spacing:.05em !important}
+  #page-partenaires .partner-card p{font-size:12.5px !important;line-height:1.45 !important}
+}
+
 /* =====================================================
    ADDITIONS WORDPRESS (multi-pages)
    ===================================================== */

@@ -29,7 +29,7 @@ get_header(); ?>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)">Partenaire Institutionnel</div>
           <p style="font-size:13px;color:var(--muted);line-height:1.6">Mise à disposition des locaux et subvention annuelle</p>
         </div>
-        <div style="background:var(--bleu);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--bleu);display:flex;flex-direction:column;align-items:center;gap:13px;box-shadow:var(--sh-gold)">
+        <div class="partner-card" style="background:var(--bleu);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--bleu);display:flex;flex-direction:column;align-items:center;gap:13px;box-shadow:var(--sh-gold)">
           <div class="p-crest on-dark"><span class="p-mono" style="font-size:27px">FFE</span></div>
           <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:#fff">Fédération Française des Échecs</div>

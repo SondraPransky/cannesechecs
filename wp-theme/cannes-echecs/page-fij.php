@@ -136,7 +136,7 @@ get_header(); ?>
               </div>
               <div style="font-size:12px;color:rgba(255,255,255,.6);text-align:center;margin-top:8px">Sur place : junior 60 €, senior 95 €</div>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="fij-cd-dup" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
               <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:12px;text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);font-weight:700">100&nbsp;000+</div><div style="font-size:12px;color:rgba(255,255,255,.6)">visiteurs du festival</div></div>
               <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:12px;text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);font-weight:700">40e éd.</div><div style="font-size:12px;color:rgba(255,255,255,.6)">FIJ 2027</div></div>
             </div>
