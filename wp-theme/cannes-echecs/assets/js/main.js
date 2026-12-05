@@ -485,7 +485,11 @@ window.addEventListener('popstate', function() {
   if (document.getElementById('lightbox').classList.contains('open')) { lbForceClose(); return; }
   var nav = document.querySelector('.navbar');
   if (nav && nav.classList.contains('nav-open')) { nav.classList.remove('nav-open'); document.body.style.overflow = ''; }
-  if (typeof routeFromHash === 'function') routeFromHash({fromHistory: true});
+  if (typeof routeFromHash === 'function') {
+    var y = (history.state && history.state.scroll) || 0;
+    routeFromHash({fromHistory: true, noScroll: true});
+    requestAnimationFrame(function() { window.scrollTo({top: y, behavior: 'instant'}); });
+  }
 });
 function lbNav(dir) {
   lbIndex = (lbIndex + dir + currentGallery.length) % currentGallery.length;

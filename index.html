@@ -421,7 +421,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .actu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 #home-actus-grid{grid-template-columns:repeat(4,1fr)}
 /* Cartes « clair éditorial » : fine bordure au lieu d'ombre lourde, bordure or au survol, hauteurs égales */
-.actu-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(30,58,95,.05);border:1px solid var(--border);transition:transform .22s var(--ease-out),box-shadow .22s ease,border-color .22s ease;cursor:pointer;display:flex;flex-direction:column}
+.actu-card{scale:1;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(30,58,95,.05);border:1px solid var(--border);transition:transform .22s var(--ease-out),box-shadow .22s ease,border-color .22s ease,var(--press-tap);cursor:pointer;display:flex;flex-direction:column}
 .actu-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 40px rgba(30,58,95,.15)}
 .actu-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:44px;border-bottom:1px solid rgba(15,14,23,.06);overflow:hidden}
 .actu-photo{display:block;width:100%;height:100%}
@@ -954,6 +954,9 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 @media(max-width:640px){.art-gallery-grid{grid-template-columns:repeat(2,1fr)}}
 .art-gallery-item{aspect-ratio:4/3;overflow:hidden;border-radius:8px;cursor:pointer;background:var(--noir2);position:relative;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
 .art-gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease-out);display:block}
+.art-gallery-item{transition:var(--press-tap)}
+/* Cartes cliquables : elles répondent au doigt comme les boutons (plus discret, ce sont de grandes surfaces) */
+.actu-card:active,.art-gallery-item:active{scale:.98}
 .art-gallery-item:hover img{transform:scale(1.06)}
 .art-gallery-item::after{content:'';position:absolute;inset:0;background:rgba(15,14,23,0);transition:background .25s}
 .art-gallery-item:hover::after{background:rgba(15,14,23,.22)}
@@ -2971,6 +2974,7 @@ const PAGE_TITLES = {
 
 function goTo(id, opts) {
   opts = opts || {};
+  var prevScroll = window.scrollY;   // position de la page qu'on quitte (avant le saut en haut)
   // Masquer toutes les pages
   pages.forEach(p => {
     const el = document.getElementById('page-' + p);
@@ -2981,7 +2985,8 @@ function goTo(id, opts) {
   const shown = target || document.getElementById('page-home');
   shown.classList.add('active');
   // noScroll : laisse l'appelant gérer le défilement (ex : goToPalmares)
-  if (!(opts && opts.noScroll)) window.scrollTo({top: 0, behavior: 'smooth'});
+  // Action fréquente : on arrive directement en haut, sans défilement animé
+  if (!(opts && opts.noScroll)) window.scrollTo({top: 0, behavior: 'instant'});
   document.title = PAGE_TITLES[id] || 'Cannes Échecs';
   // Accessibilité : déplacer le focus sur le titre de la nouvelle page
   // (sauf à l'ouverture du site : le clavier commence alors par le lien d'évitement et le menu)
@@ -2997,7 +3002,11 @@ function goTo(id, opts) {
       try {
         var url = location.pathname + location.search + newHash;
         if (opts.initial) history.replaceState({page: shownId}, '', url);
-        else history.pushState({page: shownId}, '', url);
+        else {
+          // Position de la page qu'on quitte, retrouvée au bouton Retour
+          history.replaceState(Object.assign({}, history.state, {scroll: prevScroll}), '');
+          history.pushState({page: shownId}, '', url);
+        }
       } catch (e) {}
     }
   }
@@ -4446,7 +4455,11 @@ window.addEventListener('popstate', function() {
   if (document.getElementById('lightbox').classList.contains('open')) { lbForceClose(); return; }
   var nav = document.querySelector('.navbar');
   if (nav && nav.classList.contains('nav-open')) { nav.classList.remove('nav-open'); document.body.style.overflow = ''; }
-  if (typeof routeFromHash === 'function') routeFromHash({fromHistory: true});
+  if (typeof routeFromHash === 'function') {
+    var y = (history.state && history.state.scroll) || 0;
+    routeFromHash({fromHistory: true, noScroll: true});
+    requestAnimationFrame(function() { window.scrollTo({top: y, behavior: 'instant'}); });
+  }
 });
 function lbNav(dir) {
   lbIndex = (lbIndex + dir + currentGallery.length) % currentGallery.length;
