@@ -741,6 +741,7 @@ function applyArchiveFilters(garder) {
     const ok = okCat && okSearch;
     if (ok) visible++;
     card.style.display = ok && visible <= actuMontrees ? '' : 'none';
+    card.classList.toggle('actu-une', ok && visible === 1);   // la plus récente affichée : en grand sur mobile
   });
   const plus = grid.parentElement.querySelector('.actu-plus');
   if (plus) plus.hidden = visible <= actuMontrees;

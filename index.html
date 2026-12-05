@@ -1067,6 +1067,16 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   .fij-prog > div > div[style*="font-size:22px"]{font-size:19px !important;margin-bottom:2px !important}
   /* Agenda — titre « Prochains événements » redondant avec « Agenda », et encadré
      « Prochain événement » qui répète en bas de page la première carte de la liste */
+  /* Actualités — la plus récente en grand, les suivantes en liste compacte (photo à gauche) */
+  #page-actualites .archive-grid{gap:10px !important}
+  #page-actualites .actu-card:not(.actu-une):not([style*="none"]){display:grid !important;grid-template-columns:108px 1fr;border-radius:12px;align-items:stretch}
+  #page-actualites .actu-card:not(.actu-une) .actu-img{aspect-ratio:auto;height:100%;min-height:104px;border-bottom:0;border-right:1px solid rgba(15,14,23,.06);font-size:26px}
+  #page-actualites .actu-card:not(.actu-une) .actu-body{padding:12px 14px}
+  #page-actualites .actu-card:not(.actu-une) .actu-cat{font-size:11px;margin-bottom:4px;letter-spacing:.04em}
+  #page-actualites .actu-card:not(.actu-une) .actu-title{font-size:17px;line-height:1.22;margin-bottom:6px;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #page-actualites .actu-card:not(.actu-une) .actu-extrait,#page-actualites .actu-card:not(.actu-une) .actu-lire{display:none}
+  #page-actualites .actu-card:not(.actu-une) .actu-footer{border-top:0;padding-top:0}
+  #page-actualites .actu-une{margin-bottom:6px}
   .agenda-titre{display:none}
   /* Titre d'onglet identique à l'onglet actif juste au-dessus : gardé pour les lecteurs d'écran */
   .titre-onglet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -5508,6 +5518,7 @@ function applyArchiveFilters(garder) {
     const ok = okCat && okSearch;
     if (ok) visible++;
     card.style.display = ok && visible <= actuMontrees ? '' : 'none';
+    card.classList.toggle('actu-une', ok && visible === 1);   // la plus récente affichée : en grand sur mobile
   });
   const plus = grid.parentElement.querySelector('.actu-plus');
   if (plus) plus.hidden = visible <= actuMontrees;
