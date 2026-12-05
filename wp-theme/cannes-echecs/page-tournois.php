@@ -260,7 +260,6 @@ get_header(); ?>
     <div class="container">
       <div class="badge badge-gold" style="margin-bottom:14px">En direct</div>
       <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Nos joueurs en tournoi</h2>
-      <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:28px;max-width:640px">Les résultats des Cannois, ronde après ronde, en France et à l’étranger. La page se met à jour toute seule.</p>
       <?php echo shortcode_exists('suivi_tournoi') ? do_shortcode('[suivi_tournoi]') : '<p>Le suivi des joueurs sera bientôt disponible.</p>'; ?>
     </div>
   </div>
