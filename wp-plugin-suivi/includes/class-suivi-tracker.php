@@ -1009,7 +1009,8 @@ class Suivi_Tracker {
 					'ref'      => 'cr' . $entree['tnr'],
 					'nom'      => '' !== $fiche['tournoi'] ? $fiche['tournoi'] : $entree['nom'],
 					'dateDebut' => self::v( $fiche, 'dateDebut' ),
-					'dateFin'  => $entree['dateFin'],
+					// La liste de recherche a parfois une date de fin vide : celle des détails du tournoi prend le relais.
+					'dateFin'  => ! empty( $entree['dateFin'] ) ? $entree['dateFin'] : self::v( $fiche, 'dateFinTournoi' ),
 					'nbRondes' => self::v( $entree, 'nbRondes' ),
 					'misAJour' => $fiche['misAJour'],
 				),
@@ -1223,24 +1224,26 @@ class Suivi_Tracker {
 				   fiche du chapeau n'a ni rondes ni points. Un engagement fini sans
 				   aucune partie lisible est cette coquille : on l'écarte. Un tournoi
 				   commencé aujourd'hui, sans ronde encore jouée, passe au filtre suivant. */
-				if ( 'termine' === $e['statut'] && ! $e['rondes'] && empty( $e['points'] ) ) {
+				$vide = ! $e['rondes'] && empty( $e['points'] ) && empty( $e['partieEnCours'] );
+				if ( $vide && ( 'termine' === $e['statut'] || ( empty( $e['tournoi']['dateDebut'] ) && empty( $e['tournoi']['dateFin'] ) ) ) ) {
 					continue;
 				}
 				$du_joueur[] = $e;
 			}
 
 			/* Pendant qu'un événement multi-groupes se joue, la page-chapeau passe
-			   le filtre précédent (« à venir », zéro ronde). On la démasque : elle
-			   finit le même jour que le groupe qui porte le parcours et réunit PLUS
-			   de participants que lui. */
+			   le filtre précédent (« en cours » ou « à venir », zéro ronde). On la
+			   démasque : elle finit le même jour que le groupe qui porte le parcours
+			   (ou sa première partie appariée, en ronde 1) et réunit PLUS de
+			   participants que lui. */
 			foreach ( $du_joueur as $k => $e ) {
-				if ( $e['rondes'] || ! empty( $e['points'] ) ) {
+				if ( $e['rondes'] || ! empty( $e['points'] ) || ! empty( $e['partieEnCours'] ) ) {
 					$ajouts[] = $e;
 					continue;
 				}
 				$chapeau = false;
 				foreach ( $du_joueur as $g => $groupe ) {
-					if ( $g !== $k && $groupe['rondes']
+					if ( $g !== $k && ( $groupe['rondes'] || ! empty( $groupe['partieEnCours'] ) )
 						&& ! empty( $groupe['tournoi']['dateFin'] ) && $groupe['tournoi']['dateFin'] === self::v( $e['tournoi'], 'dateFin' )
 						&& $e['nbJoueurs'] && $groupe['nbJoueurs'] && $e['nbJoueurs'] > $groupe['nbJoueurs']
 						&& Suivi_Appariement::est_doublon( $e['tournoi'], array( $groupe ) ) ) {

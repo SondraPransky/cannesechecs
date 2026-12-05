@@ -277,5 +277,35 @@ $trk->rafraichir();
 sort( $urls );
 ok( array( 11, 12 ) === $urls, '+7 h : mois en cours et mois suivant relus, pas le précédent' );
 
+section( 'Homonymes : club écrit librement, catégorie voisine' );
+$moi = array( 'id' => 'T1', 'nomComplet' => 'DUPONT Paul', 'club' => 'Cannes Echecs', 'cat' => 'PouM' );
+ok( ! Suivi_Appariement::autre_personne( $moi, array( 'nom' => 'DUPONT Paul', 'club' => 'CANNES ECHECS ASSOC.', 'cat' => 'PupM' ) ), 'club abrégé autrement + catégorie voisine : même personne' );
+ok( ! Suivi_Appariement::autre_personne( $moi, array( 'nom' => 'DUPONT Paul', 'club' => 'Echiquier Grenoblois', 'cat' => 'PupM' ) ), 'autre club, catégorie voisine (passage au 1er septembre) : même personne' );
+ok( Suivi_Appariement::autre_personne( $moi, array( 'nom' => 'DUPONT Paul', 'club' => 'Echiquier Grenoblois', 'cat' => 'SenM' ) ), 'autre club ET catégorie sans rapport : homonyme' );
+ok( Suivi_Appariement::autre_personne( $moi, array( 'nom' => 'DUPONT Paul', 'club' => 'Echiquier Grenoblois', 'cat' => 'PouF' ) ), 'autre club ET autre sexe : homonyme' );
+ok( ! Suivi_Appariement::autre_personne( $moi, array( 'nom' => 'DUPONT Paul', 'club' => '', 'cat' => 'SenM' ) ), 'club inconnu : on ne conclut pas' );
+ok( Suivi_Appariement::seulement_homonymes( $moi, array( array( 'nom' => 'Paul DUPONT', 'club' => 'Lyon Olympique Echecs', 'cat' => 'VetM' ) ) ), 'seul un homonyme dans la liste' );
+ok( ! Suivi_Appariement::seulement_homonymes( $moi, array( array( 'nom' => 'Paul DUPONT', 'club' => 'Lyon Olympique Echecs', 'cat' => 'VetM' ), array( 'nom' => 'DUPONT Paul', 'club' => 'CANNES ECHECS', 'cat' => 'PouM' ) ) ), 'homonyme ET le vrai joueur : gardé' );
+ok( ! Suivi_Appariement::seulement_homonymes( $moi, array( array( 'nom' => 'MARTIN Luc', 'club' => 'X', 'cat' => 'SenM' ) ) ), 'nom absent : pas « seulement homonymes »' );
+
+section( 'chess-results : forfaits, partie du moment, dates' );
+$cell = new ReflectionMethod( 'Suivi_ChessResults', 'resultat_cellule' );
+$cell->setAccessible( true );
+ok( 'gagne' === $cell->invoke( null, '+' ) && 'perdu' === $cell->invoke( null, '-' ) && 'nulle' === $cell->invoke( null, '½' ) && 'nulle' === $cell->invoke( null, Suivi_ChessResults::texte( '&frac12;' ) ) && 'gagne' === $cell->invoke( null, '1' ) && null === $cell->invoke( null, '' ), 'cellule : + / - / ½ / 1 / vide' );
+$eng_cr = new ReflectionMethod( 'Suivi_Tracker', 'engagement_chess_results' );
+$eng_cr->setAccessible( true );
+$adv    = function ( $n ) { return array( 'nom' => "ADV $n", 'elo' => 1500, 'titre' => null ); };
+$ronde  = function ( $n, $res ) use ( $adv ) { return array( 'numero' => $n, 'echiquier' => $n, 'couleur' => 'b', 'resultat' => $res, 'adversaire' => $adv( $n ) ); };
+$fiche  = array(
+	'rondes' => array( $ronde( 1, 'gagne' ), $ronde( 2, 'nulle' ), $ronde( 3, 'perdu' ), $ronde( 4, 'gagne' ), $ronde( 5, 'gagne' ), $ronde( 6, null ), $ronde( 7, null ) ),
+	'url' => 'https://x/j', 'urlTournoi' => 'https://x/t', 'nom' => 'DUPONT Paul', 'tournoi' => 'Open de Test', 'dateDebut' => '2026-07-18', 'dateFinTournoi' => '2026-07-26',
+	'misAJour' => null, 'place' => null, 'points' => 4.5, 'elo' => 1500, 'club' => null, 'performance' => null, 'variationFide' => null, 'titre' => null,
+);
+$entree = array( 'tnr' => '999', 'nom' => 'Open de Test', 'dateFin' => '', 'nbRondes' => 9, 'nbJoueurs' => 80 );
+Suivi_Horloge::fixer( '2026-07-23T12:00:00Z' );
+$e = $eng_cr->invoke( null, $moi, $entree, $fiche );
+ok( 5 === count( $e['rondes'] ) && 6 === $e['partieEnCours']['ronde'], 'ronde 5 gagnée par forfait : la partie du moment est la ronde 6, la 7 (publiée d\'avance) ignorée' );
+ok( '2026-07-26' === $e['tournoi']['dateFin'] && 'en_cours' === $e['statut'], 'date de fin vide dans la recherche : prise dans les détails du tournoi, toujours en cours' );
+
 echo "\n" . ( $fail ? "ÉCHEC : $fail/$nb assertion(s)\n" : "SUCCÈS : $nb assertions passent\n" );
 exit( $fail ? 1 : 0 );

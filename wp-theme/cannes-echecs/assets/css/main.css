@@ -97,6 +97,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold) !i
 .btn:focus-visible,.nav-link:focus-visible,.nav-cta:focus-visible,.nav-hamburger:focus-visible,.nav-mobile-link:focus-visible,.nav-mobile-cta:focus-visible,.filtre-btn:focus-visible,.pg-btn:focus-visible,.tab-btn:focus-visible,.force-link:focus-visible,.share-btn:focus-visible,.lb-close:focus-visible,.footer-social a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 a[onclick]:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
 .nav-logo:focus-visible,.actu-card:focus-visible,.lb-nav:focus-visible,.legal-close:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:var(--gold);color:var(--noir);padding:12px 20px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:0 0 8px 0}
 .skip-link:focus{left:0}
 h1[tabindex="-1"]:focus,main[tabindex="-1"]:focus{outline:none}
@@ -563,7 +564,8 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .tab-bar{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:64px;z-index:100}
 .tab-bar-inner{display:flex;align-items:center;gap:0;padding:0 40px;max-width:1200px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .tab-bar-inner::-webkit-scrollbar{display:none}
-.tab-wp-only{display:none}  /* onglet servi par WordPress seulement (build-wp-theme.js retire la classe) */
+.tab-wp-only{display:none}
+.lib-court{display:none}  /* onglet servi par WordPress seulement (build-wp-theme.js retire la classe) */
 .tab-btn{background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:16px 22px;white-space:nowrap;transition:color .2s,border-color .2s}
 .tab-btn:hover{color:var(--bleu)}
 .tab-btn.tab-active{color:var(--bleu);border-bottom-color:var(--gold)}
@@ -955,9 +957,13 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   /* ── Passe mobile n° 2 ── */
   /* Club — grande carte qui ne montre que le logo (déjà dans la barre du haut) */
   .club-histoire-img{display:none !important}
+  /* Accueil — bouton « Découvrir le FIJ 2027 » déjà dans la section FIJ un écran plus bas */
+  #hero-widget > button[onclick="goTo('fij')"]{display:none}
+  #hero-widget > .cd{margin-bottom:4px !important}
   /* Activités / Tournois — onglets : tous visibles, sans défilement caché */
   .tab-bar-inner{padding:0 8px !important;justify-content:space-between}
-  .tab-btn{padding:14px 8px !important;font-size:11.5px !important;letter-spacing:.04em !important;flex:1 1 auto}
+  #page-tournois .tab-btn,#page-activites .tab-btn,.tab-btn{padding:14px 6px !important;font-size:11.5px !important;letter-spacing:.03em !important;flex:1 1 auto}
+  .lib-long{display:none}.lib-court{display:inline}
   /* Horaires — 3 tarifs sur une ligne au lieu de 2 + 1 orphelin */
   .tarifs-chiffres{display:grid !important;grid-template-columns:repeat(3,1fr);gap:8px !important}
   .tarifs-chiffres > div > div:first-child{font-size:26px !important}

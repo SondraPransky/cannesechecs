@@ -21,7 +21,7 @@ get_header(); ?>
       <button class="tab-btn tab-active" data-tab="t-pico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-target"/></svg> PICO</button>
       <button class="tab-btn" data-tab="t-rapide"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-bolt"/></svg> Rapide</button>
       <button class="tab-btn" data-tab="t-paques"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Open Pâques</button>
-      <button class="tab-btn" data-tab="t-direct"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg> Nos joueurs en tournoi</button>
+      <button class="tab-btn" data-tab="t-direct"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg> <span class="lib-long">Nos joueurs en tournoi</span><span class="lib-court">En direct</span></button>
     </div>
   </div>
 

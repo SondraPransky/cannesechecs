@@ -762,7 +762,14 @@ function applyArchiveFilters(garder) {
   const input = document.getElementById('actu-search');
   if (input) input.addEventListener('input', applyArchiveFilters);
   const plus = document.getElementById('actu-plus-btn');
-  if (plus) plus.addEventListener('click', function() { actuMontrees += ACTU_PAR_PAGE; applyArchiveFilters(true); });
+  if (plus) plus.addEventListener('click', function() {
+    var avant = actuMontrees;
+    actuMontrees += ACTU_PAR_PAGE;
+    applyArchiveFilters(true);
+    // Le bouton peut disparaître (dernier lot) : le focus va à la première carte ajoutée
+    var vues = [].filter.call(document.querySelectorAll('#page-actualites .archive-grid .actu-card'), function(c) { return c.style.display !== 'none'; });
+    if (vues[avant]) vues[avant].focus();
+  });
 })();
 
 

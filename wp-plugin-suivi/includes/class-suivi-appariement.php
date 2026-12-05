@@ -22,19 +22,67 @@ class Suivi_Appariement {
 		return implode( ' ', $mots );
 	}
 
+	/** Mots qui ne distinguent pas un club d'un autre. */
+	const MOTS_CLUB_GENERIQUES = array( 'echecs', 'echiquier', 'chess', 'club', 'cercle', 'association', 'assoc', 'asso', 'academie', 'ecole', 'union', 'sportive', 'des', 'les', 'del', 'della' );
+
+	/**
+	 * Deux libellés de club désignent-ils le même club ? Les fichiers Papi les
+	 * écrivent librement (« CANNES ECHECS ASSOC. » pour « Cannes Echecs ») :
+	 * l'un contient l'autre, ou ils partagent un mot distinctif (ville, nom).
+	 */
+	public static function clubs_proches( $a, $b ) {
+		$a = Suivi_FFE::norm_name( $a );
+		$b = Suivi_FFE::norm_name( $b );
+		if ( '' === $a || '' === $b || false !== strpos( $a, $b ) || false !== strpos( $b, $a ) ) {
+			return true;
+		}
+		$mots = function ( $s ) {
+			$out = array();
+			foreach ( preg_split( '/[^a-z0-9]+/', strtolower( $s ) ) as $m ) {
+				if ( strlen( $m ) >= 3 && ! in_array( $m, self::MOTS_CLUB_GENERIQUES, true ) ) {
+					$out[ $m ] = true;
+				}
+			}
+			return $out;
+		};
+		return (bool) array_intersect_key( $mots( $a ), $mots( $b ) );
+	}
+
+	/** Ordre des catégories FFE, du plus jeune au plus âgé. */
+	const ORDRE_CATEGORIES = array( 'ppo', 'pou', 'pup', 'ben', 'min', 'cad', 'jun', 'sen', 'sep', 'vet' );
+
+	/**
+	 * Deux catégories sont-elles compatibles ? Même sexe et tranche égale ou
+	 * voisine : la catégorie mémorisée peut dater d'avant le 1er septembre.
+	 */
+	public static function categories_proches( $a, $b ) {
+		$a = strtolower( trim( (string) $a ) );
+		$b = strtolower( trim( (string) $b ) );
+		if ( ! preg_match( '/^([a-z]{3})([mf])$/', $a, $ma ) || ! preg_match( '/^([a-z]{3})([mf])$/', $b, $mb ) ) {
+			return $a === $b || '' === $a || '' === $b;
+		}
+		if ( $ma[2] !== $mb[2] ) {
+			return false;
+		}
+		$ia = array_search( $ma[1], self::ORDRE_CATEGORIES, true );
+		$ib = array_search( $mb[1], self::ORDRE_CATEGORIES, true );
+		return false === $ia || false === $ib || abs( $ia - $ib ) <= 1;
+	}
+
 	/**
 	 * Vrai si la ligne porte le même nom mais visiblement pas la même personne :
-	 * club ET catégorie connus des deux côtés, et tous deux différents.
+	 * club ET catégorie connus des deux côtés, et tous deux sans rapport (club
+	 * différent même écrit librement, catégorie ni égale ni voisine).
 	 */
 	public static function autre_personne( $joueur, $l ) {
-		$club_j = Suivi_FFE::norm_name( isset( $joueur['club'] ) ? (string) $joueur['club'] : '' );
-		$club_l = Suivi_FFE::norm_name( isset( $l['club'] ) ? (string) $l['club'] : '' );
-		$cat_j  = strtolower( trim( isset( $joueur['cat'] ) ? (string) $joueur['cat'] : '' ) );
-		$cat_l  = strtolower( trim( isset( $l['cat'] ) ? (string) $l['cat'] : '' ) );
+		$club_j = isset( $joueur['club'] ) ? trim( (string) $joueur['club'] ) : '';
+		$club_l = isset( $l['club'] ) ? trim( (string) $l['club'] ) : '';
+		$cat_j  = isset( $joueur['cat'] ) ? trim( (string) $joueur['cat'] ) : '';
+		$cat_l  = isset( $l['cat'] ) ? trim( (string) $l['cat'] ) : '';
 		if ( '' === $club_j || '' === $club_l || '' === $cat_j || '' === $cat_l ) {
 			return false;
 		}
-		return $club_j !== $club_l && $cat_j !== $cat_l;
+		return ! self::clubs_proches( $club_j, $club_l ) && ! self::categories_proches( $cat_j, $cat_l );
 	}
 
 	/** Le nom figure dans les lignes, mais seulement chez des homonymes. */

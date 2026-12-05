@@ -196,8 +196,8 @@
   function enteteTournoi(t, eng, niveau, lien) {
     var nb = eng[0].nbRondes, rondeTxt = '';
     if (nb && eng[0].statut === 'en_cours') {
-      // La ronde qui se joue (partie appariée sans résultat), sinon les rondes déjà jouées.
-      var active = Math.max.apply(null, eng.map(function (e) { return e.partie && !e.partie.resultat ? e.partie.ronde || 0 : 0; }));
+      // La ronde qui se joue vraiment (pas un appariement publié la veille), sinon les rondes déjà jouées.
+      var active = Math.max.apply(null, eng.map(function (e) { return e.partie && e.partie.enCours && !e.partie.pasEncoreCommencee ? e.partie.ronde || 0 : 0; }));
       var jouees = Math.max.apply(null, eng.map(function (e) { return e.rondeJouee || 0; }));
       rondeTxt = active ? 'ronde ' + active + ' sur ' + nb : jouees ? jouees + (jouees > 1 ? ' rondes jouées' : ' ronde jouée') + ' sur ' + nb : '';
     }

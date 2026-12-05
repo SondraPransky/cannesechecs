@@ -468,6 +468,18 @@ class Suivi_ChessResults {
 		return self::fiche_depuis_html( $r['html'], $tnr, $snr );
 	}
 
+	/** Cellule de résultat : « 1 », « 0 », « ½ », ou forfait « + » / « - ». */
+	private static function resultat_cellule( $t ) {
+		$t = trim( (string) $t );
+		if ( '+' === $t ) {
+			return 'gagne';
+		}
+		if ( '-' === $t || '–' === $t ) {
+			return 'perdu';
+		}
+		return self::resultat( self::nombre( str_replace( '½', '.5', $t ) ) );
+	}
+
 	private static function resultat( $n ) {
 		if ( null === $n ) {
 			return null;
@@ -614,7 +626,7 @@ class Suivi_ChessResults {
 				'numero'     => $numero,
 				'echiquier'  => $i_col( 'bo' ) > 0 ? self::nombre( self::texte( $cell( $i_col( 'bo' ) ) ) ) : null,
 				'couleur'    => $couleur,
-				'resultat'   => self::resultat( self::nombre( self::texte( $brut_res ) ) ),
+				'resultat'   => self::resultat_cellule( self::texte( $brut_res ) ),
 				'adversaire' => array(
 					'nom'   => self::texte( $c[ $i_nom ] ),
 					'titre' => '' !== $titre ? $titre : null,

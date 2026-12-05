@@ -28,7 +28,7 @@ get_header(); ?>
       </div>
       <div style="display:flex;align-items:center;gap:14px;justify-content:center">
         <div style="font-size:24px"><svg class="ic-lg" style="stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><use href="#ic-pin"/></svg></div>
-        <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.5);margin-bottom:2px">En personne</div><div style="font-size:15px;font-weight:600;color:var(--noir)">3 Av. du Petit Juas</div></div>
+        <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.5);margin-bottom:2px">En personne</div><a href="https://www.google.com/maps/search/3+Avenue+du+Petit+Juas+06400+Cannes" target="_blank" rel="noopener" style="font-size:15px;font-weight:600;color:var(--noir);text-decoration:underline;text-underline-offset:3px">3 Av. du Petit Juas<span class="sr-only"> (itinéraire Google Maps, nouvel onglet)</span></a></div>
       </div>
     </div>
   </div>
