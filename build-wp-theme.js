@@ -7,7 +7,9 @@
  *   - assets/js/main.js          (JS épuré du routeur SPA + shim navigation WP)
  *   - header.php / footer.php    (navbar et footer avec vrais liens <a href>)
  *   - page-{slug}.php × 10       (pages statiques)
- *   - _dev/fragment-*.html       (home, actualites, article — à convertir en PHP à la main)
+ *   - front-page.php             (accueil, avec la boucle PHP des 4 dernières actus)
+ *   - assets/video/              (film de l'accueil, copié depuis video/)
+ *   - _dev/fragment-*.html       (actualites, article — à convertir en PHP à la main)
  *
  * Usage : node build-wp-theme.js
  */
@@ -230,6 +232,8 @@ js = js.replace("m.avatar.indexOf('photos/') === 0", "/^(https?:|photos\\/)/.tes
 // ─────────────────────────────────────────────────────────────
 // 3. Fragments HTML : navbar, footer, lightbox, pages
 // ─────────────────────────────────────────────────────────────
+const spriteStart = html.indexOf('<svg width="0" height="0"');
+const sprite = spriteStart === -1 ? '' : html.slice(spriteStart, html.indexOf('</svg>', spriteStart) + '</svg>'.length);
 const navbar = transformLinks(extractBetween('<nav class="navbar">', '</nav>'));
 const footer = transformLinks(extractBetween('<footer class="footer">', '</footer>'));
 const lightbox = extractBetween('<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">', 'lb-counter"></div>\n</div>');
@@ -278,6 +282,8 @@ const headerPhp = `<?php
 <body <?php body_class(); ?>>
 <a class="skip-link" href="#app">Aller au contenu principal</a>
 
+` + sprite + `
+
 ` + navbar + `
 
 <main id="app" tabindex="-1">
@@ -325,6 +331,42 @@ ${pageFragments[slug]}
   fs.writeFileSync(path.join(THEME, 'page-' + slug + '.php'), tpl);
 }
 
+// Accueil : front-page.php généré depuis index.html (plus d'édition à la main).
+const ACTUS_LOOP = `<div class="actu-grid">
+        <?php
+        $latest = get_posts(['post_type' => 'actualite', 'numberposts' => 4, 'post_status' => 'publish']);
+        if ($latest) {
+            foreach ($latest as $p) { echo ce_actu_card($p, false); }
+        } else {
+            echo '<p style="color:var(--muted);font-style:italic">Les premières actualités arrivent bientôt.</p>';
+        }
+        ?>
+      </div>`;
+const homeGrid = '<div class="actu-grid" id="home-actus-grid"></div>';
+if (!pageFragments.home.includes(homeGrid)) throw new Error("Grille des actus de l'accueil introuvable dans index.html");
+const homeFrag = pageFragments.home
+  .replace(homeGrid, ACTUS_LOOP)
+  .replace(/(src|poster)="video\//g, '$1="<?php echo esc_url(get_template_directory_uri()); ?>/assets/video/');
+fs.writeFileSync(path.join(THEME, 'front-page.php'), `<?php
+/**
+ * front-page.php — Accueil Cannes Échecs.
+ * Généré depuis index.html par build-wp-theme.js — ne pas éditer ici.
+ * Les 4 dernières actualités sont rendues côté PHP (ce_actu_card).
+ * Le widget héro est piloté par ACF (Réglages CE → Infos Club) via CE_HERO_MODE.
+ */
+get_header(); ?>
+
+${homeFrag}
+
+<?php get_footer(); ?>
+`);
+// Vidéo de l'accueil (film du club) copiée dans le thème
+const VIDEO_SRC = path.join(__dirname, 'video');
+if (fs.existsSync(VIDEO_SRC)) {
+  fs.mkdirSync(path.join(THEME, 'assets', 'video'), { recursive: true });
+  for (const f of fs.readdirSync(VIDEO_SRC)) fs.copyFileSync(path.join(VIDEO_SRC, f), path.join(THEME, 'assets', 'video', f));
+}
+
 // Fragments à convertir manuellement en PHP (boucles WP)
 fs.writeFileSync(path.join(DEV, 'fragment-home.html'), pageFragments.home);
 fs.writeFileSync(path.join(DEV, 'fragment-actualites.html'), pageFragments.actualites);
@@ -332,7 +374,8 @@ fs.writeFileSync(path.join(DEV, 'fragment-article.html'), pageFragments.article)
 
 console.log('✓ CSS       : ' + css.split('\n').length + ' lignes');
 console.log('✓ JS        : ' + js.split('\n').length + ' lignes (routeur SPA retiré, shim WP ajouté)');
-console.log('✓ header.php / footer.php');
+console.log("✓ header.php / footer.php (+ sprite d'icônes)");
+console.log('✓ front-page.php (accueil généré, vidéo dans assets/video)');
 console.log('✓ ' + STATIC_PAGES.length + ' templates page-{slug}.php');
 console.log('✓ 3 fragments dans _dev/ (home, actualites, article)');
 const residual = (js.match(/ARTICLES|ARCHIVE_ORDER|EXTRAITS\b/g) || []).length;

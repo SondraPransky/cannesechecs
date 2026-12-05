@@ -7,3 +7,6 @@ wp-plugin-suivi/tests/banc-ui-demo.json
 cannes-echecs-motion-60s-v2.mp4
 cannes-echecs-motion-56s.mp4
 prototypes/
+
+# Copie générée par build-wp-theme.js (source : video/)
+wp-theme/cannes-echecs/assets/video/
