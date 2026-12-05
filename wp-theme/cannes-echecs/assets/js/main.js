@@ -476,6 +476,7 @@ function lbClose() {
   }
 }
 function lbForceClose() {
+  if (typeof lbSwipeReset === 'function') lbSwipeReset(false);
   document.getElementById('lightbox').classList.remove('open');
   document.body.style.overflow = '';
   if (lbRetour && lbRetour.focus) { lbRetour.focus(); lbRetour = null; }
@@ -504,6 +505,7 @@ function lbUpdate() {
 }
 // Fermer en cliquant sur le fond
 document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (window.lbSwipeEnd && Date.now() - window.lbSwipeEnd < 400) return; // fin d'un glissement, pas un clic
   if (e.target === this) lbClose();
 });
 // Navigation clavier
@@ -515,16 +517,48 @@ document.addEventListener('keydown', function(e) {
 });
 
 // Swipe tactile sur le lightbox (mobile)
-let lbTouchX = null;
-document.getElementById('lightbox').addEventListener('touchstart', function(e) {
-  lbTouchX = e.touches[0].clientX;
+// La photo suit le doigt (1:1) ; un geste franc ou rapide passe à la suivante, sinon elle revient en place
+let lbTouchX = null, lbTouchT = 0, lbDx = 0;
+const lbBox = document.getElementById('lightbox');
+const lbImgEl = document.getElementById('lb-img');
+function lbSwipeReset(anim) {
+  lbImgEl.style.transition = anim ? 'translate .2s var(--ease-out),opacity .2s ease-out' : '';
+  lbImgEl.style.translate = '';
+  lbImgEl.style.opacity = '';
+}
+lbBox.addEventListener('touchstart', function(e) {
+  if (e.touches.length > 1) { lbTouchX = null; lbSwipeReset(true); return; } // un seul doigt
+  lbTouchX = e.touches[0].clientX; lbTouchT = performance.now(); lbDx = 0;
+  lbImgEl.style.transition = 'none';
 }, {passive: true});
-document.getElementById('lightbox').addEventListener('touchend', function(e) {
+lbBox.addEventListener('touchmove', function(e) {
   if (lbTouchX === null) return;
-  const dx = e.changedTouches[0].clientX - lbTouchX;
-  if (Math.abs(dx) > 50) lbNav(dx < 0 ? 1 : -1); // swipe gauche = suivant
-  lbTouchX = null;
+  lbDx = e.touches[0].clientX - lbTouchX;
+  lbImgEl.style.translate = lbDx + 'px 0';
+  lbImgEl.style.opacity = String(1 - Math.min(Math.abs(lbDx) / 600, .4));
 }, {passive: true});
+lbBox.addEventListener('touchend', function() {
+  if (lbTouchX === null) return;
+  lbTouchX = null;
+  if (Math.abs(lbDx) > 10) window.lbSwipeEnd = Date.now();
+  const v = Math.abs(lbDx) / Math.max(performance.now() - lbTouchT, 1);   // px/ms
+  const suivante = currentGallery.length > 1 && (Math.abs(lbDx) > 50 || (v > 0.11 && Math.abs(lbDx) > 10));
+  if (!suivante) { lbSwipeReset(true); return; }
+  const dir = lbDx < 0 ? 1 : -1;                     // glisser vers la gauche = suivante
+  lbImgEl.style.transition = 'translate .16s var(--ease-out),opacity .16s ease-out';
+  lbImgEl.style.translate = (-dir * window.innerWidth * .5) + 'px 0';
+  lbImgEl.style.opacity = '0';
+  setTimeout(function() {
+    lbNav(dir);
+    lbImgEl.style.transition = 'none';
+    lbImgEl.style.translate = (dir * window.innerWidth * .25) + 'px 0';  // la suivante arrive du côté opposé
+    void lbImgEl.offsetWidth;
+    lbImgEl.style.transition = 'translate .22s var(--ease-out),opacity .22s ease-out';
+    lbImgEl.style.translate = '0 0';
+    lbImgEl.style.opacity = '';
+  }, 160);
+}, {passive: true});
+lbBox.addEventListener('touchcancel', function() { lbTouchX = null; lbSwipeReset(true); }, {passive: true});
 
 // ── AGENDA — regroupement automatique par mois ──
 // Insère un séparateur de mois avant chaque événement dont le mois change.
