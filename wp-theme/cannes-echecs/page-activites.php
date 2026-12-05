@@ -147,8 +147,7 @@ get_header(); ?>
     <div class="container">
       <div style="display:grid;grid-template-columns:55% 45%;gap:60px;align-items:start">
         <div>
-          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:16px">Les échecs<br>à l'école</h2>
-          <div class="gold-bar"></div>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:20px">Les échecs à l'école</h2>
           <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:16px">Cannes Échecs intervient dans les établissements scolaires du bassin cannois depuis plus de 30 ans. Nos formateurs agréés par l'Éducation nationale dispensent des séances hebdomadaires d'initiation aux échecs.</p>
           <div style="display:flex;gap:20px;margin:24px 0;flex-wrap:wrap">
             <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700">12</div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Écoles partenaires</div></div>
