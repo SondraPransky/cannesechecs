@@ -66,26 +66,15 @@ get_header(); ?>
   </section>
 
   <!-- Devenir partenaire -->
-  <section style="background:var(--bleu);padding:70px 0">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:55% 45%;gap:48px;align-items:center">
-        <div>
-          <h2 style="font-size:var(--fs-h2);color:#fff;margin-bottom:12px">Devenez partenaire<br>de Cannes Échecs</h2>
-          <div class="gold-bar"></div>
-          <p style="font-size:15px;color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:20px">Associer votre image à Cannes Échecs, c'est soutenir un club formateur reconnu, présent dans les médias locaux et organisateur d'événements à rayonnement national.</p>
-          <ul style="list-style:none;margin-bottom:28px">
-            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px">Visibilité sur notre site, réseaux et supports</li>
-            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px">Présence lors des tournois et événements</li>
-            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px">Association à une image d'excellence</li>
-            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px">Déductibilité fiscale selon les dispositifs</li>
-          </ul>
-          <button class="btn btn-gold" onclick="goTo('contact')">Nous contacter pour un partenariat</button>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <div class="dark-card-hover" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px;display:flex;align-items:flex-start;gap:14px"><div style="background:var(--gold);color:var(--noir);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:4px;white-space:nowrap;flex-shrink:0">OR</div><div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;margin-bottom:4px">Partenaire Titre</div><p style="font-size:13px;color:rgba(255,255,255,.6);line-height:1.5">Logo en pied de page, bannière événements, mention presse, invitation FIJ</p></div></div>
-          <div class="dark-card-hover" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px;display:flex;align-items:flex-start;gap:14px"><div style="background:var(--gold-tint);color:var(--gold-pale);border:1px solid var(--gold);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:4px;white-space:nowrap;flex-shrink:0">ARGENT</div><div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;margin-bottom:4px">Partenaire Officiel</div><p style="font-size:13px;color:rgba(255,255,255,.6);line-height:1.5">Logo site + réseaux, mention lors des tournois</p></div></div>
-          <div class="dark-card-hover" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px;display:flex;align-items:flex-start;gap:14px"><div style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:4px;white-space:nowrap;flex-shrink:0">BRONZE</div><div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;margin-bottom:4px">Partenaire Associé</div><p style="font-size:13px;color:rgba(255,255,255,.6);line-height:1.5">Logo site, remerciements newsletter</p></div></div>
-        </div>
+  <section class="part-cta">
+    <div class="container part-cta-in">
+      <div>
+        <h2>Devenez partenaire de Cannes Échecs</h2>
+        <p>Entreprise ou commerce, soutenez un club formateur cannois et ses événements. Parlons&#8209;en&nbsp;: nous construisons chaque partenariat avec vous.</p>
+      </div>
+      <div class="part-cta-act">
+        <button class="btn btn-gold" onclick="goToContactSujet('partenariat')">Nous contacter</button>
+        <a href="mailto:info@cannes-echecs.fr">info@cannes-echecs.fr</a>
       </div>
     </div>
   </section>

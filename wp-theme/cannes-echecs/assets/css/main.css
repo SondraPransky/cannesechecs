@@ -97,6 +97,13 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold) !i
 .btn:focus-visible,.nav-link:focus-visible,.nav-cta:focus-visible,.nav-hamburger:focus-visible,.nav-mobile-link:focus-visible,.nav-mobile-cta:focus-visible,.filtre-btn:focus-visible,.pg-btn:focus-visible,.tab-btn:focus-visible,.force-link:focus-visible,.share-btn:focus-visible,.lb-close:focus-visible,.footer-social a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 a[onclick]:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
 .nav-logo:focus-visible,.actu-card:focus-visible,.lb-nav:focus-visible,.legal-close:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.part-cta{background:var(--bleu);padding:48px 0}
+.part-cta-in{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.part-cta h2{font-size:clamp(24px,3vw,32px);color:#fff;margin-bottom:8px}
+.part-cta p{font-size:15px;color:rgba(255,255,255,.72);line-height:1.7;max-width:56ch}
+.part-cta-act{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+.part-cta-act a{font-size:13.5px;color:var(--gold-pale);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:768px){.part-cta{padding:36px 0}.part-cta-in{flex-direction:column;align-items:stretch;gap:20px}.part-cta-act .btn{width:100%;justify-content:center}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:var(--gold);color:var(--noir);padding:12px 20px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:0 0 8px 0}
 .skip-link:focus{left:0}
