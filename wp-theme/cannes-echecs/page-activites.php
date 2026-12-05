@@ -71,22 +71,6 @@ get_header(); ?>
       <button class="btn btn-gold" style="margin-bottom:36px" onclick="goToContactSujet('stage')">Être prévenu du prochain stage</button>
       <div class="act-cards-2" style="gap:20px">
 
-        <!-- Stage Toussaint -->
-        <div style="background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh-sm)">
-          <div style="background:var(--bleu);padding:18px 22px;display:flex;align-items:center;justify-content:space-between">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Toussaint 2026</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff">Stage Toussaint</div></div>
-            <span style="font-size:32px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-leaf"/></svg></span>
-          </div>
-          <div style="padding:20px 22px">
-            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg></span><span>Dates à confirmer</span></div>
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span>Enfants, tous niveaux</span></div>
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg></span><span>5 jours · 9h–12h</span></div>
-            </div>
-            <button class="btn btn-outline-dark btn-sm btn-full" disabled style="opacity:.45;cursor:not-allowed">Inscriptions à venir</button>
-          </div>
-        </div>
-
         <!-- Stage Hiver -->
         <div style="background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh-sm)">
           <div style="background:var(--bleu);padding:18px 22px;display:flex;align-items:center;justify-content:space-between">

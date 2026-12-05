@@ -73,7 +73,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- impeccable-disable-next-line overused-font: trio typographique de marque assume (Cormorant serif + Inter corps + Montserrat cartels), voir DESIGN.md -->
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Chiffres droits partout (lnum) : en Cormorant, les chiffres « elzéviriens » faisaient lire « 10× » comme « IO× ».
    font-feature-settings se cumule avec les font-variant-numeric (tabular-nums) posés plus bas. */
@@ -274,7 +274,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .cd{display:flex;align-items:flex-start;justify-content:center;gap:6px}
 .cd .u{text-align:center}
 .cd .n{font-family:var(--font-serif);font-weight:700;color:var(--gold);line-height:1;display:block;font-variant-numeric:tabular-nums}
-.cd .l{font-family:var(--font-label);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.cd .l{font-family:var(--font-label);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
 .cd .sep{color:rgba(201,168,76,.3);line-height:1}
 .cd-sm .n{font-size:42px}.cd-sm .l{font-size:12px;margin-top:3px}.cd-sm .sep{font-size:30px}
 .cd-md .n{font-size:52px}.cd-md .l{font-size:12px;margin-top:4px}.cd-md .sep{font-size:38px}
@@ -297,7 +297,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .nav-logo{display:flex;align-items:center;gap:12px;cursor:pointer}
 .nav-logo-img{height:54px;width:54px;border-radius:8px;flex-shrink:0;display:block;object-fit:cover}
 .nav-logo-text{display:flex;align-items:baseline;gap:.28em;white-space:nowrap}
-.nav-logo-text .l1,.nav-logo-text .l2{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;line-height:1;letter-spacing:-.005em}
+.nav-logo-text .l1,.nav-logo-text .l2{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;line-height:1;letter-spacing:-.005em}
 .nav-logo-text .l1{color:#fff}
 .nav-logo-text .l2{color:var(--gold);font-style:italic}
 .filtre-btn[hidden]{display:none}
@@ -1500,22 +1500,6 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
       <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:680px;margin-bottom:20px">Cannes Échecs organise des stages intensifs pendant les vacances scolaires. Tous niveaux, encadrés par nos formateurs agréés. Inscriptions en ligne via HelloAsso à l'ouverture de chaque stage.</p>
       <button class="btn btn-gold" style="margin-bottom:36px" onclick="goToContactSujet('stage')">Être prévenu du prochain stage</button>
       <div class="act-cards-2" style="gap:20px">
-
-        <!-- Stage Toussaint -->
-        <div style="background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh-sm)">
-          <div style="background:var(--bleu);padding:18px 22px;display:flex;align-items:center;justify-content:space-between">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Toussaint 2026</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff">Stage Toussaint</div></div>
-            <span style="font-size:32px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-leaf"/></svg></span>
-          </div>
-          <div style="padding:20px 22px">
-            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg></span><span>Dates à confirmer</span></div>
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span>Enfants, tous niveaux</span></div>
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg></span><span>5 jours · 9h–12h</span></div>
-            </div>
-            <button class="btn btn-outline-dark btn-sm btn-full" disabled style="opacity:.45;cursor:not-allowed">Inscriptions à venir</button>
-          </div>
-        </div>
 
         <!-- Stage Hiver -->
         <div style="background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh-sm)">
