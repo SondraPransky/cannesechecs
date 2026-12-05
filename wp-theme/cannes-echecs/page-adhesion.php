@@ -15,33 +15,6 @@ get_header(); ?>
     </div>
   </section>
 
-  <!-- Étapes -->
-  <section style="padding:80px 0;background:#fff">
-    <div class="container">
-      <div class="section-header center" style="margin-bottom:48px">
-        <h2 style="font-size:var(--fs-h2);color:var(--bleu)">S'inscrire en 3 étapes</h2>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative">
-        <div style="position:absolute;top:32px;left:calc(16.66% + 16px);right:calc(16.66% + 16px);height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-h));z-index:0"></div>
-        <div style="text-align:center;padding:32px 24px;position:relative;z-index:1">
-          <div style="width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--noir);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 0 8px rgba(201,168,76,.15)">1</div>
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:8px">Choisir votre formule</h3>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6">Selon l'âge et l'envie : cours, compétition ou accès libre.</p>
-        </div>
-        <div style="text-align:center;padding:32px 24px;position:relative;z-index:1">
-          <div style="width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--noir);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 0 8px rgba(201,168,76,.15)">2</div>
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:8px">Régler en ligne</h3>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6">Par carte bancaire sur HelloAsso, en une fois ou en trois fois sans frais.</p>
-        </div>
-        <div style="text-align:center;padding:32px 24px;position:relative;z-index:1">
-          <div style="width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--noir);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 0 8px rgba(201,168,76,.15)">3</div>
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:8px">Venir au club !</h3>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6">Vous recevez une confirmation par e-mail : il ne reste qu'à venir au prochain cours.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Formules -->
   <section style="padding:80px 0;background:var(--ivoire)">
     <div class="container">
@@ -142,6 +115,33 @@ get_header(); ?>
         <div style="display:flex;gap:32px;text-align:center">
           <div><div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--bleu)">40€</div><div style="font-size:12px;color:var(--muted)">/ heure (adhérents)</div></div>
           <div><div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--bleu)">50€</div><div style="font-size:12px;color:var(--muted)">/ heure (non-adhérents)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Étapes -->
+  <section style="padding:80px 0;background:#fff">
+    <div class="container">
+      <div class="section-header center" style="margin-bottom:48px">
+        <h2 style="font-size:var(--fs-h2);color:var(--bleu)">S'inscrire en 3 étapes</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative">
+        <div style="position:absolute;top:32px;left:calc(16.66% + 16px);right:calc(16.66% + 16px);height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-h));z-index:0"></div>
+        <div style="text-align:center;padding:32px 24px;position:relative;z-index:1">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--noir);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 0 8px rgba(201,168,76,.15)">1</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:8px">Choisir votre formule</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6">Selon l'âge et l'envie : cours, compétition ou accès libre.</p>
+        </div>
+        <div style="text-align:center;padding:32px 24px;position:relative;z-index:1">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--noir);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 0 8px rgba(201,168,76,.15)">2</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:8px">Régler en ligne</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6">Par carte bancaire sur HelloAsso, en une fois ou en trois fois sans frais.</p>
+        </div>
+        <div style="text-align:center;padding:32px 24px;position:relative;z-index:1">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--noir);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 0 8px rgba(201,168,76,.15)">3</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:8px">Venir au club !</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6">Vous recevez une confirmation par e-mail : il ne reste qu'à venir au prochain cours.</p>
         </div>
       </div>
     </div>

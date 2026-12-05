@@ -21,7 +21,6 @@ get_header(); ?>
       <button class="tab-btn tab-active" data-tab="t-pico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-target"/></svg> PICO</button>
       <button class="tab-btn" data-tab="t-rapide"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-bolt"/></svg> Rapide</button>
       <button class="tab-btn" data-tab="t-paques"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Open Pâques</button>
-      <button class="tab-btn" data-tab="t-ffe"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-users"/></svg> Compét. FFE</button>
       <button class="tab-btn" data-tab="t-direct"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg> En direct</button>
     </div>
   </div>
@@ -254,23 +253,6 @@ get_header(); ?>
   </div>
 
   <!-- Tab Scolaires -->
-  <!-- Onglet Compétitions officielles FFE (déplacé depuis l'ancien onglet Activités › Compétitions) -->
-  <div class="tab-panel" id="tab-t-ffe" style="padding:var(--sp-8) 0;background:var(--ivoire);display:none">
-    <div class="container">
-      <div class="section-header center" style="margin-bottom:24px">
-        <h2 style="font-size:var(--fs-h2);color:var(--bleu)">Compétitions officielles FFE</h2>
-      </div>
-      <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:640px;margin:0 auto 28px;text-align:center">Au-delà de ses tournois maison, Cannes Échecs engage ses membres dans les compétitions officielles de la Fédération Française des Échecs tout au long de la saison.</p>
-      <div style="max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px 30px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:space-between">
-        <div style="display:flex;align-items:center;gap:16px;min-width:0">
-          <span style="font-size:30px;color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></span>
-          <div style="font-size:14px;color:var(--text);line-height:1.7">Championnat de France par équipes, championnats jeunes FFE (U8 à U18), interclubs régionaux</div>
-        </div>
-        <button class="btn btn-outline-dark btn-sm" style="flex-shrink:0" onclick="goTo('adhesion')">Prendre une licence FFE</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Tab En direct : suivi des joueurs du club en tournoi. Contenu fourni par le
        plugin WordPress « Suivi tournoi » (shortcode injecté par build-wp-theme.js) ;
        onglet masqué sur le site statique, qui n'a pas de serveur pour les données. -->

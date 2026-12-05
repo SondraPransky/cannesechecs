@@ -587,6 +587,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   /* Grilles CSS classes */
   .home-hero-grid{grid-template-columns:1fr;gap:40px}
   .fij-grid{grid-template-columns:1fr;gap:40px}
+  .fij-cd-col{display:none}
   .club-histoire-grid{grid-template-columns:1fr;gap:40px}
   .forces-grid{grid-template-columns:repeat(2,1fr)}
   .equipe-grid{grid-template-columns:repeat(2,1fr)}
