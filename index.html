@@ -225,7 +225,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 
 /* Carte partenaire avec lift au hover */
 .partner-card{transition:border-color .2s,transform .2s var(--ease-out),box-shadow .2s}
-.partner-card:hover{border-color:var(--gold) !important;transform:translateY(-4px);box-shadow:var(--sh-md)}
+.partner-card:hover{border-color:var(--gold) !important}
 
 /* Monogramme partenaire (plaque + micro-échiquier or) — remplace les emoji en attendant les vrais logos */
 .p-crest{position:relative;width:88px;height:88px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--border);overflow:hidden}
@@ -356,7 +356,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .home-hero-badge .dot{width:6px;height:6px;background:var(--gold);border-radius:50%}
 .home-hero h1{font-size:var(--fs-hero);color:#fff;line-height:1.0;margin-bottom:8px}
 /* Titre héro : « Échecs » en or foil qui scintille lentement (direction Nuit douce) */
-.home-hero h1 em{font-style:italic;color:transparent;background:linear-gradient(100deg,var(--gold-h) 0%,var(--gold) 28%,var(--gold-pale) 50%,var(--gold) 72%,var(--gold-h) 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:heroSheen 7s linear infinite}
+.home-hero h1 em{font-style:italic;color:transparent;background:linear-gradient(100deg,var(--gold-h) 0%,var(--gold) 28%,var(--gold-pale) 50%,var(--gold) 72%,var(--gold-h) 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:heroSheen 7s linear 2 forwards}
 @keyframes heroSheen{to{background-position:220% center}}
 .home-hero .sub{font-family:'Cormorant Garamond',serif;font-size:26px;color:rgba(255,255,255,.55);font-style:italic;margin-bottom:20px}
 .home-hero .desc{font-size:15px;color:rgba(255,255,255,.72);line-height:1.75;margin-bottom:32px;max-width:460px}
@@ -437,7 +437,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .actu-lire:hover{color:var(--gold)}
 /* Cartes tarifs Adhésion — clair éditorial (fine bordure, bordure or au survol) */
 .pcard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;box-shadow:0 1px 2px rgba(30,58,95,.05);transition:transform .22s var(--ease-out),box-shadow .22s ease,border-color .22s ease}
-.pcard:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 40px rgba(30,58,95,.15)}
+.pcard:hover{border-color:var(--gold)}
 .pcard.feature{position:relative;border:2px solid var(--gold);background:linear-gradient(180deg,rgba(201,168,76,.07),#fff 60%);box-shadow:0 10px 30px rgba(201,168,76,.16)}
 
 /* Cartes de contenu factorisées (Lot B) — une seule source de vérité, prêtes pour ACF/WordPress */
@@ -454,7 +454,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .forces-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:1}
 /* Cartes « clair éditorial » : fond ivoire sur blanc, bordure or au survol, hauteurs égales */
 .force-card{background:var(--ivoire);border:1px solid var(--border);border-radius:var(--r-card);padding:28px 22px;text-align:left;display:flex;flex-direction:column;transition:border-color .2s,transform .2s var(--ease-out)}
-.force-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.force-card:hover{border-color:var(--gold)}
 .force-card .ic-force{margin:0 0 16px}
 .force-titre{font-family:var(--font-serif);font-size:var(--fs-lead);font-weight:700;color:var(--bleu);line-height:1.2;margin-bottom:8px}
 .force-desc{font-size:14px;color:var(--muted);line-height:1.6}
@@ -543,7 +543,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .club-equipe{padding:80px 0;background:#fff}
 .equipe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .team-card{text-align:center;padding:28px 20px;background:var(--ivoire);border-radius:14px;border:1px solid var(--border);transition:border-color .2s,box-shadow .2s,transform .2s var(--ease-out)}
-.team-card:hover{border-color:var(--gold);box-shadow:var(--sh-sm);transform:translateY(-3px)}
+.team-card:hover{border-color:var(--gold)}
 .team-avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--bleu),var(--bleu-mid));border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:30px;font-weight:700;color:var(--gold-pale);letter-spacing:.02em;margin:0 auto 14px}
 .team-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid var(--gold);display:block;margin:0 auto 14px}
 .team-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--bleu);margin-bottom:4px}
@@ -964,7 +964,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 /* =====================================================
    LIGHTBOX
    ===================================================== */
-.lightbox{display:none;position:fixed;inset:0;background:rgba(10,10,16,.93);z-index:9999;align-items:center;justify-content:center}
+.lightbox{touch-action:pan-y pinch-zoom;overscroll-behavior:contain;display:none;position:fixed;inset:0;background:rgba(10,10,16,.93);z-index:9999;align-items:center;justify-content:center}
 .lightbox.open{display:flex;transition:opacity .2s ease-out}
 .lightbox.open .lb-img{transition:scale .25s var(--ease-out)}
 @starting-style{.lightbox.open{opacity:0}.lightbox.open .lb-img{scale:.96}}
@@ -3161,6 +3161,669 @@ function updateCountdowns() {
 // ⚠️  Ajouter la virgule après la dernière } existante avant de coller le bloc.
 // ══════════════════════════════════════════════════════════════════════════════
 const ARTICLES = {
+  'zonal-scolaire-2026': {
+    cat:'Compétition · Scolaire', badge:'Scolaire', emoji:'🏫',
+    bg:'linear-gradient(135deg,#1e3a5f,#0d1f33)',
+    title:'Zonal scolaire de Cannes : 111 enfants autour de l\'échiquier',
+    date:'3 décembre 2026',
+    img:'photos/fb-zonal-scolaire-2026.jpg',
+    gallery:[
+      'photos/fb-zonal-scolaire-2026.jpg',
+      'photos/fb-zonal-scolaire-2026_2.jpg',
+      'photos/fb-zonal-scolaire-2026_3.jpg',
+      'photos/fb-zonal-scolaire-2026_4.jpg',
+      'photos/fb-zonal-scolaire-2026_5.jpg',
+    ],
+    body:`<p><strong>111 enfants</strong> réunis au club pour le <strong>zonal scolaire de Cannes</strong>, première étape du Championnat de France des écoles. Une participation magnifique, qui a tenu toutes ses promesses.</p>
+<h2>Les quatre écoles qualifiées</h2>
+<p>Au terme des 5 rondes, quatre écoles décrochent leur place pour la finale départementale :</p>
+<p>1. <strong>Jacqueline de Romilly</strong><br>2. Saint-Joseph<br>3. Stanislas<br>4. Lochabair</p>
+<h2>Classement individuel</h2>
+<p>🥇 <strong>Marie-Isabelle Dobre</strong><br>🥈 Gaspard Oliveira<br>🥉 Giulian Millotte</p>
+<p>Bravo aux 111 participants pour leur enthousiasme, leur combativité et leur bel esprit sportif. Rendez-vous le <strong>27 janvier</strong> à Cannes pour la finale départementale, et bonne chance aux quatre écoles qualifiées !</p>`
+  },
+  'pico-elo-novembre-2026': {
+    cat:'Tournoi · Jeunes', badge:'Tournois', emoji:'📈',
+    bg:'linear-gradient(135deg,#8a6d1f,#2a1f05)',
+    title:'Pico Elo : le classement de novembre 2026',
+    date:'1 décembre 2026',
+    img:'photos/fb-pico-elo-novembre-2026.jpg',
+    imgPos:'center top',
+    gallery:[
+      'photos/fb-pico-elo-novembre-2026.jpg',
+      'photos/fb-pico-elo-novembre-2026_2.jpg',
+      'photos/fb-pico-elo-novembre-2026_3.jpg',
+      'photos/fb-pico-elo-novembre-2026_4.jpg',
+      'photos/fb-pico-elo-novembre-2026_5.jpg',
+    ],
+    body:`<p>À la suite du tournoi du 28 novembre, le <strong>classement Pico Elo</strong> a été mis à jour. Le club compte désormais <strong>149 jeunes joueurs classés</strong> !</p>
+<p>Retrouvez en images le top 12 du classement général et les classements par catégorie : CP, CE, CM et collèges. Le classement complet est aussi disponible sur le site, dans l'onglet Tournois.</p>
+<p>Félicitations à tous nos jeunes pour leur engagement et leurs progrès. Chaque partie compte, et chaque tournoi est une nouvelle occasion de progresser. Prochain rendez-vous le <strong>samedi 12 décembre</strong> pour le Pico de Noël !</p>`
+  },
+  'interclubs-carton-plein': {
+    cat:'Compétition · Interclubs', badge:'Résultats', emoji:'🏆',
+    bg:'linear-gradient(135deg,#002395,#0a1640)',
+    title:'Interclubs : 4 équipes, 4 victoires',
+    date:'30 novembre 2026',
+    img:'photos/fb-interclubs-carton-plein.jpg',
+    gallery:[
+      'photos/fb-interclubs-carton-plein.jpg',
+      'photos/fb-interclubs-carton-plein_2.jpg',
+      'photos/fb-interclubs-carton-plein_3.jpg',
+      'photos/fb-interclubs-carton-plein_4.jpg',
+      'photos/fb-interclubs-carton-plein_5.jpg',
+    ],
+    body:`<p>Quel dimanche pour nos équipes ! Engagées dans quatre compétitions différentes, elles ont réalisé un sans-faute : <strong>4 rencontres, 4 victoires</strong>.</p>
+<h2>Nationale 2 : victoire 4-1 contre Marseille Échecs</h2>
+<p>Une très belle victoire qui place notre équipe en embuscade, juste derrière les leaders du groupe. La course à la première place est plus que jamais lancée.</p>
+<h2>Nationale 4 : victoire 4-0 contre Monaco</h2>
+<p>Notre jeune équipe confirme tout son potentiel avec une victoire nette et s'installe elle aussi sur le podium de son groupe.</p>
+<h2>Nationale 5 : victoire 5-0 contre Brignoles</h2>
+<p>Un score sans appel pour Cannes IV, qui conserve la tête de son groupe.</p>
+<h2>Départementales : victoire 2-0 contre l'Échiquier Niçois</h2>
+<p>Mention spéciale à nos deux poussines, <strong>Marie-Isabelle</strong> et <strong>Victoria</strong>, alias Tic et Tac, qui apportent chacune un point précieux à l'équipe.</p>
+<p>Bravo à tous nos joueurs et joueuses : nos équipes se portent à merveille et défendent haut les couleurs de Cannes Échecs.</p>`
+  },
+  'pico-novembre-2026': {
+    cat:'Tournoi · Jeunes', badge:'Tournois', emoji:'♟',
+    bg:'linear-gradient(135deg,#1e4d3a,#0f2a20)',
+    title:'Pico de novembre : complet avec 122 enfants',
+    date:'30 novembre 2026',
+    img:'photos/fb-pico-novembre-2026.jpg',
+    gallery:[
+      'photos/fb-pico-novembre-2026.jpg',
+      'photos/fb-pico-novembre-2026_2.jpg',
+      'photos/fb-pico-novembre-2026_3.jpg',
+      'photos/fb-pico-novembre-2026_4.jpg',
+      'photos/fb-pico-novembre-2026_5.jpg',
+    ],
+    body:`<p>Belle journée samedi au club : le <strong>Pico de novembre</strong> a affiché complet avec <strong>122 enfants</strong>, soit la capacité maximale de nos installations. Un succès qui montre l'engouement grandissant des jeunes Cannois pour les échecs.</p>
+<p>Répartis en quatre catégories, les participants ont fait preuve d'enthousiasme, de concentration et d'un bel esprit sportif.</p>
+<h2>Catégorie CP</h2>
+<p>🥇 <strong>Maxence Lapeyre</strong><br>🥈 Jules Iaria<br>🥉 Ethan Bertrand</p>
+<h2>Catégorie CE</h2>
+<p>🥇 <strong>Hugo Barclais</strong><br>🥈 Lev Duchesnay<br>🥉 Sebastian Blomgren</p>
+<h2>Catégorie CM</h2>
+<p>🥇 <strong>Gaspard Oliveira</strong><br>🥈 Eddy Tebourski<br>🥉 Adam Harrathi</p>
+<h2>Catégorie Collèges</h2>
+<p>🥇 <strong>Nikita Maltsev</strong><br>🥈 Artem Maltsev<br>🥉 Victoria De Labaca</p>
+<p>Ce succès est aussi le reflet du travail mené toute l'année dans les écoles par nos professeurs <strong>Marlies, Joffrey et Delphine</strong>, qui transmettent avec passion le goût des échecs à des centaines d'enfants. Bravo à eux !</p>
+<p>Prochain rendez-vous le <strong>samedi 12 décembre</strong> pour le Pico de Noël, avec un invité très spécial : le Père Noël en personne.</p>`
+  },
+  'rapide-vendredi-novembre': {
+    cat:'Tournoi · Rapide', badge:'Tournois', emoji:'⚡',
+    bg:'linear-gradient(135deg,#b5661a,#3a1f05)',
+    title:'Rapide du vendredi : 36 joueurs, Vihaan l\'emporte avec 5 sur 5',
+    date:'28 novembre 2026',
+    img:'photos/fb-rapide-vendredi-novembre.jpg',
+    gallery:[
+      'photos/fb-rapide-vendredi-novembre.jpg',
+      'photos/fb-rapide-vendredi-novembre_2.jpg',
+      'photos/fb-rapide-vendredi-novembre_3.jpg',
+      'photos/fb-rapide-vendredi-novembre_4.jpg',
+      'photos/fb-rapide-vendredi-novembre_5.jpg',
+    ],
+    body:`<p>Notre tournoi rapide, ouvert à tous, a réuni <strong>36 joueurs</strong> vendredi soir dans une belle ambiance.</p>
+<p>Bravo à <strong>Vihaan Mohanty</strong>, qui réalise un superbe parcours en remportant ses <strong>5 parties sur 5</strong> !</p>
+<p>Derrière lui, trois joueurs terminent à 4 sur 5. Au départage, <strong>Yi Xuan</strong> prend la 2e place, devant <strong>Marc Harrison</strong> (3e) et <strong>Arthur Flamand</strong> (4e).</p>
+<p>Félicitations à tous les participants. Prochain rapide du vendredi le <strong>11 décembre</strong> !</p>`
+  },
+  'interclubs-jeunes-2026': {
+    cat:'Compétition · Jeunes', badge:'Résultats', emoji:'♟',
+    bg:'linear-gradient(135deg,#1a5c7a,#0a2d3a)',
+    title:'Interclubs jeunes : bons débuts pour les Cannois',
+    date:'23 novembre 2026',
+    img:'photos/fb-interclubs-jeunes-2026.jpg',
+    gallery:[
+      'photos/fb-interclubs-jeunes-2026.jpg',
+      'photos/fb-interclubs-jeunes-2026_2.jpg',
+      'photos/fb-interclubs-jeunes-2026_3.jpg',
+    ],
+    body:`<h2>Top Jeunes</h2>
+<p>À domicile, notre équipe a remporté deux belles victoires contre <strong>Grenoble</strong> et <strong>Corbas</strong>, avant de s'incliner logiquement face aux champions en titre marseillais. Service minimum avant d'affronter les équipes parisiennes lors de la deuxième phase, en décembre.</p>
+<h2>Cannes II</h2>
+<p>En déplacement à Hyères, notre équipe réserve a nettement dominé les Varois avant de céder de justesse face au Riviera Chess Club. Des débuts prometteurs, à confirmer en janvier.</p>
+<h2>Nationale 3</h2>
+<p>Dans le groupe A, Cannes ramène deux belles victoires de Nice, face au Riviera Chess Club et à l'Échiquier Niçois. Dans le groupe B, Cannes IV et Cannes V se sont neutralisés ; Cannes IV s'est ensuite incliné face à Mougins, tandis que Cannes V l'emportait largement face à Cagnes-sur-Mer.</p>
+<p>Bravo à tous les enfants, qui ont une nouvelle fois tout donné. On est fiers de vous !</p>`
+  },
+  'cours-adultes-2026': {
+    cat:'Vie du club · Cours', badge:'Vie du club', emoji:'🎓',
+    bg:'linear-gradient(135deg,#4a2c6b,#1f1030)',
+    title:'Des cours d\'échecs pour adultes avec Cannes Université',
+    date:'18 novembre 2026',
+    img:'photos/fb-cours-adultes-2026.jpg',
+    gallery:[
+      'photos/fb-cours-adultes-2026.jpg',
+      'photos/fb-cours-adultes-2026_2.jpg',
+      'photos/fb-cours-adultes-2026_3.jpg',
+      'photos/fb-cours-adultes-2026_4.jpg',
+      'photos/fb-cours-adultes-2026_5.jpg',
+    ],
+    body:`<p>Envie d'apprendre à jouer aux échecs ? Depuis début novembre, Cannes Échecs propose des <strong>cours pour adultes</strong>, en partenariat avec <strong>Cannes Université</strong>, chaque <strong>mercredi de 10h à 12h</strong>.</p>
+<p>Au programme : cours, cahier d'exercices et pratique sur l'échiquier, dans une ambiance studieuse et conviviale. Débutants comme joueurs confirmés sont les bienvenus.</p>
+<p>Nous accueillons des adultes de tous horizons, dont de nombreuses femmes qui découvrent le jeu. Deux groupes de niveau permettent à chacun de progresser à son rythme.</p>
+<p>Il reste <strong>10 séances</strong> : il est encore temps de nous rejoindre ! Contactez le club ou Cannes Université (cannes-universite.fr).</p>`
+  },
+  'championnat-06-jeunes-2026': {
+    cat:'Compétition · Jeunes', badge:'Résultats', emoji:'🏆',
+    bg:'linear-gradient(135deg,#8B6914,#1a0f00)',
+    title:'Championnat 06 jeunes : 25 Cannois qualifiés pour la finale PACA',
+    date:'15 novembre 2026',
+    img:'photos/fb-championnat-06-jeunes-2026.jpg',
+    gallery:[
+      'photos/fb-championnat-06-jeunes-2026.jpg',
+      'photos/fb-championnat-06-jeunes-2026_2.jpg',
+      'photos/fb-championnat-06-jeunes-2026_3.jpg',
+      'photos/fb-championnat-06-jeunes-2026_4.jpg',
+      'photos/fb-championnat-06-jeunes-2026_5.jpg',
+    ],
+    body:`<p>C'était le grand rendez-vous de ce début de saison : le <strong>Championnat 06 jeunes</strong>, première étape vers le Championnat de France, s'est déroulé ce week-end à Grasse.</p>
+<p><strong>44 Cannois</strong> étaient au départ, et <strong>25</strong> décrochent leur qualification pour le Championnat PACA de mars, à Cavaillon. Une magnifique performance qui montre une nouvelle fois la bonne santé de notre école d'échecs.</p>
+<p>Une pensée pour celles et ceux qui n'ont pas obtenu leur ticket mais ont tout donné : le club sait que vous reviendrez plus forts l'an prochain.</p>
+<h2>Les qualifiés</h2>
+<p><strong>U8</strong> : Emre Balzarotti, Charlotte Lecuen Pecha<br>
+<strong>U10</strong> : Marie-Isabelle Dobre, Tian You Wang, Victoria De Labaca, Chloé Tang, Eddy Tebourski<br>
+<strong>U12</strong> : Artem Maltsev, Vihaan Mohanty, Paul Lecuen Pecha, Ian Lyubimov, Maximilian Dutka, Mete Balzarotti, Victor Garnier<br>
+<strong>U14</strong> : Cyrielle Duchatel, Nikita Maltsev, Julia De Labaca, Charlie Tran Amar, Elie Abitbol, Matteo Kehde, Melissa Lea, Nastasia Dutka<br>
+<strong>U16</strong> : Alexandre De Rycke, Émilie Alfano, Gabriel Mocquet Lesourd<br>
+<strong>U18/U20</strong> : Timi Tran Amar</p>
+<p>Bravo à tous pour avoir si bien défendu les couleurs de Cannes Échecs, et bonne chance aux qualifiés pour la suite !</p>`
+  },
+  'caissa-cyrielle': {
+    cat:'Compétition · Féminin', badge:'Résultats', emoji:'🥇',
+    bg:'linear-gradient(135deg,#8a1f4a,#2e0a19)',
+    title:'Trophée Caïssa : Cyrielle s\'impose avec 7 sur 7',
+    date:'12 novembre 2026',
+    img:'photos/fb-caissa-cyrielle.jpg',
+    gallery:[
+      'photos/fb-caissa-cyrielle.jpg',
+      'photos/fb-caissa-cyrielle_2.jpg',
+    ],
+    body:`<p>Saint-Tropez accueillait mercredi le <strong>Trophée Caïssa</strong>, qualificatif pour la finale nationale qui aura lieu à Lyon le 16 mai.</p>
+<p><strong>Cyrielle</strong> réalise un magnifique sans-faute avec <strong>7 sur 7</strong> et l'emporte brillamment ! <strong>Émilie</strong> prend la 4e place avec 4 sur 7.</p>
+<p>Bravo à nos jeunes championnes, le club est fier de vous !</p>`
+  },
+  'loubatiere-2026': {
+    cat:'Compétition · Coupe', badge:'Résultats', emoji:'🏆',
+    bg:'linear-gradient(135deg,#1e3a5f,#0d1f33)',
+    title:'Coupe Loubatière : Cannes 2 qualifié, Grasse remporte la Coupe 1600',
+    date:'12 novembre 2026',
+    img:'photos/fb-loubatiere-2026.jpg',
+    gallery:[
+      'photos/fb-loubatiere-2026.jpg',
+      'photos/fb-loubatiere-2026_2.jpg',
+      'photos/fb-loubatiere-2026_3.jpg',
+      'photos/fb-loubatiere-2026_4.jpg',
+      'photos/fb-loubatiere-2026_5.jpg',
+    ],
+    body:`<p>Grand rendez-vous annuel, la phase départementale de la <strong>Coupe Loubatière</strong> s'est déroulée mercredi au club, avec 12 équipes engagées.</p>
+<p>Au terme des 3 rondes, le <strong>RCC 1</strong>, <strong>Cagnes-sur-Mer</strong>, l'<strong>Échiquier Niçois</strong> et <strong>Cannes 2</strong> se qualifient pour le tour suivant.</p>
+<p>La <strong>Coupe 1600</strong> a connu un succès retentissant avec <strong>20 équipes</strong>. Victoire finale de <strong>Grasse 1</strong>, devant le RCC 2 et Grasse 2.</p>
+<p>Bravo à tous, et merci d'être venus si nombreux pour ce rendez-vous apprécié de tous !</p>`
+  },
+  'interclubs-presque-parfait': {
+    cat:'Compétition · Interclubs', badge:'Résultats', emoji:'💪',
+    bg:'linear-gradient(135deg,#002395,#0a1640)',
+    title:'Interclubs : un week-end presque parfait',
+    date:'9 novembre 2026',
+    img:'photos/fb-interclubs-presque-parfait.jpg',
+    gallery:[
+      'photos/fb-interclubs-presque-parfait.jpg',
+      'photos/fb-interclubs-presque-parfait_2.jpg',
+      'photos/fb-interclubs-presque-parfait_3.jpg',
+      'photos/fb-interclubs-presque-parfait_4.jpg',
+      'photos/fb-interclubs-presque-parfait_5.jpg',
+    ],
+    body:`<p>Week-end faste pour nos équipes, qui frôlent le sans-faute avec <strong>4 victoires en 5 rencontres</strong>.</p>
+<h2>Nationale 2</h2>
+<p>Après une défaite lors de la première ronde, notre équipe réserve a parfaitement corrigé le tir en battant <strong>Marseille Passion (3-1)</strong> et <strong>Hyères (6-1)</strong>. Les Cannois se replacent idéalement derrière le groupe de tête.</p>
+<h2>Nationale 4</h2>
+<p>Notre jeune équipe n'a pas fait de détail face au Riviera Chess Club : éclatante victoire <strong>7-0</strong> à Nice.</p>
+<h2>Nationale 5</h2>
+<p>Cannes IV s'impose à <strong>Draguignan (2-1)</strong> et confirme son très bon début de saison.</p>
+<h2>Départementales</h2>
+<p>Petit accroc pour notre très jeune équipe, battue de justesse 2-1 chez nos voisins de l'Échiquier Niçois au terme d'un match accroché.</p>
+<p>Bravo à tous pour ces très bons résultats, et vivement les prochaines rondes !</p>`
+  },
+  'europe-jeunes-emilie': {
+    cat:'Compétition · International', badge:'Résultats', emoji:'🌍',
+    bg:'linear-gradient(135deg,#002395,#c60000)',
+    title:'Championnat d\'Europe jeunes : allez Émilie !',
+    date:'2 novembre 2026',
+    img:'photos/fb-europe-jeunes-emilie.jpg',
+    gallery:[
+      'photos/fb-europe-jeunes-emilie.jpg',
+      'photos/fb-europe-jeunes-emilie_2.jpg',
+    ],
+    body:`<p><strong>Émilie</strong> et <strong>Coach Romu</strong> s'envolent aujourd'hui pour Hersonissos, en Crète, où se déroule le <strong>Championnat d'Europe jeunes</strong>.</p>
+<p>Bonne chance à eux et à toute la délégation française. Allez les Bleus !</p>`
+  },
+  'cap-agde-2026': {
+    cat:'Compétition · Open', badge:'Résultats', emoji:'🌞',
+    bg:'linear-gradient(135deg,#1a5c7a,#0a2d3a)',
+    title:'Cap d\'Agde : Adrien 7e, Cyrielle 3e féminine',
+    date:'1 novembre 2026',
+    img:'photos/fb-cap-agde-2026.jpg',
+    body:`<p>Une jeune délégation cannoise a participé à la 24e édition de l'open du <strong>Cap d'Agde</strong>, l'un des plus grands tournois français. Au terme d'une semaine de compétition intense, nos représentants ont obtenu d'excellents résultats dans le tournoi du Cavalier.</p>
+<p>Très beau tournoi d'<strong>Adrien</strong>, invaincu, qui prend la <strong>7e place avec 7 sur 9</strong>.</p>
+<p><strong>Sasha</strong> et <strong>Cyrielle</strong> réalisent aussi une excellente performance avec 6 sur 9, ce qui permet à notre benjamine de remporter le <strong>3e prix féminin</strong>.</p>
+<p><strong>Vihaan</strong> (5,5 sur 9) revient avec de nombreux points Elo, <strong>Ian</strong> marque aussi 5,5 sur 9, tandis qu'<strong>Elisa</strong> a joué un tournoi en dents de scie.</p>
+<p>Bravo à tous, et vivement la suite !</p>`
+  },
+  'stage-toussaint-2026': {
+    cat:'Vie du club · Stage', badge:'Vie du club', emoji:'🍂',
+    bg:'linear-gradient(135deg,#b5661a,#3a1f05)',
+    title:'Stage échecs et activités sportives de la Toussaint',
+    date:'30 octobre 2026',
+    img:'photos/fb-stage-toussaint-j5.jpg',
+    gallery:[
+      'photos/fb-stage-toussaint-j1.jpg',
+      'photos/fb-stage-toussaint-j1_2.jpg',
+      'photos/fb-stage-toussaint-j1_3.jpg',
+      'photos/fb-stage-toussaint-j2.jpg',
+      'photos/fb-stage-toussaint-j2_2.jpg',
+      'photos/fb-stage-toussaint-j2_3.jpg',
+      'photos/fb-stage-toussaint-j3.jpg',
+      'photos/fb-stage-toussaint-j3_2.jpg',
+      'photos/fb-stage-toussaint-j3_3.jpg',
+      'photos/fb-stage-toussaint-j4.jpg',
+      'photos/fb-stage-toussaint-j4_2.jpg',
+      'photos/fb-stage-toussaint-j4_3.jpg',
+      'photos/fb-stage-toussaint-j5.jpg',
+      'photos/fb-stage-toussaint-j5_2.jpg',
+      'photos/fb-stage-toussaint-j5_3.jpg',
+    ],
+    body:`<p>Du <strong>26 au 30 octobre</strong>, le stage <strong>Échecs et activités sportives</strong> des vacances de la Toussaint a affiché complet.</p>
+<p>Au programme pendant cinq jours : des échecs, du sport et des jeux, pour progresser, bouger et s'amuser dans une ambiance conviviale. Retour en images sur la semaine.</p>
+<p>Prochain stage pendant les vacances de Noël, du <strong>21 au 24 décembre</strong> !</p>`
+  },
+  'open-menton-2026': {
+    cat:'Compétition · Open', badge:'Résultats', emoji:'🎉',
+    bg:'linear-gradient(135deg,#1e4d3a,#0f2a20)',
+    title:'Open de Menton : 26 Cannois, Julia 4e, Jens 5e, Alix 7e et Andy 8e',
+    date:'26 octobre 2026',
+    img:'photos/fb-open-menton-2026.jpg',
+    gallery:[
+      'photos/fb-open-menton-2026.jpg',
+      'photos/fb-open-menton-2026_2.jpg',
+      'photos/fb-open-menton-2026_3.jpg',
+      'photos/fb-open-menton-2026_4.jpg',
+      'photos/fb-open-menton-2026-b.jpg',
+      'photos/fb-open-menton-2026-b_2.jpg',
+      'photos/fb-open-menton-2026-b_3.jpg',
+    ],
+    body:`<p>Nos amis mentonnais organisaient leur traditionnel <strong>open international</strong> au Palais de l'Europe, et la délégation cannoise avait fière allure avec <strong>26 représentants</strong> répartis dans les 3 tournois.</p>
+<p>Les Cannois ont signé de belles performances, avec notamment un joli tir groupé dans le tournoi B : <strong>Julia</strong> termine 4e, <strong>Jens</strong> 5e et <strong>Alix</strong> 7e. Dans le tournoi A, <strong>Andy</strong> obtient une belle 8e place.</p>
+<p>Dans l'ensemble, nos joueurs ont obtenu de très bons résultats dans les trois tournois et reviennent avec de nombreux points Elo.</p>
+<p>Merci à nos deux coachs, <strong>Andreea</strong> et <strong>Romu</strong>, qui ont encadré une bonne partie de nos jeunes toute la semaine. Et bravo à l'Échiquier Mentonnais et à son chef d'orchestre Serge Cairo pour l'organisation de ce bel open. À l'année prochaine !</p>`
+  },
+  'mediatheque-noailles': {
+    cat:'Animation · Vie du club', badge:'Vie du club', emoji:'📚',
+    bg:'linear-gradient(135deg,#4a2c6b,#1f1030)',
+    title:'Les échecs s\'invitent à la médiathèque Noailles',
+    date:'15 octobre 2026',
+    img:'photos/fb-mediatheque-noailles.jpg',
+    gallery:[
+      'photos/fb-mediatheque-noailles.jpg',
+      'photos/fb-mediatheque-noailles_2.jpg',
+      'photos/fb-mediatheque-noailles_3.jpg',
+      'photos/fb-mediatheque-noailles_4.jpg',
+      'photos/fb-mediatheque-noailles_5.jpg',
+    ],
+    body:`<p>Mercredi, <strong>Delphine</strong> et <strong>Joffrey</strong>, nos deux animateurs, ont proposé une animation autour du jeu d'échecs à la <strong>médiathèque Noailles</strong>. Un beau moment de découverte et de partage.</p>
+<p>Cette intervention s'inscrit dans notre partenariat avec les médiathèques cannoises, qui permet de faire découvrir les échecs au plus grand nombre.</p>
+<p>Merci aux équipes de la médiathèque Noailles pour leur accueil, et à Delphine et Joffrey pour leur engagement !</p>`
+  },
+  'interclubs-reprise-2026': {
+    cat:'Compétition · Interclubs', badge:'Résultats', emoji:'♟',
+    bg:'linear-gradient(135deg,#002395,#0a1640)',
+    title:'Interclubs : une reprise contrastée',
+    date:'13 octobre 2026',
+    img:'photos/fb-interclubs-reprise-2026.jpg',
+    gallery:[
+      'photos/fb-interclubs-reprise-2026.jpg',
+      'photos/fb-interclubs-reprise-2026_2.jpg',
+      'photos/fb-interclubs-reprise-2026_3.jpg',
+      'photos/fb-interclubs-reprise-2026_4.jpg',
+      'photos/fb-interclubs-reprise-2026_5.jpg',
+    ],
+    body:`<p>Les interclubs ont repris ce week-end, avec nos 4 équipes à domicile.</p>
+<p><strong>Nationale 2</strong> : notre réserve s'incline face à la forte formation bastiaise au terme d'un match acharné.</p>
+<p><strong>Nationale 4</strong> : notre très jeune équipe de Cannes 3 craque en fin de match face à Grasse, après une rencontre longtemps indécise.</p>
+<p><strong>Nationale 5</strong> : débuts en fanfare pour Cannes 4, qui réalise un carton face à Antibes.</p>
+<p><strong>Départementales</strong> : Cannes 5 livre un match sérieux et s'impose logiquement contre Cagnes-sur-Mer.</p>
+<p>Bravo à tous, et rendez-vous nombreux pour la suite des championnats !</p>`
+  },
+  'pico-elo-retour': {
+    cat:'Tournoi · Jeunes', badge:'Tournois', emoji:'📈',
+    bg:'linear-gradient(135deg,#8a6d1f,#2a1f05)',
+    title:'Le classement Pico Elo est de retour',
+    date:'7 octobre 2026',
+    img:'photos/fb-pico-elo-retour.jpg',
+    imgPos:'center top',
+    gallery:[
+      'photos/fb-pico-elo-retour.jpg',
+      'photos/fb-pico-elo-retour_2.jpg',
+      'photos/fb-pico-elo-retour_3.jpg',
+    ],
+    body:`<p>C'est reparti : le club relance le <strong>classement Pico Elo</strong>, pensé spécialement pour les jeunes joueurs de Cannes Échecs.</p>
+<p>Chaque enfant qui participe à un tournoi Pico organisé par le club reçoit désormais un Pico Elo. Et ce classement est vivant : il évolue <strong>chaque mois</strong> en fonction des résultats de chacun.</p>
+<p>Le Pico Elo du mois d'octobre vient de sortir. Une nouvelle façon de suivre les progrès de nos jeunes, de valoriser leurs performances et de leur donner encore plus envie de jouer !</p>`
+  },
+  'premier-pico-2026': {
+    cat:'Tournoi · Jeunes', badge:'Tournois', emoji:'♟',
+    bg:'linear-gradient(135deg,#1e4d3a,#0f2a20)',
+    title:'Premier Pico de la saison : une cinquantaine de jeunes',
+    date:'5 octobre 2026',
+    img:'photos/fb-premier-pico-2026.jpg',
+    gallery:[
+      'photos/fb-premier-pico-2026.jpg',
+      'photos/fb-premier-pico-2026_2.jpg',
+      'photos/fb-premier-pico-2026_3.jpg',
+      'photos/fb-premier-pico-2026_4.jpg',
+      'photos/fb-premier-pico-2026_5.jpg',
+    ],
+    body:`<p>Une cinquantaine de jeunes pour le <strong>premier Pico de l'année</strong> : super ambiance, belles parties et beaucoup de plaisir autour des échiquiers.</p>
+<h2>Collèges</h2>
+<p>🥇 <strong>Marie-Isabelle</strong>, avec un sans-faute : 5 victoires sur 5<br>🥈 Victoria<br>🥉 Aurel</p>
+<h2>CM</h2>
+<p>🥇 <strong>David</strong>, malgré une défaite lors de la dernière ronde<br>🥈 Léo<br>🥉 Victor</p>
+<h2>CE</h2>
+<p>🥇 <strong>Lev</strong>, avec un magnifique 5 sur 5<br>🥈 Ugo<br>🥉 Sebastian</p>
+<p>Bravo à tous les participants pour leur enthousiasme et leur combativité !</p>`
+  },
+  'premier-rapide-vendredi': {
+    cat:'Tournoi · Rapide', badge:'Tournois', emoji:'⚡',
+    bg:'linear-gradient(135deg,#b5661a,#3a1f05)',
+    title:'Premier rapide du vendredi : victoire de Raphaël',
+    date:'2 octobre 2026',
+    img:'photos/fb-premier-rapide-vendredi.jpg',
+    gallery:[
+      'photos/fb-premier-rapide-vendredi.jpg',
+      'photos/fb-premier-rapide-vendredi_2.jpg',
+      'photos/fb-premier-rapide-vendredi_3.jpg',
+      'photos/fb-premier-rapide-vendredi_4.jpg',
+      'photos/fb-premier-rapide-vendredi_5.jpg',
+    ],
+    body:`<p>Avec <strong>22 joueurs</strong>, dont 4 joueuses, la première édition de la saison du <strong>rapide du vendredi</strong> a été une belle réussite, dans une ambiance conviviale et chaleureuse.</p>
+<p>Au terme des 5 rondes, <strong>Raphaël</strong> s'impose devant <strong>Nikita</strong> et <strong>Sophie</strong>.</p>
+<p>Bravo à tous les participants pour leur enthousiasme et leur combativité !</p>`
+  },
+  'open-grasse-2026': {
+    cat:'Compétition · Open', badge:'Résultats', emoji:'🥈',
+    bg:'linear-gradient(135deg,#1a5c7a,#0a2d3a)',
+    title:'Open de Grasse : Ian 2e, trois prix de catégorie pour les Cannois',
+    date:'27 septembre 2026',
+    img:'photos/fb-open-grasse-2026.jpg',
+    gallery:[
+      'photos/fb-open-grasse-2026.jpg',
+      'photos/fb-open-grasse-2026_2.jpg',
+      'photos/fb-open-grasse-2026_3.jpg',
+      'photos/fb-open-grasse-2026_4.jpg',
+      'photos/fb-open-grasse-2026_5.jpg',
+    ],
+    body:`<p>Une délégation de <strong>16 joueuses et joueurs</strong> cannois a disputé ce week-end l'<strong>open Didier Pera</strong> à Grasse, traditionnel rendez-vous de début de saison.</p>
+<p>Auteur d'un superbe tournoi, <strong>Ian Lyubimov</strong> prend la <strong>2e place</strong> du classement général et confirme ses progrès des derniers mois.</p>
+<p><strong>Alexandre Herbin</strong>, <strong>Julia De Labaca</strong> et <strong>Ethan Rambour</strong> ont également brillé en remportant le prix de leur catégorie.</p>
+<p>Bravo à tous pour ces très beaux résultats, de bon augure pour la suite de la saison !</p>`
+  },
+  'fij-2027-inscriptions': {
+    cat:'FIJ Cannes · 2027', badge:'FIJ 2027', emoji:'🎪',
+    bg:'linear-gradient(135deg,#8B6914,#1a0f00)',
+    title:'FIJ 2027 : les inscriptions sont ouvertes',
+    date:'25 septembre 2026',
+    img:'photos/fb-fij-2027-inscriptions.jpg',
+    body:`<p>Les inscriptions pour la <strong>40e édition du Festival International des Jeux de Cannes</strong>, section échecs, sont ouvertes !</p>
+<p><strong>Du 22 au 28 février 2027</strong>, au <strong>Salon des Ambassadeurs du Palais des Festivals</strong>. Pour cette édition anniversaire, une semaine placée sous le signe de la compétition et du partage, avec des tournois pour tous les niveaux et des joueurs venus de France et du monde entier.</p>
+<p>Les inscriptions se font uniquement en ligne, sur HelloAsso, et le nombre de places est limité à <strong>456 joueurs</strong> : ne tardez pas ! Toutes les informations sont sur la page FIJ du site.</p>
+<p>Nouveau partenaire : le site <strong>chessstalker.com</strong> offrira <strong>10 abonnements PRO d'un an</strong> lors de la remise des prix. Merci à lui !</p>`
+  },
+  'internationaux-cyrielle': {
+    cat:'Compétition · Jeunes', badge:'Résultats', emoji:'🥉',
+    bg:'linear-gradient(135deg,#8a1f4a,#2e0a19)',
+    title:'Internationaux de France : Cyrielle sur le podium en blitz',
+    date:'21 septembre 2026',
+    img:'photos/fb-internationaux-cyrielle.jpg',
+    gallery:[
+      'photos/fb-internationaux-cyrielle.jpg',
+      'photos/fb-internationaux-cyrielle_2.jpg',
+    ],
+    body:`<p>Les <strong>Internationaux de France de rapide et de blitz</strong> se sont déroulés ce week-end à Châlons-en-Champagne.</p>
+<p>Après un rapide délicat le samedi, notre benjamine <strong>Cyrielle Duchatel</strong> se rattrape parfaitement en blitz et décroche la <strong>3e place en U14 féminine</strong>. Bravo Cyrielle !</p>
+<p>Félicitations aussi à <strong>Artem</strong>, <strong>Nikita</strong>, <strong>Vihaan</strong> et <strong>Lucas</strong>, qui ont tous réalisé de jolies performances dans les deux tournois.</p>`
+  },
+  'cannes-champetre-2026': {
+    cat:'Animation · Vie du club', badge:'Vie du club', emoji:'🌳',
+    bg:'linear-gradient(135deg,#1e4d3a,#0f2a20)',
+    title:'Cannes Échecs à Cannes Champêtre',
+    date:'21 septembre 2026',
+    img:'photos/fb-cannes-champetre-2026.jpg',
+    gallery:[
+      'photos/fb-cannes-champetre-2026.jpg',
+      'photos/fb-cannes-champetre-2026_2.jpg',
+      'photos/fb-cannes-champetre-2026_3.jpg',
+      'photos/fb-cannes-champetre-2026_4.jpg',
+    ],
+    body:`<p>Cannes Échecs était une nouvelle fois présent dimanche à <strong>Cannes Champêtre</strong>, le rendez-vous familial organisé par la Ville de Cannes dans la basse vallée de la Siagne.</p>
+<p>Merci à <strong>Joffrey</strong> et <strong>Delphine</strong>, qui ont animé notre stand avec enthousiasme et bonne humeur. Comme toujours, les échiquiers ont attiré petits et grands.</p>
+<p>Merci à tous les participants, et rendez-vous l'année prochaine !</p>`
+  },
+  'rapide-rentree-2026': {
+    cat:'Tournoi · Rapide', badge:'Tournois', emoji:'⚡',
+    bg:'linear-gradient(135deg,#b5661a,#3a1f05)',
+    title:'Rapide de rentrée : 50 joueurs, victoire de Jens',
+    date:'20 septembre 2026',
+    img:'photos/fb-rapide-rentree-2026.jpg',
+    gallery:[
+      'photos/fb-rapide-rentree-2026.jpg',
+      'photos/fb-rapide-rentree-2026_2.jpg',
+      'photos/fb-rapide-rentree-2026_3.jpg',
+      'photos/fb-rapide-rentree-2026_4.jpg',
+      'photos/fb-rapide-rentree-2026_5.jpg',
+    ],
+    body:`<p>Superbe ambiance samedi après-midi au club pour le <strong>rapide de rentrée</strong>, homologué, qui a réuni <strong>50 joueurs</strong>.</p>
+<p>Au terme des 5 rondes, <strong>Jens</strong> l'emporte devant <strong>Nicolas</strong> et <strong>Ethan</strong>.</p>
+<h2>Classement duo famille</h2>
+<p>Nouveauté de cette édition, placée sous le signe de la convivialité :</p>
+<p>🥇 <strong>Maximilian et Mateusz Dutka</strong><br>🥈 Yi Xuan et Tian You Wang<br>🥉 Davide et Mete Balzarotti</p>
+<p>Bravo à tous, et merci d'avoir si bien ouvert la saison !</p>`
+  },
+  'quartier-ranguin-2026': {
+    cat:'Animation · Vie du club', badge:'Vie du club', emoji:'🎉',
+    bg:'linear-gradient(135deg,#4a2c6b,#1f1030)',
+    title:'Les échecs à la fête à Ranguin',
+    date:'14 septembre 2026',
+    img:'photos/fb-quartier-ranguin-2026.jpg',
+    gallery:[
+      'photos/fb-quartier-ranguin-2026.jpg',
+      'photos/fb-quartier-ranguin-2026_2.jpg',
+    ],
+    body:`<p>Vendredi dernier, <strong>Delphine</strong> et <strong>Joffrey</strong> ont installé les échiquiers à la Coulée verte de Ranguin, pour <strong>Notre Quartier en Fête</strong>, organisé par la Mairie de Cannes.</p>
+<p>Une fois encore, notre stand n'a pas désempli : petits et grands sont venus s'affronter, découvrir le jeu et relever quelques défis.</p>
+<p>Bravo à Delphine et Joffrey pour leur énergie, et merci à la Mairie de Cannes pour cette belle soirée. À Cannes, les échecs se jouent partout, et pour tout le monde !</p>`
+  },
+  'viva-associations-2026': {
+    cat:'Vie du club · Événement', badge:'Vie du club', emoji:'✨',
+    bg:'linear-gradient(135deg,#1e3a5f,#0d1f33)',
+    title:'Viva Associations 2026 : Cannes Échecs en force',
+    date:'6 septembre 2026',
+    img:'photos/fb-viva-associations-2026.jpg',
+    gallery:[
+      'photos/fb-viva-associations-2026.jpg',
+      'photos/fb-viva-associations-2026_2.jpg',
+      'photos/fb-viva-associations-2026_3.jpg',
+      'photos/fb-viva-associations-2026_4.jpg',
+      'photos/fb-viva-associations-2026_5.jpg',
+    ],
+    body:`<p>Quel plaisir de retrouver le Palais des Festivals pour <strong>Viva Associations 2026</strong> ! Notre stand n'a pas désempli une seconde : petits et grands se sont relayés autour des échiquiers.</p>
+<p>Sous la houlette de <strong>Joffrey</strong> et de <strong>Delphine</strong>, qui faisait ses débuts, notre équipe d'animation a assuré.</p>
+<p>Et quel bonheur de voir nos jeunes champions mis à l'honneur ! La Ville de Cannes et sa Direction des Sports ont récompensé les jeunes Cannois qui se sont illustrés au niveau national, aux côtés des champions des autres clubs de la ville.</p>
+<p>Derrière ces titres, il y a des heures de travail et d'entraînement, et toute une équipe : joueurs, entraîneurs, bénévoles, dirigeants et familles. La formation cannoise se porte à merveille.</p>
+<p>Merci à la Ville de Cannes et à la Direction des Sports pour cette belle mise en lumière du sport associatif cannois.</p>`
+  },
+  'cyrielle-ambassadrice': {
+    cat:'Vie du club · Distinctions', badge:'Vie du club', emoji:'🏅',
+    bg:'linear-gradient(135deg,#8a1f4a,#2e0a19)',
+    title:'Cyrielle nommée Ambassadrice du sport des Alpes-Maritimes',
+    date:'3 septembre 2026',
+    img:'photos/fb-cyrielle-ambassadrice.jpg',
+    imgPos:'center 20%',
+    body:`<p>Le Département des Alpes-Maritimes a récompensé ses jeunes champions, et notre <strong>Cyrielle</strong> a reçu le titre d'<strong>Ambassadrice du sport des Alpes-Maritimes</strong>, grâce à son titre de <strong>championne de France de rapide jeunes</strong>.</p>
+<p>Notre présidente, Mathilde, l'accompagnait lors de cette belle cérémonie.</p>
+<p>Bravo Cyrielle, le club est fier de toi !</p>`
+  },
+  'rentree-ag-2026': {
+    cat:'Vie du club · Événement', badge:'Vie du club', emoji:'♟️',
+    bg:'linear-gradient(135deg,#1e3a5f,#0d1f33)',
+    title:'Rentrée et Assemblée générale : une nouvelle saison commence',
+    date:'3 septembre 2026',
+    img:'photos/fb-rentree-ag-2026.jpg',
+    gallery:[
+      'photos/fb-rentree-ag-2026.jpg',
+      'photos/fb-rentree-ag-2026_2.jpg',
+      'photos/fb-rentree-ag-2026_3.jpg',
+      'photos/fb-rentree-ag-2026_4.jpg',
+      'photos/fb-rentree-ag-2026_5.jpg',
+    ],
+    body:`<p>Belle rentrée au club : un après-midi de retrouvailles, de nouvelles inscriptions et de convivialité, avec beaucoup de monde pour démarrer ensemble la saison.</p>
+<p>La journée s'est poursuivie avec notre <strong>Assemblée générale</strong>, en présence de <strong>Thomas de Pariente</strong>, adjoint au Maire de Cannes délégué aux Sports. Son discours chaleureux, ses félicitations à tout le club (dirigeants, formateurs, joueurs et bénévoles) et sa confiance dans nos projets nous encouragent à poursuivre avec encore plus d'ambition.</p>
+<p>Merci à la Ville de Cannes pour son soutien sans faille et son accompagnement.</p>
+<p>Nous avons aussi remis leurs diplômes aux élèves qui ont réussi leur examen la saison dernière.</p>
+<p>Une nouvelle saison commence, et elle s'annonce passionnante !</p>`
+  },
+  'equipe-france-jeunes-stage': {
+    cat:'Compétition · National', badge:'Résultats', emoji:'🇫🇷',
+    bg:'linear-gradient(135deg,#002395,#c60000)',
+    title:'Cinq Cannois au stage de l\'Équipe de France jeunes',
+    date:'29 août 2026',
+    img:'photos/fb-equipe-france-jeunes-stage.jpg',
+    gallery:[
+      'photos/fb-equipe-france-jeunes-stage.jpg',
+      'photos/fb-equipe-france-jeunes-stage_2.jpg',
+      'photos/fb-equipe-france-jeunes-stage_3.jpg',
+      'photos/fb-equipe-france-jeunes-stage_4.jpg',
+      'photos/fb-equipe-france-jeunes-stage_5.jpg',
+    ],
+    body:`<p>Quatre jours intenses à Châtenay-Malabry pour <strong>Marie-Isabelle Dobre</strong>, <strong>Julia De Labaca</strong>, <strong>Ian Lyubimov</strong>, <strong>Cyrielle Duchatel</strong> et <strong>Andy Tran-Amar</strong>, qui ont participé au <strong>stage de l'Équipe de France jeunes</strong>, accompagnés par <strong>Coach Romu</strong>, membre du staff fédéral.</p>
+<p>Au programme : travail échiquéen intensif, activités sportives, préparation mentale et travail spécifique en vue des grandes échéances de la saison.</p>
+<p>Un stage exigeant, entièrement tourné vers le haut niveau, à quelques jours d'une saison riche en défis nationaux et internationaux. Le travail est lancé !</p>`
+  },
+  'college-capron': {
+    cat:'Animation · Vie du club', badge:'Vie du club', emoji:'🏫',
+    bg:'linear-gradient(135deg,#1a5c7a,#0a2d3a)',
+    title:'Cannes Échecs aux portes ouvertes du collège Capron',
+    date:'27 août 2026',
+    img:'photos/fb-college-capron.jpg',
+    body:`<p>Pendant 4 jours, Cannes Échecs était présent aux <strong>portes ouvertes du collège Capron</strong> avec un atelier échecs animé par <strong>Joffrey</strong>.</p>
+<p>Un grand plaisir de retrouver de nombreux élèves qu'il connaît déjà, venus jouer quelques parties.</p>
+<p>Merci à tous pour votre enthousiasme, et bonne rentrée !</p>`
+  },
+  'club-peau-neuve': {
+    cat:'Vie du club · Événement', badge:'Vie du club', emoji:'🎨',
+    bg:'linear-gradient(135deg,#4a2c6b,#1f1030)',
+    title:'Le club fait peau neuve',
+    date:'24 août 2026',
+    img:'photos/fb-club-peau-neuve.jpg',
+    gallery:[
+      'photos/fb-club-peau-neuve.jpg',
+      'photos/fb-club-peau-neuve_2.jpg',
+      'photos/fb-club-peau-neuve_3.jpg',
+      'photos/fb-club-peau-neuve_4.jpg',
+      'photos/fb-club-peau-neuve_5.jpg',
+    ],
+    body:`<p>Grâce à plusieurs bénévoles, le club a eu droit à un bon coup de peinture pour se refaire une beauté avant la rentrée.</p>
+<p>Merci à tous les bénévoles pour leur aide !</p>`
+  },
+  'france-jeunes-qualifies-2026': {
+    cat:'Compétition · Jeunes', badge:'Résultats', emoji:'🏆',
+    bg:'linear-gradient(135deg,#002395,#c60000)',
+    title:'Championnat de France : Benjamin et Émilie qualifiés pour le National 2027',
+    date:'16 août 2026',
+    img:'photos/fb-france-jeunes-qualifies-2026.jpg',
+    gallery:[
+      'photos/fb-france-jeunes-qualifies-2026.jpg',
+      'photos/fb-france-jeunes-qualifies-2026_2.jpg',
+    ],
+    body:`<p>Magnifique nouvelle en provenance de Vichy, où vient de s'achever le <strong>Championnat de France</strong> : <strong>Benjamin</strong> et <strong>Émilie</strong> se qualifient pour le <strong>National 2027</strong> !</p>
+<p>Une superbe performance qui récompense leur parcours tout au long de la semaine et clôt la saison de la meilleure des manières. Tout le club est fier de vous !</p>
+<p>À noter : Cannes Échecs était le <strong>4e club le plus représenté</strong> de ces championnats, magnifiquement organisés par la Fédération Française des Échecs.</p>`
+  },
+  'stage-ete-3-2026': {
+    cat:'Vie du club · Stage', badge:'Vie du club', emoji:'☀️',
+    bg:'linear-gradient(135deg,#b5661a,#3a1f05)',
+    title:'Troisième stage d\'été en images',
+    date:'17 juillet 2026',
+    img:'photos/fb-stage-ete3-j1.jpg',
+    gallery:[
+      'photos/fb-stage-ete3-j1.jpg',
+      'photos/fb-stage-ete3-j1_2.jpg',
+      'photos/fb-stage-ete3-j1_3.jpg',
+      'photos/fb-stage-ete3-j2.jpg',
+      'photos/fb-stage-ete3-j2_2.jpg',
+      'photos/fb-stage-ete3-j2_3.jpg',
+      'photos/fb-stage-ete3-j3.jpg',
+      'photos/fb-stage-ete3-j3_2.jpg',
+      'photos/fb-stage-ete3-j3_3.jpg',
+      'photos/fb-stage-ete3-j4.jpg',
+      'photos/fb-stage-ete3-j4_2.jpg',
+      'photos/fb-stage-ete3-j4_3.jpg',
+    ],
+    body:`<p>Du <strong>13 au 17 juillet</strong>, troisième semaine de stage d'été au club : des échecs, des jeux et beaucoup de bonne humeur. Retour en images.</p>`
+  },
+  'norme-mif-emilie': {
+    cat:'Compétition · Féminin', badge:'Résultats', emoji:'⭐',
+    bg:'linear-gradient(135deg,#8B6914,#1a0f00)',
+    title:'Norme de Maître international féminin pour Émilie',
+    date:'10 juillet 2026',
+    img:'photos/fb-norme-mif-emilie.jpg',
+    body:`<p>Bravo à <strong>Émilie Nègre</strong>, qui vient de réaliser une <strong>norme de Maître international féminin</strong> au fort tournoi de La Plagne !</p>
+<p>Félicitations à notre jeune championne.</p>`
+  },
+  'stage-ete-2-2026': {
+    cat:'Vie du club · Stage', badge:'Vie du club', emoji:'☀️',
+    bg:'linear-gradient(135deg,#b5661a,#3a1f05)',
+    title:'Deuxième stage d\'été en images',
+    date:'10 juillet 2026',
+    img:'photos/fb-stage-ete2-j5.jpg',
+    gallery:[
+      'photos/fb-stage-ete2-j1.jpg',
+      'photos/fb-stage-ete2-j1_2.jpg',
+      'photos/fb-stage-ete2-j1_3.jpg',
+      'photos/fb-stage-ete2-j2.jpg',
+      'photos/fb-stage-ete2-j2_2.jpg',
+      'photos/fb-stage-ete2-j2_3.jpg',
+      'photos/fb-stage-ete2-j3.jpg',
+      'photos/fb-stage-ete2-j3_2.jpg',
+      'photos/fb-stage-ete2-j3_3.jpg',
+      'photos/fb-stage-ete2-j4.jpg',
+      'photos/fb-stage-ete2-j4_2.jpg',
+      'photos/fb-stage-ete2-j4_3.jpg',
+      'photos/fb-stage-ete2-j5.jpg',
+      'photos/fb-stage-ete2-j5_2.jpg',
+      'photos/fb-stage-ete2-j5_3.jpg',
+    ],
+    body:`<p>Du <strong>6 au 10 juillet</strong>, deuxième semaine de stage d'été au club : cinq jours d'échecs, de jeux et de bonne humeur. Retour en images.</p>`
+  },
+  'stage-ete-1-2026': {
+    cat:'Vie du club · Stage', badge:'Vie du club', emoji:'☀️',
+    bg:'linear-gradient(135deg,#b5661a,#3a1f05)',
+    title:'Premier stage d\'été en images',
+    date:'3 juillet 2026',
+    img:'photos/fb-stage-ete1-j3.jpg',
+    gallery:[
+      'photos/fb-stage-ete1-j1.jpg',
+      'photos/fb-stage-ete1-j1_2.jpg',
+      'photos/fb-stage-ete1-j1_3.jpg',
+      'photos/fb-stage-ete1-j2.jpg',
+      'photos/fb-stage-ete1-j2_2.jpg',
+      'photos/fb-stage-ete1-j2_3.jpg',
+      'photos/fb-stage-ete1-j3.jpg',
+      'photos/fb-stage-ete1-j3_2.jpg',
+      'photos/fb-stage-ete1-j3_3.jpg',
+    ],
+    body:`<p>Du <strong>1er au 3 juillet</strong>, premier stage d'été de la saison au club : trois jours d'échecs, de jeux et de bonne humeur pour bien commencer les vacances. Retour en images.</p>`
+  },
   'jeux-sophia-karim': {
     cat:'Compétition · Open', badge:'Résultats', emoji:'🥇',
     bg:'linear-gradient(135deg,#1a5c7a,#0a2d3a)',
@@ -3935,6 +4598,43 @@ Ian Lyubimov (U12) · Elie Abitbol (U12) · Adrien Péré (U12) · Rom'Anne Sayo
 //                           2) ajouter la clé ici dans ARCHIVE_ORDER
 //                           3) ajouter l'extrait dans EXTRAITS
 const ARCHIVE_ORDER = [
+  'zonal-scolaire-2026',
+  'pico-elo-novembre-2026',
+  'interclubs-carton-plein',
+  'pico-novembre-2026',
+  'rapide-vendredi-novembre',
+  'interclubs-jeunes-2026',
+  'cours-adultes-2026',
+  'championnat-06-jeunes-2026',
+  'caissa-cyrielle',
+  'loubatiere-2026',
+  'interclubs-presque-parfait',
+  'europe-jeunes-emilie',
+  'cap-agde-2026',
+  'stage-toussaint-2026',
+  'open-menton-2026',
+  'mediatheque-noailles',
+  'interclubs-reprise-2026',
+  'pico-elo-retour',
+  'premier-pico-2026',
+  'premier-rapide-vendredi',
+  'open-grasse-2026',
+  'fij-2027-inscriptions',
+  'internationaux-cyrielle',
+  'cannes-champetre-2026',
+  'rapide-rentree-2026',
+  'quartier-ranguin-2026',
+  'viva-associations-2026',
+  'cyrielle-ambassadrice',
+  'rentree-ag-2026',
+  'equipe-france-jeunes-stage',
+  'college-capron',
+  'club-peau-neuve',
+  'france-jeunes-qualifies-2026',
+  'stage-ete-3-2026',
+  'norme-mif-emilie',
+  'stage-ete-2-2026',
+  'stage-ete-1-2026',
   'jeux-sophia-karim',
   'pico-fin-annee-2026',
   'cyrielle-roza-u14',
@@ -3953,6 +4653,43 @@ const ARCHIVE_ORDER = [
 
 // Résumés affichés dans les cartes (≈ 120 chars)
 const EXTRAITS = {
+  'zonal-scolaire-2026'         : "111 enfants pour la première étape du Championnat de France des écoles. Jacqueline de Romilly, Saint-Joseph, Stanislas et Lochabair qualifiées.",
+  'pico-elo-novembre-2026'      : "Le classement Pico Elo mis à jour après le tournoi du 28 novembre : 149 jeunes classés, top 12 et classements par catégorie.",
+  'interclubs-carton-plein'     : "Sans-faute pour nos quatre équipes en N2, N4, N5 et Départementales : 4 rencontres, 4 victoires.",
+  'pico-novembre-2026'          : "Complet avec 122 enfants. Maxence Lapeyre, Hugo Barclais, Gaspard Oliveira et Nikita Maltsev s'imposent dans leur catégorie.",
+  'rapide-vendredi-novembre'    : "36 joueurs au rapide du vendredi. Vihaan Mohanty gagne ses 5 parties, devant Yi Xuan et Marc Harrison.",
+  'interclubs-jeunes-2026'      : "Deux victoires pour le Top Jeunes à domicile, de bons débuts pour Cannes II et nos équipes de N3.",
+  'cours-adultes-2026'          : "Cours pour adultes le mercredi de 10h à 12h avec Cannes Université. Deux groupes de niveau, il reste 10 séances.",
+  'championnat-06-jeunes-2026'  : "44 Cannois au départ à Grasse, 25 qualifiés pour le Championnat PACA de mars. La liste complète des qualifiés.",
+  'caissa-cyrielle'             : "Sans-faute de Cyrielle au Trophée Caïssa de Saint-Tropez avec 7 sur 7. Émilie termine 4e.",
+  'loubatiere-2026'             : "12 équipes en Coupe Loubatière, Cannes 2 qualifié. 20 équipes en Coupe 1600, remportée par Grasse 1.",
+  'interclubs-presque-parfait'  : "4 victoires en 5 rencontres pour nos équipes, dont un 7-0 en N4 face au Riviera Chess Club.",
+  'europe-jeunes-emilie'        : "Émilie et Coach Romu s'envolent pour le Championnat d'Europe jeunes à Hersonissos.",
+  'cap-agde-2026'               : "Adrien 7e invaincu du tournoi du Cavalier, Cyrielle 3e prix féminin au Cap d'Agde.",
+  'stage-toussaint-2026'        : "Cinq jours d'échecs et d'activités sportives pendant les vacances de la Toussaint, en images.",
+  'open-menton-2026'            : "26 Cannois à l'open de Menton. Julia 4e, Jens 5e et Alix 7e du tournoi B, Andy 8e du tournoi A.",
+  'mediatheque-noailles'        : "Delphine et Joffrey ont animé un atelier échecs à la médiathèque Noailles.",
+  'interclubs-reprise-2026'     : "Reprise des interclubs à domicile : deux victoires en N5 et en Départementales, deux défaites en N2 et N4.",
+  'pico-elo-retour'             : "Le classement Pico Elo revient : chaque jeune joueur des tournois Pico a son classement, mis à jour chaque mois.",
+  'premier-pico-2026'           : "Une cinquantaine de jeunes pour le premier Pico. Marie-Isabelle, David et Lev remportent leur catégorie.",
+  'premier-rapide-vendredi'     : "22 joueurs pour le premier rapide du vendredi de la saison. Raphaël s'impose devant Nikita et Sophie.",
+  'open-grasse-2026'            : "Ian Lyubimov 2e de l'open Didier Pera. Alexandre Herbin, Julia De Labaca et Ethan Rambour gagnent leur catégorie.",
+  'fij-2027-inscriptions'       : "40e Festival International des Jeux du 22 au 28 février 2027 au Palais des Festivals. Inscriptions ouvertes, 456 places.",
+  'internationaux-cyrielle'     : "Cyrielle Duchatel 3e en U14 féminine du blitz aux Internationaux de France à Châlons-en-Champagne.",
+  'cannes-champetre-2026'       : "Notre stand à Cannes Champêtre, animé par Joffrey et Delphine, a attiré petits et grands.",
+  'rapide-rentree-2026'         : "50 joueurs pour le rapide de rentrée. Jens gagne, Maximilian et Mateusz Dutka remportent le classement duo famille.",
+  'quartier-ranguin-2026'       : "Échiquiers installés à la Coulée verte de Ranguin pour Notre Quartier en Fête.",
+  'viva-associations-2026'      : "Un stand plein toute la journée et nos jeunes champions récompensés par la Ville de Cannes.",
+  'cyrielle-ambassadrice'       : "Championne de France de rapide jeunes, Cyrielle reçoit le titre d'Ambassadrice du sport des Alpes-Maritimes.",
+  'rentree-ag-2026'             : "Portes ouvertes et Assemblée générale en présence de Thomas de Pariente, adjoint aux Sports.",
+  'equipe-france-jeunes-stage'  : "Marie-Isabelle, Julia, Ian, Cyrielle et Andy au stage de l'Équipe de France jeunes avec Coach Romu.",
+  'college-capron'              : "Quatre jours d'atelier échecs avec Joffrey aux portes ouvertes du collège Capron.",
+  'club-peau-neuve'             : "Un coup de peinture pour le club avant la rentrée, grâce aux bénévoles.",
+  'france-jeunes-qualifies-2026': "Benjamin et Émilie qualifiés pour le National 2027. Cannes 4e club le plus représenté à Vichy.",
+  'stage-ete-3-2026'            : "Le troisième stage d'été, du 13 au 17 juillet, en images.",
+  'norme-mif-emilie'            : "Émilie Nègre réalise une norme de Maître international féminin au tournoi de La Plagne.",
+  'stage-ete-2-2026'            : "Le deuxième stage d'été, du 6 au 10 juillet, en images.",
+  'stage-ete-1-2026'            : "Le premier stage d'été, du 1er au 3 juillet, en images.",
   'jeux-sophia-karim'        : "Karim remporte les Jeux de Sophia avec 5 sur 6 et un meilleur départage, devant plusieurs forts joueurs locaux. Le club est fier !",
   'pico-fin-annee-2026'      : "Une soixantaine d'enfants pour le Pico de fin d'année. Emre Balzarotti, Eden Necheb, Léo Vo et Artem Maltsev s'imposent dans leur catégorie.",
   'cyrielle-roza-u14'        : "Notre benjamine Cyrielle remporte le titre U14 au Trophée Roza Lallemand à Agde ! Une belle confirmation de sa forme actuelle.",
@@ -4446,6 +5183,7 @@ function lbClose() {
   }
 }
 function lbForceClose() {
+  if (typeof lbSwipeReset === 'function') lbSwipeReset(false);
   document.getElementById('lightbox').classList.remove('open');
   document.body.style.overflow = '';
   if (lbRetour && lbRetour.focus) { lbRetour.focus(); lbRetour = null; }
@@ -4474,6 +5212,7 @@ function lbUpdate() {
 }
 // Fermer en cliquant sur le fond
 document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (window.lbSwipeEnd && Date.now() - window.lbSwipeEnd < 400) return; // fin d'un glissement, pas un clic
   if (e.target === this) lbClose();
 });
 // Navigation clavier
@@ -4485,16 +5224,48 @@ document.addEventListener('keydown', function(e) {
 });
 
 // Swipe tactile sur le lightbox (mobile)
-let lbTouchX = null;
-document.getElementById('lightbox').addEventListener('touchstart', function(e) {
-  lbTouchX = e.touches[0].clientX;
+// La photo suit le doigt (1:1) ; un geste franc ou rapide passe à la suivante, sinon elle revient en place
+let lbTouchX = null, lbTouchT = 0, lbDx = 0;
+const lbBox = document.getElementById('lightbox');
+const lbImgEl = document.getElementById('lb-img');
+function lbSwipeReset(anim) {
+  lbImgEl.style.transition = anim ? 'translate .2s var(--ease-out),opacity .2s ease-out' : '';
+  lbImgEl.style.translate = '';
+  lbImgEl.style.opacity = '';
+}
+lbBox.addEventListener('touchstart', function(e) {
+  if (e.touches.length > 1) { lbTouchX = null; lbSwipeReset(true); return; } // un seul doigt
+  lbTouchX = e.touches[0].clientX; lbTouchT = performance.now(); lbDx = 0;
+  lbImgEl.style.transition = 'none';
 }, {passive: true});
-document.getElementById('lightbox').addEventListener('touchend', function(e) {
+lbBox.addEventListener('touchmove', function(e) {
   if (lbTouchX === null) return;
-  const dx = e.changedTouches[0].clientX - lbTouchX;
-  if (Math.abs(dx) > 50) lbNav(dx < 0 ? 1 : -1); // swipe gauche = suivant
-  lbTouchX = null;
+  lbDx = e.touches[0].clientX - lbTouchX;
+  lbImgEl.style.translate = lbDx + 'px 0';
+  lbImgEl.style.opacity = String(1 - Math.min(Math.abs(lbDx) / 600, .4));
 }, {passive: true});
+lbBox.addEventListener('touchend', function() {
+  if (lbTouchX === null) return;
+  lbTouchX = null;
+  if (Math.abs(lbDx) > 10) window.lbSwipeEnd = Date.now();
+  const v = Math.abs(lbDx) / Math.max(performance.now() - lbTouchT, 1);   // px/ms
+  const suivante = currentGallery.length > 1 && (Math.abs(lbDx) > 50 || (v > 0.11 && Math.abs(lbDx) > 10));
+  if (!suivante) { lbSwipeReset(true); return; }
+  const dir = lbDx < 0 ? 1 : -1;                     // glisser vers la gauche = suivante
+  lbImgEl.style.transition = 'translate .16s var(--ease-out),opacity .16s ease-out';
+  lbImgEl.style.translate = (-dir * window.innerWidth * .5) + 'px 0';
+  lbImgEl.style.opacity = '0';
+  setTimeout(function() {
+    lbNav(dir);
+    lbImgEl.style.transition = 'none';
+    lbImgEl.style.translate = (dir * window.innerWidth * .25) + 'px 0';  // la suivante arrive du côté opposé
+    void lbImgEl.offsetWidth;
+    lbImgEl.style.transition = 'translate .22s var(--ease-out),opacity .22s ease-out';
+    lbImgEl.style.translate = '0 0';
+    lbImgEl.style.opacity = '';
+  }, 160);
+}, {passive: true});
+lbBox.addEventListener('touchcancel', function() { lbTouchX = null; lbSwipeReset(true); }, {passive: true});
 
 // ── AGENDA — regroupement automatique par mois ──
 // Insère un séparateur de mois avant chaque événement dont le mois change.
