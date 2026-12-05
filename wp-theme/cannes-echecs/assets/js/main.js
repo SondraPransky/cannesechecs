@@ -702,6 +702,24 @@ document.querySelectorAll('.filtre-btn').forEach(btn => {
   });
 });
 
+// Filtres sans aucun contenu : masqués (ils réapparaissent seuls dès qu'un article ou un événement de la catégorie existe)
+function hideEmptyFilters() {
+  var groups = [
+    { btns: '#page-agenda .filtre-btn', items: '.agenda-event', map: { 'cours & formation':'formation', 'stages':'stages', 'soirées':'soirees', 'compétitions ffe':'competitions', 'tournois':'tournois' }, ok: function(el, c) { return el.dataset.cat === c && el.dataset.past !== '1'; } },
+    { btns: '#page-actualites .filtre-btn', items: '#page-actualites .archive-grid .actu-card', map: { 'résultats':'resultats', 'formation':'formation', 'tournois':'tournois', 'scolaire':'scolaire', 'club':'club' }, ok: function(el, c) { return el.dataset.cat === c; } }
+  ];
+  groups.forEach(function(g) {
+    var items = [].slice.call(document.querySelectorAll(g.items));
+    if (!items.length) return;   // contenu pas encore rendu : on ne masque rien
+    document.querySelectorAll(g.btns).forEach(function(b) {
+      var c = g.map[b.textContent.trim().toLowerCase()];
+      if (!c) return;              // « Tous » / « Toutes »
+      b.hidden = !items.some(function(el) { return g.ok(el, c); });
+    });
+  });
+}
+hideEmptyFilters();
+
 // ── FILTRE COMBINÉ ACTUALITÉS (catégorie + recherche plein texte) ──
 function applyArchiveFilters() {
   const grid = document.querySelector('#page-actualites .archive-grid');
@@ -1072,6 +1090,7 @@ function lancerFilm() {
 }
 
 // ── INIT ────────────────────────────────────────────
+hideEmptyFilters();
 renderFijInscrits();
 renderHoraires();
 renderEquipe();

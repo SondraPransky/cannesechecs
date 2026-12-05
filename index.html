@@ -300,6 +300,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .nav-logo-text .l1,.nav-logo-text .l2{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;line-height:1;letter-spacing:-.005em}
 .nav-logo-text .l1{color:#fff}
 .nav-logo-text .l2{color:var(--gold);font-style:italic}
+.filtre-btn[hidden]{display:none}
 .cf-err{color:#b91c1c;font-size:13px;font-weight:600;margin:6px 0 0;line-height:1.4}
 @media(min-width:961px) and (max-width:1100px){.nav-logo{gap:10px}.nav-logo-img{width:46px;height:46px}.nav-logo-text .l1,.nav-logo-text .l2{font-size:22px}}
 .nav-menu{display:flex;align-items:center;gap:2px}
@@ -1189,7 +1190,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
           <div class="gold-bar"></div>
           <p class="desc">Le FIJ est le plus grand festival de jeux de société du monde, organisé chaque année au Palais des Festivals de Cannes. Cannes Échecs y organise les tournois d'échecs officiels, homologués FIDE.</p>
           <ul class="fij-list">
-            <li>Tournois A (2200+), B (1600–2200) et C (≤ 1600), pour tous les niveaux</li>
+            <li>Tournois A (2100 et +), B (1600 à 2200) et C (moins de 1700), pour tous les niveaux</li>
             <li>9 rondes, 1h30/40 coups + 30 min + 30 s/coup, normes MI et GMI possibles</li>
             <li>Palais des Festivals (Salon des Ambassadeurs), chaque année en février</li>
           </ul>
@@ -2274,7 +2275,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
                 <div style="position:absolute;font-family:'Cormorant Garamond',serif;font-size:120px;font-weight:700;color:#fff;opacity:.06;line-height:1;top:50%;left:50%;transform:translate(-50%,-44%)">A</div>
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px">Open</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:700;color:#fff;line-height:1">A</div>
-                <div style="display:inline-block;margin-top:10px;background:rgba(201,168,76,.25);border:1px solid rgba(201,168,76,.5);border-radius:20px;padding:3px 12px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold-pale);letter-spacing:.04em">2 200 Elo et +</div>
+                <div style="display:inline-block;margin-top:10px;background:rgba(201,168,76,.25);border:1px solid rgba(201,168,76,.5);border-radius:20px;padding:3px 12px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold-pale);letter-spacing:.04em">2 100 Elo et +</div>
               </div>
               <div style="background:var(--ivoire);padding:18px">
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Inscription</div>
@@ -2316,7 +2317,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
                 <div style="position:absolute;font-family:'Cormorant Garamond',serif;font-size:120px;font-weight:700;color:#fff;opacity:.06;line-height:1;top:50%;left:50%;transform:translate(-50%,-44%)">C</div>
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px">Open</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:700;color:#fff;line-height:1">C</div>
-                <div style="display:inline-block;margin-top:10px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:3px 12px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold-pale);letter-spacing:.04em">≤ 1 600 Elo</div>
+                <div style="display:inline-block;margin-top:10px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:3px 12px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold-pale);letter-spacing:.04em">moins de 1 700 Elo</div>
               </div>
               <div style="background:var(--ivoire);padding:18px">
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Inscription</div>
@@ -2333,6 +2334,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
             </div>
 
           </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:14px">Entre 2 100 et 2 200 Elo, vous choisissez entre les tournois A et B. Entre 1 600 et 1 700 Elo, entre les tournois B et C.</p>
           <!-- Inscrits FIJ 2027 — masquable depuis le panneau admin (?admin) -->
           <div id="fij-inscrits-section"></div>
         </div>
@@ -2876,14 +2878,14 @@ const EQUIPE = [
 ];
 
 const HELLOASSO = {
-  adhesion : 'https://www.helloasso.com/associations/cannes-echecs/adhesions/LIEN-ADHESION-2026-2027',
+  adhesion : 'https://www.helloasso.com/associations/association-cannes-echecs/adhesions/adhesion-2026-2027-cannes-echecs',
   fij      : 'https://www.helloasso.com/associations/association-cannes-echecs/evenements/40eme-festival-international-des-jeux-de-la-ville-de-cannes-d-echecs-2027',
   paques   : 'https://www.helloasso.com/associations/cannes-echecs/evenements/LIEN-OPEN-PAQUES-2027',
   pico: {
     sep : 'https://www.helloasso.com/associations/cannes-echecs/evenements/LIEN-PICO-SEP-2026',
     oct : 'https://www.helloasso.com/associations/cannes-echecs/evenements/LIEN-PICO-OCT-2026',
     nov : 'https://www.helloasso.com/associations/cannes-echecs/evenements/LIEN-PICO-NOV-2026',
-    dec : 'https://www.helloasso.com/associations/cannes-echecs/evenements/LIEN-PICO-DEC-2026',
+    dec : 'https://www.helloasso.com/associations/association-cannes-echecs/evenements/tournoi-pico-samedi-12-decembre-cannes-echecs-2',
     jan : 'https://www.helloasso.com/associations/cannes-echecs/evenements/LIEN-PICO-JAN-2027',
     mar : 'https://www.helloasso.com/associations/cannes-echecs/evenements/LIEN-PICO-MAR-2027',
     avr : 'https://www.helloasso.com/associations/cannes-echecs/evenements/LIEN-PICO-AVR-2027',
@@ -5409,6 +5411,24 @@ document.querySelectorAll('.filtre-btn').forEach(btn => {
   });
 });
 
+// Filtres sans aucun contenu : masqués (ils réapparaissent seuls dès qu'un article ou un événement de la catégorie existe)
+function hideEmptyFilters() {
+  var groups = [
+    { btns: '#page-agenda .filtre-btn', items: '.agenda-event', map: { 'cours & formation':'formation', 'stages':'stages', 'soirées':'soirees', 'compétitions ffe':'competitions', 'tournois':'tournois' }, ok: function(el, c) { return el.dataset.cat === c && el.dataset.past !== '1'; } },
+    { btns: '#page-actualites .filtre-btn', items: '#page-actualites .archive-grid .actu-card', map: { 'résultats':'resultats', 'formation':'formation', 'tournois':'tournois', 'scolaire':'scolaire', 'club':'club' }, ok: function(el, c) { return el.dataset.cat === c; } }
+  ];
+  groups.forEach(function(g) {
+    var items = [].slice.call(document.querySelectorAll(g.items));
+    if (!items.length) return;   // contenu pas encore rendu : on ne masque rien
+    document.querySelectorAll(g.btns).forEach(function(b) {
+      var c = g.map[b.textContent.trim().toLowerCase()];
+      if (!c) return;              // « Tous » / « Toutes »
+      b.hidden = !items.some(function(el) { return g.ok(el, c); });
+    });
+  });
+}
+hideEmptyFilters();
+
 // ── FILTRE COMBINÉ ACTUALITÉS (catégorie + recherche plein texte) ──
 function applyArchiveFilters() {
   const grid = document.querySelector('#page-actualites .archive-grid');
@@ -5854,6 +5874,7 @@ function lancerFilm() {
 
 // ── INIT ────────────────────────────────────────────
 renderArchiveGrid();
+hideEmptyFilters();
 renderHomeActus();
 renderFijInscrits();
 renderHoraires();
