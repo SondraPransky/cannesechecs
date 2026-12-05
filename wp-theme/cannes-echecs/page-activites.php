@@ -27,7 +27,7 @@ get_header(); ?>
   <!-- Onglet Cours -->
   <div class="tab-panel tab-panel-active" id="tab-cours" style="padding:var(--sp-8) 0;background:var(--ivoire)">
     <div class="container">
-      <div class="section-header" style="margin-bottom:32px"><h2 style="font-size:var(--fs-h2);color:var(--bleu)">Cours & Formation</h2></div>
+      <div class="section-header" style="margin-bottom:32px"><h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu)">Cours & Formation</h2></div>
       <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:680px;margin-bottom:28px">Chaque groupe a son créneau : trouvez le vôtre selon l'âge et le niveau.</p>
 
       <!-- Grille des créneaux — Enfants & jeunes / Adultes -->
@@ -66,7 +66,7 @@ get_header(); ?>
   <!-- Onglet Stages -->
   <div class="tab-panel" id="tab-stages" style="padding:var(--sp-8) 0;background:var(--ivoire);display:none">
     <div class="container">
-      <div class="section-header" style="margin-bottom:36px"><h2 style="font-size:var(--fs-h2);color:var(--bleu)">Stages</h2></div>
+      <div class="section-header" style="margin-bottom:36px"><h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu)">Stages</h2></div>
       <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:680px;margin-bottom:20px">Cannes Échecs organise des stages intensifs pendant les vacances scolaires. Tous niveaux, encadrés par nos formateurs agréés. Inscriptions en ligne via HelloAsso à l'ouverture de chaque stage.</p>
       <button class="btn btn-gold" style="margin-bottom:36px" onclick="goToContactSujet('stage')">Être prévenu du prochain stage</button>
       <div class="act-cards-2" style="gap:20px">

@@ -720,7 +720,10 @@ function hideEmptyFilters() {
 hideEmptyFilters();
 
 // ── FILTRE COMBINÉ ACTUALITÉS (catégorie + recherche plein texte) ──
-function applyArchiveFilters() {
+// 12 actualités à la fois ; « Voir plus » en ajoute 12 (le compte repart à 12 à chaque filtre ou recherche)
+var ACTU_PAR_PAGE = 12, actuMontrees = ACTU_PAR_PAGE;
+function applyArchiveFilters(garder) {
+  if (garder !== true) actuMontrees = ACTU_PAR_PAGE;
   const grid = document.querySelector('#page-actualites .archive-grid');
   if (!grid) return;
   const activeBtn = document.querySelector('#page-actualites .filtre-btn.active-gold');
@@ -735,10 +738,12 @@ function applyArchiveFilters() {
     const okCat = !cat || card.dataset.cat === cat;
     const haystack = card.dataset.search || '';
     const okSearch = terms.every(t => haystack.indexOf(t) > -1);
-    const show = okCat && okSearch;
-    card.style.display = show ? '' : 'none';
-    if (show) visible++;
+    const ok = okCat && okSearch;
+    if (ok) visible++;
+    card.style.display = ok && visible <= actuMontrees ? '' : 'none';
   });
+  const plus = grid.parentElement.querySelector('.actu-plus');
+  if (plus) plus.hidden = visible <= actuMontrees;
   const oldMsg = grid.parentElement.querySelector('.filtre-empty');
   if (oldMsg) oldMsg.remove();
   if (visible === 0) {
@@ -756,6 +761,8 @@ function applyArchiveFilters() {
 (function() {
   const input = document.getElementById('actu-search');
   if (input) input.addEventListener('input', applyArchiveFilters);
+  const plus = document.getElementById('actu-plus-btn');
+  if (plus) plus.addEventListener('click', function() { actuMontrees += ACTU_PAR_PAGE; applyArchiveFilters(true); });
 })();
 
 
@@ -1089,6 +1096,7 @@ function lancerFilm() {
 }
 
 // ── INIT ────────────────────────────────────────────
+applyArchiveFilters();
 hideEmptyFilters();
 renderFijInscrits();
 renderHoraires();

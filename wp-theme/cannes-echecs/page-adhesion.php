@@ -126,7 +126,7 @@ get_header(); ?>
       <div class="section-header center" style="margin-bottom:48px">
         <h2 style="font-size:var(--fs-h2);color:var(--bleu)">S'inscrire en 3 étapes</h2>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative">
+      <div class="etapes" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative">
         <div style="position:absolute;top:32px;left:calc(16.66% + 16px);right:calc(16.66% + 16px);height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-h));z-index:0"></div>
         <div style="text-align:center;padding:32px 24px;position:relative;z-index:1">
           <div style="width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--noir);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 0 8px rgba(201,168,76,.15)">1</div>

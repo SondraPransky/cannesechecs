@@ -33,7 +33,7 @@ get_header(); ?>
           <div class="badge badge-gold" style="margin-bottom:14px">Un samedi par mois</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Tournois PICO</h2>
           <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Le tournoi mensuel du club : cinq rondes rapides dans une ambiance conviviale, ouvert à tous, toutes catégories.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+          <div class="t-infos" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">15 min + 10 sec/coup</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">5 rondes l'après-midi</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Accès</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Ouvert à tous</div></div>
@@ -120,8 +120,19 @@ get_header(); ?>
         // affichée, l'iframe mesure 0. On (re)mesure donc à chaque fois qu'elle devient visible
         // (IntersectionObserver) et au chargement de l'iframe, avec quelques essais le temps que
         // les polices web se stabilisent. Cross-origin -> la hauteur par défaut est conservée.
+        // Version mobile du classement : injectée ici (et non dans classement.html, réécrit à chaque
+        // publication par l'outil Pico Elo). Podium resserré ; colonnes médaille et V/D/N masquées.
+        var PICO_CSS_MOBILE='@media(max-width:520px){main{padding:1rem .25rem}.podium{gap:.4rem;margin-bottom:1.25rem}'+
+          '.pod{padding:.9rem .3rem;border-radius:12px;min-width:0}.pod.p1{padding:1.2rem .3rem}.medal{font-size:1.4rem}.pod.p1 .medal{font-size:1.8rem}'+
+          '.pn{font-size:1rem;overflow-wrap:anywhere}.pv{font-size:1.35rem}.pod.p1 .pv{font-size:1.6rem}'+
+          'table{font-size:.8rem}th,td{padding:.55rem .3rem}td.sc{font-size:.72rem}th{letter-spacing:.04em}th:nth-child(2),td:nth-child(2),th:nth-child(n+7),td:nth-child(n+7){display:none}'+
+          '.new{display:inline-block;margin:.15rem 0 0}}';
         function fitPicoFrame(f){
           if(!f)return;
+          try{
+            var dd=f.contentDocument;
+            if(dd&&dd.head&&!dd.getElementById('pico-mobile')){var st=dd.createElement('style');st.id='pico-mobile';st.textContent=PICO_CSS_MOBILE;dd.head.appendChild(st);}
+          }catch(e){}
           var tries=0;
           (function apply(){
             var h=0;
@@ -190,7 +201,7 @@ get_header(); ?>
           <div class="badge badge-gold" style="margin-bottom:14px">Mensuel, sans inscription</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Rapide du vendredi</h2>
           <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Un vendredi par mois, la veille du PICO, une soirée de parties rapides au club, ouverte à tous.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+          <div class="t-infos" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">10 min + 5 sec/coup</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">4 ou 5 selon le nombre de joueurs</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Horaire</div><div style="font-size:14px;color:var(--bleu);font-weight:600">20h00, sur place</div></div>
@@ -254,7 +265,7 @@ get_header(); ?>
   <div class="tab-panel" id="tab-t-direct" style="padding:var(--sp-8) 0;background:var(--ivoire);display:none">
     <div class="container">
       <div class="badge badge-gold" style="margin-bottom:14px">En direct</div>
-      <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Nos joueurs en tournoi</h2>
+      <h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Nos joueurs en tournoi</h2>
       <?php echo shortcode_exists('suivi_tournoi') ? do_shortcode('[suivi_tournoi]') : '<p>Le suivi des joueurs sera bientôt disponible.</p>'; ?>
     </div>
   </div>

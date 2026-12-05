@@ -32,7 +32,7 @@ get_header(); ?>
       <div style="display:grid;grid-template-columns:65% 35%;gap:40px;align-items:start">
         <!-- Liste événements -->
         <div>
-          <h2 style="font-size:28px;color:var(--bleu);margin-bottom:20px">Prochains événements</h2>
+          <h2 class="agenda-titre" style="font-size:28px;color:var(--bleu);margin-bottom:20px">Prochains événements</h2>
           <div id="agenda-events" style="display:flex;flex-direction:column;gap:12px">
 
             <!-- Reprise cours -->
@@ -180,7 +180,7 @@ get_header(); ?>
         </div>
         <!-- Sidebar -->
         <div>
-          <div style="background:var(--bleu);border-radius:14px;padding:22px;margin-bottom:16px;color:#fff">
+          <div class="agenda-prochain" style="background:var(--bleu);border-radius:14px;padding:22px;margin-bottom:16px;color:#fff">
             <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:6px">Prochain événement</div>
             <div id="ag-next-titre" style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:4px">Reprise des cours</div>
             <div id="ag-next-date" style="font-size:13px;color:rgba(255,255,255,.72);margin-bottom:4px">Mercredi 9 septembre 2026</div>

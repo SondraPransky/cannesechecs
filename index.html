@@ -596,6 +596,8 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .archive-search input::placeholder{color:var(--muted)}
 .archive-grid-section{padding:var(--sp-8) 0;background:var(--ivoire)}
 .archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px}
+.actu-plus{display:flex;justify-content:center;margin-top:40px}
+.actu-plus[hidden]{display:none}
 .pagination{display:flex;justify-content:center;align-items:center;gap:8px}
 .pg-btn{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;border:1.5px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;transition:border-color .2s,color .2s,var(--press-tap)}
 .pg-btn:hover{border-color:var(--bleu);color:var(--bleu)}
@@ -741,8 +743,9 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   .gold-bar{display:none}          /* barre or décorative sous les titres */
 
   /* Typographie */
-  .home-hero h1{font-size:34px;line-height:1.1}
-  .home-hero .sub{font-size:16px;margin-bottom:12px}
+  /* Le logo de la barre dit déjà « Cannes Échecs » : le h1 reste pour les lecteurs d'écran, le slogan devient le titre */
+  .home-hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0}
+  .home-hero .sub{font-size:32px;line-height:1.15;color:var(--gold);font-style:italic;font-weight:600;margin-bottom:14px}
   .home-hero .desc{font-size:14px;margin-bottom:20px}
   .hero-shared h1{font-size:30px}
   .section-header h2{font-size:24px}
@@ -1008,7 +1011,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   #fij-details{padding:18px 0 !important}
   #page-fij #fij-details > .container{grid-template-columns:1fr 1fr !important;gap:18px 10px !important}
   #fij-details > .container > div > div:first-child{font-size:30px !important}
-  #fij-details > .container > div > div:last-child{font-size:11px !important;letter-spacing:.06em !important;margin-top:4px}
+  #fij-details > .container > div > div:last-child{font-size:12px !important;letter-spacing:.06em !important;margin-top:4px}
   /* FIJ — cartes A/B/C : en-tête sur une ligne (Open A · 2 100 Elo et +) */
   #page-fij [style*="linear-gradient(150deg"]{display:flex !important;align-items:center;gap:10px;padding:14px 18px !important;text-align:left !important}
   #page-fij [style*="linear-gradient(150deg"] > div[style*="position:absolute"]{display:none}
@@ -1024,8 +1027,53 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   #page-partenaires .partner-card{padding:18px 10px !important;gap:8px !important}
   #page-partenaires .partner-card .p-crest{transform:scale(.8);margin:-6px 0}
   #page-partenaires .partner-card > div[style*="Cormorant"]{font-size:17px !important;line-height:1.15 !important}
-  #page-partenaires .partner-card > div[style*="letter-spacing:.1em"]{font-size:10.5px !important;letter-spacing:.05em !important}
+  #page-partenaires .partner-card > div[style*="letter-spacing:.1em"]{font-size:12px !important;letter-spacing:.05em !important}
   #page-partenaires .partner-card p{font-size:12.5px !important;line-height:1.45 !important}
+  /* ── Passe mobile n° 2 ── */
+  /* Club — grande carte qui ne montre que le logo (déjà dans la barre du haut) */
+  .club-histoire-img{display:none !important}
+  /* Activités / Tournois — onglets : tous visibles, sans défilement caché */
+  .tab-bar-inner{padding:0 8px !important;justify-content:space-between}
+  .tab-btn{padding:14px 8px !important;font-size:11.5px !important;letter-spacing:.04em !important;flex:1 1 auto}
+  /* Horaires — 3 tarifs sur une ligne au lieu de 2 + 1 orphelin */
+  .tarifs-chiffres{display:grid !important;grid-template-columns:repeat(3,1fr);gap:8px !important}
+  .tarifs-chiffres > div > div:first-child{font-size:26px !important}
+  .tarifs-chiffres > div > div:last-child{font-size:10.5px !important;letter-spacing:.04em !important}
+  /* Adhésion — 3 étapes : pastille à gauche, texte à droite, sans grands vides */
+  .etapes > div[style*="position:absolute"]{display:none}
+  .etapes > div{display:grid !important;grid-template-columns:48px 1fr;column-gap:14px;text-align:left !important;padding:12px 0 !important;align-items:start}
+  .etapes > div > div:first-child{width:44px !important;height:44px !important;font-size:20px !important;margin:0 !important;grid-row:span 2}
+  .etapes > div > h3{margin:6px 0 2px !important}
+  #page-adhesion .section-header.center[style*="margin-bottom:48px"]{margin-bottom:12px !important}
+  /* Contact — « Nous trouver » répète l'adresse du bandeau doré juste au-dessus */
+  .ct-trouver{display:none}
+  .ct-specialises a{display:block;margin:2px 0 0 22px}
+  /* Tournois — encadré « Prochaine édition » : bouton sous la date, plus de texte écrasé */
+  .pico-next{flex-wrap:wrap;gap:12px !important}
+  .pico-next .pn-body{flex:1 1 0;min-width:0}
+  .pico-next > .btn{flex:1 0 100%}
+  .pico-next > .btn{justify-content:center;text-align:center}
+  /* Tournois — Format / Rondes / Accès / Tarif : 2 × 2 au lieu de 4 lignes */
+  #page-tournois .t-infos{grid-template-columns:1fr 1fr !important}
+  #page-tournois .t-infos > div{padding:10px 12px !important}
+  /* FIJ — programme sur 7 jours : espacement resserré */
+  .fij-prog > div:not([style*="position:absolute"]){margin-bottom:14px !important;padding-bottom:14px !important}
+  .fij-prog > div > div[style*="font-size:22px"]{font-size:19px !important;margin-bottom:2px !important}
+  /* Agenda — titre « Prochains événements » redondant avec « Agenda », et encadré
+     « Prochain événement » qui répète en bas de page la première carte de la liste */
+  .agenda-titre{display:none}
+  /* Titre d'onglet identique à l'onglet actif juste au-dessus : gardé pour les lecteurs d'écran */
+  .titre-onglet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .section-header:has(> .titre-onglet:only-child){margin-bottom:0 !important}
+  .agenda-prochain{display:none !important}
+  #page-agenda section[style*="padding:var(--sp-8)"]{padding-top:20px !important}
+}
+/* Tactile (skill mobile-native) */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
+@media(pointer:coarse){
+  /* iOS zoome la page dans tout champ < 16 px et ne dézoome pas */
+  input,textarea,select{font-size:16px !important}
 }
 </style>
 </head>
@@ -1410,8 +1458,8 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
     <div class="container">
       <!-- Cartes générées automatiquement par renderArchiveGrid() (JS) -->
       <div class="archive-grid"></div>
-      <div class="pagination" style="display:none" title="Toutes les actualités sont affichées">
-        <button class="pg-btn pg-active">1</button>
+      <div class="actu-plus" hidden>
+        <button type="button" class="btn btn-outline-dark" id="actu-plus-btn">Voir plus d'actualités</button>
       </div>
     </div>
   </section>
@@ -1490,7 +1538,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   <!-- Onglet Cours -->
   <div class="tab-panel tab-panel-active" id="tab-cours" style="padding:var(--sp-8) 0;background:var(--ivoire)">
     <div class="container">
-      <div class="section-header" style="margin-bottom:32px"><h2 style="font-size:var(--fs-h2);color:var(--bleu)">Cours & Formation</h2></div>
+      <div class="section-header" style="margin-bottom:32px"><h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu)">Cours & Formation</h2></div>
       <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:680px;margin-bottom:28px">Chaque groupe a son créneau : trouvez le vôtre selon l'âge et le niveau.</p>
 
       <!-- Grille des créneaux — Enfants & jeunes / Adultes -->
@@ -1529,7 +1577,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   <!-- Onglet Stages -->
   <div class="tab-panel" id="tab-stages" style="padding:var(--sp-8) 0;background:var(--ivoire);display:none">
     <div class="container">
-      <div class="section-header" style="margin-bottom:36px"><h2 style="font-size:var(--fs-h2);color:var(--bleu)">Stages</h2></div>
+      <div class="section-header" style="margin-bottom:36px"><h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu)">Stages</h2></div>
       <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:680px;margin-bottom:20px">Cannes Échecs organise des stages intensifs pendant les vacances scolaires. Tous niveaux, encadrés par nos formateurs agréés. Inscriptions en ligne via HelloAsso à l'ouverture de chaque stage.</p>
       <button class="btn btn-gold" style="margin-bottom:36px" onclick="goToContactSujet('stage')">Être prévenu du prochain stage</button>
       <div class="act-cards-2" style="gap:20px">
@@ -1705,7 +1753,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:4px">6 formules d'adhésion</div>
           <div style="font-size:13px;color:rgba(255,255,255,.6);line-height:1.5">De l'accès libre à la formule Famille, un tarif pour chaque profil.</div>
         </div>
-        <div style="display:flex;gap:28px;flex-wrap:wrap">
+        <div class="tarifs-chiffres" style="display:flex;gap:28px;flex-wrap:wrap">
           <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums">60€</div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">Accès libre</div></div>
           <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums">200€</div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">Pitchounets</div></div>
           <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums">290€</div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">École Échecs</div></div>
@@ -1849,7 +1897,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
       <div class="section-header center" style="margin-bottom:48px">
         <h2 style="font-size:var(--fs-h2);color:var(--bleu)">S'inscrire en 3 étapes</h2>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative">
+      <div class="etapes" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative">
         <div style="position:absolute;top:32px;left:calc(16.66% + 16px);right:calc(16.66% + 16px);height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-h));z-index:0"></div>
         <div style="text-align:center;padding:32px 24px;position:relative;z-index:1">
           <div style="width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--noir);font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 0 8px rgba(201,168,76,.15)">1</div>
@@ -1932,7 +1980,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
           </form>
         </div>
         <div>
-          <div style="background:var(--ivoire);border-radius:14px;padding:24px;margin-bottom:14px;border:1px solid rgba(201,168,76,.3)">
+          <div class="ct-trouver" style="background:var(--ivoire);border-radius:14px;padding:24px;margin-bottom:14px;border:1px solid rgba(201,168,76,.3)">
             <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:14px">Nous trouver</h3>
             <div style="font-size:14px;color:var(--text);line-height:1.7;margin-bottom:12px">3 Av. du Petit Juas<br>06400 Cannes</div>
             <a href="https://www.google.com/maps/search/3+Avenue+du+Petit+Juas+06400+Cannes" target="_blank" rel="noopener" style="font-size:12px;color:var(--gold-text);cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Itinéraire Google Maps</a>
@@ -1941,7 +1989,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
             <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:14px">Quand nous rendre visite ?</h3>
             <div style="font-size:14px;color:var(--text);line-height:1.8">Lun., jeu. et ven. : 13h30–18h30<br>Mardi : cours jeunes 17h–19h<br>Mercredi : cours jeunes 13h30–18h<br>Mercredi : cours adultes 18h–20h</div>
           </div>
-          <div style="background:var(--bleu);border-radius:14px;padding:24px;color:#fff">
+          <div class="ct-specialises" style="background:var(--bleu);border-radius:14px;padding:24px;color:#fff">
             <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-bottom:14px">Contacts spécialisés</h3>
             <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:8px"><svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24"><use href="#ic-cap"/></svg> Formation : <a href="mailto:formation@cannes-echecs.fr" style="color:var(--gold)">formation@cannes-echecs.fr</a></div>
             <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:8px"><svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg> Compétitions : <a href="mailto:competition@cannes-echecs.fr" style="color:var(--gold)">competition@cannes-echecs.fr</a></div>
@@ -1988,7 +2036,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
           <div class="badge badge-gold" style="margin-bottom:14px">Un samedi par mois</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Tournois PICO</h2>
           <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Le tournoi mensuel du club : cinq rondes rapides dans une ambiance conviviale, ouvert à tous, toutes catégories.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+          <div class="t-infos" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">15 min + 10 sec/coup</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">5 rondes l'après-midi</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Accès</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Ouvert à tous</div></div>
@@ -2075,8 +2123,19 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
         // affichée, l'iframe mesure 0. On (re)mesure donc à chaque fois qu'elle devient visible
         // (IntersectionObserver) et au chargement de l'iframe, avec quelques essais le temps que
         // les polices web se stabilisent. Cross-origin -> la hauteur par défaut est conservée.
+        // Version mobile du classement : injectée ici (et non dans classement.html, réécrit à chaque
+        // publication par l'outil Pico Elo). Podium resserré ; colonnes médaille et V/D/N masquées.
+        var PICO_CSS_MOBILE='@media(max-width:520px){main{padding:1rem .25rem}.podium{gap:.4rem;margin-bottom:1.25rem}'+
+          '.pod{padding:.9rem .3rem;border-radius:12px;min-width:0}.pod.p1{padding:1.2rem .3rem}.medal{font-size:1.4rem}.pod.p1 .medal{font-size:1.8rem}'+
+          '.pn{font-size:1rem;overflow-wrap:anywhere}.pv{font-size:1.35rem}.pod.p1 .pv{font-size:1.6rem}'+
+          'table{font-size:.8rem}th,td{padding:.55rem .3rem}td.sc{font-size:.72rem}th{letter-spacing:.04em}th:nth-child(2),td:nth-child(2),th:nth-child(n+7),td:nth-child(n+7){display:none}'+
+          '.new{display:inline-block;margin:.15rem 0 0}}';
         function fitPicoFrame(f){
           if(!f)return;
+          try{
+            var dd=f.contentDocument;
+            if(dd&&dd.head&&!dd.getElementById('pico-mobile')){var st=dd.createElement('style');st.id='pico-mobile';st.textContent=PICO_CSS_MOBILE;dd.head.appendChild(st);}
+          }catch(e){}
           var tries=0;
           (function apply(){
             var h=0;
@@ -2145,7 +2204,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
           <div class="badge badge-gold" style="margin-bottom:14px">Mensuel, sans inscription</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Rapide du vendredi</h2>
           <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Un vendredi par mois, la veille du PICO, une soirée de parties rapides au club, ouverte à tous.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+          <div class="t-infos" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">10 min + 5 sec/coup</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">4 ou 5 selon le nombre de joueurs</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Horaire</div><div style="font-size:14px;color:var(--bleu);font-weight:600">20h00, sur place</div></div>
@@ -2209,7 +2268,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   <div class="tab-panel" id="tab-t-direct" style="padding:var(--sp-8) 0;background:var(--ivoire);display:none">
     <div class="container">
       <div class="badge badge-gold" style="margin-bottom:14px">En direct</div>
-      <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Nos joueurs en tournoi</h2>
+      <h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Nos joueurs en tournoi</h2>
       <!--SUIVI_TOURNOI-->
     </div>
   </div>
@@ -2399,7 +2458,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
       <div class="section-header center" style="margin-bottom:40px">
         <h2 style="font-size:var(--fs-h2);color:var(--bleu)">Programme</h2>
       </div>
-      <div style="max-width:640px;margin:0 auto;position:relative;padding-left:40px">
+      <div class="fij-prog" style="max-width:640px;margin:0 auto;position:relative;padding-left:40px">
         <div style="position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,.1))"></div>
         <div style="position:relative;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)">
           <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
@@ -2417,7 +2476,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
           <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Mercredi 24 février</div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px">Ronde 4</div>
-          <div style="font-size:14px;color:var(--muted)">Ronde 4 à 15h00</div>
+          <div style="font-size:14px;color:var(--muted)">À 15h00</div>
         </div>
         <div style="position:relative;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)">
           <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
@@ -2429,13 +2488,13 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
           <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Vendredi 26 février</div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px">Ronde 7</div>
-          <div style="font-size:14px;color:var(--muted)">Ronde 7 à 15h00</div>
+          <div style="font-size:14px;color:var(--muted)">À 15h00</div>
         </div>
         <div style="position:relative;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)">
           <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Samedi 27 février</div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px">Ronde 8</div>
-          <div style="font-size:14px;color:var(--muted)">Ronde 8 à 15h00</div>
+          <div style="font-size:14px;color:var(--muted)">À 15h00</div>
         </div>
         <div style="position:relative">
           <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
@@ -2577,7 +2636,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
       <div style="display:grid;grid-template-columns:65% 35%;gap:40px;align-items:start">
         <!-- Liste événements -->
         <div>
-          <h2 style="font-size:28px;color:var(--bleu);margin-bottom:20px">Prochains événements</h2>
+          <h2 class="agenda-titre" style="font-size:28px;color:var(--bleu);margin-bottom:20px">Prochains événements</h2>
           <div id="agenda-events" style="display:flex;flex-direction:column;gap:12px">
 
             <!-- Reprise cours -->
@@ -2725,7 +2784,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
         </div>
         <!-- Sidebar -->
         <div>
-          <div style="background:var(--bleu);border-radius:14px;padding:22px;margin-bottom:16px;color:#fff">
+          <div class="agenda-prochain" style="background:var(--bleu);border-radius:14px;padding:22px;margin-bottom:16px;color:#fff">
             <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:6px">Prochain événement</div>
             <div id="ag-next-titre" style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:4px">Reprise des cours</div>
             <div id="ag-next-date" style="font-size:13px;color:rgba(255,255,255,.72);margin-bottom:4px">Mercredi 9 septembre 2026</div>
@@ -5422,7 +5481,10 @@ function hideEmptyFilters() {
 hideEmptyFilters();
 
 // ── FILTRE COMBINÉ ACTUALITÉS (catégorie + recherche plein texte) ──
-function applyArchiveFilters() {
+// 12 actualités à la fois ; « Voir plus » en ajoute 12 (le compte repart à 12 à chaque filtre ou recherche)
+var ACTU_PAR_PAGE = 12, actuMontrees = ACTU_PAR_PAGE;
+function applyArchiveFilters(garder) {
+  if (garder !== true) actuMontrees = ACTU_PAR_PAGE;
   const grid = document.querySelector('#page-actualites .archive-grid');
   if (!grid) return;
   const activeBtn = document.querySelector('#page-actualites .filtre-btn.active-gold');
@@ -5437,10 +5499,12 @@ function applyArchiveFilters() {
     const okCat = !cat || card.dataset.cat === cat;
     const haystack = card.dataset.search || '';
     const okSearch = terms.every(t => haystack.indexOf(t) > -1);
-    const show = okCat && okSearch;
-    card.style.display = show ? '' : 'none';
-    if (show) visible++;
+    const ok = okCat && okSearch;
+    if (ok) visible++;
+    card.style.display = ok && visible <= actuMontrees ? '' : 'none';
   });
+  const plus = grid.parentElement.querySelector('.actu-plus');
+  if (plus) plus.hidden = visible <= actuMontrees;
   const oldMsg = grid.parentElement.querySelector('.filtre-empty');
   if (oldMsg) oldMsg.remove();
   if (visible === 0) {
@@ -5458,6 +5522,8 @@ function applyArchiveFilters() {
 (function() {
   const input = document.getElementById('actu-search');
   if (input) input.addEventListener('input', applyArchiveFilters);
+  const plus = document.getElementById('actu-plus-btn');
+  if (plus) plus.addEventListener('click', function() { actuMontrees += ACTU_PAR_PAGE; applyArchiveFilters(true); });
 })();
 
 
@@ -5866,6 +5932,7 @@ function lancerFilm() {
 
 // ── INIT ────────────────────────────────────────────
 renderArchiveGrid();
+applyArchiveFilters();
 hideEmptyFilters();
 renderHomeActus();
 renderFijInscrits();

@@ -519,6 +519,8 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .archive-search input::placeholder{color:var(--muted)}
 .archive-grid-section{padding:var(--sp-8) 0;background:var(--ivoire)}
 .archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px}
+.actu-plus{display:flex;justify-content:center;margin-top:40px}
+.actu-plus[hidden]{display:none}
 .pagination{display:flex;justify-content:center;align-items:center;gap:8px}
 .pg-btn{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;border:1.5px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;transition:border-color .2s,color .2s,var(--press-tap)}
 .pg-btn:hover{border-color:var(--bleu);color:var(--bleu)}
@@ -664,8 +666,9 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   .gold-bar{display:none}          /* barre or décorative sous les titres */
 
   /* Typographie */
-  .home-hero h1{font-size:34px;line-height:1.1}
-  .home-hero .sub{font-size:16px;margin-bottom:12px}
+  /* Le logo de la barre dit déjà « Cannes Échecs » : le h1 reste pour les lecteurs d'écran, le slogan devient le titre */
+  .home-hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0}
+  .home-hero .sub{font-size:32px;line-height:1.15;color:var(--gold);font-style:italic;font-weight:600;margin-bottom:14px}
   .home-hero .desc{font-size:14px;margin-bottom:20px}
   .hero-shared h1{font-size:30px}
   .section-header h2{font-size:24px}
@@ -931,7 +934,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   #fij-details{padding:18px 0 !important}
   #page-fij #fij-details > .container{grid-template-columns:1fr 1fr !important;gap:18px 10px !important}
   #fij-details > .container > div > div:first-child{font-size:30px !important}
-  #fij-details > .container > div > div:last-child{font-size:11px !important;letter-spacing:.06em !important;margin-top:4px}
+  #fij-details > .container > div > div:last-child{font-size:12px !important;letter-spacing:.06em !important;margin-top:4px}
   /* FIJ — cartes A/B/C : en-tête sur une ligne (Open A · 2 100 Elo et +) */
   #page-fij [style*="linear-gradient(150deg"]{display:flex !important;align-items:center;gap:10px;padding:14px 18px !important;text-align:left !important}
   #page-fij [style*="linear-gradient(150deg"] > div[style*="position:absolute"]{display:none}
@@ -947,8 +950,53 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   #page-partenaires .partner-card{padding:18px 10px !important;gap:8px !important}
   #page-partenaires .partner-card .p-crest{transform:scale(.8);margin:-6px 0}
   #page-partenaires .partner-card > div[style*="Cormorant"]{font-size:17px !important;line-height:1.15 !important}
-  #page-partenaires .partner-card > div[style*="letter-spacing:.1em"]{font-size:10.5px !important;letter-spacing:.05em !important}
+  #page-partenaires .partner-card > div[style*="letter-spacing:.1em"]{font-size:12px !important;letter-spacing:.05em !important}
   #page-partenaires .partner-card p{font-size:12.5px !important;line-height:1.45 !important}
+  /* ── Passe mobile n° 2 ── */
+  /* Club — grande carte qui ne montre que le logo (déjà dans la barre du haut) */
+  .club-histoire-img{display:none !important}
+  /* Activités / Tournois — onglets : tous visibles, sans défilement caché */
+  .tab-bar-inner{padding:0 8px !important;justify-content:space-between}
+  .tab-btn{padding:14px 8px !important;font-size:11.5px !important;letter-spacing:.04em !important;flex:1 1 auto}
+  /* Horaires — 3 tarifs sur une ligne au lieu de 2 + 1 orphelin */
+  .tarifs-chiffres{display:grid !important;grid-template-columns:repeat(3,1fr);gap:8px !important}
+  .tarifs-chiffres > div > div:first-child{font-size:26px !important}
+  .tarifs-chiffres > div > div:last-child{font-size:10.5px !important;letter-spacing:.04em !important}
+  /* Adhésion — 3 étapes : pastille à gauche, texte à droite, sans grands vides */
+  .etapes > div[style*="position:absolute"]{display:none}
+  .etapes > div{display:grid !important;grid-template-columns:48px 1fr;column-gap:14px;text-align:left !important;padding:12px 0 !important;align-items:start}
+  .etapes > div > div:first-child{width:44px !important;height:44px !important;font-size:20px !important;margin:0 !important;grid-row:span 2}
+  .etapes > div > h3{margin:6px 0 2px !important}
+  #page-adhesion .section-header.center[style*="margin-bottom:48px"]{margin-bottom:12px !important}
+  /* Contact — « Nous trouver » répète l'adresse du bandeau doré juste au-dessus */
+  .ct-trouver{display:none}
+  .ct-specialises a{display:block;margin:2px 0 0 22px}
+  /* Tournois — encadré « Prochaine édition » : bouton sous la date, plus de texte écrasé */
+  .pico-next{flex-wrap:wrap;gap:12px !important}
+  .pico-next .pn-body{flex:1 1 0;min-width:0}
+  .pico-next > .btn{flex:1 0 100%}
+  .pico-next > .btn{justify-content:center;text-align:center}
+  /* Tournois — Format / Rondes / Accès / Tarif : 2 × 2 au lieu de 4 lignes */
+  #page-tournois .t-infos{grid-template-columns:1fr 1fr !important}
+  #page-tournois .t-infos > div{padding:10px 12px !important}
+  /* FIJ — programme sur 7 jours : espacement resserré */
+  .fij-prog > div:not([style*="position:absolute"]){margin-bottom:14px !important;padding-bottom:14px !important}
+  .fij-prog > div > div[style*="font-size:22px"]{font-size:19px !important;margin-bottom:2px !important}
+  /* Agenda — titre « Prochains événements » redondant avec « Agenda », et encadré
+     « Prochain événement » qui répète en bas de page la première carte de la liste */
+  .agenda-titre{display:none}
+  /* Titre d'onglet identique à l'onglet actif juste au-dessus : gardé pour les lecteurs d'écran */
+  .titre-onglet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .section-header:has(> .titre-onglet:only-child){margin-bottom:0 !important}
+  .agenda-prochain{display:none !important}
+  #page-agenda section[style*="padding:var(--sp-8)"]{padding-top:20px !important}
+}
+/* Tactile (skill mobile-native) */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
+@media(pointer:coarse){
+  /* iOS zoome la page dans tout champ < 16 px et ne dézoome pas */
+  input,textarea,select{font-size:16px !important}
 }
 
 /* =====================================================
