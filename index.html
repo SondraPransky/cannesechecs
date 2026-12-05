@@ -247,17 +247,23 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .section-tab:hover{color:var(--bleu);border-bottom-color:var(--gold)}
 
 /* HERO PARTAGÉ */
-.hero-shared{position:relative;overflow:hidden;display:flex;align-items:center;padding:80px 0 60px}
+.hero-shared{position:relative;overflow:hidden;display:flex;align-items:center;padding:40px 0 22px;background:var(--ivoire);border-bottom:1px solid var(--border)}
+/* En-tête clair des pages intérieures (choix de Mathilde, 2026-12-05) : le menu bleu reste le seul aplat sombre ; .hero-sombre = ancien bandeau, gardé pour la page FIJ */
+.hero-shared .container{width:100%}
 /* En-tête partagé rehaussé : échiquier-lumière STATIQUE (sans foil — réservé au home). Trame en ::before, halo doré en ::after, tous deux derrière .container (z-index:1). */
 /* motif retiré (moins de damier, 2026-11-17) */ .hero-shared::before{display:none}
-.hero-shared::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(34% 60% at 84% 26%,rgba(201,168,76,.22),transparent 68%)}
+.hero-sombre{padding:56px 0 48px;border-bottom:0}
+.hero-sombre::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(34% 60% at 84% 26%,rgba(201,168,76,.22),transparent 68%)}
 .hero-shared .container{position:relative;z-index:1}
 .hero-shared .breadcrumb{display:none !important}  /* fil d'Ariane masqué (choix de Mathilde, 2026-11-17) : la barre de navigation indique déjà la page */
 .breadcrumb{display:none !important}  /* fil d'Ariane — affiché dans .hero-shared via la règle display:flex ci-dessus */
 .hero-shared .breadcrumb span{color:rgba(255,255,255,.2)}
-.hero-shared h1{font-size:var(--fs-hero-sub);color:#fff;margin-bottom:12px}
-.hero-shared h1 em{color:var(--gold);font-style:italic}
-.hero-shared .hero-desc{font-size:17px;color:rgba(255,255,255,.65);max-width:580px;line-height:1.7}
+.hero-shared h1{font-size:clamp(32px,3.6vw,44px);color:var(--bleu);margin-bottom:6px}
+.hero-shared h1 em{color:#9A7B2C;font-style:italic}
+.hero-shared .hero-desc{font-size:15px;color:var(--muted);max-width:580px;line-height:1.6}
+.hero-sombre h1{font-size:var(--fs-hero-sub);color:#fff;margin-bottom:12px}
+.hero-sombre h1 em{color:var(--gold)}
+.hero-sombre .hero-desc{font-size:17px;color:rgba(255,255,255,.65);line-height:1.7}
 
 /* =====================================================
    ICÔNES SVG — jeu d'interface au trait (sprite #ic-* en tête de <body>)
@@ -1260,7 +1266,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
      ═══════════════════════════════════════════════════ -->
 <div id="page-club" class="page">
 
-  <section class="hero-shared" style="background:linear-gradient(160deg,var(--bleu) 0%,var(--bleu-deep) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>Le Club</span></div>
       <h1>Le <em>Club</em></h1>
@@ -1352,7 +1358,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
      ═══════════════════════════════════════════════════ -->
 <div id="page-actualites" class="page">
 
-  <section class="hero-shared" style="background:linear-gradient(135deg,var(--bleu) 0%,var(--noir) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>Actualités</span></div>
       <h1>Actualités</h1>
@@ -1438,7 +1444,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
      PAGE ACTIVITÉS
      ═══════════════════════════════════════════════════ -->
 <div id="page-activites" class="page">
-  <section class="hero-shared" style="background:linear-gradient(135deg,var(--bleu) 0%,var(--bleu-deep) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>Activités</span></div>
       <h1>Nos <em>activités</em></h1>
@@ -1616,11 +1622,11 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
      PAGE HORAIRES & TARIFS
      ═══════════════════════════════════════════════════ -->
 <div id="page-horaires" class="page">
-  <section class="hero-shared" style="background:linear-gradient(160deg,var(--bleu) 0%,var(--noir) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>Horaires & Tarifs</span></div>
       <h1>Horaires & <em>Tarifs</em></h1>
-      <p style="font-size:14px;color:rgba(255,255,255,.6);margin-top:8px;font-style:italic">Saison 2026–2027, mise à jour en septembre 2026</p>
+      <p style="font-size:14px;color:var(--muted);margin-top:4px;font-style:italic">Saison 2026–2027, mise à jour en septembre 2026</p>
     </div>
   </section>
 
@@ -1698,7 +1704,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
      PAGE ADHÉSION
      ═══════════════════════════════════════════════════ -->
 <div id="page-adhesion" class="page">
-  <section class="hero-shared" style="background:linear-gradient(160deg,var(--bleu) 0%,var(--noir) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>Adhésion</span></div>
       <h1>Rejoindre le <em>club</em></h1>
@@ -1844,7 +1850,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
      PAGE CONTACT
      ═══════════════════════════════════════════════════ -->
 <div id="page-contact" class="page">
-  <section class="hero-shared" style="background:linear-gradient(160deg,var(--bleu) 0%,var(--noir) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>Contact</span></div>
       <h1>Contactez-<em>nous</em></h1>
@@ -1930,7 +1936,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
      PAGE TOURNOIS
      ═══════════════════════════════════════════════════ -->
 <div id="page-tournois" class="page">
-  <section class="hero-shared" style="background:linear-gradient(135deg,var(--bleu) 0%,var(--noir) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>Tournois</span></div>
       <h1>Nos <em>tournois</em></h1>
@@ -2194,7 +2200,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
      PAGE FIJ 2027
      ═══════════════════════════════════════════════════ -->
 <div id="page-fij" class="page">
-  <section class="hero-shared" style="background:linear-gradient(160deg,var(--noir) 0%,var(--bleu-deep) 55%,var(--bleu) 100%);min-height:300px">
+  <section class="hero-shared hero-sombre" style="background:linear-gradient(160deg,var(--noir) 0%,var(--bleu-deep) 55%,var(--bleu) 100%)">
     <div class="container">
       <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>FIJ 2027</span></div>
       <h1>Festival International <em>des Jeux</em></h1>
@@ -2431,7 +2437,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
      PAGE PARTENAIRES
      ═══════════════════════════════════════════════════ -->
 <div id="page-partenaires" class="page">
-  <section class="hero-shared" style="background:linear-gradient(135deg,var(--bleu) 0%,var(--noir) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>Partenaires</span></div>
       <h1>Nos <em>partenaires</em></h1>
@@ -2520,7 +2526,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
      PAGE AGENDA
      ═══════════════════════════════════════════════════ -->
 <div id="page-agenda" class="page">
-  <section class="hero-shared" style="background:linear-gradient(135deg,var(--bleu) 0%,var(--noir) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>Agenda</span></div>
       <h1>Agenda</h1>

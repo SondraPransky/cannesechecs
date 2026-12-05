@@ -170,17 +170,23 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .section-tab:hover{color:var(--bleu);border-bottom-color:var(--gold)}
 
 /* HERO PARTAGÉ */
-.hero-shared{position:relative;overflow:hidden;display:flex;align-items:center;padding:80px 0 60px}
+.hero-shared{position:relative;overflow:hidden;display:flex;align-items:center;padding:40px 0 22px;background:var(--ivoire);border-bottom:1px solid var(--border)}
+/* En-tête clair des pages intérieures (choix de Mathilde, 2026-12-05) : le menu bleu reste le seul aplat sombre ; .hero-sombre = ancien bandeau, gardé pour la page FIJ */
+.hero-shared .container{width:100%}
 /* En-tête partagé rehaussé : échiquier-lumière STATIQUE (sans foil — réservé au home). Trame en ::before, halo doré en ::after, tous deux derrière .container (z-index:1). */
 /* motif retiré (moins de damier, 2026-11-17) */ .hero-shared::before{display:none}
-.hero-shared::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(34% 60% at 84% 26%,rgba(201,168,76,.22),transparent 68%)}
+.hero-sombre{padding:56px 0 48px;border-bottom:0}
+.hero-sombre::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(34% 60% at 84% 26%,rgba(201,168,76,.22),transparent 68%)}
 .hero-shared .container{position:relative;z-index:1}
 .hero-shared .breadcrumb{display:none !important}  /* fil d'Ariane masqué (choix de Mathilde, 2026-11-17) : la barre de navigation indique déjà la page */
 .breadcrumb{display:none !important}  /* fil d'Ariane — affiché dans .hero-shared via la règle display:flex ci-dessus */
 .hero-shared .breadcrumb span{color:rgba(255,255,255,.2)}
-.hero-shared h1{font-size:var(--fs-hero-sub);color:#fff;margin-bottom:12px}
-.hero-shared h1 em{color:var(--gold);font-style:italic}
-.hero-shared .hero-desc{font-size:17px;color:rgba(255,255,255,.65);max-width:580px;line-height:1.7}
+.hero-shared h1{font-size:clamp(32px,3.6vw,44px);color:var(--bleu);margin-bottom:6px}
+.hero-shared h1 em{color:#9A7B2C;font-style:italic}
+.hero-shared .hero-desc{font-size:15px;color:var(--muted);max-width:580px;line-height:1.6}
+.hero-sombre h1{font-size:var(--fs-hero-sub);color:#fff;margin-bottom:12px}
+.hero-sombre h1 em{color:var(--gold)}
+.hero-sombre .hero-desc{font-size:17px;color:rgba(255,255,255,.65);line-height:1.7}
 
 /* =====================================================
    ICÔNES SVG — jeu d'interface au trait (sprite #ic-* en tête de <body>)

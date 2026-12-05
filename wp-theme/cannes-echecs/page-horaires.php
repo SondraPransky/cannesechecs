@@ -7,11 +7,11 @@
 get_header(); ?>
 
 <div id="page-horaires" class="page active">
-  <section class="hero-shared" style="background:linear-gradient(160deg,var(--bleu) 0%,var(--noir) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>Horaires & Tarifs</span></div>
       <h1>Horaires & <em>Tarifs</em></h1>
-      <p style="font-size:14px;color:rgba(255,255,255,.6);margin-top:8px;font-style:italic">Saison 2026–2027, mise à jour en septembre 2026</p>
+      <p style="font-size:14px;color:var(--muted);margin-top:4px;font-style:italic">Saison 2026–2027, mise à jour en septembre 2026</p>
     </div>
   </section>
 

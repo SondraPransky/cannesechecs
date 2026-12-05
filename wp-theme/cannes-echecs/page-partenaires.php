@@ -7,7 +7,7 @@
 get_header(); ?>
 
 <div id="page-partenaires" class="page active">
-  <section class="hero-shared" style="background:linear-gradient(135deg,var(--bleu) 0%,var(--noir) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>Partenaires</span></div>
       <h1>Nos <em>partenaires</em></h1>

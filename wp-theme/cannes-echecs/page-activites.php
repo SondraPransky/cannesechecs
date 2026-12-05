@@ -7,7 +7,7 @@
 get_header(); ?>
 
 <div id="page-activites" class="page active">
-  <section class="hero-shared" style="background:linear-gradient(135deg,var(--bleu) 0%,var(--bleu-deep) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>Activités</span></div>
       <h1>Nos <em>activités</em></h1>

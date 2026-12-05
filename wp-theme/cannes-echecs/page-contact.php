@@ -7,7 +7,7 @@
 get_header(); ?>
 
 <div id="page-contact" class="page active">
-  <section class="hero-shared" style="background:linear-gradient(160deg,var(--bleu) 0%,var(--noir) 100%);min-height:270px">
+  <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>Contact</span></div>
       <h1>Contactez-<em>nous</em></h1>

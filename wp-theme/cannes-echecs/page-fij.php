@@ -7,7 +7,7 @@
 get_header(); ?>
 
 <div id="page-fij" class="page active">
-  <section class="hero-shared" style="background:linear-gradient(160deg,var(--noir) 0%,var(--bleu-deep) 55%,var(--bleu) 100%);min-height:300px">
+  <section class="hero-shared hero-sombre" style="background:linear-gradient(160deg,var(--noir) 0%,var(--bleu-deep) 55%,var(--bleu) 100%)">
     <div class="container">
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>FIJ 2027</span></div>
       <h1>Festival International <em>des Jeux</em></h1>
