@@ -275,7 +275,7 @@ class Suivi_ChessResults {
 			try {
 				$req = array();
 				foreach ( $lot as $k => $it ) {
-					$req[ $k ] = array( 'url' => self::BASE . "tnr{$it[0]}.aspx?lan=1&art=9&snr={$it[1]}" );
+					$req[ $k ] = array( 'url' => self::BASE . "tnr{$it[0]}.aspx?lan=1&art=9&snr={$it[1]}&turdet=YES" );
 				}
 				foreach ( $this->req_multiple( $req ) as $k => $r ) {
 					$out[ $k ] = $r instanceof Throwable ? $r : self::fiche_depuis_html( $r['html'], $lot[ $k ][0], $lot[ $k ][1] );
@@ -464,7 +464,7 @@ class Suivi_ChessResults {
 
 	/** Score, classement, performance et parcours ronde par ronde (deux requêtes). */
 	public function fiche_par_tournoi( $tnr, $snr ) {
-		$r = $this->req( self::BASE . "tnr{$tnr}.aspx?lan=1&art=9&snr={$snr}" );
+		$r = $this->req( self::BASE . "tnr{$tnr}.aspx?lan=1&art=9&snr={$snr}&turdet=YES" ); // turdet : détails du tournoi, dont ses dates
 		return self::fiche_depuis_html( $r['html'], $tnr, $snr );
 	}
 
@@ -626,6 +626,14 @@ class Suivi_ChessResults {
 		$h2      = preg_match( '/<h2[^>]*>([\s\S]*?)<\/h2>/', $html, $m ) ? self::texte( $m[1] ) : '';
 		$maj     = preg_match( '/Last update ([^,<]*)/', $html, $m ) ? self::texte( $m[1] ) : '';
 		$elo_int = self::nombre( $i( 'Rating international' ) );
+		// « Date : 2026/07/18 to 2026/07/26 » (détails du tournoi) : la liste du
+		// joueur ne donne que la date de fin.
+		$dates = array();
+		if ( preg_match_all( '#(\d{4})/(\d{2})/(\d{2})#', (string) $i( 'Date' ), $dm, PREG_SET_ORDER ) ) {
+			foreach ( $dm as $x ) {
+				$dates[] = "{$x[1]}-{$x[2]}-{$x[3]}";
+			}
+		}
 		$perf    = self::nombre( $i( 'Performance rating' ) );
 
 		return array(
@@ -634,6 +642,8 @@ class Suivi_ChessResults {
 			'snr'           => (int) $snr,
 			'tournoi'       => '' !== $h2 ? $h2 : (string) $i( 'Name' ),
 			'misAJour'      => '' !== $maj ? $maj : null,
+			'dateDebut'     => $dates ? $dates[0] : null,
+			'dateFinTournoi' => $dates ? $dates[ count( $dates ) - 1 ] : null,
 			'nom'           => (string) $i( 'Name' ),
 			'titre'         => $i( 'Title' ),
 			'numeroDepart'  => self::nombre( $i( 'Starting rank' ) ),

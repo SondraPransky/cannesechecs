@@ -963,12 +963,19 @@ class Suivi_Tracker {
 	}
 
 	private static function engagement_chess_results( $joueur, $entree, $fiche ) {
-		// La dernière ronde listée sans résultat est la partie du moment ; la
-		// laisser aussi dans le parcours l'afficherait deux fois.
-		$toutes   = $fiche['rondes'];
-		$derniere = $toutes ? $toutes[ count( $toutes ) - 1 ] : null;
-		$attente  = ( $derniere && ! $derniere['resultat'] ) ? $derniere : null;
-		$passees  = $attente ? array_slice( $toutes, 0, -1 ) : $toutes;
+		// La partie du moment est la première ronde sans résultat après la
+		// dernière jouée. Les tournois toutes-rondes publient d'avance les
+		// appariements de toutes les rondes : celles d'après ne sont pas jouées
+		// (ni « ? » dans le parcours, ni « ronde 11 en cours »).
+		$toutes      = $fiche['rondes'];
+		$der_jouee   = -1;
+		foreach ( $toutes as $k => $r ) {
+			if ( $r['resultat'] ) {
+				$der_jouee = $k;
+			}
+		}
+		$attente = isset( $toutes[ $der_jouee + 1 ] ) ? $toutes[ $der_jouee + 1 ] : null;
+		$passees = array_slice( $toutes, 0, $der_jouee + 1 );
 
 		$rondes = array();
 		foreach ( $passees as $r ) {
@@ -1001,6 +1008,7 @@ class Suivi_Tracker {
 				'tournoi'    => array(
 					'ref'      => 'cr' . $entree['tnr'],
 					'nom'      => '' !== $fiche['tournoi'] ? $fiche['tournoi'] : $entree['nom'],
+					'dateDebut' => self::v( $fiche, 'dateDebut' ),
 					'dateFin'  => $entree['dateFin'],
 					'nbRondes' => self::v( $entree, 'nbRondes' ),
 					'misAJour' => $fiche['misAJour'],
@@ -1213,8 +1221,9 @@ class Suivi_Tracker {
 				$e = self::engagement_chess_results( $joueur, $complet, $fiche );
 				/* Les grands événements ont un tournoi-chapeau et des groupes ; la
 				   fiche du chapeau n'a ni rondes ni points. Un engagement fini sans
-				   aucune partie lisible est cette coquille : on l'écarte. */
-				if ( 'a_venir' !== $e['statut'] && ! $e['rondes'] && empty( $e['points'] ) ) {
+				   aucune partie lisible est cette coquille : on l'écarte. Un tournoi
+				   commencé aujourd'hui, sans ronde encore jouée, passe au filtre suivant. */
+				if ( 'termine' === $e['statut'] && ! $e['rondes'] && empty( $e['points'] ) ) {
 					continue;
 				}
 				$du_joueur[] = $e;

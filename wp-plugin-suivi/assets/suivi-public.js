@@ -194,9 +194,14 @@
   }
 
   function enteteTournoi(t, eng, niveau, lien) {
-    var ronde = Math.max.apply(null, eng.map(function (e) { return e.rondeJouee || 0; }));
-    var nb = eng[0].nbRondes;
-    var meta = [joliVille(t.ville), periode(t), ronde && nb && eng[0].statut === 'en_cours' ? 'ronde ' + ronde + ' sur ' + nb : ''].filter(Boolean);
+    var nb = eng[0].nbRondes, rondeTxt = '';
+    if (nb && eng[0].statut === 'en_cours') {
+      // La ronde qui se joue (partie appariée sans résultat), sinon les rondes déjà jouées.
+      var active = Math.max.apply(null, eng.map(function (e) { return e.partie && !e.partie.resultat ? e.partie.ronde || 0 : 0; }));
+      var jouees = Math.max.apply(null, eng.map(function (e) { return e.rondeJouee || 0; }));
+      rondeTxt = active ? 'ronde ' + active + ' sur ' + nb : jouees ? jouees + (jouees > 1 ? ' rondes jouées' : ' ronde jouée') + ' sur ' + nb : '';
+    }
+    var meta = [joliVille(t.ville), periode(t), rondeTxt].filter(Boolean);
     return '<' + niveau + ' class="sd-t-nom"' + (t.nomOriginal ? ' title="' + esc(t.nomOriginal) + '"' : '') + '>' + esc(joliNom(t.nom)) + '</' + niveau + '>'
       + '<p class="sd-t-meta">' + esc(meta.join(' · ')) + (lien ? '<span class="sd-t-lien">' + lien + '</span>' : '') + '</p>';
   }
@@ -300,7 +305,7 @@
 
     // 1. En ce moment : un seul tableau, un groupe par tournoi
     if (enCours.length) {
-      h += '<section class="sd-bloc"><h3 class="sd-titre"><span class="sd-pastille" aria-hidden="true"></span>En ce moment</h3><div class="sd-tableau">';
+      h += '<section class="sd-bloc"><h3 class="sd-titre"><span class="sd-pastille" aria-hidden="true"></span>En ce moment</h3><div class="sd-tableau sd-direct">';
       enCours.forEach(function (r) {
         var eng = trierJoueurs(par[r]);
         h += '<article class="sd-t-groupe"><header class="sd-carte-h">' + enteteTournoi(eng[0].tournoi, eng, 'h4', liens(eng)) + '</header>'
@@ -317,7 +322,7 @@
         var eng = par[r], t = eng[0].tournoi;
         var plusieursJours = t.dateDebut && t.dateFin && t.dateDebut !== t.dateFin;
         var meta = [joliVille(t.ville), plusieursJours || !t.dateDebut ? periode(t) : ''].filter(Boolean).join(' · ');
-        h += '<li class="sd-ligne"><div class="sd-ligne-fixe">' + dateCase(t.dateDebut || t.dateFin || new Date(maintenant()).toISOString())
+        h += '<li class="sd-ligne"><div class="sd-ligne-fixe">' + (t.dateDebut ? dateCase(t.dateDebut) : '<span class="sd-date sd-date-vide" aria-hidden="true"></span>')
           + '<span class="sd-l-txt"><span class="sd-t-nom">' + esc(joliNom(t.nom)) + '</span>' + (meta ? '<span class="sd-t-meta">' + esc(meta) + '</span>' : '') + '</span>'
           + noms(eng) + '<span></span></div></li>';
       });
@@ -340,7 +345,8 @@
         }
         var m = eng[0];
         var meilleur = prenomNom(m.joueur) + ', <span class="sd-l-chiffres">' + esc([m.place != null ? rang(m.place) : '', ptsMot(m.points)].filter(Boolean).join(', ')) + '</span>';
-        var resume = (eng.length > 1 ? '<span class="sd-l-sur">' + eng.length + ' joueurs du club, le mieux classé :</span>' : '') + '<span>' + meilleur + '</span>';
+        var autres = eng.length - 1;
+        var resume = '<span>' + meilleur + (autres ? ' <span class="sd-l-sur">et ' + autres + ' autre' + (autres > 1 ? 's' : '') + ' joueur' + (autres > 1 ? 's' : '') + ' du club</span>' : '') + '</span>';
         var id = 'sd-t-' + String(r).replace(/[^a-z0-9]/gi, '');
         h += '<li class="sd-ligne' + (ouvert ? ' sd-ouvert' : '') + '"><button type="button" class="sd-ligne-b" data-ouvrir="' + esc(r) + '" aria-expanded="' + ouvert + '" aria-controls="' + id + '">'
           + dc + txt + '<span class="sd-l-res">' + resume + '</span><span class="sd-chev" aria-hidden="true"></span></button>';
