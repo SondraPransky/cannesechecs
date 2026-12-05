@@ -250,6 +250,9 @@ for (const id of PAGES) {
   // retirée ; leur contenu vient d'un shortcode de plugin.
   frag = frag.replace(/ tab-wp-only/g, '')
     .replace('<!--SUIVI_TOURNOI-->', "<?php echo shortcode_exists('suivi_tournoi') ? do_shortcode('[suivi_tournoi]') : '<p>Le suivi des joueurs sera bientôt disponible.</p>'; ?>");
+  // Classement Pico Elo : copié dans le thème (voir plus bas), l'iframe pointe dessus
+  // (publié depuis l'admin avec le plugin « Classement Pico » s'il est actif, sinon la copie du thème)
+  frag = frag.replace('src="classement.html"', `src="<?php echo esc_url((function_exists('ce_pico_classement_url') && ce_pico_classement_url()) ? ce_pico_classement_url() : get_template_directory_uri() . '/assets/classement.html'); ?>"`);
   pageFragments[id] = transformLinks(frag);
 }
 
@@ -365,6 +368,11 @@ const VIDEO_SRC = path.join(__dirname, 'video');
 if (fs.existsSync(VIDEO_SRC)) {
   fs.mkdirSync(path.join(THEME, 'assets', 'video'), { recursive: true });
   for (const f of fs.readdirSync(VIDEO_SRC)) fs.copyFileSync(path.join(VIDEO_SRC, f), path.join(THEME, 'assets', 'video', f));
+}
+
+// Classement Pico Elo publié (classement.html, autonome) copié dans le thème
+if (fs.existsSync(path.join(__dirname, 'classement.html'))) {
+  fs.copyFileSync(path.join(__dirname, 'classement.html'), path.join(THEME, 'assets', 'classement.html'));
 }
 
 // Fragments à convertir manuellement en PHP (boucles WP)
