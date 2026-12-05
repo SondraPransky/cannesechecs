@@ -87,8 +87,11 @@ class Suivi_Admin {
 							if ( $club <= 0 ) {
 								throw new RuntimeException( 'Indiquez le numéro du club (ClubRef).' );
 							}
-							$r = $trk->ajouter_club( $club, max( 0, (int) $champ( 'eloMin' ) ) );
-							return sprintf( '%d joueur(s) retenu(s), %d ajouté(s).', $r['retenus'], count( $r['ajoutes'] ) );
+							$r = $trk->ajouter_club( $club, max( 0, (int) $champ( 'eloMin' ) ), ! empty( $_POST['licenceA'] ) );
+							if ( ! $r['ajoutes'] ) {
+								return sprintf( 'Aucun nouveau joueur : les %d joueurs retenus sont déjà suivis.', $r['retenus'] );
+							}
+							return sprintf( '%d joueur(s) ajouté(s) : %s. Leurs tournois apparaîtront au fil des prochains passages.', count( $r['ajoutes'] ), implode( ', ', array_column( $r['ajoutes'], 'nomComplet' ) ) );
 
 						case 'retirer_joueur':
 							$trk->retirer_joueur( $champ( 'id' ) );
@@ -121,6 +124,8 @@ class Suivi_Admin {
 							$cfg['clubRef']           = max( 0, (int) $champ( 'clubRef' ) );
 							$cfg['chessResultsActif'] = ! empty( $_POST['chessResultsActif'] );
 							$cfg['joursAvant']        = min( 90, max( 1, (int) $champ( 'joursAvant' ) ) );
+							$depuis                   = $champ( 'depuisLe' );
+							$cfg['depuisLe']          = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $depuis ) ? $depuis : '';
 							$cfg['joursApres']        = min( 60, max( 0, (int) $champ( 'joursApres' ) ) );
 							$avant                    = (int) $cfg['intervalleMinutes'];
 							$cfg['intervalleMinutes'] = min( 60, max( 5, (int) $champ( 'intervalleMinutes' ) ) );
@@ -343,7 +348,9 @@ class Suivi_Admin {
 		self::debut_formulaire( 'ajouter_club', 'joueurs' );
 		echo '<table class="form-table" role="presentation"><tbody>';
 		printf( '<tr><th><label for="suivi-club">Numéro du club</label></th><td><input type="number" id="suivi-club" name="clubRef" value="%d" class="small-text"> <span class="description">311 = Cannes Échecs</span></td></tr>', (int) ( isset( $cfg['clubRef'] ) ? $cfg['clubRef'] : 311 ) );
-		echo '<tr><th><label for="suivi-elo">Elo minimum</label></th><td><input type="number" id="suivi-elo" name="eloMin" value="1500" step="50" class="small-text"> <span class="description">Seuls les joueurs à partir de cet Elo sont ajoutés (0 = tous). Ceux déjà suivis ne sont pas dupliqués.</span></td></tr>';
+		echo '<tr><th>Licences</th><td><label><input type="checkbox" name="licenceA" value="1" checked> Seulement les licences A</label><p class="description">Les licences A sont les joueurs qui jouent en compétition.</p></td></tr>';
+		echo '<tr><th><label for="suivi-elo">Elo minimum</label></th><td><input type="number" id="suivi-elo" name="eloMin" value="0" step="50" class="small-text"> <span class="description">0 = tous, y compris les joueurs pas encore classés.</span></td></tr>';
+		echo '<tr><th></th><td><p class="description">Les joueurs déjà suivis ne sont pas ajoutés deux fois, et ceux que vous avez retirés à la main ne sont pas remis. À refaire en début de saison pour ajouter les nouveaux licenciés.</p></td></tr>';
 		echo '</tbody></table>';
 		submit_button( 'Ajouter les joueurs du club', 'secondary', 'submit', false );
 		echo ' <span class="description">Peut prendre une minute.</span></form>';
@@ -353,15 +360,33 @@ class Suivi_Admin {
 			echo '<p>Aucun joueur suivi pour l\'instant. Ajoutez-en ci-dessus.</p>';
 			return;
 		}
-		echo '<table class="wp-list-table widefat fixed striped"><thead><tr><th>Nom</th><th style="width:100px">Code FFE</th><th style="width:80px">Elo</th><th style="width:90px">Catégorie</th><th>Club</th><th style="width:90px"></th></tr></thead><tbody>';
+		echo '<p><label for="suivi-filtre" class="screen-reader-text">Chercher un joueur</label><input type="search" id="suivi-filtre" class="regular-text" placeholder="Chercher un joueur dans la liste"></p>';
+		echo '<table id="suivi-liste" class="wp-list-table widefat fixed striped"><thead><tr><th>Nom</th><th style="width:100px">Code FFE</th><th style="width:80px">Elo</th><th style="width:90px">Catégorie</th><th>Club</th><th style="width:90px"></th></tr></thead><tbody>';
 		foreach ( $joueurs as $j ) {
 			$elo = isset( $j['elo'] ) ? (string) (int) $j['elo'] : '—';
 			echo '<tr><td>' . esc_html( $j['nomComplet'] ) . '</td><td>' . esc_html( (string) ( $j['codeFFE'] ?? '' ) ) . '</td>';
 			echo '<td>' . esc_html( $elo ) . '</td><td>' . esc_html( (string) ( $j['cat'] ?? '' ) ) . '</td><td>' . esc_html( (string) ( $j['club'] ?? '' ) ) . '</td><td>';
-			self::bouton( 'retirer_joueur', 'joueurs', 'Retirer', array( 'id' => $j['id'] ), 'button button-small button-link-delete', 'Retirer ' . $j['nomComplet'] . ' du suivi ? Ses résultats archivés seront effacés.' );
+			self::bouton( 'retirer_joueur', 'joueurs', 'Retirer', array( 'id' => $j['id'] ), 'button button-small button-link-delete', 'Retirer ' . $j['nomComplet'] . ' du suivi ? Ses tournois disparaîtront de la page.' );
 			echo '</td></tr>';
 		}
 		echo '</tbody></table>';
+		echo '<script>(function(){var f=document.getElementById("suivi-filtre"),t=document.getElementById("suivi-liste");if(!f||!t)return;function n(x){return x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}f.addEventListener("input",function(){var q=n(f.value.trim());t.querySelectorAll("tbody tr").forEach(function(r){r.style.display=!q||n(r.cells[0].textContent+" "+r.cells[1].textContent).indexOf(q)>-1?"":"none";});});})();</script>';
+
+		$retires = isset( $s->get( 'joueurs' )['retires'] ) ? $s->get( 'joueurs' )['retires'] : array();
+		if ( $retires ) {
+			printf( '<h2 style="margin-top:2em">Retirés à la main (%d)</h2>', count( $retires ) );
+			echo '<p>Ces joueurs ne sont pas remis par « Ajouter les joueurs du club ». Pour suivre à nouveau l\'un d\'eux, cliquez sur « Remettre ».</p>';
+			echo '<table class="wp-list-table widefat fixed striped"><thead><tr><th>Nom</th><th style="width:100px">Code FFE</th><th style="width:160px">Retiré</th><th style="width:110px"></th></tr></thead><tbody>';
+			foreach ( $retires as $id => $r ) {
+				$code = preg_match( '/^[A-Z]\d+$/', (string) $id ) ? (string) $id : '';
+				echo '<tr><td>' . esc_html( $r['nom'] ) . '</td><td>' . esc_html( $code ) . '</td><td>' . esc_html( self::depuis( $r['le'] ) ) . '</td><td>';
+				if ( $code ) {
+					self::bouton( 'ajouter_joueur', 'joueurs', 'Remettre', array( 'codeFFE' => $code ), 'button button-small' );
+				}
+				echo '</td></tr>';
+			}
+			echo '</tbody></table>';
+		}
 	}
 
 	// --- Onglet Tournois masqués ---------------------------------------------
@@ -390,7 +415,8 @@ class Suivi_Admin {
 		echo '<table class="form-table" role="presentation"><tbody>';
 		printf( '<tr><th><label for="r-club">Club par défaut</label></th><td><input type="number" id="r-club" name="clubRef" value="%d" class="small-text"><p class="description">Numéro proposé dans « Ajouter tous les joueurs d\'un club ». 311 = Cannes Échecs.</p></td></tr>', (int) ( isset( $cfg['clubRef'] ) ? $cfg['clubRef'] : 311 ) );
 		printf( '<tr><th>Tournois à l\'étranger</th><td><label><input type="checkbox" name="chessResultsActif" value="1"%s> Suivre aussi les tournois publiés sur chess-results (hors FFE)</label></td></tr>', ! empty( $cfg['chessResultsActif'] ) ? ' checked' : '' );
-		printf( '<tr><th>Période suivie</th><td>De <input type="number" name="joursAvant" value="%d" min="1" max="90" class="small-text"> jours avant aujourd\'hui à <input type="number" name="joursApres" value="%d" min="0" max="60" class="small-text"> jours après</td></tr>', (int) $cfg['joursAvant'], (int) $cfg['joursApres'] );
+		printf( '<tr><th><label for="r-depuis">Tournois affichés depuis le</label></th><td><input type="date" id="r-depuis" name="depuisLe" value="%s"><p class="description">Par exemple le 1er septembre, pour montrer toute la saison. Laissez vide pour n\'afficher que les derniers jours (réglage ci-dessous).</p></td></tr>', esc_attr( (string) ( $cfg['depuisLe'] ?? '' ) ) );
+		printf( '<tr><th>Période suivie</th><td>Au moins les <input type="number" name="joursAvant" value="%d" min="1" max="90" class="small-text"> derniers jours, et les tournois à venir dans les <input type="number" name="joursApres" value="%d" min="0" max="60" class="small-text"> prochains jours</td></tr>', (int) $cfg['joursAvant'], (int) $cfg['joursApres'] );
 		printf( '<tr><th>Fréquence</th><td>Mise à jour toutes les <input type="number" name="intervalleMinutes" value="%d" min="5" max="60" class="small-text"> minutes<p class="description">Plus court = plus de requêtes vers la FFE. 8 minutes est un bon équilibre.</p></td></tr>', (int) $cfg['intervalleMinutes'] );
 		echo '</tbody></table>';
 		submit_button( 'Enregistrer les réglages' );

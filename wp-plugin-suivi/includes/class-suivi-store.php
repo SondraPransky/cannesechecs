@@ -33,6 +33,8 @@ class Suivi_Store_Defauts {
 					// Fenêtre de scan autour d'aujourd'hui, en jours.
 					'joursAvant'              => 30,
 					'joursApres'              => 14,
+					// Date fixe de début (AAAA-MM-JJ), ex. le 1er septembre : vide = joursAvant seul.
+					'depuisLe'                => '',
 					// Intervalle du rafraîchissement automatique, en minutes.
 					'intervalleMinutes'       => 8,
 					// Âge max du cache des participants d'un tournoi en cours, en heures.

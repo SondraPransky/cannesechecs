@@ -156,13 +156,17 @@ class Suivi_Tracker {
 
 	/** Les mois à interroger pour couvrir la fenêtre [avant, après]. */
 	private static function mois_a_scanner( $avant, $apres ) {
+		// Tous les mois entre les deux bornes : avec une fenêtre de plus d'un
+		// mois (« depuis le 1er septembre »), ceux du milieu comptent aussi.
+		$de  = Suivi_Horloge::shift( Suivi_Horloge::today(), -$avant );
+		$a_  = Suivi_Horloge::shift( Suivi_Horloge::today(), $apres );
+		$i   = (int) substr( $de, 0, 4 ) * 12 + (int) substr( $de, 5, 2 ) - 1;
+		$fin = (int) substr( $a_, 0, 4 ) * 12 + (int) substr( $a_, 5, 2 ) - 1;
 		$out = array();
-		foreach ( array( -$avant, 0, $apres ) as $d ) {
-			$jour                                       = Suivi_Horloge::shift( Suivi_Horloge::today(), $d );
-			list( $a, $m )                              = array( (int) substr( $jour, 0, 4 ), (int) substr( $jour, 5, 2 ) );
-			$out[ "$a-$m" ] = array( 'mois' => $m, 'annee' => $a );
+		for ( ; $i <= $fin; $i++ ) {
+			$out[] = array( 'mois' => $i % 12 + 1, 'annee' => intdiv( $i, 12 ) );
 		}
-		return array_values( $out );
+		return $out;
 	}
 
 	private static function ttl_mois( $mm ) {
@@ -717,7 +721,7 @@ class Suivi_Tracker {
 	 */
 	public function rafraichir( $options = array() ) {
 		$debut_passage        = microtime( true );
-		$cfg                  = $this->store->get( 'config' );
+		$cfg                  = $this->config();
 		$budget               = isset( $options['budget_s'] ) ? $options['budget_s'] : $cfg['budgetSecondes'];
 		$this->echeance       = $budget ? $debut_passage + $budget : null;
 		$this->fin_passage    = $this->echeance;
@@ -1248,7 +1252,7 @@ class Suivi_Tracker {
 	 * @return array fait, total, detail (mois, fiches, participants, chessResults), scanComplet
 	 */
 	public function progression() {
-		$cfg   = $this->store->get( 'config' );
+		$cfg   = $this->config();
 		$cache = $this->store->get( 'cache' );
 		$db    = $this->store->get( 'joueurs' );
 		$today = Suivi_Horloge::today();
@@ -1314,7 +1318,7 @@ class Suivi_Tracker {
 	public function etat() {
 		$db  = $this->store->get( 'joueurs' );
 		$st  = $this->store->get( 'etat' );
-		$cfg = $this->store->get( 'config' );
+		$cfg = $this->config();
 		$jl  = $this->store->get( 'journal' );
 
 		$par_joueur = array();
@@ -1353,6 +1357,22 @@ class Suivi_Tracker {
 	 *
 	 * @param array $args codeFFE | nom, prenom, club
 	 */
+	/**
+	 * Réglages, avec la date de début fixe (« depuis le 1er septembre ») convertie
+	 * en jours avant aujourd'hui quand elle remonte plus loin que joursAvant.
+	 */
+	private function config() {
+		$cfg    = $this->store->get( 'config' );
+		$depuis = (string) self::v( $cfg, 'depuisLe', '' );
+		if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $depuis ) ) {
+			$jours = (int) floor( ( strtotime( Suivi_Horloge::today() . ' 00:00:00 UTC' ) - strtotime( $depuis . ' 00:00:00 UTC' ) ) / 86400 );
+			if ( $jours > (int) $cfg['joursAvant'] ) {
+				$cfg['joursAvant'] = $jours;
+			}
+		}
+		return $cfg;
+	}
+
 	public function ajouter_joueur( $args ) {
 		$code   = isset( $args['codeFFE'] ) ? trim( $args['codeFFE'] ) : '';
 		$nom    = isset( $args['nom'] ) ? trim( $args['nom'] ) : '';
@@ -1385,6 +1405,7 @@ class Suivi_Tracker {
 			}
 		}
 		$db['joueurs'][] = $joueur;
+		unset( $db['retires'][ $joueur['id'] ] ); // remis à la main : l'ajout du club pourra le reprendre
 		$this->store->set( 'joueurs', $db );
 		return $joueur;
 	}
@@ -1393,7 +1414,7 @@ class Suivi_Tracker {
 	 * Ajoute d'un coup tous les licenciés d'un club au-dessus d'un Elo.
 	 * Le ClubRef se lit dans l'adresse de la page du club (Cannes Échecs = 311).
 	 */
-	public function ajouter_club( $club_ref, $elo_min = 0 ) {
+	public function ajouter_club( $club_ref, $elo_min = 0, $licence_a = false ) {
 		if ( ! $club_ref ) {
 			throw new RuntimeException( 'ClubRef manquant' );
 		}
@@ -1409,7 +1430,13 @@ class Suivi_Tracker {
 		$retenus = array_values(
 			array_filter(
 				$licencies,
-				function ( $f ) use ( $elo_min ) {
+				function ( $f ) use ( $elo_min, $licence_a, $db ) {
+					if ( $licence_a && 'A' !== strtoupper( trim( (string) self::v( $f, 'affiliation', '' ) ) ) ) {
+						return false;
+					}
+					if ( ! empty( $f['codeFFE'] ) && isset( $db['retires'][ $f['codeFFE'] ] ) ) {
+						return false; // retiré à la main : on ne le remet pas
+					}
 					return ( null === $f['elo'] ? 0 : $f['elo'] ) >= $elo_min;
 				}
 			)
@@ -1490,6 +1517,12 @@ class Suivi_Tracker {
 	public function retirer_joueur( $id ) {
 		$db    = $this->store->get( 'joueurs' );
 		$avant = count( $db['joueurs'] );
+		foreach ( $db['joueurs'] as $j ) {
+			if ( $j['id'] === $id ) {
+				// Retenu pour que « Ajouter les joueurs du club » ne le remette pas.
+				$db['retires'][ $id ] = array( 'nom' => $j['nomComplet'], 'le' => Suivi_Horloge::iso() );
+			}
+		}
 		$db['joueurs'] = array_values(
 			array_filter(
 				$db['joueurs'],
