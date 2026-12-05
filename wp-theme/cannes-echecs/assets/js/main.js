@@ -240,11 +240,10 @@ function downloadICS() {
   const events = [
     { start:'20260909T073000Z', end:'20260909T173000Z', summary:'Reprise des cours — Cannes Échecs', desc:'Rentrée de la saison 2026-2027, accueil des nouveaux membres' },
     { start:'20260918T180000Z', end:'20260918T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20260919T113000Z', end:'20260919T163000Z', summary:'PICO Septembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
     { start:'20261009T180000Z', end:'20261009T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20261010T113000Z', end:'20261010T163000Z', summary:'PICO Octobre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
+    { start:'20261003T113000Z', end:'20261003T163000Z', summary:'PICO Octobre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
     { start:'20261113T190000Z', end:'20261113T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20261114T123000Z', end:'20261114T173000Z', summary:'PICO Novembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
+    { start:'20261128T123000Z', end:'20261128T173000Z', summary:'PICO Novembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
     { start:'20261211T190000Z', end:'20261211T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
     { start:'20261212T123000Z', end:'20261212T173000Z', summary:'PICO Décembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
     { start:'20270108T190000Z', end:'20270108T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },

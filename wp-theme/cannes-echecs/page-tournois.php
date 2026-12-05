@@ -43,7 +43,7 @@ get_header(); ?>
             <div class="pn-cal"><span class="d">19</span><span class="m">Sep</span></div>
             <div class="pn-body">
               <div class="pn-lbl"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg> Prochaine édition</div>
-              <div class="pn-date">Samedi 19 septembre 2026 · 13h30</div>
+              <div class="pn-date">Samedi 12 décembre 2026 · 13h30</div>
             </div>
             <button class="btn btn-gold btn-sm" style="font-size:12px;padding:8px 14px" onclick="var b=document.querySelector('#tab-t-pico .pico-row.is-next .pico-ins'); if(b) b.click();">S'inscrire</button>
           </div>
@@ -51,18 +51,13 @@ get_header(); ?>
         <div class="pico-cal">
           <div class="pico-cal-h"><span class="t">Calendrier PICO</span><span class="s">2026–2027</span></div>
           <div class="pico-rows">
-            <div class="pico-row" data-pico="2026-09-19">
-              <div class="pico-chip"><span class="n">19</span><span class="mo">Sep</span></div>
-              <div class="pico-lbl">PICO Septembre · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.sep,'_blank','noopener,noreferrer')">S'inscrire</button>
-            </div>
-            <div class="pico-row" data-pico="2026-10-10">
-              <div class="pico-chip"><span class="n">10</span><span class="mo">Oct</span></div>
+            <div class="pico-row" data-pico="2026-10-03">
+              <div class="pico-chip"><span class="n">03</span><span class="mo">Oct</span></div>
               <div class="pico-lbl">PICO Octobre · <strong>13h30</strong></div>
               <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.oct,'_blank','noopener,noreferrer')">S'inscrire</button>
             </div>
-            <div class="pico-row" data-pico="2026-11-14">
-              <div class="pico-chip"><span class="n">14</span><span class="mo">Nov</span></div>
+            <div class="pico-row" data-pico="2026-11-28">
+              <div class="pico-chip"><span class="n">28</span><span class="mo">Nov</span></div>
               <div class="pico-lbl">PICO Novembre · <strong>13h30</strong></div>
               <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.nov,'_blank','noopener,noreferrer')">S'inscrire</button>
             </div>
