@@ -115,7 +115,17 @@ function updateCountdowns() {
     var d2=Math.floor(diff2/86400000),h2=Math.floor((diff2%86400000)/3600000),m2=Math.floor((diff2%3600000)/60000),s2=Math.floor((diff2%60000)/1000);
     ['f-cd-j','f-cd-h','f-cd-m','f-cd-s'].forEach(function(id,i){var el=document.getElementById(id);if(el)el.textContent=pad([d2,h2,m2,s2][i]);});
   }
-  // ── Sidebar FIJ — 3 états ──
+  // ── Tarif FIJ en cours : badge sur la bonne colonne, mention « tarif réduit » tant qu'il court ──
+  var actif = null;
+  document.querySelectorAll('#fij-tarifs .fij-tarif').forEach(function (t) {
+    var fin = new Date(t.dataset.jusqua);
+    var on = !actif && now < fin;
+    if (on) actif = t;
+    t.classList.toggle('is-actif', on);
+  });
+  var info = document.getElementById('fij-cd-info');
+  if (info) info.style.display = now < new Date('2027-01-01T00:00:00') ? '' : 'none';
+  // ── Compteur FIJ de l'en-tête — 3 états ──
   var state = now < FIJ_RONDES[0].date ? 'avant' : now < FIJ_FIN ? 'encours' : 'fini';
   if (state !== _fijState) {
     _fijState = state;

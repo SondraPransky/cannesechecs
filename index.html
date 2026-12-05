@@ -1007,6 +1007,58 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   }
 }
 
+/* ── FIJ : en-tête avec compteur, tarifs uniques (2026-12-05) ── */
+.fij-hero{display:grid;grid-template-columns:1fr auto;grid-template-areas:"texte cd" "btns cd";column-gap:48px;align-items:center}
+.fij-hero-texte{grid-area:texte}
+.fij-hero-btns{grid-area:btns;display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.fij-lien-prog{display:none}
+.fij-cd-hero{grid-area:cd;min-width:330px;text-align:center;padding:24px 28px;border:1px solid rgba(201,168,76,.28);border-radius:16px;background:rgba(255,255,255,.04);color:#fff}
+.fij-cd-lbl{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:12px}
+.fij-cd-n{display:flex;justify-content:center;align-items:flex-start;gap:10px}
+.fij-cd-n .u{display:flex;flex-direction:column;align-items:center;min-width:62px}
+.fij-cd-n .n{font-family:'Cormorant Garamond',serif;font-size:62px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.fij-cd-n .l{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-top:6px}
+.fij-cd-n .sep{font-family:'Cormorant Garamond',serif;font-size:42px;color:rgba(201,168,76,.45);line-height:1;margin-top:6px}
+.fij-cd-info{margin-top:14px;font-size:13px;color:rgba(255,255,255,.72)}
+.fij-presentation > div{max-width:860px}
+.fij-open{display:flex;flex-direction:column}
+.fij-open > div:last-child{flex:1}
+.fij-tarifs{margin-top:28px;border:1px solid var(--border);border-radius:14px;padding:22px 24px;background:#fff}
+.fij-tarifs-titre{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--bleu);margin-bottom:16px}
+.fij-tarifs-titre span{display:block;font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.fij-tarifs-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fij-tarif{position:relative;border-radius:10px;background:var(--ivoire);padding:14px 16px}
+.fij-tarif.is-actif{background:var(--gold-pale);outline:1.5px solid var(--gold)}
+.fij-tarif-per{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin-bottom:8px}
+.fij-tarif-prix{font-size:14px;color:var(--muted);line-height:1.7}
+.fij-tarif-prix b{color:var(--bleu);font-size:17px;margin-right:4px}
+.fij-tarif-badge{display:none;position:absolute;top:-10px;right:12px;background:var(--gold);color:var(--noir);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+.fij-tarif.is-actif .fij-tarif-badge{display:block}
+.fij-tarifs-pied{margin-top:14px;font-size:13px;color:var(--muted)}
+.fij-tarifs-pied a{color:var(--gold-text);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1024px){.fij-cd-hero{min-width:0;padding:20px}.fij-cd-n .n{font-size:48px}.fij-cd-n .u{min-width:50px}}
+@media(max-width:768px){
+  /* Téléphone : titre, compteur en 4 cases, un seul bouton pleine largeur + lien */
+  .fij-hero{display:flex;flex-direction:column;align-items:stretch}
+  .fij-hero .hero-desc{font-size:14.5px}
+  .fij-cd-hero{order:2;margin-top:20px;padding:0;border:0;background:none;text-align:left}
+  .fij-cd-lbl{font-size:11px;margin-bottom:8px}
+  .fij-cd-n{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .fij-cd-n .sep{display:none}
+  .fij-cd-n .u{min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.22);border-radius:10px;padding:10px 0 8px}
+  .fij-cd-n .n{font-size:30px}.fij-cd-n .l{font-size:10px;margin-top:4px}
+  .fij-cd-info{display:none !important}
+  #page-fij #fij-sb-inscrits > div{grid-template-columns:repeat(3,1fr) !important}
+  #fij-sidebar-encours > div[style*="border-radius:10px"]{padding:12px !important}
+  .fij-hero-btns{order:3;margin-top:20px;flex-direction:column;gap:0}
+  .fij-hero-btns .btn{width:100%;justify-content:center}
+  .fij-btn-prog{display:none !important}
+  .fij-lien-prog{display:block;text-align:center;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--gold-pale);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .fij-tarifs{padding:18px 16px}
+  .fij-tarifs-grille{grid-template-columns:1fr}
+  .fij-tarif{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:baseline;padding:12px 14px}
+  .fij-tarif-per{margin:0}
+}
 /* ═══ Passe mobile (2026-12-05) ═══ */
 @media(max-width:768px){
   /* FIJ — bandeau doré des chiffres : 2 × 2 compact au lieu de 4 lignes géantes */
@@ -1020,8 +1072,6 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   #page-fij [style*="linear-gradient(150deg"] > div[style*="font-size:58px"]{font-size:36px !important}
   #page-fij [style*="linear-gradient(150deg"] > div[style*="display:inline-block"]{margin:0 0 0 auto !important}
   #page-fij [style*="linear-gradient(150deg"] > div:nth-child(2){margin:0 !important}
-  /* FIJ — chiffres répétés dans le bloc du compte à rebours (déjà dans le bandeau doré) */
-  .fij-cd-dup{display:none !important}
   /* Actualités — filtres + recherche (172 px) : ne restent plus collés en haut pendant le défilement */
   .archive-filtres{position:static}
   /* Partenaires — 4 cartes en 2 × 2 au lieu d'une colonne de 1 300 px */
@@ -2302,13 +2352,53 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
      ═══════════════════════════════════════════════════ -->
 <div id="page-fij" class="page">
   <section class="hero-shared hero-sombre" style="background:linear-gradient(160deg,var(--noir) 0%,var(--bleu-deep) 55%,var(--bleu) 100%)">
-    <div class="container">
-      <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>FIJ 2027</span></div>
-      <h1>Festival International <em>des Jeux</em></h1>
-      <p class="hero-desc">Palais des Festivals, Salon des Ambassadeurs, du 22 au 28 février 2027</p>
-      <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">
+    <div class="container fij-hero">
+      <div class="fij-hero-texte">
+        <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>FIJ 2027</span></div>
+        <h1>Festival International <em>des Jeux</em></h1>
+        <p class="hero-desc">Palais des Festivals, Salon des Ambassadeurs, du 22 au 28 février 2027</p>
+      </div>
+      <!-- Compteur — 3 états automatiques selon la date (avant / pendant / après le FIJ) -->
+      <div class="fij-cd-hero" id="fij-sidebar" aria-live="off">
+          <div id="fij-sidebar-avant">
+            <div class="fij-cd-lbl">Coup d'envoi dans</div>
+            <div class="fij-cd-n">
+              <div class="u"><span class="n" id="fij-cd-j">--</span><span class="l">Jours</span></div><span class="sep" aria-hidden="true">:</span>
+              <div class="u"><span class="n" id="fij-cd-h">--</span><span class="l">Heures</span></div><span class="sep" aria-hidden="true">:</span>
+              <div class="u"><span class="n" id="fij-cd-m">--</span><span class="l">Min</span></div><span class="sep" aria-hidden="true">:</span>
+              <div class="u"><span class="n" id="fij-cd-s">--</span><span class="l">Sec</span></div>
+            </div>
+            <div class="fij-cd-info" id="fij-cd-info">Tarif réduit jusqu'au 31 décembre</div>
+          </div>
+          <!-- ÉTAT 2 : FIJ en cours -->
+          <div id="fij-sidebar-encours" style="display:none">
+            <div class="fij-cd-lbl">FIJ 2027 en cours</div>
+            <div id="fij-sb-inscrits" style="margin-bottom:16px"></div>
+            <div style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:10px;padding:16px 18px">
+              <div id="fij-sb-ronde-header" style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:10px;text-align:center">Prochaine ronde</div>
+              <div id="fij-sb-ronde-label" style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:#fff;text-align:center;margin-bottom:12px;line-height:1.3"></div>
+              <div id="fij-sb-countdown" class="cd cd-sm">
+                <div class="u"><span class="n" id="fij-sb-h">--</span><span class="l">H</span></div>
+                <span class="sep">:</span>
+                <div class="u"><span class="n" id="fij-sb-m">--</span><span class="l">Min</span></div>
+                <span class="sep">:</span>
+                <div class="u"><span class="n" id="fij-sb-s">--</span><span class="l">Sec</span></div>
+              </div>
+            </div>
+          </div>
+          <!-- ÉTAT 3 : FIJ terminé -->
+          <div id="fij-sidebar-fini" style="display:none">
+            <div style="text-align:center;padding:4px 0">
+              <div style="font-size:36px;margin-bottom:8px;color:var(--gold)"><svg class="ic-xl" style="stroke:currentColor;fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:6px">FIJ 2027 terminé !</div>
+              <div style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.8">Merci à tous les participants.<br>Rendez-vous pour le FIJ 2028 !</div>
+            </div>
+          </div>
+      </div>
+      <div class="fij-hero-btns">
         <button class="btn btn-gold btn-lg" onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</button>
-        <button class="btn btn-outline-white btn-lg" onclick="document.getElementById('fij-details').scrollIntoView({behavior:'smooth'})">Programme complet</button>
+        <button class="btn btn-outline-white btn-lg fij-btn-prog" onclick="document.getElementById('fij-details').scrollIntoView({behavior:'smooth'})">Programme complet</button>
+        <a class="fij-lien-prog" onclick="document.getElementById('fij-tarifs').scrollIntoView({behavior:'smooth',block:'center'})">Voir le programme et les tarifs</a>
       </div>
     </div>
   </section>
@@ -2326,7 +2416,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
   <!-- Présentation + Inscription -->
   <section style="padding:80px 0;background:#fff">
     <div class="container">
-      <div style="display:grid;grid-template-columns:55% 45%;gap:48px;align-items:start">
+      <div class="fij-presentation">
         <div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:16px">Le plus grand festival de jeux du monde, avec les échecs en vedette</h2>
           <div class="gold-bar"></div>
@@ -2338,7 +2428,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
 
             <!-- Open A -->
-            <div style="border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.10)">
+            <div class="fij-open" style="border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.10)">
               <div style="background:linear-gradient(150deg,#1a0c00,#7a5212);padding:26px 18px 22px;text-align:center;position:relative;overflow:hidden">
                 <div style="position:absolute;font-family:'Cormorant Garamond',serif;font-size:120px;font-weight:700;color:#fff;opacity:.06;line-height:1;top:50%;left:50%;transform:translate(-50%,-44%)">A</div>
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px">Open</div>
@@ -2346,10 +2436,6 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
                 <div style="display:inline-block;margin-top:10px;background:rgba(201,168,76,.25);border:1px solid rgba(201,168,76,.5);border-radius:20px;padding:3px 12px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold-pale);letter-spacing:.04em">2 100 Elo et +</div>
               </div>
               <div style="background:var(--ivoire);padding:18px">
-                <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Inscription</div>
-                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span style="color:var(--muted)">Senior</span><span style="font-weight:700;color:var(--bleu)">75 €</span></div>
-                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">Junior</span><span style="font-weight:700;color:var(--bleu)">45 €</span></div>
-                <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Dotation : 6 000 €</div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">1 800 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">1 200 €</span></div>
@@ -2360,7 +2446,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
             </div>
 
             <!-- Open B -->
-            <div style="border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.10)">
+            <div class="fij-open" style="border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.10)">
               <div style="background:linear-gradient(150deg,#060f22,#1a2a5c);padding:26px 18px 22px;text-align:center;position:relative;overflow:hidden">
                 <div style="position:absolute;font-family:'Cormorant Garamond',serif;font-size:120px;font-weight:700;color:#fff;opacity:.06;line-height:1;top:50%;left:50%;transform:translate(-50%,-44%)">B</div>
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px">Open</div>
@@ -2368,10 +2454,6 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
                 <div style="display:inline-block;margin-top:10px;background:var(--gold-tint);border:1px solid var(--gold-tint-border);border-radius:20px;padding:3px 12px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold-pale);letter-spacing:.04em">1 600 – 2 200 Elo</div>
               </div>
               <div style="background:var(--ivoire);padding:18px">
-                <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Inscription</div>
-                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span style="color:var(--muted)">Senior</span><span style="font-weight:700;color:var(--bleu)">75 €</span></div>
-                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">Junior</span><span style="font-weight:700;color:var(--bleu)">45 €</span></div>
-                <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Dotation : 3 000 €</div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">600 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">500 €</span></div>
@@ -2380,7 +2462,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
             </div>
 
             <!-- Open C -->
-            <div style="border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.10)">
+            <div class="fij-open" style="border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.10)">
               <div style="background:linear-gradient(150deg,#0f0f1e,#2e3350);padding:26px 18px 22px;text-align:center;position:relative;overflow:hidden">
                 <div style="position:absolute;font-family:'Cormorant Garamond',serif;font-size:120px;font-weight:700;color:#fff;opacity:.06;line-height:1;top:50%;left:50%;transform:translate(-50%,-44%)">C</div>
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px">Open</div>
@@ -2388,10 +2470,6 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
                 <div style="display:inline-block;margin-top:10px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:3px 12px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold-pale);letter-spacing:.04em">moins de 1 700 Elo</div>
               </div>
               <div style="background:var(--ivoire);padding:18px">
-                <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Inscription</div>
-                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span style="color:var(--muted)">Senior</span><span style="font-weight:700;color:var(--bleu)">75 €</span></div>
-                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">Junior</span><span style="font-weight:700;color:var(--bleu)">45 €</span></div>
-                <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Dotation : 1 000 €</div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">300 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">200 €</span></div>
@@ -2403,67 +2481,19 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
 
           </div>
           <p style="font-size:13px;color:var(--muted);margin-top:14px">Entre 2 100 et 2 200 Elo, vous choisissez entre les tournois A et B. Entre 1 600 et 1 700 Elo, entre les tournois B et C.</p>
+          <div class="fij-tarifs" id="fij-tarifs">
+            <h3 class="fij-tarifs-titre">Inscription <span>Mêmes tarifs pour les tournois A, B et C</span></h3>
+            <div class="fij-tarifs-grille">
+              <div class="fij-tarif" data-jusqua="2027-01-01T00:00:00"><div class="fij-tarif-per">Jusqu'au 31 décembre</div><div class="fij-tarif-prix"><b>45 €</b> junior</div><div class="fij-tarif-prix"><b>75 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
+              <div class="fij-tarif" data-jusqua="2027-02-22T00:00:00"><div class="fij-tarif-per">À partir du 1er janvier</div><div class="fij-tarif-prix"><b>55 €</b> junior</div><div class="fij-tarif-prix"><b>85 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
+              <div class="fij-tarif" data-jusqua="2027-03-01T00:00:00"><div class="fij-tarif-per">Sur place</div><div class="fij-tarif-prix"><b>60 €</b> junior</div><div class="fij-tarif-prix"><b>95 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
+            </div>
+            <p class="fij-tarifs-pied">MI et GMI : participation gratuite · <a onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</a></p>
+          </div>
           <!-- Inscrits FIJ 2027 — masquable depuis le panneau admin (?admin) -->
           <div id="fij-inscrits-section"></div>
         </div>
-        <!-- Colonne latérale — 3 états automatiques selon la date -->
-        <div id="fij-sidebar" style="background:linear-gradient(160deg,var(--noir) 0%,var(--bleu) 100%);border-radius:16px;padding:32px;position:sticky;top:80px">
 
-          <!-- ÉTAT 1 : avant le FIJ -->
-          <div id="fij-sidebar-avant">
-            <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:16px;text-align:center">FIJ 2027 : coup d'envoi dans</div>
-            <div class="cd cd-md" style="margin-bottom:20px">
-              <div class="u"><span class="n" id="fij-cd-j">--</span><span class="l">Jours</span></div>
-              <span class="sep">:</span>
-              <div class="u"><span class="n" id="fij-cd-h">--</span><span class="l">Heures</span></div>
-              <span class="sep">:</span>
-              <div class="u"><span class="n" id="fij-cd-m">--</span><span class="l">Min</span></div>
-              <span class="sep">:</span>
-              <div class="u"><span class="n" id="fij-cd-s">--</span><span class="l">Sec</span></div>
-            </div>
-            <button class="btn btn-gold btn-full" style="margin-bottom:16px;font-size:13px;padding:16px" onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</button>
-            <div style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:10px;padding:18px;margin-bottom:12px">
-              <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:10px;text-align:center">Tarifs d'inscription</div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:rgba(255,255,255,.7)">
-                <div style="background:rgba(255,255,255,.06);border-radius:6px;padding:10px;text-align:center"><div style="font-weight:700;color:#fff;margin-bottom:2px">Avant le 31/12/2026</div><div>Junior : 45 €</div><div>Senior : 75 €</div></div>
-                <div style="background:rgba(255,255,255,.06);border-radius:6px;padding:10px;text-align:center"><div style="font-weight:700;color:#fff;margin-bottom:2px">Standard</div><div>Junior : 55 €</div><div>Senior : 85 €</div></div>
-              </div>
-              <div style="font-size:12px;color:rgba(255,255,255,.6);text-align:center;margin-top:8px">Sur place : junior 60 €, senior 95 €</div>
-            </div>
-            <div class="fij-cd-dup" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-              <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:12px;text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);font-weight:700">100&nbsp;000+</div><div style="font-size:12px;color:rgba(255,255,255,.6)">visiteurs du festival</div></div>
-              <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:12px;text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);font-weight:700">40e éd.</div><div style="font-size:12px;color:rgba(255,255,255,.6)">FIJ 2027</div></div>
-            </div>
-            <p style="font-size:12px;color:rgba(255,255,255,.25);text-align:center;margin-top:12px;font-style:italic">MI / GMI : participation gratuite</p>
-          </div>
-
-          <!-- ÉTAT 2 : FIJ en cours -->
-          <div id="fij-sidebar-encours" style="display:none">
-            <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:20px;text-align:center">FIJ 2027 en cours</div>
-            <div id="fij-sb-inscrits" style="margin-bottom:16px"></div>
-            <div style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:10px;padding:16px 18px">
-              <div id="fij-sb-ronde-header" style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:10px;text-align:center">Prochaine ronde</div>
-              <div id="fij-sb-ronde-label" style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:#fff;text-align:center;margin-bottom:12px;line-height:1.3"></div>
-              <div id="fij-sb-countdown" class="cd cd-sm">
-                <div class="u"><span class="n" id="fij-sb-h">--</span><span class="l">H</span></div>
-                <span class="sep">:</span>
-                <div class="u"><span class="n" id="fij-sb-m">--</span><span class="l">Min</span></div>
-                <span class="sep">:</span>
-                <div class="u"><span class="n" id="fij-sb-s">--</span><span class="l">Sec</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ÉTAT 3 : FIJ terminé -->
-          <div id="fij-sidebar-fini" style="display:none">
-            <div style="text-align:center;padding:28px 0 20px">
-              <div style="font-size:52px;margin-bottom:14px;color:var(--gold)"><svg class="ic-xl" style="stroke:currentColor;fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></div>
-              <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#fff;margin-bottom:10px">FIJ 2027 terminé !</div>
-              <div style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.8">Merci à tous les participants.<br>Rendez-vous pour le FIJ 2028 !</div>
-            </div>
-          </div>
-
-        </div>
       </div>
     </div>
   </section>
@@ -3165,7 +3195,17 @@ function updateCountdowns() {
     var d2=Math.floor(diff2/86400000),h2=Math.floor((diff2%86400000)/3600000),m2=Math.floor((diff2%3600000)/60000),s2=Math.floor((diff2%60000)/1000);
     ['f-cd-j','f-cd-h','f-cd-m','f-cd-s'].forEach(function(id,i){var el=document.getElementById(id);if(el)el.textContent=pad([d2,h2,m2,s2][i]);});
   }
-  // ── Sidebar FIJ — 3 états ──
+  // ── Tarif FIJ en cours : badge sur la bonne colonne, mention « tarif réduit » tant qu'il court ──
+  var actif = null;
+  document.querySelectorAll('#fij-tarifs .fij-tarif').forEach(function (t) {
+    var fin = new Date(t.dataset.jusqua);
+    var on = !actif && now < fin;
+    if (on) actif = t;
+    t.classList.toggle('is-actif', on);
+  });
+  var info = document.getElementById('fij-cd-info');
+  if (info) info.style.display = now < new Date('2027-01-01T00:00:00') ? '' : 'none';
+  // ── Compteur FIJ de l'en-tête — 3 états ──
   var state = now < FIJ_RONDES[0].date ? 'avant' : now < FIJ_FIN ? 'encours' : 'fini';
   if (state !== _fijState) {
     _fijState = state;

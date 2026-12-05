@@ -930,6 +930,58 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   }
 }
 
+/* ── FIJ : en-tête avec compteur, tarifs uniques (2026-12-05) ── */
+.fij-hero{display:grid;grid-template-columns:1fr auto;grid-template-areas:"texte cd" "btns cd";column-gap:48px;align-items:center}
+.fij-hero-texte{grid-area:texte}
+.fij-hero-btns{grid-area:btns;display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.fij-lien-prog{display:none}
+.fij-cd-hero{grid-area:cd;min-width:330px;text-align:center;padding:24px 28px;border:1px solid rgba(201,168,76,.28);border-radius:16px;background:rgba(255,255,255,.04);color:#fff}
+.fij-cd-lbl{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:12px}
+.fij-cd-n{display:flex;justify-content:center;align-items:flex-start;gap:10px}
+.fij-cd-n .u{display:flex;flex-direction:column;align-items:center;min-width:62px}
+.fij-cd-n .n{font-family:'Cormorant Garamond',serif;font-size:62px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.fij-cd-n .l{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-top:6px}
+.fij-cd-n .sep{font-family:'Cormorant Garamond',serif;font-size:42px;color:rgba(201,168,76,.45);line-height:1;margin-top:6px}
+.fij-cd-info{margin-top:14px;font-size:13px;color:rgba(255,255,255,.72)}
+.fij-presentation > div{max-width:860px}
+.fij-open{display:flex;flex-direction:column}
+.fij-open > div:last-child{flex:1}
+.fij-tarifs{margin-top:28px;border:1px solid var(--border);border-radius:14px;padding:22px 24px;background:#fff}
+.fij-tarifs-titre{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--bleu);margin-bottom:16px}
+.fij-tarifs-titre span{display:block;font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.fij-tarifs-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fij-tarif{position:relative;border-radius:10px;background:var(--ivoire);padding:14px 16px}
+.fij-tarif.is-actif{background:var(--gold-pale);outline:1.5px solid var(--gold)}
+.fij-tarif-per{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin-bottom:8px}
+.fij-tarif-prix{font-size:14px;color:var(--muted);line-height:1.7}
+.fij-tarif-prix b{color:var(--bleu);font-size:17px;margin-right:4px}
+.fij-tarif-badge{display:none;position:absolute;top:-10px;right:12px;background:var(--gold);color:var(--noir);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+.fij-tarif.is-actif .fij-tarif-badge{display:block}
+.fij-tarifs-pied{margin-top:14px;font-size:13px;color:var(--muted)}
+.fij-tarifs-pied a{color:var(--gold-text);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1024px){.fij-cd-hero{min-width:0;padding:20px}.fij-cd-n .n{font-size:48px}.fij-cd-n .u{min-width:50px}}
+@media(max-width:768px){
+  /* Téléphone : titre, compteur en 4 cases, un seul bouton pleine largeur + lien */
+  .fij-hero{display:flex;flex-direction:column;align-items:stretch}
+  .fij-hero .hero-desc{font-size:14.5px}
+  .fij-cd-hero{order:2;margin-top:20px;padding:0;border:0;background:none;text-align:left}
+  .fij-cd-lbl{font-size:11px;margin-bottom:8px}
+  .fij-cd-n{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .fij-cd-n .sep{display:none}
+  .fij-cd-n .u{min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.22);border-radius:10px;padding:10px 0 8px}
+  .fij-cd-n .n{font-size:30px}.fij-cd-n .l{font-size:10px;margin-top:4px}
+  .fij-cd-info{display:none !important}
+  #page-fij #fij-sb-inscrits > div{grid-template-columns:repeat(3,1fr) !important}
+  #fij-sidebar-encours > div[style*="border-radius:10px"]{padding:12px !important}
+  .fij-hero-btns{order:3;margin-top:20px;flex-direction:column;gap:0}
+  .fij-hero-btns .btn{width:100%;justify-content:center}
+  .fij-btn-prog{display:none !important}
+  .fij-lien-prog{display:block;text-align:center;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--gold-pale);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .fij-tarifs{padding:18px 16px}
+  .fij-tarifs-grille{grid-template-columns:1fr}
+  .fij-tarif{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:baseline;padding:12px 14px}
+  .fij-tarif-per{margin:0}
+}
 /* ═══ Passe mobile (2026-12-05) ═══ */
 @media(max-width:768px){
   /* FIJ — bandeau doré des chiffres : 2 × 2 compact au lieu de 4 lignes géantes */
@@ -943,8 +995,6 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   #page-fij [style*="linear-gradient(150deg"] > div[style*="font-size:58px"]{font-size:36px !important}
   #page-fij [style*="linear-gradient(150deg"] > div[style*="display:inline-block"]{margin:0 0 0 auto !important}
   #page-fij [style*="linear-gradient(150deg"] > div:nth-child(2){margin:0 !important}
-  /* FIJ — chiffres répétés dans le bloc du compte à rebours (déjà dans le bandeau doré) */
-  .fij-cd-dup{display:none !important}
   /* Actualités — filtres + recherche (172 px) : ne restent plus collés en haut pendant le défilement */
   .archive-filtres{position:static}
   /* Partenaires — 4 cartes en 2 × 2 au lieu d'une colonne de 1 300 px */
