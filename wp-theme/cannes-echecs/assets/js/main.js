@@ -88,7 +88,7 @@ function renderFijSbInscrits() {
         var c = FIJ_INSCRITS[o.k].count;
         return '<div style="background:rgba(255,255,255,.07);border-radius:8px;padding:10px;text-align:center">'
           + '<div style="font-family:\'Cormorant Garamond\',serif;font-size:26px;font-weight:700;color:var(--gold);line-height:1">' + (c || '—') + '</div>'
-          + '<div style="font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em;margin-top:3px">' + o.l + '</div>'
+          + '<div style="font-size:12px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em;margin-top:3px">' + o.l + '</div>'
           + '</div>';
       }).join('') + '</div>';
 }
@@ -217,11 +217,11 @@ function renderFijInscrits() {
         : '<span style="font-size:12px;color:var(--muted);font-style:italic">Inscriptions à venir</span>';
     }
     var countHtml = d.count > 0
-      ? '<div style="text-align:center;min-width:48px"><div style="font-family:\'Cormorant Garamond\',serif;font-size:30px;font-weight:700;color:var(--bleu);line-height:1">' + d.count + '</div><div style="font-size:11px;color:var(--muted)">' + (d.count > 1 ? 'inscrits' : 'inscrit') + '</div></div>'
+      ? '<div style="text-align:center;min-width:48px"><div style="font-family:\'Cormorant Garamond\',serif;font-size:30px;font-weight:700;color:var(--bleu);line-height:1">' + d.count + '</div><div style="font-size:12px;color:var(--muted)">' + (d.count > 1 ? 'inscrits' : 'inscrit') + '</div></div>'
       : '';
     return '<div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--ivoire);border-radius:10px;border:1px solid ' + o.border + '">'
       + '<div style="font-family:\'Cormorant Garamond\',serif;font-size:28px;font-weight:700;color:var(--bleu);min-width:24px;text-align:center">' + letter + '</div>'
-      + '<div style="flex:1"><div style="font-family:\'Montserrat\',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--bleu);margin-bottom:3px">' + o.label + '</div>' + linkHtml + '</div>'
+      + '<div style="flex:1"><div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--bleu);margin-bottom:3px">' + o.label + '</div>' + linkHtml + '</div>'
       + countHtml
       + '</div>';
   });
@@ -530,7 +530,7 @@ function buildAgendaMonths() {
       h.dataset.month = id;
       h.style.cssText = 'display:flex;align-items:center;gap:14px;margin:' + (first ? '0' : '18px') + ' 0 2px';
       h.innerHTML = '<span style="font-family:\'Cormorant Garamond\',serif;font-size:19px;font-weight:700;color:var(--bleu)">' + MOIS_FULL[mo] + '</span>'
-        + '<span style="font-family:\'Montserrat\',sans-serif;font-size:11px;font-weight:600;color:var(--muted)">' + year + '</span>'
+        + '<span style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:600;color:var(--muted)">' + year + '</span>'
         + '<span style="flex:1;height:1px;background:var(--border)"></span>';
       cont.insertBefore(h, ev);
       first = false;
@@ -855,7 +855,7 @@ const HERO_WIDGETS = {
     <div class="fij-hero-card-label">${d.label || 'À la une'}</div>
     <h2 style="font-size:20px;line-height:1.35">${d.titre || 'Titre de l\'actualité à mettre en avant'}</h2>
     <div style="font-size:13px;color:rgba(255,255,255,.6);margin:12px 0 8px;line-height:1.65">${d.desc || 'Courte description de l\'actualité sur deux ou trois lignes.'}</div>
-    <div style="font-size:11px;font-family:\'Montserrat\',sans-serif;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">${d.date || 'Janvier 2026'}</div>
+    <div style="font-size:12px;font-family:\'Montserrat\',sans-serif;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">${d.date || 'Janvier 2026'}</div>
     <button class="btn btn-gold btn-full btn-sm" onclick="goTo('${d.lien || 'actualites'}')">${d.cta || 'Lire l\'article'}</button>`
 };
 

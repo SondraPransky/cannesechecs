@@ -34,7 +34,7 @@ get_header(); ?>
       <div class="cours-creneaux" style="margin-bottom:24px">
         <div class="card" style="padding:24px 26px">
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">Enfants &amp; jeunes</div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin-bottom:14px">De 4 à 18 ans</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin-bottom:14px">De 4 à 18 ans</div>
           <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Pitchounets <span style="font-weight:400;color:var(--muted);font-size:12px">4–6 ans</span></span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mer. 13h30</span></div>
           <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Jeunes débutants <span style="font-weight:400;color:var(--muted);font-size:12px">6–12 ans</span></span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mar. 17h–19h</span></div>
           <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Jeunes confirmés <span style="font-weight:400;color:var(--muted);font-size:12px">8–18 ans</span></span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mar. 17h–19h</span></div>
@@ -42,7 +42,7 @@ get_header(); ?>
         </div>
         <div class="card" style="padding:24px 26px">
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">Adultes</div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin-bottom:14px">Débutant à confirmé</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin-bottom:14px">Débutant à confirmé</div>
           <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Adultes débutants</span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mer. 18h–20h</span></div>
           <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Adultes confirmés</span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mer. 18h–20h</span></div>
           <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Cours particuliers <span style="font-weight:400;color:var(--muted);font-size:12px">sur rendez-vous</span></span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">40€ / h</span></div>
@@ -51,7 +51,7 @@ get_header(); ?>
 
       <div style="background:var(--bleu);border-radius:14px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
         <div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Saison 2026–2027 : inscriptions ouvertes</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Saison 2026–2027 : inscriptions ouvertes</div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;font-weight:700">Quel groupe choisir ?</div>
           <div style="font-size:13px;color:rgba(255,255,255,.6);margin-top:6px">Écrivez-nous : nous vous orienterons vers le bon niveau ou conviendrons d'un cours d'essai.</div>
         </div>
@@ -74,7 +74,7 @@ get_header(); ?>
         <!-- Stage Toussaint -->
         <div style="background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh-sm)">
           <div style="background:var(--bleu);padding:18px 22px;display:flex;align-items:center;justify-content:space-between">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Toussaint 2026</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff">Stage Toussaint</div></div>
+            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Toussaint 2026</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff">Stage Toussaint</div></div>
             <span style="font-size:32px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-leaf"/></svg></span>
           </div>
           <div style="padding:20px 22px">
@@ -90,7 +90,7 @@ get_header(); ?>
         <!-- Stage Hiver -->
         <div style="background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh-sm)">
           <div style="background:var(--bleu);padding:18px 22px;display:flex;align-items:center;justify-content:space-between">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Hiver 2027</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff">Stage Hiver</div></div>
+            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Hiver 2027</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff">Stage Hiver</div></div>
             <span style="font-size:32px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-snow"/></svg></span>
           </div>
           <div style="padding:20px 22px">
@@ -106,7 +106,7 @@ get_header(); ?>
         <!-- Stage Pâques -->
         <div style="background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh-sm)">
           <div style="background:var(--bleu);padding:18px 22px;display:flex;align-items:center;justify-content:space-between">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Pâques 2027</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff">Stage Pâques</div></div>
+            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Pâques 2027</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff">Stage Pâques</div></div>
             <span style="font-size:32px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg></span>
           </div>
           <div style="padding:20px 22px">
@@ -122,7 +122,7 @@ get_header(); ?>
         <!-- Stage Été -->
         <div style="background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh-sm)">
           <div style="background:var(--bleu);padding:18px 22px;display:flex;align-items:center;justify-content:space-between">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Été 2027</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff">Stage Été</div></div>
+            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Été 2027</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff">Stage Été</div></div>
             <span style="font-size:32px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sun"/></svg></span>
           </div>
           <div style="padding:20px 22px">
@@ -150,9 +150,9 @@ get_header(); ?>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:20px">Les échecs à l'école</h2>
           <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:16px">Cannes Échecs intervient dans les établissements scolaires du bassin cannois depuis plus de 30 ans. Nos formateurs agréés par l'Éducation nationale dispensent des séances hebdomadaires d'initiation aux échecs.</p>
           <div style="display:flex;gap:20px;margin:24px 0;flex-wrap:wrap">
-            <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700">12</div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Écoles partenaires</div></div>
-            <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700">600+</div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Élèves/an</div></div>
-            <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700">30+</div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Ans de partenariat</div></div>
+            <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700">12</div><div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Écoles partenaires</div></div>
+            <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700">600+</div><div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Élèves/an</div></div>
+            <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700">30+</div><div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Ans de partenariat</div></div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn btn-outline-dark" onclick="goTo('contact')">Faire venir les échecs dans votre école</button>

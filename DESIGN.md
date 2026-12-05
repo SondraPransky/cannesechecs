@@ -39,7 +39,7 @@ typography:
     lineHeight: 1.6
   label:
     fontFamily: "Montserrat, sans-serif"
-    fontSize: "11px"
+    fontSize: "12px"
     fontWeight: 700
     lineHeight: 1.4
     letterSpacing: "0.15em"
@@ -130,7 +130,7 @@ L'or comme *fond* (boutons, `.gold-bar`, pastilles pleines) porte toujours un te
 - **Headline** (700, 42px, line-height 1.15) : titres de section (`.section-header h2`), en bleu marine sur fond clair, blanc sur fond sombre. Le héro des sous-pages est à 54px.
 - **Title** (700, 22–26px, line-height 1.2) : titres de cartes, sous-titres, noms de sections internes.
 - **Body** (400, 15px, line-height 1.6–1.75) : corps de texte en Inter, couleur `#374151`. Longueur de ligne max 65–75ch (les blocs de héro sont bornés à ~460–580px).
-- **Label / Surtitre** (700, 11px, letter-spacing 0.15em, MAJUSCULES) : `.surtitre`, boutons, cartels. En Or Encre (`#7E6420`) sur clair, en or sur sombre.
+- **Label / Surtitre** (700, 12px, letter-spacing 0.15em, MAJUSCULES) : `.surtitre`, boutons, cartels. En Or Encre (`#7E6420`) sur clair, en or sur sombre.
 
 ### Échelle typographique (tokens `:root` — source pour WordPress/ACF)
 Tailles nommées par rôle, définies dans `:root` de `index.html`. À réutiliser au lieu de valeurs `px` ad-hoc :
@@ -138,7 +138,7 @@ Tailles nommées par rôle, définies dans `:root` de `index.html`. À réutilis
 | Token | Valeur | Usage |
 |---|---|---|
 | `--fs-micro` | 9px | dates, chips calendrier |
-| `--fs-label` | 11px | surtitres, cartels Montserrat |
+| `--fs-label` | 12px | surtitres, cartels Montserrat |
 | `--fs-small` | 13px | légendes, petits textes |
 | `--fs-body` | 15px | corps courant |
 | `--fs-body-lg` | 17px | chapô, corps large |
@@ -179,7 +179,7 @@ Système **majoritairement plat avec relief discret par ombres douces**. Les sur
 
 ### Buttons
 - **Shape:** coins doucement arrondis (`border-radius: 8px`). Tailles : `.btn-sm` (10/20px), défaut (14/28px), `.btn-lg` (18/40px). Typographie Montserrat 12px, 700, MAJUSCULES, letter-spacing 0.08em.
-- **Primary (`.btn-gold`):** fond Or Trophée, texte noir d'encre, ombre dorée `0 4px 16px rgba(201,168,76,.3)`.
+- **Primary (`.btn-gold`):** fond Or Trophée, texte noir d'encre, ombre neutre d'encre `0 4px 14px rgba(15,14,23,.18)` (plus de halo doré, jugé « effet IA », décembre 2026).
 - **Hover / Focus:** l'or fonce vers le bronze (`#B8963C`), le bouton se soulève (`translateY(-2px)`), l'ombre s'intensifie. Transition `all .2s`.
 - **Outline:** `.btn-outline-dark` (contour bleu marine, se remplit de marine au survol), `.btn-outline-white` et `.btn-outline-gold` pour les fonds sombres.
 
