@@ -21,7 +21,7 @@ get_header(); ?>
       <button class="tab-btn tab-active" data-tab="t-pico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-target"/></svg> PICO</button>
       <button class="tab-btn" data-tab="t-rapide"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-bolt"/></svg> Rapide</button>
       <button class="tab-btn" data-tab="t-paques"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Open Pâques</button>
-      <button class="tab-btn" data-tab="t-direct"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg> En direct</button>
+      <button class="tab-btn" data-tab="t-direct"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg> Nos joueurs en tournoi</button>
     </div>
   </div>
 
@@ -253,14 +253,14 @@ get_header(); ?>
   </div>
 
   <!-- Tab Scolaires -->
-  <!-- Tab En direct : suivi des joueurs du club en tournoi. Contenu fourni par le
+  <!-- Tab Nos joueurs en tournoi (t-direct) : suivi des joueurs du club en tournoi. Contenu fourni par le
        plugin WordPress « Suivi tournoi » (shortcode injecté par build-wp-theme.js) ;
        onglet masqué sur le site statique, qui n'a pas de serveur pour les données. -->
   <div class="tab-panel" id="tab-t-direct" style="padding:var(--sp-8) 0;background:var(--ivoire);display:none">
     <div class="container">
-      <div class="badge badge-gold" style="margin-bottom:14px">Nos joueurs en tournoi</div>
-      <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">En direct</h2>
-      <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:28px;max-width:640px">Les résultats des joueurs de Cannes Échecs dans les tournois homologués FFE et à l'étranger, ronde après ronde. Mis à jour automatiquement toutes les quelques minutes.</p>
+      <div class="badge badge-gold" style="margin-bottom:14px">En direct</div>
+      <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Nos joueurs en tournoi</h2>
+      <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:28px;max-width:640px">Les résultats des Cannois, ronde après ronde, en France et à l’étranger. La page se met à jour toute seule.</p>
       <?php echo shortcode_exists('suivi_tournoi') ? do_shortcode('[suivi_tournoi]') : '<p>Le suivi des joueurs sera bientôt disponible.</p>'; ?>
     </div>
   </div>
