@@ -23,6 +23,36 @@ class Suivi_Appariement {
 	}
 
 	/**
+	 * Vrai si la ligne porte le même nom mais visiblement pas la même personne :
+	 * club ET catégorie connus des deux côtés, et tous deux différents.
+	 */
+	public static function autre_personne( $joueur, $l ) {
+		$club_j = Suivi_FFE::norm_name( isset( $joueur['club'] ) ? (string) $joueur['club'] : '' );
+		$club_l = Suivi_FFE::norm_name( isset( $l['club'] ) ? (string) $l['club'] : '' );
+		$cat_j  = strtolower( trim( isset( $joueur['cat'] ) ? (string) $joueur['cat'] : '' ) );
+		$cat_l  = strtolower( trim( isset( $l['cat'] ) ? (string) $l['cat'] : '' ) );
+		if ( '' === $club_j || '' === $club_l || '' === $cat_j || '' === $cat_l ) {
+			return false;
+		}
+		return $club_j !== $club_l && $cat_j !== $cat_l;
+	}
+
+	/** Le nom figure dans les lignes, mais seulement chez des homonymes. */
+	public static function seulement_homonymes( $joueur, $lignes ) {
+		$cible = self::mots_tries( $joueur['nomComplet'] );
+		$vus   = 0;
+		foreach ( is_array( $lignes ) ? $lignes : array() as $l ) {
+			if ( self::mots_tries( isset( $l['nom'] ) ? $l['nom'] : '' ) === $cible ) {
+				if ( ! self::autre_personne( $joueur, $l ) ) {
+					return false;
+				}
+				$vus++;
+			}
+		}
+		return $vus > 0;
+	}
+
+	/**
 	 * Retrouve un joueur suivi parmi les lignes d'un tableau de tournoi.
 	 * Comparaison directe, puis sans tenir compte de l'ordre des mots ; les
 	 * homonymes sont départagés par le club, puis par l'Elo le plus proche.
@@ -50,6 +80,18 @@ class Suivi_Appariement {
 				)
 			);
 		}
+
+		// Homonyme évident : ni le même club, ni la même catégorie (âge + sexe).
+		// Un seul des deux qui diffère reste accepté (changement de club en
+		// cours de saison, catégorie mémorisée avant le 1er septembre).
+		$cands = array_values(
+			array_filter(
+				$cands,
+				function ( $l ) use ( $joueur ) {
+					return ! self::autre_personne( $joueur, $l );
+				}
+			)
+		);
 
 		if ( count( $cands ) > 1 && ! empty( $joueur['club'] ) ) {
 			$club     = Suivi_FFE::norm_name( $joueur['club'] );

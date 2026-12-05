@@ -631,6 +631,12 @@ class Suivi_Tracker {
 
 	/** État d'un joueur dans un tournoi FFE, ou null s'il n'y est pas. */
 	private static function engagement_ffe( $joueur, $t, $detail, $liste ) {
+		// La liste des participants donne club et catégorie : un homonyme
+		// d'un autre club et d'une autre catégorie n'est pas notre joueur, même
+		// si la grille (sans club) porte le même nom.
+		if ( $liste && Suivi_Appariement::seulement_homonymes( $joueur, $liste ) ) {
+			return null;
+		}
 		$en_liste  = Suivi_Appariement::trouver_joueur( $joueur, $liste );
 		$en_cl     = $detail['classement'] ? Suivi_Appariement::trouver_joueur( $joueur, $detail['classement']['joueurs'] ) : null;
 		$en_ga     = $detail['grille'] ? Suivi_Appariement::trouver_joueur( $joueur, $detail['grille']['joueurs'] ) : null;
