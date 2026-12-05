@@ -21,14 +21,13 @@ get_header(); ?>
     <div class="container">
       <div class="club-histoire-grid">
         <div class="club-histoire-text">
-          <span class="surtitre">Notre histoire</span>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:20px">Les échecs à Cannes<br>depuis 1985</h2>
           <div class="gold-bar"></div>
           <p>Fondé en 1985, Cannes Échecs est installé depuis 2006 en plein cœur de Cannes, dans des locaux entièrement rénovés.</p>
           <p>Nous accueillons aussi bien les enfants qui découvrent le jeu que les joueurs classés, et nous enseignons les échecs dans les écoles depuis plus de trente ans.</p>
           <p>Plus de 200 membres et dix titres de champion de France jeunes plus tard, notre ambition reste la même : rendre les échecs accessibles à tous.</p>
         </div>
-        <div class="club-histoire-img" aria-hidden="true"><span class="chi-king">♚</span><span class="chi-cap">Cannes · depuis 1985</span></div>
+        <div class="club-histoire-img" aria-hidden="true"><img class="chi-logo" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/logo-cannes-echecs.png" alt="" width="150" height="150" loading="lazy" decoding="async"><span class="chi-cap">Cannes, depuis 1985</span></div>
       </div>
     </div>
   </section>
@@ -42,7 +41,7 @@ get_header(); ?>
           <div class="palm-x">10×</div>
           <div class="palm-lead-txt">
             <h2>Champion de <em>France</em> Jeunes</h2>
-            <p>Interclubs Jeunes (Top Jeunes) — le <strong>record national de titres</strong>.</p>
+            <p>Interclubs Jeunes (Top Jeunes) : le <strong>record national de titres</strong>.</p>
           </div>
         </div>
         <div class="palm-groups">
@@ -55,7 +54,7 @@ get_header(); ?>
               <div class="palm-chip"><span class="y">2011</span><span class="l">Champion</span></div>
               <div class="palm-chip"><span class="y">2012</span><span class="l">Champion</span></div>
             </div>
-            <span class="streak-tag">★ 6 titres consécutifs · record</span>
+            <span class="streak-tag">6 titres consécutifs, un record</span>
           </div>
           <div class="palm-group">
             <div class="palm-chips">
@@ -68,7 +67,7 @@ get_header(); ?>
         </div>
         <div class="palm-second">
           Également <strong>4× vice-champion</strong> (1995, 1998, 2013, 2016) et <strong>5× médaille de bronze</strong> (1990, 2005, 2006, 2017, 2018).
-          <br><a href="https://www.echecs.asso.fr/Tournois/Palmares/TOPJeunes_Palmares.pdf" target="_blank" rel="noopener noreferrer" class="palm-link">Palmarès officiel — Fédération Française des Échecs ↗</a>
+          <br><a href="https://www.echecs.asso.fr/Tournois/Palmares/TOPJeunes_Palmares.pdf" target="_blank" rel="noopener noreferrer" class="palm-link">Palmarès officiel de la Fédération Française des Échecs</a>
         </div>
       </div>
     </div>
@@ -78,7 +77,6 @@ get_header(); ?>
   <section class="club-equipe" style="background:var(--ivoire)">
     <div class="container">
       <div class="section-header center" style="margin-bottom:40px">
-        <span class="surtitre">L'équipe</span>
         <h2 style="font-size:var(--fs-h2);color:var(--bleu)">Ceux qui font vivre le club</h2>
       </div>
       <div class="equipe-grid" id="equipe-grid"></div>
@@ -87,11 +85,10 @@ get_header(); ?>
 
   <section class="section-cta">
     <div class="cta-inner">
-      <div class="badge badge-event" style="margin-bottom:20px">Rejoignez-nous</div>
       <h2>Venez jouer<br><em>avec nous</em></h2>
       <p>Enfants, adultes, compétiteurs : trouvez la formule qui vous convient pour la saison 2026–2027.</p>
       <div class="cta-btns">
-        <button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">Voir les formules d'adhésion →</button>
+        <button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">Voir les formules d'adhésion</button>
       </div>
     </div>
   </section>

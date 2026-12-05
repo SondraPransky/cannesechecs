@@ -18,14 +18,14 @@ get_header(); ?>
           <p class="sub">Club d'excellence depuis 1985</p>
           <p class="desc">Des cours pour enfants et adultes, des tournois toute la saison et une équipe jeunes dix fois championne de France. Un club de plus de 200 membres, en plein cœur de Cannes.</p>
           <div class="home-hero-btns">
-            <a class="btn btn-gold" href="<?php echo esc_url(home_url('/adhesion/')); ?>">Rejoindre le club →</a>
+            <a class="btn btn-gold" href="<?php echo esc_url(home_url('/adhesion/')); ?>">Rejoindre le club</a>
             <a class="btn btn-outline-white" href="<?php echo esc_url(home_url('/club/')); ?>">Découvrir le club</a>
           </div>
         </div>
         <div>
           <div class="fij-hero-card" id="hero-widget">
-            <div class="fij-hero-card-label">♟ Tournois d'échecs · FIJ 2027</div>
-            <h3>Festival International <br>des Jeux — Cannes</h3>
+            <div class="fij-hero-card-label">Tournois d'échecs du FIJ 2027</div>
+            <h3>Festival International <br>des Jeux de Cannes</h3>
             <div class="cd-title">Ouverture des inscriptions dans</div>
             <div class="cd-row">
               <div class="cd-item"><span class="cd-num" id="h-cd-j">--</span><span class="cd-label">Jours</span></div>
@@ -34,7 +34,7 @@ get_header(); ?>
               <div class="cd-sep">:</div>
               <div class="cd-item"><span class="cd-num" id="h-cd-m">--</span><span class="cd-label">Min</span></div>
             </div>
-            <button class="btn btn-gold btn-full btn-sm" onclick="goTo('fij')">Découvrir le FIJ 2027 →</button>
+            <button class="btn btn-gold btn-full btn-sm" onclick="goTo('fij')">Découvrir le FIJ 2027</button>
             <div class="fij-hero-stats">
               <div class="fij-hs"><div class="n">100 000+</div><div class="l">visiteurs FIJ</div></div>
               <div class="fij-hs"><div class="n">A · B · C</div><div class="l">tournois par Elo</div></div>
@@ -60,10 +60,9 @@ get_header(); ?>
     <div class="container">
       <div class="section-actus-header">
         <div>
-          <span class="surtitre">Vie du club</span>
           <h2 style="font-size:42px;color:var(--bleu)">Dernières actualités</h2>
         </div>
-        <a class="link-all" href="<?php echo esc_url(home_url('/actualites/')); ?>">Toutes les actualités →</a>
+        <a class="link-all" href="<?php echo esc_url(home_url('/actualites/')); ?>">Toutes les actualités</a>
       </div>
       <div class="actu-grid">
         <?php
@@ -85,17 +84,16 @@ get_header(); ?>
     <div class="container">
       <div class="fij-grid">
         <div class="fij-text">
-          <div class="badge badge-event" style="margin-bottom:16px">Événement annuel · Chaque février à Cannes</div>
           <h2>Festival International <br>des <em>Jeux</em></h2>
           <div class="gold-bar"></div>
           <p class="desc">Le FIJ est le plus grand festival de jeux de société du monde, organisé chaque année au Palais des Festivals de Cannes. Cannes Échecs y organise les tournois d'échecs officiels, homologués FIDE.</p>
           <ul class="fij-list">
-            <li>Tournois A (2200+), B (1600–2200) et C (≤ 1600) — tous niveaux</li>
-            <li>9 rondes · 1h30/40 coups + 30 min + 30s/coup · Normes MI et GMI possibles</li>
-            <li>Palais des Festivals (Salon des Ambassadeurs) — Chaque année en février</li>
+            <li>Tournois A (2200+), B (1600–2200) et C (≤ 1600), pour tous les niveaux</li>
+            <li>9 rondes, 1h30/40 coups + 30 min + 30 s/coup, normes MI et GMI possibles</li>
+            <li>Palais des Festivals (Salon des Ambassadeurs), chaque année en février</li>
           </ul>
           <div class="fij-btns">
-            <a class="btn btn-gold" href="<?php echo esc_url(home_url('/fij/')); ?>">Découvrir le FIJ 2027 →</a>
+            <a class="btn btn-gold" href="<?php echo esc_url(home_url('/fij/')); ?>">Découvrir le FIJ 2027</a>
             <button class="btn btn-outline-white" onclick="haOpen(HELLOASSO.fij)">S'inscrire sur HelloAsso</button>
           </div>
           <div class="fij-mini-stats">
@@ -106,7 +104,7 @@ get_header(); ?>
         </div>
         <div>
           <div class="fij-cd-box">
-            <div class="cd-title">FIJ 2027 — Coup d'envoi dans</div>
+            <div class="cd-title">FIJ 2027 : coup d'envoi dans</div>
             <div class="fij-cd-row">
               <div class="fij-cd-item"><span class="fij-cd-num" id="f-cd-j">--</span><span class="fij-cd-label">Jours</span></div>
               <div class="fij-cd-sep">:</div>
@@ -116,8 +114,8 @@ get_header(); ?>
               <div class="fij-cd-sep">:</div>
               <div class="fij-cd-item"><span class="fij-cd-num" id="f-cd-s">--</span><span class="fij-cd-label">Sec</span></div>
             </div>
-            <a class="btn btn-gold btn-full" style="margin-bottom:12px" href="<?php echo esc_url(home_url('/fij/')); ?>">Voir les tarifs & s'inscrire →</a>
-            <p style="font-size:12px;color:rgba(255,255,255,.4);text-align:center;margin-top:12px;font-style:italic">Inscription via HelloAsso · MI / GMI : participation gratuite</p>
+            <a class="btn btn-gold btn-full" style="margin-bottom:12px" href="<?php echo esc_url(home_url('/fij/')); ?>">Voir les tarifs & s'inscrire</a>
+            <p style="font-size:12px;color:rgba(255,255,255,.4);text-align:center;margin-top:12px;font-style:italic">Inscription sur HelloAsso. Participation gratuite pour les MI et GMI.</p>
           </div>
         </div>
       </div>
@@ -128,7 +126,6 @@ get_header(); ?>
   <section class="section-forces">
     <div class="container" style="position:relative;z-index:1">
       <div class="section-header center light">
-        <span class="surtitre">Pourquoi nous rejoindre</span>
         <h2 style="font-size:42px;color:#fff">Apprendre, jouer, progresser</h2>
       </div>
       <div class="forces-grid">
@@ -143,14 +140,13 @@ get_header(); ?>
   <!-- CTA -->
   <section class="section-cta">
     <div class="cta-inner">
-      <div class="badge badge-event" style="margin-bottom:20px">Saison 2026–2027 ouverte</div>
       <h2>Rejoignez<br><em>Cannes Échecs</em></h2>
       <p>Inscription en ligne sécurisée via HelloAsso. Dès 60€/an, licence FFE incluse. Tous niveaux, tous âges.</p>
       <div class="cta-btns">
-        <a class="btn btn-gold btn-lg" href="<?php echo esc_url(home_url('/adhesion/')); ?>">S'inscrire maintenant →</a>
+        <a class="btn btn-gold btn-lg" href="<?php echo esc_url(home_url('/adhesion/')); ?>">S'inscrire maintenant</a>
         <a class="btn btn-outline-white btn-lg" href="<?php echo esc_url(home_url('/club/')); ?>">Découvrir le club</a>
       </div>
-      <p class="cta-note">Paiement sécurisé · Confirmation immédiate · Annulation possible</p>
+      <p class="cta-note">Paiement sécurisé, confirmation immédiate, annulation possible.</p>
     </div>
   </section>
 </div><!-- fin page-home -->

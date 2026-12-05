@@ -51,7 +51,7 @@
   </div>
   <div class="container footer-bottom">
     <div style="max-width:900px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-      <p class="footer-copy">© 2026 Cannes Échecs — Tous droits réservés</p>
+      <p class="footer-copy">© 2026 Cannes Échecs. Tous droits réservés.</p>
       <div class="footer-links">
         <a onclick="showLegal('mentions')">Mentions légales</a>
         <a onclick="showLegal('confidentialite')">Confidentialité</a>

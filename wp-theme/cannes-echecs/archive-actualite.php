@@ -12,7 +12,7 @@ get_header(); ?>
     <div class="container">
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>Actualités</span></div>
       <h1>Actualités</h1>
-      <p class="hero-desc">Résultats, événements, vie du club — toute l'info Cannes Échecs.</p>
+      <p class="hero-desc">Résultats, événements et vie du club.</p>
     </div>
   </section>
 
@@ -44,7 +44,7 @@ get_header(); ?>
       <?php the_posts_pagination([
           'mid_size'  => 2,
           'prev_text' => '← Précédent',
-          'next_text' => 'Suivant →',
+          'next_text' => 'Suivant',
       ]); ?>
     </div>
   </section>

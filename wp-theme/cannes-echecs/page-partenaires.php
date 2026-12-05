@@ -19,7 +19,6 @@ get_header(); ?>
   <section style="padding:80px 0;background:#fff">
     <div class="container">
       <div class="section-header center" style="margin-bottom:48px">
-        <span class="surtitre">Partenaires officiels</span>
         <h2 style="font-size:var(--fs-h2);color:var(--bleu)">Ils nous font confiance</h2>
       </div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:40px">
@@ -35,7 +34,7 @@ get_header(); ?>
           <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:#fff">Fédération Française des Échecs</div>
           <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-pale)">Partenaire Fédéral</div>
-          <p style="font-size:13px;color:rgba(255,255,255,.62);line-height:1.6">Homologation · Label Club Formateur · Soutien aux jeunes</p>
+          <p style="font-size:13px;color:rgba(255,255,255,.62);line-height:1.6">Homologation, label Club Formateur, soutien aux jeunes</p>
         </div>
         <div class="partner-card" style="background:var(--ivoire);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:13px">
           <div class="p-crest"><span class="p-mono" style="font-size:34px">RS</span></div>
@@ -56,7 +55,6 @@ get_header(); ?>
       <!-- Bandeau logos associés -->
       <div style="border-top:1px solid var(--border);padding-top:40px">
         <div class="section-header center" style="margin-bottom:28px">
-          <span class="surtitre">Ils nous soutiennent</span>
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--bleu)">Partenaires associés</h3>
         </div>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px">
@@ -72,17 +70,16 @@ get_header(); ?>
     <div class="container">
       <div style="display:grid;grid-template-columns:55% 45%;gap:48px;align-items:center">
         <div>
-          <span class="surtitre" style="color:var(--gold)">Rejoignez-nous</span>
           <h2 style="font-size:var(--fs-h2);color:#fff;margin-bottom:12px">Devenez partenaire<br>de Cannes Échecs</h2>
           <div class="gold-bar"></div>
           <p style="font-size:15px;color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:20px">Associer votre image à Cannes Échecs, c'est soutenir un club formateur reconnu, présent dans les médias locaux et organisateur d'événements à rayonnement national.</p>
           <ul style="list-style:none;margin-bottom:28px">
-            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px"><span style="color:var(--gold);font-weight:700">✓</span> Visibilité sur notre site, réseaux et supports</li>
-            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px"><span style="color:var(--gold);font-weight:700">✓</span> Présence lors des tournois et événements</li>
-            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px"><span style="color:var(--gold);font-weight:700">✓</span> Association à une image d'excellence</li>
-            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px"><span style="color:var(--gold);font-weight:700">✓</span> Déductibilité fiscale selon les dispositifs</li>
+            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px">Visibilité sur notre site, réseaux et supports</li>
+            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px">Présence lors des tournois et événements</li>
+            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px">Association à une image d'excellence</li>
+            <li style="font-size:14px;color:rgba(255,255,255,.8);padding:6px 0;display:flex;align-items:center;gap:10px">Déductibilité fiscale selon les dispositifs</li>
           </ul>
-          <button class="btn btn-gold" onclick="goTo('contact')">Nous contacter pour un partenariat →</button>
+          <button class="btn btn-gold" onclick="goTo('contact')">Nous contacter pour un partenariat</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px">
           <div class="dark-card-hover" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px;display:flex;align-items:flex-start;gap:14px"><div style="background:var(--gold);color:var(--noir);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:4px;white-space:nowrap;flex-shrink:0">OR</div><div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;margin-bottom:4px">Partenaire Titre</div><p style="font-size:13px;color:rgba(255,255,255,.6);line-height:1.5">Logo en pied de page, bannière événements, mention presse, invitation FIJ</p></div></div>

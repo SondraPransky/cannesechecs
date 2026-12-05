@@ -210,7 +210,7 @@ function ce_actu_card(WP_Post $post, bool $show_extrait = false): string {
         . '<div class="actu-cat">' . esc_html($cat) . '</div>'
         . '<h3 class="actu-title">' . esc_html($post->post_title) . '</h3>'
         . $extrait_html
-        . '<div class="actu-footer"><span class="actu-date">' . esc_html(get_the_date('j F Y', $post)) . '</span><span class="actu-lire">Lire →</span></div>'
+        . '<div class="actu-footer"><span class="actu-date">' . esc_html(get_the_date('j F Y', $post)) . '</span><span class="actu-lire">Lire</span></div>'
         . '</div></a>';
 }
 
@@ -284,11 +284,11 @@ function ce_site_data_js(): string {
     }
     if (!$horaires) {
         $horaires = [
-            ['jour' => 'Lundi',    'h' => '13h30–18h30', 'detail' => 'Parties libres · Accès club', 'ferme' => false, 'highlight' => false],
+            ['jour' => 'Lundi',    'h' => '13h30–18h30', 'detail' => 'Parties libres, accès au club', 'ferme' => false, 'highlight' => false],
             ['jour' => 'Mardi',    'h' => '17h00–19h00', 'detail' => 'Cours jeunes uniquement', 'ferme' => false, 'highlight' => true],
-            ['jour' => 'Mercredi', 'h' => '13h30–20h00', 'detail' => 'Cours jeunes 13h30–18h00 (Pitchounets 13h30) · Cours adultes 18h00–20h00', 'ferme' => false, 'highlight' => false],
-            ['jour' => 'Jeudi',    'h' => '13h30–18h30', 'detail' => 'Parties libres · Accès club', 'ferme' => false, 'highlight' => false],
-            ['jour' => 'Vendredi', 'h' => '13h30–18h30', 'detail' => 'Parties libres · Rapide du vendredi (soirée)', 'ferme' => false, 'highlight' => false],
+            ['jour' => 'Mercredi', 'h' => '13h30–20h00', 'detail' => 'Cours jeunes 13h30–18h00 (Pitchounets 13h30), cours adultes 18h00–20h00', 'ferme' => false, 'highlight' => false],
+            ['jour' => 'Jeudi',    'h' => '13h30–18h30', 'detail' => 'Parties libres, accès au club', 'ferme' => false, 'highlight' => false],
+            ['jour' => 'Vendredi', 'h' => '13h30–18h30', 'detail' => 'Parties libres, Rapide du vendredi le soir', 'ferme' => false, 'highlight' => false],
             ['jour' => 'Samedi',   'h' => '', 'detail' => 'Fermé (sauf tournois PICO)', 'ferme' => true, 'highlight' => false],
             ['jour' => 'Dimanche', 'h' => '', 'detail' => 'Fermé (sauf tournois)', 'ferme' => true, 'highlight' => false],
         ];
@@ -325,7 +325,7 @@ function ce_site_data_js(): string {
             'titre' => ce_opt('hero_actu_titre', ''),
             'desc'  => ce_opt('hero_actu_desc', ''),
             'date'  => ce_opt('hero_actu_date', ''),
-            'cta'   => ce_opt('hero_actu_cta', 'Lire l\'article →'),
+            'cta'   => ce_opt('hero_actu_cta', 'Lire l\'article'),
             'lien'  => 'actualites',
         ];
     }
@@ -362,7 +362,7 @@ function ce_meta_tags() {
         $img     = ce_actu_image_url($p->ID) ?: $img;
         $url     = get_permalink($p);
     } elseif (is_post_type_archive('actualite')) {
-        $desc = 'Résultats, événements, vie du club — toutes les actualités de Cannes Échecs.';
+        $desc = 'Résultats, événements et vie du club : toutes les actualités de Cannes Échecs.';
         $url  = get_post_type_archive_link('actualite');
     } elseif (is_page()) {
         $url = get_permalink();

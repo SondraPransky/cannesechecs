@@ -44,7 +44,7 @@
         <a class="nav-link" id="nav-tournois" href="<?php echo esc_url(home_url('/tournois/')); ?>">Tournois</a>
       </div>
       <div class="nav-item">
-        <a class="nav-link nav-link-fij" id="nav-fij" href="<?php echo esc_url(home_url('/fij/')); ?>">★ FIJ 2027</a>
+        <a class="nav-link nav-link-fij" id="nav-fij" href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ 2027</a>
       </div>
       <div class="nav-item">
         <button class="nav-link" id="nav-activites">Activités <span class="chevron">▾</span></button>
@@ -83,8 +83,8 @@
     <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/partenaires/')); ?>">Partenaires</a>
     <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
     <div class="nav-mobile-sep"></div>
-    <a class="nav-mobile-link gold" href="<?php echo esc_url(home_url('/fij/')); ?>">★ FIJ 2027</a>
-    <a class="nav-mobile-cta" href="<?php echo esc_url(home_url('/adhesion/')); ?>">S'inscrire →</a>
+    <a class="nav-mobile-link gold" href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ 2027</a>
+    <a class="nav-mobile-cta" href="<?php echo esc_url(home_url('/adhesion/')); ?>">S'inscrire</a>
   </div>
 </nav>
 

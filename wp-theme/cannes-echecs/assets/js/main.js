@@ -39,7 +39,7 @@ function haNotice() {
   n.setAttribute('role', 'status');
   n.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:var(--bleu);color:#fff;border:1px solid rgba(201,168,76,.5);border-radius:12px;padding:18px 40px 18px 22px;max-width:440px;width:calc(100% - 32px);box-shadow:0 8px 32px rgba(0,0,0,.35);font-size:14px;line-height:1.6';
   n.innerHTML = '<strong style="color:var(--gold)">Inscriptions en ligne bientôt disponibles</strong><br>'
-    + 'En attendant, contactez le club : <a href="tel:+33493394139" style="color:var(--gold)">04 93 39 41 39</a> · '
+    + 'En attendant, contactez le club : <a href="tel:+33493394139" style="color:var(--gold)">04 93 39 41 39</a> ou '
     + '<a href="mailto:info@cannes-echecs.fr" style="color:var(--gold)">info@cannes-echecs.fr</a>'
     + '<button class="ha-notice-close" onclick="this.parentElement.remove()" aria-label="Fermer">×</button>';
   document.body.appendChild(n);
@@ -209,11 +209,11 @@ function renderFijInscrits() {
     var linkHtml;
     if (fijStarted) {
       linkHtml = d.pairings
-        ? '<a href="' + d.pairings + '" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--gold)">Appariements →</a>'
+        ? '<a href="' + d.pairings + '" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--gold)">Appariements</a>'
         : '<span style="font-size:12px;color:var(--muted);font-style:italic">Appariements à venir</span>';
     } else {
       linkHtml = d.url
-        ? '<a href="' + d.url + '" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--gold)">Liste des inscrits →</a>'
+        ? '<a href="' + d.url + '" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--gold)">Liste des inscrits</a>'
         : '<span style="font-size:12px;color:var(--muted);font-style:italic">Inscriptions à venir</span>';
     }
     var countHtml = d.count > 0
@@ -238,26 +238,26 @@ function downloadICS() {
   const CRLF = '\r\n';
   const loc   = '3 Avenue du Petit Juas\\, 06400 Cannes';
   const events = [
-    { start:'20260909T073000Z', end:'20260909T173000Z', summary:'Reprise des cours — Cannes Échecs', desc:'Rentrée saison 2026-2027 · Accueil des nouveaux membres' },
-    { start:'20260918T180000Z', end:'20260918T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5 · Membres · Gratuit · Veille du PICO' },
-    { start:'20260919T113000Z', end:'20260919T163000Z', summary:'PICO Septembre — Cannes Échecs', desc:'Tournoi mensuel · 5 rondes · Membres · 13h30' },
-    { start:'20261009T180000Z', end:'20261009T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5 · Membres · Gratuit · Veille du PICO' },
-    { start:'20261010T113000Z', end:'20261010T163000Z', summary:'PICO Octobre — Cannes Échecs', desc:'Tournoi mensuel · 5 rondes · Membres · 13h30' },
-    { start:'20261113T190000Z', end:'20261113T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5 · Membres · Gratuit · Veille du PICO' },
-    { start:'20261114T123000Z', end:'20261114T173000Z', summary:'PICO Novembre — Cannes Échecs', desc:'Tournoi mensuel · 5 rondes · Membres · 13h30' },
-    { start:'20261211T190000Z', end:'20261211T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5 · Membres · Gratuit · Veille du PICO' },
-    { start:'20261212T123000Z', end:'20261212T173000Z', summary:'PICO Décembre — Cannes Échecs', desc:'Tournoi mensuel · 5 rondes · Membres · 13h30' },
-    { start:'20270108T190000Z', end:'20270108T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5 · Membres · Gratuit · Veille du PICO' },
-    { start:'20270109T123000Z', end:'20270109T173000Z', summary:'PICO Janvier — Cannes Échecs', desc:'Tournoi mensuel · 5 rondes · Membres · 13h30' },
-    { start:'20270201T090000Z', end:'20270205T180000Z', summary:'FIJ 2027 — Tournois Cannes Échecs', desc:'Festival International des Jeux · Tournois A/B/C · Palais des Festivals' },
-    { start:'20270312T190000Z', end:'20270312T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5 · Membres · Gratuit · Veille du PICO' },
-    { start:'20270313T123000Z', end:'20270313T173000Z', summary:'PICO Mars — Cannes Échecs', desc:'Tournoi mensuel · 5 rondes · Membres · 13h30' },
-    { start:'20270409T180000Z', end:'20270409T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5 · Membres · Gratuit · Veille du PICO' },
-    { start:'20270410T113000Z', end:'20270410T163000Z', summary:'PICO Avril — Cannes Échecs', desc:'Tournoi mensuel · 5 rondes · Membres · 13h30' },
-    { start:'20270507T180000Z', end:'20270507T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5 · Membres · Gratuit · Veille du PICO' },
-    { start:'20270508T113000Z', end:'20270508T163000Z', summary:'PICO Mai — Cannes Échecs', desc:'Tournoi mensuel · 5 rondes · Membres · 13h30' },
-    { start:'20270611T180000Z', end:'20270611T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5 · Membres · Gratuit · Veille du PICO' },
-    { start:'20270612T113000Z', end:'20270612T163000Z', summary:'PICO Juin — Cannes Échecs', desc:'Tournoi mensuel · 5 rondes · Membres · 13h30' }
+    { start:'20260909T073000Z', end:'20260909T173000Z', summary:'Reprise des cours — Cannes Échecs', desc:'Rentrée de la saison 2026-2027, accueil des nouveaux membres' },
+    { start:'20260918T180000Z', end:'20260918T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20260919T113000Z', end:'20260919T163000Z', summary:'PICO Septembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
+    { start:'20261009T180000Z', end:'20261009T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20261010T113000Z', end:'20261010T163000Z', summary:'PICO Octobre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
+    { start:'20261113T190000Z', end:'20261113T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20261114T123000Z', end:'20261114T173000Z', summary:'PICO Novembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
+    { start:'20261211T190000Z', end:'20261211T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20261212T123000Z', end:'20261212T173000Z', summary:'PICO Décembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
+    { start:'20270108T190000Z', end:'20270108T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20270109T123000Z', end:'20270109T173000Z', summary:'PICO Janvier — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
+    { start:'20270201T090000Z', end:'20270205T180000Z', summary:'FIJ 2027 — Tournois Cannes Échecs', desc:'Festival International des Jeux, tournois A, B et C, Palais des Festivals' },
+    { start:'20270312T190000Z', end:'20270312T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20270313T123000Z', end:'20270313T173000Z', summary:'PICO Mars — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
+    { start:'20270409T180000Z', end:'20270409T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20270410T113000Z', end:'20270410T163000Z', summary:'PICO Avril — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
+    { start:'20270507T180000Z', end:'20270507T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20270508T113000Z', end:'20270508T163000Z', summary:'PICO Mai — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
+    { start:'20270611T180000Z', end:'20270611T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, gratuit pour les membres, la veille du PICO' },
+    { start:'20270612T113000Z', end:'20270612T163000Z', summary:'PICO Juin — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' }
   ];
   let ics = 'BEGIN:VCALENDAR' + CRLF
     + 'VERSION:2.0' + CRLF
@@ -302,7 +302,7 @@ function shareFb() {
 function shareTw() {
   const url = 'https://twitter.com/intent/tweet?url='
     + encodeURIComponent(window._shareUrl || 'https://cannes-echecs.fr/')
-    + '&text=' + encodeURIComponent((window._shareTitle || '') + ' — Cannes Échecs ♟️');
+    + '&text=' + encodeURIComponent((window._shareTitle || '') + ' | Cannes Échecs');
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 function shareNative() {
@@ -384,7 +384,7 @@ function sendContact(e) {
       fb.style.background = '#f0fdf4';
       fb.style.border = '1px solid #86efac';
       fb.style.color = '#15803d';
-      fb.textContent = '✓ Message envoyé ! Nous vous répondrons sous 48h à ' + email.value;
+      fb.textContent = 'Message envoyé. Nous vous répondrons sous 48 h à ' + email.value + '.';
       e.target.reset();
     } else {
       throw new Error('Erreur serveur');
@@ -396,7 +396,7 @@ function sendContact(e) {
     fb.style.color = '#b91c1c';
     fb.innerHTML = 'Votre message n\'est pas parti. Réessayez, ou écrivez-nous à <a href="mailto:info@cannes-echecs.fr" style="color:var(--bleu)">info@cannes-echecs.fr</a>';
   }).finally(function() {
-    btn.textContent = 'Envoyer mon message →';
+    btn.textContent = 'Envoyer mon message';
     btn.disabled = false;
   });
 }
@@ -405,7 +405,7 @@ function sendContact(e) {
 function showLegal(type) {
   const content = {
     mentions: '<h2 style="font-size:24px;color:var(--bleu);margin-bottom:16px">Mentions légales</h2>'
-      + '<p><strong>Éditeur :</strong> Association Cannes Échecs<br>3 Avenue du Petit Juas — 06400 Cannes<br>Email : <a href="mailto:info@cannes-echecs.fr" style="color:inherit">info@cannes-echecs.fr</a> · Tél : <a href="tel:+33493394139" style="color:inherit">04 93 39 41 39</a></p>'
+      + '<p><strong>Éditeur :</strong> Association Cannes Échecs<br>3 Avenue du Petit Juas, 06400 Cannes<br>Email : <a href="mailto:info@cannes-echecs.fr" style="color:inherit">info@cannes-echecs.fr</a> · Tél : <a href="tel:+33493394139" style="color:inherit">04 93 39 41 39</a></p>'
       + '<p style="margin-top:12px"><strong>Hébergeur :</strong> GitHub Pages (Microsoft)</p>'
       + '<p style="margin-top:12px"><strong>Directeur de publication :</strong> La Présidente de l\'association</p>'
       ,
@@ -792,8 +792,8 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 // ── HERO WIDGET ─────────────────────────────────────
 const HERO_WIDGETS = {
   fij: () => `
-    <div class="fij-hero-card-label">♟ Tournois d'échecs · FIJ 2027</div>
-    <h2>Festival International <br>des Jeux — Cannes</h2>
+    <div class="fij-hero-card-label">Tournois d'échecs du FIJ 2027</div>
+    <h2>Festival International <br>des Jeux de Cannes</h2>
     <div class="cd-title">Ouverture des inscriptions dans</div>
     <div class="cd cd-sm" style="margin-bottom:20px">
       <div class="u"><span class="n" id="h-cd-j">--</span><span class="l">Jours</span></div>
@@ -802,61 +802,61 @@ const HERO_WIDGETS = {
       <span class="sep">:</span>
       <div class="u"><span class="n" id="h-cd-m">--</span><span class="l">Min</span></div>
     </div>
-    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('fij')">Découvrir le FIJ 2027 →</button>
+    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('fij')">Découvrir le FIJ 2027</button>
     <div class="fij-hero-stats">
       <div class="fij-hs"><div class="n">100&nbsp;000+</div><div class="l">visiteurs FIJ</div></div>
       <div class="fij-hs"><div class="n">A · B · C</div><div class="l">tournois par Elo</div></div>
     </div>`,
   rentree: () => `
-    <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-leaf"/></svg> Saison ${SAISON} · Inscriptions ouvertes</div>
+    <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-leaf"/></svg> Saison ${SAISON} : inscriptions ouvertes</div>
     <h2 style="font-size:22px">C'est la rentrée à Cannes Échecs !</h2>
     <div class="cd-title" style="margin-bottom:10px">Reprise des cours</div>
     <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px">Mercredi 9 septembre 2026</div>
-    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Pitchounets · Jeunes · Adultes débutants & confirmés<br>Cours le mardi soir et le mercredi</div>
-    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('adhesion')">S'inscrire maintenant →</button>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Pitchounets, jeunes, adultes débutants et confirmés<br>Cours le mardi soir et le mercredi</div>
+    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('adhesion')">S'inscrire maintenant</button>
     <div class="fij-hero-stats">
       <div class="fij-hs"><div class="n">200+</div><div class="l">membres</div></div>
       <div class="fij-hs"><div class="n">Dès 60€</div><div class="l">/saison</div></div>
     </div>`,
   pico: () => `
-    <div class="fij-hero-card-label">♟ PICO · Tournoi mensuel homologué</div>
+    <div class="fij-hero-card-label">PICO, tournoi mensuel homologué</div>
     <h2 style="font-size:22px">Prochain PICO<br>Cannes Échecs</h2>
     <div class="cd-title" style="margin-bottom:10px">Prochaine date</div>
-    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda →</div>
-    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi homologué FFE · Tous niveaux · Dès 13h30<br>Inscription via HelloAsso</div>
-    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('tournois')">Voir les PICO →</button>
+    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi homologué FFE, tous niveaux, dès 13h30<br>Gratuit pour les membres, 5 € sinon (premier tournoi offert)</div>
+    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('tournois')">Voir les PICO</button>
     <div class="fij-hero-stats">
       <div class="fij-hs"><div class="n">9</div><div class="l">dates / saison</div></div>
       <div class="fij-hs"><div class="n">13h30</div><div class="l">début</div></div>
     </div>`,
   paques: () => `
-    <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Tournoi Open · Pâques 2027</div>
+    <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Tournoi open de Pâques 2027</div>
     <h2 style="font-size:22px">Open de Pâques<br>Cannes Échecs</h2>
     <div class="cd-title" style="margin-bottom:10px">Date du tournoi</div>
-    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda →</div>
-    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi open homologué FFE · Tous niveaux<br>Prix garantis · Inscription HelloAsso</div>
-    <button class="btn btn-gold btn-full btn-sm" onclick="haOpen(HELLOASSO.paques,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso →</button>
+    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi open homologué FFE, tous niveaux<br>Prix garantis, inscription sur HelloAsso</div>
+    <button class="btn btn-gold btn-full btn-sm" onclick="haOpen(HELLOASSO.paques,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</button>
     <div class="fij-hero-stats">
       <div class="fij-hs"><div class="n">Open</div><div class="l">homologué FFE</div></div>
       <div class="fij-hs"><div class="n">Pâques</div><div class="l">2027</div></div>
     </div>`,
   qualification: () => `
-    <div class="fij-hero-card-label">🏅 Championnats · Qualification</div>
+    <div class="fij-hero-card-label">Championnats et qualifications</div>
     <h2 style="font-size:22px">Qualifications<br>en cours !</h2>
     <div class="cd-title" style="margin-bottom:10px">Prochaine échéance</div>
-    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda →</div>
-    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Championnats départementaux & régionaux<br>Sélection équipes — Top 16 · Top 12 Féminin</div>
-    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('tournois')">Voir les tournois →</button>
+    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Championnats départementaux & régionaux<br>Sélection des équipes : Top 16 et Top 12 Féminin</div>
+    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('tournois')">Voir les tournois</button>
     <div class="fij-hero-stats">
       <div class="fij-hs"><div class="n">FFE</div><div class="l">homologué</div></div>
       <div class="fij-hs"><div class="n">Top 16</div><div class="l">Top 12 Féminin</div></div>
     </div>`,
   actu: (d = {}) => `
-    <div class="fij-hero-card-label">📰 ${d.label || 'À la une'}</div>
+    <div class="fij-hero-card-label">${d.label || 'À la une'}</div>
     <h2 style="font-size:20px;line-height:1.35">${d.titre || 'Titre de l\'actualité à mettre en avant'}</h2>
     <div style="font-size:13px;color:rgba(255,255,255,.6);margin:12px 0 8px;line-height:1.65">${d.desc || 'Courte description de l\'actualité sur deux ou trois lignes.'}</div>
     <div style="font-size:11px;font-family:\'Montserrat\',sans-serif;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">${d.date || 'Janvier 2026'}</div>
-    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('${d.lien || 'actualites'}')">${d.cta || 'Lire l\'article →'}</button>`
+    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('${d.lien || 'actualites'}')">${d.cta || 'Lire l\'article'}</button>`
 };
 
 function setHeroWidget(mode, data) {
@@ -957,7 +957,7 @@ function initPicoNext() {
   next.classList.add('is-next');
   var tag = document.createElement('span');
   tag.className = 'pico-tag';
-  tag.textContent = '★ Prochain';
+  tag.textContent = 'Prochain';
   var btn = next.querySelector('.pico-ins');
   if (btn) next.insertBefore(tag, btn); else next.appendChild(tag);
   var focal = document.getElementById('pico-focal');

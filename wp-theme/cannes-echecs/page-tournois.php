@@ -31,14 +31,14 @@ get_header(); ?>
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
         <div>
-          <div class="badge badge-gold" style="margin-bottom:14px">Mensuel · Membres</div>
+          <div class="badge badge-gold" style="margin-bottom:14px">Un samedi par mois</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Tournois PICO</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Le tournoi mensuel du club : cinq rondes rapides dans une ambiance conviviale, pour tous les membres, toutes catégories.</p>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Le tournoi mensuel du club : cinq rondes rapides dans une ambiance conviviale, ouvert à tous, toutes catégories.</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">15 min + 10 sec/coup</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">5 rondes · après-midi</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Accès</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Membres uniquement</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Tarif</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Gratuit · HelloAsso</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">5 rondes l'après-midi</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Accès</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Ouvert à tous</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Tarif</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Gratuit pour les membres, 5 € sinon (1er tournoi offert)</div></div>
           </div>
           <div class="pico-next" id="pico-focal">
             <div class="pn-cal"><span class="d">19</span><span class="m">Sep</span></div>
@@ -46,7 +46,7 @@ get_header(); ?>
               <div class="pn-lbl"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg> Prochaine édition</div>
               <div class="pn-date">Samedi 19 septembre 2026 · 13h30</div>
             </div>
-            <button class="btn btn-gold btn-sm" style="font-size:11px;padding:8px 14px" onclick="var b=document.querySelector('#tab-t-pico .pico-row.is-next .pico-ins'); if(b) b.click();">S'inscrire →</button>
+            <button class="btn btn-gold btn-sm" style="font-size:11px;padding:8px 14px" onclick="var b=document.querySelector('#tab-t-pico .pico-row.is-next .pico-ins'); if(b) b.click();">S'inscrire</button>
           </div>
         </div>
         <div class="pico-cal">
@@ -55,54 +55,54 @@ get_header(); ?>
             <div class="pico-row" data-pico="2026-09-19">
               <div class="pico-chip"><span class="n">19</span><span class="mo">Sep</span></div>
               <div class="pico-lbl">PICO Septembre · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.sep,'_blank','noopener,noreferrer')">S'inscrire →</button>
+              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.sep,'_blank','noopener,noreferrer')">S'inscrire</button>
             </div>
             <div class="pico-row" data-pico="2026-10-10">
               <div class="pico-chip"><span class="n">10</span><span class="mo">Oct</span></div>
               <div class="pico-lbl">PICO Octobre · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.oct,'_blank','noopener,noreferrer')">S'inscrire →</button>
+              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.oct,'_blank','noopener,noreferrer')">S'inscrire</button>
             </div>
             <div class="pico-row" data-pico="2026-11-14">
               <div class="pico-chip"><span class="n">14</span><span class="mo">Nov</span></div>
               <div class="pico-lbl">PICO Novembre · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.nov,'_blank','noopener,noreferrer')">S'inscrire →</button>
+              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.nov,'_blank','noopener,noreferrer')">S'inscrire</button>
             </div>
             <div class="pico-row" data-pico="2026-12-12">
               <div class="pico-chip"><span class="n">12</span><span class="mo">Déc</span></div>
               <div class="pico-lbl">PICO Décembre · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.dec,'_blank','noopener,noreferrer')">S'inscrire →</button>
+              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.dec,'_blank','noopener,noreferrer')">S'inscrire</button>
             </div>
             <div class="pico-row" data-pico="2027-01-09">
               <div class="pico-chip"><span class="n">09</span><span class="mo">Jan</span></div>
               <div class="pico-lbl">PICO Janvier · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.jan,'_blank','noopener,noreferrer')">S'inscrire →</button>
+              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.jan,'_blank','noopener,noreferrer')">S'inscrire</button>
             </div>
             <div class="pico-row off">
               <div class="pico-chip"><span class="mo">Fév</span><span class="mo">FIJ</span></div>
-              <div class="pico-lbl">Pas de PICO · <strong>FIJ 2027</strong></div>
+              <div class="pico-lbl">Pas de PICO (<strong>FIJ 2027</strong>)</div>
             </div>
             <div class="pico-row" data-pico="2027-03-13">
               <div class="pico-chip"><span class="n">13</span><span class="mo">Mar</span></div>
               <div class="pico-lbl">PICO Mars · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.mar,'_blank','noopener,noreferrer')">S'inscrire →</button>
+              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.mar,'_blank','noopener,noreferrer')">S'inscrire</button>
             </div>
             <div class="pico-row" data-pico="2027-04-10">
               <div class="pico-chip"><span class="n">10</span><span class="mo">Avr</span></div>
               <div class="pico-lbl">PICO Avril · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.avr,'_blank','noopener,noreferrer')">S'inscrire →</button>
+              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.avr,'_blank','noopener,noreferrer')">S'inscrire</button>
             </div>
             <div class="pico-row" data-pico="2027-05-08">
               <div class="pico-chip"><span class="n">08</span><span class="mo">Mai</span></div>
               <div class="pico-lbl">PICO Mai · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.mai,'_blank','noopener,noreferrer')">S'inscrire →</button>
+              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.mai,'_blank','noopener,noreferrer')">S'inscrire</button>
             </div>
             <div class="pico-row" data-pico="2027-06-12">
               <div class="pico-chip"><span class="n">12</span><span class="mo">Jun</span></div>
               <div class="pico-lbl">PICO Juin · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.jun,'_blank','noopener,noreferrer')">S'inscrire →</button>
+              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.jun,'_blank','noopener,noreferrer')">S'inscrire</button>
             </div>
           </div>
-          <div class="pico-cal-foot">Un samedi par mois · Inscription en ligne via HelloAsso</div>
+          <div class="pico-cal-foot">Un samedi par mois, inscription en ligne sur HelloAsso</div>
         </div>
       </div>
 
@@ -118,7 +118,7 @@ get_header(); ?>
         <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--sh-sm);background:var(--ivoire)">
           <iframe id="pico-classement-frame" src="classement.html" title="Classement Pico Elo — Cannes Échecs" loading="lazy" scrolling="no" onload="fitPicoFrame(this)" style="display:block;width:100%;height:900px;border:0"></iframe>
         </div>
-        <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:12px;font-style:italic">Classement à titre indicatif · Système Pico Elo interne au club</p>
+        <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:12px;font-style:italic">Classement indicatif, calculé avec le système Pico Elo interne au club</p>
       </div>
       <script>
         // Ajuste la hauteur de l'iframe au contenu (possible car classement.html est même origine).
@@ -161,27 +161,27 @@ get_header(); ?>
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
         <div>
-          <div class="badge badge-gold" style="margin-bottom:14px">Annuel · Ouvert à tous</div>
+          <div class="badge badge-gold" style="margin-bottom:14px">Annuel, ouvert à tous</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Open de Pâques</h2>
           <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Tournoi ouvert à tous les joueurs licenciés FFE. Cadence classique, homologation Elo FIDE. Six parties homologuées en trois jours.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
             <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Format</div><div style="font-size:13px;color:var(--bleu);font-weight:600">45 min + 15 sec/coup</div></div>
-            <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Rondes</div><div style="font-size:13px;color:var(--bleu);font-weight:600">6 rondes · 3 jours</div></div>
+            <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Rondes</div><div style="font-size:13px;color:var(--bleu);font-weight:600">6 rondes en 3 jours</div></div>
             <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Homologation</div><div style="font-size:13px;color:var(--bleu);font-weight:600">Elo FIDE</div></div>
           </div>
           <div style="background:var(--gold-pale);border:1px solid rgba(201,168,76,.35);border-radius:8px;padding:14px 18px;margin-bottom:20px">
             <div style="font-size:14px;font-weight:600;color:var(--bleu)"><svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg> Samedi 27 au lundi 29 mars 2027</div>
-            <div style="font-size:13px;color:var(--muted);margin-top:2px">Au club · 3 Av. du Petit Juas, Cannes</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:2px">Au club, 3 Av. du Petit Juas, Cannes</div>
           </div>
-          <button class="btn btn-gold" onclick="haOpen(HELLOASSO.paques,'_blank','noopener,noreferrer')">S'inscrire via HelloAsso →</button>
+          <button class="btn btn-gold" onclick="haOpen(HELLOASSO.paques,'_blank','noopener,noreferrer')">S'inscrire via HelloAsso</button>
         </div>
         <div class="card card-lg">
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--bleu);margin-bottom:20px">Infos pratiques</div>
           <div style="display:flex;flex-direction:column;gap:14px">
             <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Prix</div><div style="font-size:13px;color:var(--muted)">Dotations par catégories d'âge et de classement</div></div></div>
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-user"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Public</div><div style="font-size:13px;color:var(--muted)">Tous joueurs licenciés FFE · Toutes catégories</div></div></div>
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-card"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Inscription</div><div style="font-size:13px;color:var(--muted)">En ligne via HelloAsso · Confirmation immédiate</div></div></div>
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-pin"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Lieu</div><div style="font-size:13px;color:var(--muted)">3 Av. du Petit Juas · 06400 Cannes</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-user"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Public</div><div style="font-size:13px;color:var(--muted)">Tous les joueurs licenciés FFE, toutes catégories</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-card"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Inscription</div><div style="font-size:13px;color:var(--muted)">En ligne sur HelloAsso, confirmation immédiate</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-pin"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Lieu</div><div style="font-size:13px;color:var(--muted)">3 Av. du Petit Juas, 06400 Cannes</div></div></div>
           </div>
         </div>
       </div>
@@ -193,13 +193,13 @@ get_header(); ?>
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
         <div>
-          <div class="badge badge-gold" style="margin-bottom:14px">Mensuel · Sans inscription</div>
+          <div class="badge badge-gold" style="margin-bottom:14px">Mensuel, sans inscription</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Rapide du vendredi</h2>
           <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Un vendredi par mois, la veille du PICO, les membres se retrouvent au club pour une soirée de parties rapides.</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">10 min + 5 sec/coup</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">4 ou 5 selon le nombre de joueurs</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Horaire</div><div style="font-size:14px;color:var(--bleu);font-weight:600">20h00 · sur place</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Horaire</div><div style="font-size:14px;color:var(--bleu);font-weight:600">20h00, sur place</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Tarif</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Gratuit pour les membres</div></div>
           </div>
           <div style="background:var(--ivoire2);border:1px solid var(--border);border-radius:8px;padding:14px 18px">
@@ -258,16 +258,15 @@ get_header(); ?>
   <div class="tab-panel" id="tab-t-ffe" style="padding:var(--sp-8) 0;background:var(--ivoire);display:none">
     <div class="container">
       <div class="section-header center" style="margin-bottom:24px">
-        <span class="surtitre">Compétitions fédérales</span>
         <h2 style="font-size:var(--fs-h2);color:var(--bleu)">Compétitions officielles FFE</h2>
       </div>
       <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:640px;margin:0 auto 28px;text-align:center">Au-delà de ses tournois maison, Cannes Échecs engage ses membres dans les compétitions officielles de la Fédération Française des Échecs tout au long de la saison.</p>
       <div style="max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px 30px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:space-between">
         <div style="display:flex;align-items:center;gap:16px;min-width:0">
           <span style="font-size:30px;color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></span>
-          <div style="font-size:14px;color:var(--text);line-height:1.7">Championnat de France par équipes · Championnats jeunes FFE (U8→U18) · Interclubs régionaux</div>
+          <div style="font-size:14px;color:var(--text);line-height:1.7">Championnat de France par équipes, championnats jeunes FFE (U8 à U18), interclubs régionaux</div>
         </div>
-        <button class="btn btn-outline-dark btn-sm" style="flex-shrink:0" onclick="goTo('adhesion')">Prendre une licence FFE →</button>
+        <button class="btn btn-outline-dark btn-sm" style="flex-shrink:0" onclick="goTo('adhesion')">Prendre une licence FFE</button>
       </div>
     </div>
   </div>
@@ -286,7 +285,7 @@ get_header(); ?>
 
   <!-- Renvoi scolaire — regroupé dans Activités › Les échecs à l'école -->
   <div class="container" style="padding:8px 0 44px;text-align:center">
-    <p style="font-size:13px;color:var(--muted)">Vous cherchez les tournois ou interventions scolaires ? Voir <a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-scolaire" style="color:var(--gold-text);font-weight:600;cursor:pointer">Activités › Les échecs à l'école →</a></p>
+    <p style="font-size:13px;color:var(--muted)">Vous cherchez les tournois ou interventions scolaires ? Voir <a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-scolaire" style="color:var(--gold-text);font-weight:600;cursor:pointer">Activités › Les échecs à l'école</a></p>
   </div>
 
 </div><!-- fin page-tournois -->

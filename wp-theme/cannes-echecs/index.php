@@ -25,7 +25,7 @@ get_header(); ?>
         <?php the_posts_pagination(['mid_size' => 2, 'prev_text' => '← Précédent', 'next_text' => 'Suivant →']); ?>
       <?php else : ?>
         <p style="color:var(--muted);font-style:italic">Aucun contenu trouvé.</p>
-        <p style="margin-top:16px"><a class="btn btn-gold" href="<?php echo esc_url(home_url('/')); ?>">Retour à l'accueil →</a></p>
+        <p style="margin-top:16px"><a class="btn btn-gold" href="<?php echo esc_url(home_url('/')); ?>">Retour à l'accueil</a></p>
       <?php endif; ?>
     </div>
   </section>

@@ -86,7 +86,6 @@ img{max-width:100%;display:block}
 .badge-outline-gold{background:rgba(201,168,76,.12);border:1px solid var(--gold-tint-border);color:var(--gold-text)}  /* Règle de l'Écrin : fond or-tinté clair → or encre (4.88:1) */
 .badge-bleu{background:var(--bleu);color:#fff}
 .badge-event{background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.35);color:var(--gold-pale);display:inline-flex;align-items:center;gap:6px;padding:6px 14px}
-.badge-event::before{content:'★';font-size:11px}
 
 .nw{white-space:nowrap}
 /* Sélection de texte et curseur de saisie dans la palette */
@@ -426,7 +425,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .club-histoire-text p{font-size:15px;color:var(--text);line-height:1.8;margin-bottom:16px}
 .club-histoire-img{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(201,168,76,.3);box-shadow:0 24px 60px rgba(30,58,95,.22);background:radial-gradient(120% 120% at 50% 30%,var(--bleu-mid),var(--bleu-deep) 60%,#070A12 100%);aspect-ratio:4/3;display:grid;place-items:center}
 /* motif retiré (moins de damier, 2026-11-17) */ .club-histoire-img::before{display:none}
-.chi-king{position:relative;font-size:120px;line-height:1;color:var(--gold-pale);text-shadow:0 0 44px rgba(201,168,76,.55),0 20px 40px rgba(0,0,0,.5)}
+.chi-logo{position:relative;width:150px;height:150px;border-radius:var(--r-card);box-shadow:0 0 44px rgba(201,168,76,.35),0 20px 40px rgba(0,0,0,.5)}
 .chi-cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65)}
 /* Tournois — point focal « Prochain PICO » + calendrier auto-surligné (JS: initPicoNext) */
 .pico-next{background:linear-gradient(135deg,#fff,var(--gold-pale));border:1.5px solid rgba(201,168,76,.45);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 10px 30px rgba(201,168,76,.14)}

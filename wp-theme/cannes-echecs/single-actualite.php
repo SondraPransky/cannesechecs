@@ -50,7 +50,7 @@ while (have_posts()) : the_post();
           <div class="art-gallery-grid">
             <?php foreach ($gallery as $i => $g) : ?>
               <div class="art-gallery-item" onclick="openLightbox(<?php echo (int) $i; ?>)">
-                <img src="<?php echo esc_url($g['sizes']['large'] ?? $g['url']); ?>" alt="<?php echo esc_attr(get_the_title() . ' — photo ' . ($i + 1)); ?>" loading="lazy" decoding="async">
+                <img src="<?php echo esc_url($g['sizes']['large'] ?? $g['url']); ?>" alt="<?php echo esc_attr(get_the_title() . ', photo ' . ($i + 1)); ?>" loading="lazy" decoding="async">
               </div>
             <?php endforeach; ?>
           </div>
@@ -59,7 +59,7 @@ while (have_posts()) : the_post();
 
       <div class="article-share">
         <span class="share-label">Partager :</span>
-        <button id="share-native" class="share-btn" style="background:var(--bleu);color:#fff;display:none" onclick="shareNative()">⬆ Partager</button>
+        <button id="share-native" class="share-btn" style="background:var(--bleu);color:#fff;display:none" onclick="shareNative()">Partager</button>
         <button id="share-fb" class="share-btn share-fb" onclick="shareFb()">Facebook</button>
         <button id="share-tw" class="share-btn share-tw" onclick="shareTw()">X / Twitter</button>
       </div>
@@ -73,7 +73,7 @@ while (have_posts()) : the_post();
             <a href="<?php echo esc_url(get_permalink($prev)); ?>">← <?php echo esc_html(wp_trim_words($prev->post_title, 8, '…')); ?></a>
           <?php else : ?><span></span><?php endif; ?>
           <?php if ($next) : ?>
-            <a href="<?php echo esc_url(get_permalink($next)); ?>" style="text-align:right"><?php echo esc_html(wp_trim_words($next->post_title, 8, '…')); ?> →</a>
+            <a href="<?php echo esc_url(get_permalink($next)); ?>" style="text-align:right"><?php echo esc_html(wp_trim_words($next->post_title, 8, '…')); ?></a>
           <?php endif; ?>
         </nav>
       <?php endif; ?>
@@ -82,7 +82,6 @@ while (have_posts()) : the_post();
 
   <section class="article-related">
     <div class="container">
-      <span class="surtitre">À lire aussi</span>
       <h2 style="font-size:36px;color:var(--bleu);margin-bottom:30px">Autres actualités</h2>
       <div class="actu-grid">
         <?php
@@ -104,7 +103,7 @@ while (have_posts()) : the_post();
 <script>
 window._shareUrl   = <?php echo wp_json_encode(get_permalink()); ?>;
 window._shareTitle = <?php echo wp_json_encode(get_the_title()); ?>;
-window._shareText  = <?php echo wp_json_encode($extrait . ' — Cannes Échecs'); ?>;
+window._shareText  = <?php echo wp_json_encode($extrait . ' | Cannes Échecs'); ?>;
 window.CE_GALLERY  = <?php echo wp_json_encode(array_values(array_map(fn($g) => $g['url'], $gallery))); ?>;
 </script>
 
