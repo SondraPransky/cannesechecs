@@ -22,7 +22,7 @@
     <div class="nav-logo" onclick="goTo('home')" role="link" tabindex="0" aria-label="Cannes Échecs, retour à l'accueil">
       <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/logo-cannes-echecs.png" alt="Cannes Échecs" class="nav-logo-img"
            onerror="this.style.display='none';document.getElementById('nav-logo-fallback').style.display='flex'">
-      <div id="nav-logo-fallback" style="display:none;width:44px;height:44px;background:var(--gold);border-radius:8px;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:var(--noir);flex-shrink:0">♟</div>
+      <div id="nav-logo-fallback" style="display:none;width:54px;height:54px;background:var(--gold);border-radius:8px;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:var(--noir);flex-shrink:0">♟</div>
       <div class="nav-logo-text">
         <span class="l1">Cannes</span>
         <span class="l2">Échecs</span>
