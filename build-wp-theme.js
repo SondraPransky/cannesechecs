@@ -108,6 +108,7 @@ const REMOVALS = [
   { start: /^const PAGE_TITLES = \{/,    end: '};' },
   { start: /^function goTo\(/,           end: '}' },
   { start: /^function updateNavActive\(/, end: '}' },
+  { start: /^function routeFromHash\(/, end: '}' },
   { start: /^const FIJ_DATE = /,         end: null },
   { start: /^const FIJ_OPEN = /,         end: null },
   { start: /^const FIJ_FIN {2}= /,       end: null },
@@ -140,7 +141,7 @@ REMOVALS.forEach(r => removeBlock(r.start, r.end));
 removeBlock(/^\(function\(\)\{$/, '})();', 'admin');
 removeBlock(/^\(function\(\)\{$/, '})();', 'ace_widget');
 // Appels d'init devenus obsolètes
-jsLines = jsLines.filter(l => !['renderArchiveGrid();', 'renderHomeActus();', "goTo('home');"].includes(l.trim()));
+jsLines = jsLines.filter(l => !['renderArchiveGrid();', 'renderHomeActus();', "goTo('home');", 'routeFromHash({initial: true});'].includes(l.trim()));
 // Doc "comment ajouter un article" (obsolète sous WP : les articles sont des posts)
 const docStart = jsLines.findIndex(l => l.includes('4. ARTICLES / ACTUALITÉS'));
 if (docStart > 0) {

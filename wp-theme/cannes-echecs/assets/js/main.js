@@ -320,13 +320,32 @@ function shareNative() {
   var el = document.getElementById(id);
   if (!el) return;
   ['input','change'].forEach(function(ev) {
-    el.addEventListener(ev, function() { el.removeAttribute('aria-invalid'); el.style.borderColor = ''; });
+    el.addEventListener(ev, function() { if (el.getAttribute('aria-invalid')) cfFieldError(el, ''); });
   });
 });
 var cfForm = document.getElementById('contact-form');
 if (cfForm) cfForm.addEventListener('reset', function() {
   cfForm.querySelectorAll('[aria-invalid]').forEach(function(el) { el.removeAttribute('aria-invalid'); el.style.borderColor = ''; });
 });
+// Message d'erreur affiché sous le champ concerné (et lu avec lui par les lecteurs d'écran)
+function cfFieldError(el, msg) {
+  var id = el.id + '-err';
+  var box = el.type === 'checkbox' ? el.parentElement : el;
+  var p = document.getElementById(id);
+  if (!msg) {
+    el.removeAttribute('aria-invalid'); el.style.borderColor = '';
+    if (p) p.remove();
+    el.removeAttribute('aria-describedby');
+    return;
+  }
+  el.setAttribute('aria-invalid', 'true'); el.style.borderColor = '#b91c1c';
+  if (!p) {
+    p = document.createElement('p'); p.id = id; p.className = 'cf-err';
+    box.insertAdjacentElement('afterend', p);
+  }
+  p.textContent = msg;
+  el.setAttribute('aria-describedby', id);
+}
 function sendContact(e) {
   e.preventDefault();
   const nom     = document.getElementById('cf-nom');
@@ -345,19 +364,19 @@ function sendContact(e) {
   if (!rgpd.checked)         errors.push('Cochez la case pour nous autoriser à utiliser vos données afin de vous répondre.');
   // Champs en erreur : signalés aux lecteurs d'écran, focus sur le premier
   var invalides = [];
-  [[nom, !nom.value.trim()],
-   [email, !email.value.trim() || !/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(email.value)],
-   [message, !message.value.trim()],
-   [rgpd, !rgpd.checked]].forEach(function(c) {
-    if (c[1]) { c[0].setAttribute('aria-invalid', 'true'); c[0].style.borderColor = '#b91c1c'; invalides.push(c[0]); }
-    else { c[0].removeAttribute('aria-invalid'); c[0].style.borderColor = ''; }
+  [[nom, !nom.value.trim(), 'Indiquez votre nom.'],
+   [email, !email.value.trim() || !/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(email.value), 'Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.'],
+   [message, !message.value.trim(), 'Écrivez votre message.'],
+   [rgpd, !rgpd.checked, 'Cochez la case pour nous autoriser à utiliser vos données afin de vous répondre.']].forEach(function(c) {
+    cfFieldError(c[0], c[1] ? c[2] : '');
+    if (c[1]) invalides.push(c[0]);
   });
   if (errors.length) {
     fb.style.display = 'block';
     fb.style.background = '#fef2f2';
     fb.style.border = '1px solid #fca5a5';
     fb.style.color = '#b91c1c';
-    fb.innerHTML = errors.map(function(e){ return '• ' + e; }).join('<br>');
+    fb.textContent = errors.length === 1 ? 'Un champ est à corriger, voir le message en rouge.' : errors.length + ' champs sont à corriger, voir les messages en rouge.';
     if (invalides[0]) invalides[0].focus();
     return;
   }
@@ -463,7 +482,10 @@ function lbForceClose() {
 }
 // Bouton retour navigateur / téléphone → ferme la photo
 window.addEventListener('popstate', function() {
-  if (document.getElementById('lightbox').classList.contains('open')) lbForceClose();
+  if (document.getElementById('lightbox').classList.contains('open')) { lbForceClose(); return; }
+  var nav = document.querySelector('.navbar');
+  if (nav && nav.classList.contains('nav-open')) { nav.classList.remove('nav-open'); document.body.style.overflow = ''; }
+  if (typeof routeFromHash === 'function') routeFromHash({fromHistory: true});
 });
 function lbNav(dir) {
   lbIndex = (lbIndex + dir + currentGallery.length) % currentGallery.length;
@@ -714,7 +736,8 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     // Mettre à jour le hash pour permettre le partage de lien direct
     try {
       const pid = container.id.replace('page-', '');
-      history.replaceState(null, '', location.pathname + location.search + '#' + pid + '-' + this.dataset.tab);
+      history.replaceState(history.state, '', location.pathname + location.search + '#' + pid + '-' + this.dataset.tab);
+      updateNavActive(pid);
     } catch(e) {}
   });
   // Navigation clavier entre onglets (flèches gauche/droite, Début/Fin) — motif WAI-ARIA tabs
@@ -763,6 +786,8 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     document.querySelectorAll('.nav-item').forEach(function(i) {
       var d = i.querySelector('.dropdown');
       if (d) { d.style.opacity = ''; d.style.visibility = ''; d.style.transform = ''; }
+      var b = i.querySelector('.nav-link[aria-expanded]');
+      if (b) b.setAttribute('aria-expanded', 'false');
     });
   }
   document.querySelectorAll('.nav-item').forEach(function(item) {
@@ -770,6 +795,8 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     if (!dd) return;
     var btn = item.querySelector('.nav-link');
     if (!btn) return;
+    btn.setAttribute('aria-haspopup', 'true');
+    btn.setAttribute('aria-expanded', 'false');
     btn.addEventListener('click', function(e) {
       var isOpen = dd.style.visibility === 'visible';
       closeAll();
@@ -777,8 +804,12 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
         dd.style.opacity = '1';
         dd.style.visibility = 'visible';
         dd.style.transform = 'translateY(0)';
+        btn.setAttribute('aria-expanded', 'true');
         e.stopPropagation();
       }
+    });
+    item.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && dd.style.visibility === 'visible') { closeAll(); btn.focus(); }
     });
     dd.querySelectorAll('a').forEach(function(a) {
       a.addEventListener('click', function() { closeAll(); });
@@ -1010,6 +1041,7 @@ renderSaison();
 initPicoNext();
 updateCountdowns();
 setInterval(updateCountdowns, 1000);
+// ── ADRESSES DE PAGE — ouverture par lien direct et bouton Retour ──
 
 // ── ACCESSIBILITÉ — blocs cliquables (cartes, logo) au clavier ──
 document.addEventListener('keydown', function(e) {
