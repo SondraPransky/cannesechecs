@@ -244,6 +244,8 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   background-size:17px 17px;background-position:0 0,8.5px 8.5px}
 .p-mono{font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.02em;line-height:1;color:var(--bleu);position:relative;z-index:1}
 .p-crest.on-dark .p-mono{color:var(--gold)}
+.p-logo{width:100%;height:104px;border-radius:10px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:14px 16px}
+.p-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 .p-chip{width:34px;height:34px;border-radius:7px;background:var(--bleu);color:var(--gold);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:.02em}
 
 /* Carte sur fond sombre avec highlight gold au hover */
@@ -705,6 +707,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   #page-adhesion    [style*="grid-template-columns:repeat(3"] { grid-template-columns: repeat(2,1fr) !important }
   #page-horaires    [style*="grid-template-columns:repeat(3"] { grid-template-columns: repeat(2,1fr) !important }
   #page-partenaires [style*="grid-template-columns:repeat(3"] { grid-template-columns: repeat(2,1fr) !important }
+  #page-partenaires .part-grid { grid-template-columns: repeat(3,1fr) !important; gap: 14px !important }
   #page-fij      [style*="grid-template-columns:repeat(4"] { grid-template-columns: repeat(2,1fr) !important }
 }
 
@@ -1082,9 +1085,9 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   /* Actualités — filtres + recherche (172 px) : ne restent plus collés en haut pendant le défilement */
   .archive-filtres{position:static}
   /* Partenaires — 4 cartes en 2 × 2 au lieu d'une colonne de 1 300 px */
-  #page-partenaires [style*="grid-template-columns:repeat(4"]{grid-template-columns:1fr 1fr !important;gap:10px !important}
+  #page-partenaires .part-grid{grid-template-columns:1fr !important;gap:12px !important}
   #page-partenaires .partner-card{padding:18px 10px !important;gap:8px !important}
-  #page-partenaires .partner-card .p-crest{transform:scale(.8);margin:-6px 0}
+  #page-partenaires .partner-card .p-logo{height:96px;padding:10px}
   #page-partenaires .partner-card > div[style*="Cormorant"]{font-size:17px !important;line-height:1.15 !important}
   #page-partenaires .partner-card > div[style*="letter-spacing:.1em"]{font-size:12px !important;letter-spacing:.05em !important}
   #page-partenaires .partner-card p{font-size:12.5px !important;line-height:1.45 !important}
@@ -2589,30 +2592,23 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
       <div class="section-header center" style="margin-bottom:48px">
         <h2 style="font-size:var(--fs-h2);color:var(--bleu)">Ils nous font confiance</h2>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:40px">
+      <div class="part-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px;max-width:960px;margin-left:auto;margin-right:auto">
         <div class="partner-card" style="background:var(--ivoire);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:13px">
-          <div class="p-crest"><span class="p-mono" style="font-size:34px">VC</span></div>
+          <div class="p-logo"><img src="logos/ville-de-cannes.png" alt="Ville de Cannes – Cannes Côte d'Azur" width="218" height="200" loading="lazy"></div>
           <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu)">Ville de Cannes</div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)">Partenaire Institutionnel</div>
           <p style="font-size:13px;color:var(--muted);line-height:1.6">Mise à disposition des locaux et subvention annuelle</p>
         </div>
         <div class="partner-card" style="background:var(--bleu);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--bleu);display:flex;flex-direction:column;align-items:center;gap:13px;box-shadow:var(--sh-gold)">
-          <div class="p-crest on-dark"><span class="p-mono" style="font-size:27px">FFE</span></div>
+          <div class="p-logo"><img src="logos/ffe.png" alt="Fédération Française des Échecs" width="306" height="200" loading="lazy"></div>
           <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:#fff">Fédération Française des Échecs</div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-pale)">Partenaire Fédéral</div>
           <p style="font-size:13px;color:rgba(255,255,255,.62);line-height:1.6">Homologation, label Club Formateur, soutien aux jeunes</p>
         </div>
         <div class="partner-card" style="background:var(--ivoire);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:13px">
-          <div class="p-crest"><span class="p-mono" style="font-size:34px">RS</span></div>
-          <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu)">Région Sud PACA</div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)">Partenaire Régional</div>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6">Soutien aux clubs sportifs de haut niveau</p>
-        </div>
-        <div class="partner-card" style="background:var(--ivoire);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:13px">
-          <div class="p-crest"><span class="p-mono" style="font-size:30px">06</span></div>
+          <div class="p-logo"><img src="logos/departement-06.png" alt="Département des Alpes-Maritimes" width="640" height="160" loading="lazy"></div>
           <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu)">Département des Alpes-Maritimes</div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)">Partenaire Départemental</div>
@@ -2966,7 +2962,7 @@ const HORAIRES = [
 //    avatar : emoji 👤 ou chemin vers photo (ex: 'photos/joffrey.jpg')
 const EQUIPE = [
   { nom:'Joffrey', role:'Animateur',        avatar:'photos/joffrey.jpg' },
-  { nom:'Nicolas', role:'Animateur',         avatar:'photos/nicolas.jpg' },
+  { nom:'Delphine', role:'Animatrice',       avatar:'photos/delphine.jpg' },
   { nom:'Romu',    role:'Directeur sportif', avatar:'photos/romuald_photostaff.jpg' },
   { nom:'Marlies', role:'Coordinatrice',     avatar:'photos/marlies.jpg' },
 ];

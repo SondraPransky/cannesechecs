@@ -21,30 +21,23 @@ get_header(); ?>
       <div class="section-header center" style="margin-bottom:48px">
         <h2 style="font-size:var(--fs-h2);color:var(--bleu)">Ils nous font confiance</h2>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:40px">
+      <div class="part-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px;max-width:960px;margin-left:auto;margin-right:auto">
         <div class="partner-card" style="background:var(--ivoire);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:13px">
-          <div class="p-crest"><span class="p-mono" style="font-size:34px">VC</span></div>
+          <div class="p-logo"><img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/logos/ville-de-cannes.png" alt="Ville de Cannes – Cannes Côte d'Azur" width="218" height="200" loading="lazy"></div>
           <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu)">Ville de Cannes</div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)">Partenaire Institutionnel</div>
           <p style="font-size:13px;color:var(--muted);line-height:1.6">Mise à disposition des locaux et subvention annuelle</p>
         </div>
         <div class="partner-card" style="background:var(--bleu);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--bleu);display:flex;flex-direction:column;align-items:center;gap:13px;box-shadow:var(--sh-gold)">
-          <div class="p-crest on-dark"><span class="p-mono" style="font-size:27px">FFE</span></div>
+          <div class="p-logo"><img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/logos/ffe.png" alt="Fédération Française des Échecs" width="306" height="200" loading="lazy"></div>
           <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:#fff">Fédération Française des Échecs</div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-pale)">Partenaire Fédéral</div>
           <p style="font-size:13px;color:rgba(255,255,255,.62);line-height:1.6">Homologation, label Club Formateur, soutien aux jeunes</p>
         </div>
         <div class="partner-card" style="background:var(--ivoire);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:13px">
-          <div class="p-crest"><span class="p-mono" style="font-size:34px">RS</span></div>
-          <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu)">Région Sud PACA</div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)">Partenaire Régional</div>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6">Soutien aux clubs sportifs de haut niveau</p>
-        </div>
-        <div class="partner-card" style="background:var(--ivoire);border-radius:14px;padding:34px 28px;text-align:center;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:13px">
-          <div class="p-crest"><span class="p-mono" style="font-size:30px">06</span></div>
+          <div class="p-logo"><img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/logos/departement-06.png" alt="Département des Alpes-Maritimes" width="640" height="160" loading="lazy"></div>
           <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu)">Département des Alpes-Maritimes</div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)">Partenaire Départemental</div>

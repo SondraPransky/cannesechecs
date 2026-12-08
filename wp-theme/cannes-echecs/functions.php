@@ -310,7 +310,7 @@ function ce_site_data_js(): string {
     if (!$equipe) {
         $equipe = [
             ['nom' => 'Joffrey', 'role' => 'Animateur',         'avatar' => '👤'],
-            ['nom' => 'Nicolas', 'role' => 'Animateur',         'avatar' => '👤'],
+            ['nom' => 'Delphine', 'role' => 'Animatrice',       'avatar' => '👤'],
             ['nom' => 'Romu',    'role' => 'Directeur sportif', 'avatar' => '👤'],
             ['nom' => 'Marlies', 'role' => 'Coordinatrice',     'avatar' => '👤'],
         ];

@@ -327,7 +327,7 @@ for (const slug of STATIC_PAGES) {
  */
 get_header(); ?>
 
-${pageFragments[slug]}
+${pageFragments[slug].replace(/src="logos\//g, 'src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/logos/')}
 
 <?php get_footer(); ?>
 `;
@@ -368,6 +368,13 @@ const VIDEO_SRC = path.join(__dirname, 'video');
 if (fs.existsSync(VIDEO_SRC)) {
   fs.mkdirSync(path.join(THEME, 'assets', 'video'), { recursive: true });
   for (const f of fs.readdirSync(VIDEO_SRC)) fs.copyFileSync(path.join(VIDEO_SRC, f), path.join(THEME, 'assets', 'video', f));
+}
+
+// Logos des partenaires (page Partenaires) copiés dans le thème
+const LOGOS_SRC = path.join(__dirname, 'logos');
+if (fs.existsSync(LOGOS_SRC)) {
+  fs.mkdirSync(path.join(THEME, 'assets', 'logos'), { recursive: true });
+  for (const f of fs.readdirSync(LOGOS_SRC)) fs.copyFileSync(path.join(LOGOS_SRC, f), path.join(THEME, 'assets', 'logos', f));
 }
 
 // Classement Pico Elo publié (classement.html, autonome) copié dans le thème
