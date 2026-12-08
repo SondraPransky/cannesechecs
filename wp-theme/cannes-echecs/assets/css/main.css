@@ -193,7 +193,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .hero-shared .breadcrumb span{color:rgba(255,255,255,.2)}
 .hero-shared h1{font-size:clamp(32px,3.6vw,44px);color:var(--bleu);margin-bottom:6px}
 .hero-shared h1 em{color:#9A7B2C;font-style:italic}
-.hero-shared .hero-desc{font-size:15px;color:var(--muted);max-width:580px;line-height:1.6}
+.hero-shared .hero-desc{font-size:15px;color:var(--muted);max-width:700px;line-height:1.6;text-wrap:balance}
 .hero-sombre h1{font-size:var(--fs-hero-sub);color:#fff;margin-bottom:12px}
 .hero-sombre h1 em{color:var(--gold)}
 .hero-sombre .hero-desc{font-size:17px;color:rgba(255,255,255,.65);line-height:1.7}
