@@ -391,7 +391,7 @@ footer{text-align:center;padding:2.5rem 2rem;color:var(--muted);font-size:.78rem
  <div id="conflict-banner" style="display:none;background:rgba(224,92,110,.1);border:1px solid rgba(224,92,110,.45);border-radius:12px;padding:1rem 1.25rem;margin-top:2rem;margin-bottom:1rem">
   <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem">
    <span style="font-size:1.1rem">&#x26A0;&#xFE0F;</span>
-   <strong style="color:var(--red);font-size:.9rem">Le fichier partagé a été modifié par un autre entraîneur</strong>
+   <strong style="color:var(--red);font-size:.9rem">Les données ont été modifiées par une autre personne</strong>
   </div>
   <p style="font-size:.82rem;color:var(--text);line-height:1.6;margin-bottom:.75rem">Pour ne rien écraser, l'auto-sauvegarde est en pause. Rechargez la dernière version (recommandé), ou forcez l'enregistrement de vos données si vous êtes sûr qu'elles sont les bonnes.</p>
   <div class="btn-row" style="margin-top:0">
@@ -402,12 +402,12 @@ footer{text-align:center;padding:2.5rem 2rem;color:var(--muted);font-size:.78rem
 
  <!-- FICHIER CONNECTE (coffre-fort) -->
  <div style="margin-top:2rem">
-  <p class="section-title">Coffre-fort &mdash; Fichier partagé du club</p>
+  <p class="section-title" id="coffre-titre">Coffre-fort &mdash; Fichier partagé du club</p>
   <div class="save-card">
    <div class="save-card-icon">&#x1F510;</div>
    <div class="save-card-text">
     <strong id="file-name">Aucun fichier connecté</strong>
-    <p>Connectez l'outil à un fichier <code style="color:var(--gold-ink);font-size:.78rem">.json</code> rangé dans le <strong style="color:var(--text)">dossier Google Drive partagé</strong> du club. L'outil <strong style="color:var(--text)">enregistre tout seul</strong> à chaque action et chaque entraîneur retrouve les mêmes données. Fini les exports manuels.</p>
+    <p id="coffre-texte">Connectez l'outil à un fichier <code style="color:var(--gold-ink);font-size:.78rem">.json</code> rangé dans le <strong style="color:var(--text)">dossier Google Drive partagé</strong> du club. L'outil <strong style="color:var(--text)">enregistre tout seul</strong> à chaque action et chaque entraîneur retrouve les mêmes données. Fini les exports manuels.</p>
     <div class="save-info" id="file-status" style="margin-top:.4rem"></div>
     <div class="save-info" id="save-info">Aucune donnée chargée</div>
     <div class="save-info" id="saison-courante" style="margin-top:.2rem"></div>
@@ -590,6 +590,45 @@ const saveAbsencesDB=a=>{localStorage.setItem(KEY_A,JSON.stringify(a));afterMuta
 const closeModal=id=>document.getElementById(id).classList.add('hidden');
 
 /* ============================================================
+   MODE WORDPRESS — l'outil est ouvert depuis l'admin du site
+   (Classement Pico › Calculer le classement). Le plugin injecte
+   window.PICO_WP = {ajax, nonce, site}. Les données sont alors
+   enregistrées dans WordPress (plus de fichier Google Drive) et
+   « Publier sur le site » met le classement en ligne directement.
+   Anti-écrasement : chaque sauvegarde porte la révision lue ;
+   si quelqu'un a enregistré entre-temps -> bandeau de conflit.
+   ============================================================ */
+const WP=(window.PICO_WP&&window.PICO_WP.ajax)?window.PICO_WP:null;
+let _wpRev=0;
+async function wpPost(action,champs){
+  const fd=new FormData();fd.append('action',action);fd.append('_ajax_nonce',WP.nonce);
+  for(const[k,v]of Object.entries(champs||{}))fd.append(k,v);
+  const r=await fetch(WP.ajax,{method:'POST',body:fd,credentials:'same-origin'});
+  let j;try{j=await r.json();}catch(e){throw new Error(r.status===403||r.status===400?'session expirée : rechargez la page (F5)':'réponse du site illisible ('+r.status+')');}
+  if(!j||!j.success){const e=new Error((j&&j.data&&j.data.message)||'erreur du site');e.data=j&&j.data;throw e;}
+  return j.data;
+}
+async function wpSauver(forcer){
+  setFileStatus('saving');
+  try{
+    const d=await wpPost('ce_pico_sauver',{donnees:JSON.stringify(buildDataObject()),rev:String(_wpRev),forcer:forcer?'1':''});
+    _wpRev=d.rev;_conflictPaused=false;setFileStatus('saved');return true;
+  }catch(e){
+    if(e.data&&e.data.conflit){_conflictPaused=true;showConflictBanner();setFileStatus('conflict');}
+    else{setFileStatus('error');showMsg('save-msg','err','Enregistrement dans le site impossible : '+e.message);}
+    return false;
+  }
+}
+async function wpRecharger(){
+  const d=await wpPost('ce_pico_lire',{});
+  _wpRev=d.rev;
+  if(d.donnees&&d.donnees.joueurs){applyDataObject(d.donnees);}
+  else{_applyingRemote=true;[KEY_J,KEY_T,KEY_A,KEY_S].forEach(k=>localStorage.removeItem(k));_applyingRemote=false;}
+  refreshAllViews();
+  return d;
+}
+
+/* ============================================================
    COFFRE-FORT — Fichier connecte (File System Access API)
    Ecrit directement dans un vrai fichier .json (Google Drive
    synchronise). Auto-sauvegarde a chaque modification, avec
@@ -636,7 +675,7 @@ function applyDataObject(data){
 function afterMutation(){
   if(_applyingRemote)return;
   setVersion(getVersion()+1);
-  if(_fileHandle && !_conflictPaused)scheduleAutoSave();
+  if((_fileHandle||WP) && !_conflictPaused)scheduleAutoSave();
 }
 
 function scheduleAutoSave(){
@@ -653,6 +692,7 @@ async function fileChangedOnDisk(){
 }
 
 async function writeToFile(){
+  if(WP){await wpSauver(false);return;}
   if(!_fileHandle)return;
   // Protection anti-ecrasement : quelqu'un a-t-il ecrit depuis notre dernier chargement ?
   if(await fileChangedOnDisk()){
@@ -670,6 +710,7 @@ async function writeToFile(){
 // Ecrit la version LOCALE dans le fichier connecte en ecrasant sciemment (après un import manuel).
 // On accepte l'etat actuel du fichier comme reference pour ne pas declencher de faux conflit.
 async function pousserVersFichier(){
+  if(WP){const b=document.getElementById('conflict-banner');if(b)b.style.display='none';await wpSauver(true);return;}
   if(!_fileHandle)return;
   try{const f=await _fileHandle.getFile();_baselineModified=f.lastModified;}catch(e){}
   _conflictPaused=false;
@@ -784,6 +825,11 @@ async function reautoriserFichier(){
 
 // Recharge le fichier après conflit (abandonne les changements locaux non enregistres)
 async function rechargerDepuisFichier(){
+  if(WP){
+    try{await wpRecharger();_conflictPaused=false;document.getElementById('conflict-banner').style.display='none';setFileStatus('saved');showMsg('save-msg','ok','Dernière version rechargée depuis le site.');}
+    catch(e){showMsg('save-msg','err','Échec du rechargement : '+e.message);}
+    return;
+  }
   if(!_fileHandle)return;
   try{
     const data=await readFromFile();
@@ -797,6 +843,12 @@ async function rechargerDepuisFichier(){
 
 // Force l'ecriture malgre le conflit (ecrase la version des autres)
 async function forcerEcriture(){
+  if(WP){
+    if(!confirm('Enregistrer VOS données dans le site ?\n\nLes modifications faites par une autre personne depuis votre dernier chargement seront perdues.'))return;
+    document.getElementById('conflict-banner').style.display='none';
+    if(await wpSauver(true))showMsg('save-msg','ok','Vos données sont enregistrées dans le site.');
+    return;
+  }
   if(!_fileHandle)return;
   if(!confirm('Écraser la version du fichier partagé avec VOS données ?\n\nLes modifications faites par un autre entraîneur depuis votre dernier chargement seront perdues.'))return;
   const f=await _fileHandle.getFile();_baselineModified=f.lastModified; // on accepte la base actuelle
@@ -894,7 +946,7 @@ function importJSON(event){
       const dateExp=data.exportDate?new Date(data.exportDate).toLocaleDateString('fr-FR'):'?';
       updateSaveInfo();populateJoueurGrid();renderClassement();renderHistorique();
       document.getElementById('classement-section').style.display='block';
-      if(_fileHandle)pousserVersFichier(); // pousse la version importee vers le fichier connecte
+      if(_fileHandle||WP)pousserVersFichier(); // pousse la version importee vers le fichier connecte (ou le site)
       showMsg('save-msg','ok',nb+' joueur(s), '+nbT+' tournoi(s) charges — exporte le '+dateExp+'.');
     }catch{showMsg('save-msg','err','Fichier invalide.');}
   };
@@ -1856,9 +1908,17 @@ function genererAffichePDF(){
 }
 
 // Publier pour le site : nom de fichier FIXE (URL stable) + code iframe a coller
-function exportPourSite(){
+async function exportPourSite(){
   const html=buildClassementHTML(true);
   if(!html){alert('Aucun classement à publier.');return;}
+  if(WP){
+    if(!confirm('Mettre ce classement en ligne sur la page Tournois du site ?'))return;
+    try{
+      const d=await wpPost('ce_pico_publier_html',{html});
+      alert('✓ '+d.message+(d.url?'\n\nPage : '+d.url:''));
+    }catch(e){alert('La publication a échoué : '+e.message);}
+    return;
+  }
   // Nom de fichier fixe : re-uploader ecrase l'ancien -> l'URL ne change jamais
   const blob=new Blob([html],{type:'text/html;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='classement.html';a.click();
@@ -2003,7 +2063,18 @@ if(Object.keys(loadJoueurs()).length)document.getElementById('classement-section
 updateSaveInfo();
 
 // ---- Init du coffre-fort (fichier connecte) ----
-if(!FS_SUPPORTED){
+if(WP){
+  // Les données vivent dans le site : pas de fichier à connecter
+  const c=document.getElementById('fs-connect-btns');if(c)c.style.display='none';
+  const m=document.getElementById('fs-manage-btns');if(m){m.style.display='flex';[...m.children].forEach(b=>{b.style.display=/Recharger/.test(b.textContent)?'':'none';});}
+  const n=document.getElementById('file-name');if(n)n.textContent='Données enregistrées dans le site du club';
+  const t=document.getElementById('coffre-texte');if(t)t.innerHTML='L\'outil <strong style="color:var(--text)">enregistre tout seul</strong> dans le site à chaque action : Romuald, Marlies et les entraîneurs retrouvent les mêmes données depuis l\'admin WordPress.';
+  const tt=document.getElementById('coffre-titre');if(tt)tt.innerHTML='Données du club &mdash; enregistrées dans le site';
+  wpRecharger().then(d=>{
+    setFileStatus('saved');
+    if(!(d.donnees&&d.donnees.joueurs))showMsg('save-msg','ok','Première utilisation : chargez une fois la sauvegarde du club (.json) avec « Charger un fichier » ci-dessous. Elle sera ensuite enregistrée dans le site.');
+  }).catch(e=>{setFileStatus('error');showMsg('save-msg','err','Lecture des données du site impossible : '+e.message);});
+}else if(!FS_SUPPORTED){
   const u=document.getElementById('fs-unsupported');if(u)u.style.display='block';
   const c=document.getElementById('fs-connect-btns');if(c)c.style.display='none';
 }else{
@@ -2013,6 +2084,12 @@ if(!FS_SUPPORTED){
 
 // Quand l'onglet change d'etat
 document.addEventListener('visibilitychange',async()=>{
+  if(WP){
+    if(document.visibilityState==='hidden'){if(_autoSaveTimer&&!_conflictPaused){clearTimeout(_autoSaveTimer);_autoSaveTimer=null;try{await wpSauver(false);}catch{}}return;}
+    if(_conflictPaused||_autoSaveTimer)return;
+    try{const d=await wpPost('ce_pico_lire',{rev_seule:'1'});if(d.rev!==_wpRev){_conflictPaused=true;showConflictBanner();setFileStatus('conflict');}}catch{}
+    return;
+  }
   if(!_fileHandle)return;
   if(document.visibilityState==='hidden'){
     // On quitte l'onglet : si une sauvegarde etait planifiee, on l'ecrit tout de suite
