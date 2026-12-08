@@ -630,7 +630,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   #page-adhesion    [style*="grid-template-columns:repeat(3"] { grid-template-columns: repeat(2,1fr) !important }
   #page-horaires    [style*="grid-template-columns:repeat(3"] { grid-template-columns: repeat(2,1fr) !important }
   #page-partenaires [style*="grid-template-columns:repeat(3"] { grid-template-columns: repeat(2,1fr) !important }
-  #page-partenaires .part-grid { grid-template-columns: repeat(3,1fr) !important; gap: 14px !important }
+  #page-partenaires .part-grid { grid-template-columns: repeat(2,1fr) !important; gap: 14px !important }
   #page-fij      [style*="grid-template-columns:repeat(4"] { grid-template-columns: repeat(2,1fr) !important }
 }
 
@@ -1008,9 +1008,9 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   /* Actualités — filtres + recherche (172 px) : ne restent plus collés en haut pendant le défilement */
   .archive-filtres{position:static}
   /* Partenaires — 4 cartes en 2 × 2 au lieu d'une colonne de 1 300 px */
-  #page-partenaires .part-grid{grid-template-columns:1fr !important;gap:12px !important}
+  #page-partenaires .part-grid{grid-template-columns:1fr 1fr !important;gap:10px !important}
   #page-partenaires .partner-card{padding:18px 10px !important;gap:8px !important}
-  #page-partenaires .partner-card .p-logo{height:96px;padding:10px}
+  #page-partenaires .partner-card .p-logo{height:72px;padding:8px}
   #page-partenaires .partner-card > div[style*="Cormorant"]{font-size:17px !important;line-height:1.15 !important}
   #page-partenaires .partner-card > div[style*="letter-spacing:.1em"]{font-size:12px !important;letter-spacing:.05em !important}
   #page-partenaires .partner-card p{font-size:12.5px !important;line-height:1.45 !important}
