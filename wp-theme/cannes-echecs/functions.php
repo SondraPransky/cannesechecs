@@ -120,6 +120,8 @@ add_action('admin_notices', function() {
     }
 });
 
+require_once get_template_directory() . '/inc/helloasso.php';
+
 function ce_register_options_pages() {
     if (!function_exists('acf_add_options_page')) return;
     acf_add_options_page([
@@ -248,7 +250,7 @@ function ce_site_data_js(): string {
                 $ligne = [];
                 foreach ($cles as $k) {
                     $v = get_sub_field($k);
-                    $ligne[$k] = $k === 'vedette' ? (bool) $v : (is_string($v) ? trim($v) : '');
+                    $ligne[$k] = in_array($k, ['vedette', 'masquer'], true) ? (bool) $v : (is_string($v) ? trim($v) : '');
                 }
                 if (!empty($ligne['date'])) $out[] = $ligne;
             }
@@ -258,11 +260,13 @@ function ce_site_data_js(): string {
     $calendrier = [
         'pico'       => $cal_lire('cal_pico', ['date', 'heure', 'nom', 'lien']),
         'rapide'     => $cal_lire('cal_rapide', ['date', 'heure']),
-        'evenements' => $cal_lire('cal_evenements', ['date', 'fin', 'heure', 'titre', 'desc', 'cat', 'lien', 'inscription', 'lieu', 'vedette']),
+        'evenements' => $cal_lire('cal_evenements', ['date', 'fin', 'heure', 'titre', 'desc', 'cat', 'lien', 'inscription', 'lieu', 'vedette', 'masquer']),
     ];
     foreach (['pico', 'rapide', 'evenements'] as $k) {
         if (!$calendrier[$k]) $calendrier[$k] = $cal_defaut[$k] ?? [];
     }
+    // + événements publics lus sur HelloAsso (si activé dans l'onglet HelloAsso)
+    $calendrier = ce_cal_fusion($calendrier, ce_ha_evenements());
 
     // FIJ
     $fij_inscrits = [];

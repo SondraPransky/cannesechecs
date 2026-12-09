@@ -25,7 +25,7 @@
       "type": "repeater",
       "layout": "table",
       "button_label": "Ajouter un PICO",
-      "instructions": "Le tournoi du samedi. Laisser le nom vide affiche « PICO Décembre ».",
+      "instructions": "Le tournoi du samedi. Laisser le nom vide affiche « PICO Décembre ». Si l'onglet HelloAsso est activé, les PICO publiés sur HelloAsso s'ajoutent seuls, et un lien vide ici est complété automatiquement.",
       "sub_fields": [
         {
           "key": "field_cal_pico_date",
@@ -129,7 +129,7 @@
       "type": "repeater",
       "layout": "block",
       "button_label": "Ajouter un événement",
-      "instructions": "Tout le reste : reprise des cours, stage, soirée, open, FIJ… Ils apparaissent dans l'Agenda et le calendrier à télécharger.",
+      "instructions": "Tout ce qui n'est pas un PICO ni un Rapide : reprise des cours, stage, soirée, open, FIJ… Les billetteries HelloAsso du club s'ajoutent toutes seules si l'onglet HelloAsso est activé : n'ajoutez ici que les événements sans HelloAsso (gratuits…), ou une billetterie HelloAsso que vous voulez renommer ou masquer (même lien d'inscription).",
       "sub_fields": [
         {
           "key": "field_cal_evt_titre",
@@ -248,8 +248,82 @@
           },
           "placeholder": "https://www.helloasso.com/…",
           "instructions": "Affiche un bouton « S'inscrire » dans l'Agenda"
+        },
+        {
+          "key": "field_cal_evt_masquer",
+          "label": "Ne pas afficher",
+          "name": "masquer",
+          "type": "true_false",
+          "ui": 1,
+          "wrapper": {
+            "width": "100"
+          },
+          "message": "Masquer cet événement (sert aussi à cacher une billetterie HelloAsso : même lien d'inscription)"
         }
       ]
+    },
+    {
+      "key": "field_cal_tab_ha",
+      "label": "🔗 HelloAsso (automatique)",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_cal_ha_aide",
+      "label": "Synchronisation avec HelloAsso",
+      "name": "",
+      "type": "message",
+      "new_lines": "wpautop",
+      "esc_html": 0,
+      "message": "Une fois activée, chaque billetterie publiée sur HelloAsso apparaît toute seule sur le site (Agenda, calendrier des PICO, fichier .ics) avec son bouton « S'inscrire ». La liste est relue au plus une fois par heure, et tout de suite quand vous enregistrez cette page.\nLa clé API se crée une seule fois sur HelloAsso : Mon compte › Intégrations et API › créer une clé. Copiez ici le Client ID et le Client Secret. Ne communiquez jamais le Client Secret."
+    },
+    {
+      "key": "field_cal_ha_auto",
+      "label": "Activer la synchronisation",
+      "name": "ha_auto",
+      "type": "true_false",
+      "ui": 1,
+      "wrapper": {
+        "width": "30"
+      }
+    },
+    {
+      "key": "field_cal_ha_slug",
+      "label": "Nom du club sur HelloAsso",
+      "name": "ha_slug",
+      "type": "text",
+      "default_value": "association-cannes-echecs",
+      "wrapper": {
+        "width": "70"
+      },
+      "instructions": "La partie de l'adresse après helloasso.com/associations/"
+    },
+    {
+      "key": "field_cal_ha_id",
+      "label": "Client ID",
+      "name": "ha_client_id",
+      "type": "text",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_cal_ha_secret",
+      "label": "Client Secret",
+      "name": "ha_client_secret",
+      "type": "password",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_cal_ha_statut",
+      "label": "État",
+      "name": "",
+      "type": "message",
+      "esc_html": 0,
+      "message": ""
     }
   ],
   "location": [
