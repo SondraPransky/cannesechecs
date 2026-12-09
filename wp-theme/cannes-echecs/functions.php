@@ -110,13 +110,13 @@ function ce_after_switch_theme() {
 add_action('after_switch_theme', 'ce_after_switch_theme');
 
 // ══════════════════════════════════════════════════════════
-// ACF OPTIONS PAGES (nécessite ACF Pro)
+// ACF OPTIONS PAGES (nécessite Secure Custom Fields — gratuit — ou ACF Pro)
 // ══════════════════════════════════════════════════════════
-// Avertissement si ACF Pro manque — hooké sur admin_notices directement,
+// Avertissement si Secure Custom Fields / ACF Pro manque — hooké sur admin_notices directement,
 // car acf/init ne se déclenche jamais quand ACF est absent.
 add_action('admin_notices', function() {
     if (!function_exists('acf_add_options_page')) {
-        echo '<div class="notice notice-warning"><p><strong>Cannes Échecs :</strong> ACF Pro doit être installé et activé pour accéder aux réglages du site (FIJ, HelloAsso, Infos club) et aux champs des actualités.</p></div>';
+        echo '<div class="notice notice-warning"><p><strong>Cannes Échecs :</strong> l’extension gratuite <em>Secure Custom Fields</em> doit être installée et activée (Extensions › Ajouter) pour accéder aux réglages du site (FIJ, HelloAsso, Infos club) et aux champs des actualités.</p></div>';
     }
 });
 

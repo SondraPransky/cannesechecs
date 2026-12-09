@@ -4,7 +4,7 @@
  * Généré par build-wp-import.js — ne pas éditer à la main.
  *
  * MODE D'EMPLOI
- *   1. Le thème Cannes Échecs et ACF Pro doivent être actifs.
+ *   1. Le thème Cannes Échecs et Secure Custom Fields (ou ACF Pro) doivent être actifs.
  *   2. Copier ce fichier à la racine de WordPress (à côté de wp-load.php).
  *   3. Visiter : https://VOTRE-SITE/wp-import-articles.php?key=cannes-import-2027
  *      (patienter : ~35 articles + téléchargement des photos depuis cannes-echecs.fr)
@@ -26,7 +26,7 @@ if (php_sapi_name() !== 'cli' && (($_GET['key'] ?? '') !== CE_IMPORT_KEY)) {
     http_response_code(403);
     exit('Accès refusé — ajouter ?key=... à l\'URL (voir l\'en-tête du fichier).');
 }
-if (!function_exists('update_field')) exit('ACF Pro doit être installé et actif.');
+if (!function_exists('update_field')) exit('Secure Custom Fields (ou ACF Pro) doit être installé et actif.');
 if (!post_type_exists('actualite'))   exit('Le thème Cannes Échecs doit être actif (CPT actualite).');
 
 set_time_limit(0);

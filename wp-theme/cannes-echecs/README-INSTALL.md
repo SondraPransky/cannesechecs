@@ -6,7 +6,9 @@ article WordPress avec son permalien, ses metas de partage et sa galerie.
 ## Prérequis
 
 - WordPress 6.4+, PHP 8.0+
-- **ACF Pro** (obligatoire : pages d'options + repeaters)
+- **Secure Custom Fields** (gratuit, extension officielle WordPress.org — choix du club, 2026-12-09).
+  Il fournit les pages d'options et les repeaters dont le thème a besoin. ACF Pro (payant) marche aussi,
+  mais **jamais les deux actifs en même temps**. L'ACF gratuit ne suffit pas (ni options ni repeaters).
 
 ## Installation
 
@@ -17,8 +19,9 @@ article WordPress avec son permalien, ses metas de partage et sa galerie.
      horaires, adhesion, contact, tournois, fij, partenaires, agenda,
      organigramme) ;
    - les permaliens passent en « Nom de l'article » si nécessaire.
-3. Installer et activer **ACF Pro**. Les 4 groupes de champs se chargent
-   automatiquement depuis `acf-json/` (vérifier dans ACF → Groupes de champs).
+3. **Extensions → Ajouter** : chercher « Secure Custom Fields », installer, activer.
+   Les groupes de champs se chargent automatiquement depuis `acf-json/`
+   (vérifier dans SCF → Groupes de champs).
 4. **Réglages → Lecture** : rien à faire — `front-page.php` sert l'accueil.
 
 ## Après installation (contenu)
@@ -62,7 +65,7 @@ pas écrasés, **sauf `header.php` et `footer.php`** qui sont régénérés.
 Le fichier `wp-theme/wp-import-articles.php` (généré par `node build-wp-import.js`
 à la racine du dépôt) importe les 32 articles + toutes leurs photos :
 
-1. Thème actif + ACF Pro actif.
+1. Thème actif + Secure Custom Fields actif.
 2. Copier `wp-import-articles.php` à la racine de WordPress (à côté de `wp-load.php`).
 3. Visiter `https://votre-site/wp-import-articles.php?key=cannes-import-2027`
    et patienter (les photos sont téléchargées depuis cannes-echecs.fr vers la
