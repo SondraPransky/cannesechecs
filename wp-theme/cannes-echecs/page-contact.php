@@ -73,10 +73,8 @@ get_header(); ?>
             <div style="font-size:14px;color:var(--text);line-height:1.8">Lun., jeu. et ven. : 13h30–18h30<br>Mardi : cours jeunes 17h–19h<br>Mercredi : cours jeunes 13h30–18h<br>Mercredi : cours adultes 18h–20h</div>
           </div>
           <div class="ct-specialises" style="background:var(--bleu);border-radius:14px;padding:24px;color:#fff">
-            <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-bottom:14px">Contacts spécialisés</h3>
-            <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:8px"><svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24"><use href="#ic-cap"/></svg> Formation : <a href="mailto:formation@cannes-echecs.fr" style="color:var(--gold)">formation@cannes-echecs.fr</a></div>
-            <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:8px"><svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg> Compétitions : <a href="mailto:competition@cannes-echecs.fr" style="color:var(--gold)">competition@cannes-echecs.fr</a></div>
-            <div style="font-size:13px;color:rgba(255,255,255,.7)"><svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24"><use href="#ic-school"/></svg> Scolaire : <a href="mailto:scolaire@cannes-echecs.fr" style="color:var(--gold)">scolaire@cannes-echecs.fr</a></div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-bottom:14px">Contact</h3>
+            <div style="font-size:13px;color:rgba(255,255,255,.7)"><svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24"><use href="#ic-mail"/></svg> <a href="mailto:info@cannes-echecs.fr" style="color:var(--gold)">info@cannes-echecs.fr</a></div>
           </div>
         </div>
       </div>

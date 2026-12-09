@@ -48,7 +48,7 @@ get_header(); ?>
           <div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--bleu)">Cannes Université</div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)">Partenaire Universitaire</div>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6">Le campus universitaire de Cannes</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6">La culture et le savoir à portée de tous !</p>
         </div>
       </div>
 

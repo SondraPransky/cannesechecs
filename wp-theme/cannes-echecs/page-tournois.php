@@ -19,14 +19,14 @@ get_header(); ?>
   <div class="tab-bar">
     <div class="tab-bar-inner">
       <button class="tab-btn tab-active" data-tab="t-pico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-target"/></svg> PICO</button>
-      <button class="tab-btn" data-tab="t-rapide"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-bolt"/></svg> Rapide</button>
+      <button class="tab-btn" data-tab="t-rapide"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-bolt"/></svg> Rapide du vendredi</button>
       <button class="tab-btn" data-tab="t-paques"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Open Pâques</button>
       <button class="tab-btn" data-tab="t-direct"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg> <span class="lib-long">Nos joueurs en tournoi</span><span class="lib-court">En direct</span></button>
     </div>
   </div>
 
   <!-- Tab PICO -->
-  <div class="tab-panel tab-panel-active" id="tab-t-pico" style="padding:var(--sp-8) 0;background:var(--ivoire)">
+  <div class="tab-panel tab-panel-active" id="tab-t-pico" style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire)">
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
         <div>
@@ -117,7 +117,7 @@ get_header(); ?>
   </div>
 
   <!-- Tab Open de Pâques -->
-  <div class="tab-panel" id="tab-t-paques" style="padding:var(--sp-8) 0;background:var(--ivoire);display:none">
+  <div class="tab-panel" id="tab-t-paques" style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire);display:none">
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
         <div>
@@ -149,7 +149,7 @@ get_header(); ?>
   </div>
 
   <!-- Tab Rapide du vendredi -->
-  <div class="tab-panel" id="tab-t-rapide" style="padding:var(--sp-8) 0;background:var(--ivoire);display:none">
+  <div class="tab-panel" id="tab-t-rapide" style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire);display:none">
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
         <div>
@@ -180,7 +180,7 @@ get_header(); ?>
   <!-- Tab Nos joueurs en tournoi (t-direct) : suivi des joueurs du club en tournoi. Contenu fourni par le
        plugin WordPress « Suivi tournoi » (shortcode injecté par build-wp-theme.js) ;
        onglet masqué sur le site statique, qui n'a pas de serveur pour les données. -->
-  <div class="tab-panel" id="tab-t-direct" style="padding:var(--sp-8) 0;background:var(--ivoire);display:none">
+  <div class="tab-panel" id="tab-t-direct" style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire);display:none">
     <div class="container">
       <div class="badge badge-gold" style="margin-bottom:14px">En direct</div>
       <h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Nos joueurs en tournoi</h2>

@@ -60,7 +60,6 @@
           <a href="<?php echo esc_url(home_url('/club/')); ?>">Présentation</a>
           <a href="<?php echo esc_url(home_url('/horaires/')); ?>">Horaires & Tarifs</a>
           <a href="<?php echo esc_url(home_url('/adhesion/')); ?>">Formules d'adhésion</a>
-          <a href="<?php echo esc_url(home_url('/agenda/')); ?>">Agenda</a>
           <a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
         </div>
       </div>

@@ -453,3 +453,27 @@ function ce_meta_tags() {
     }
 }
 add_action('wp_head', 'ce_meta_tags', 5);
+
+// Calendrier : tant que la page n'a jamais été enregistrée, l'admin affiche les dates
+// par défaut (celles que le site montre déjà), au lieu de listes vides.
+foreach (['cal_pico' => 'pico', 'cal_rapide' => 'rapide', 'cal_evenements' => 'evenements'] as $ce_champ => $ce_cle) {
+    add_filter('acf/load_value/name=' . $ce_champ, function ($value, $post_id, $field) use ($ce_champ, $ce_cle) {
+        if (!empty($value) || $post_id !== 'options' || get_option('options_' . $ce_champ) !== false) return $value;
+        $f = get_template_directory() . '/calendrier-defaut.json';
+        $defaut = is_readable($f) ? (json_decode((string) file_get_contents($f), true) ?: []) : [];
+        $cles = [];
+        foreach ($field['sub_fields'] ?? [] as $sf) $cles[$sf['name']] = [$sf['key'], $sf['type']];
+        $rows = [];
+        foreach ($defaut[$ce_cle] ?? [] as $ligne) {
+            $row = [];
+            foreach ($cles as $nom => [$cle, $type]) {
+                $v = $ligne[$nom] ?? '';
+                if ($type === 'date_picker' && is_string($v)) $v = str_replace('-', '', $v);
+                if ($type === 'true_false') $v = !empty($v) ? 1 : 0;
+                $row[$cle] = $v;
+            }
+            $rows[] = $row;
+        }
+        return $rows ?: $value;
+    }, 10, 3);
+}

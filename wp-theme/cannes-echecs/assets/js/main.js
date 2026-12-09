@@ -357,6 +357,34 @@ function renderAgenda() {
 }
 function agendaEventDate(ev) { return calDate(ev.dataset.date); }
 
+// Activités › Stages : les stages à venir du calendrier (cat « stages ») en tête de liste
+function renderStages() {
+  var cont = document.getElementById('stages-cards');
+  if (!cont || cont.dataset.rendu === '1') return;
+  var auj = calAujourdhui();
+  var stages = calTous().filter(function (e) { return e.cat === 'stages' && !calFini(e, auj); });
+  var ico = function (id, t) { return '<div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#' + id + '"/></svg></span><span>' + t + '</span></div>'; };
+  var html = stages.map(function (e) {
+    var quand = (e.fin && e.fin > e.d)
+      ? 'Du ' + e.d.getDate() + (e.fin.getMonth() !== e.d.getMonth() ? ' ' + CAL_MOIS[e.d.getMonth()] : '') + ' au ' + e.fin.getDate() + ' ' + CAL_MOIS[e.fin.getMonth()] + ' ' + e.fin.getFullYear()
+      : calLong(e.d);
+    var bouton = calLienOk(e.inscription)
+      ? '<button class="btn btn-gold btn-sm btn-full" data-inscription="' + calEsc(e.inscription) + '">S\'inscrire</button>'
+      : '<button class="btn btn-outline-dark btn-sm btn-full" onclick="goToContactSujet(\'stage\')">Nous contacter</button>';
+    return '<div style="background:#fff;border-radius:14px;border:2px solid var(--gold);overflow:hidden;box-shadow:var(--sh-sm)">'
+      + '<div style="background:var(--bleu);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px">'
+      + '<div><div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Inscriptions ouvertes</div>'
+      + '<div style="font-family:\'Cormorant Garamond\',serif;font-size:22px;font-weight:700;color:#fff">' + calEsc(e.titre) + '</div></div>'
+      + '<span style="font-size:32px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg></span></div>'
+      + '<div style="padding:20px 22px"><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">'
+      + ico('ic-calendar', quand) + (e.desc ? ico('ic-users', calEsc(e.desc)) : '') + (e.lieu ? ico('ic-pin', calEsc(e.lieu)) : '')
+      + '</div>' + bouton + '</div></div>';
+  }).join('');
+  cont.insertAdjacentHTML('afterbegin', html);
+  cont.querySelectorAll('[data-inscription]').forEach(function (b) { b.addEventListener('click', function () { haOpen(b.getAttribute('data-inscription'), '_blank', 'noopener,noreferrer'); }); });
+  cont.dataset.rendu = '1';
+}
+
 // ── AGENDA — TÉLÉCHARGEMENT ICS ─────────────────────
 function calHeure(h) { var m = /(\d{1,2})\s*h\s*(\d{2})?/i.exec(h || ''); return m ? [('0' + m[1]).slice(-2), m[2] || '00'] : null; }
 function calStamp(d, hm) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + (hm ? 'T' + hm[0] + hm[1] + '00' : ''); }
@@ -751,6 +779,7 @@ function renderAgendaNext() {
   puis.innerHTML = puis.firstElementChild.outerHTML + lignesPuis;
 }
 renderAgenda();
+renderStages();
 buildAgendaMonths();
 hideOldAgendaEvents();
 refreshAgendaMonths();
