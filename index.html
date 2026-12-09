@@ -181,6 +181,9 @@ a[onclick]:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border
 .part-cta-act{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
 .part-cta-act a{font-size:13.5px;color:var(--gold-pale);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:768px){.part-cta{padding:36px 0}.part-cta-in{flex-direction:column;align-items:stretch;gap:20px}.part-cta-act .btn{width:100%;justify-content:center}}
+.tenue-club{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;max-width:960px;margin:0 auto}
+.tenue-club img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px;box-shadow:var(--sh-sm)}
+@media(max-width:768px){.tenue-club{grid-template-columns:1fr;gap:24px}.tenue-club img{aspect-ratio:4/3;object-position:50% 30%}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:var(--gold);color:var(--noir);padding:12px 20px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:0 0 8px 0}
 .skip-link:focus{left:0}
@@ -1993,6 +1996,19 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
       </div>
     </div>
   </section>
+  <!-- Tenue du club -->
+  <section style="padding:72px 0;background:var(--ivoire)">
+    <div class="container">
+      <div class="tenue-club">
+        <img src="photos/chptPACA.jpg" alt="Jeunes joueurs et entraîneurs de Cannes Échecs en veste du club, avec leurs trophées" width="1000" height="1000" loading="lazy" decoding="async">
+        <div>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:14px">La tenue du club</h2>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:460px;margin-bottom:24px">Polo et veste aux couleurs de Cannes Échecs, portés par nos joueurs en tournoi et en compétition. Ils se commandent sur la boutique HelloAsso du club.</p>
+          <button class="btn btn-gold" onclick="haOpen(HELLOASSO.boutique,'_blank','noopener,noreferrer')">Commander sur HelloAsso</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </div><!-- fin page-adhesion -->
 
 
@@ -2741,7 +2757,8 @@ const EQUIPE = [
 const HELLOASSO = {
   adhesion : 'https://www.helloasso.com/associations/association-cannes-echecs/adhesions/adhesion-2026-2027-cannes-echecs',
   fij      : 'https://www.helloasso.com/associations/association-cannes-echecs/evenements/40eme-festival-international-des-jeux-de-la-ville-de-cannes-d-echecs-2027',
-  paques   : 'https://www.helloasso.com/associations/cannes-echecs/evenements/LIEN-OPEN-PAQUES-2027'
+  paques   : 'https://www.helloasso.com/associations/cannes-echecs/evenements/LIEN-OPEN-PAQUES-2027',
+  boutique : 'https://www.helloasso.com/associations/association-cannes-echecs/boutiques/polo-et-veste-cannes-echecs'
 };
 
 // 3 bis. CALENDRIER DE LA SAISON

@@ -146,6 +146,19 @@ get_header(); ?>
       </div>
     </div>
   </section>
+  <!-- Tenue du club -->
+  <section style="padding:72px 0;background:var(--ivoire)">
+    <div class="container">
+      <div class="tenue-club">
+        <img src="photos/chptPACA.jpg" alt="Jeunes joueurs et entraîneurs de Cannes Échecs en veste du club, avec leurs trophées" width="1000" height="1000" loading="lazy" decoding="async">
+        <div>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:14px">La tenue du club</h2>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:460px;margin-bottom:24px">Polo et veste aux couleurs de Cannes Échecs, portés par nos joueurs en tournoi et en compétition. Ils se commandent sur la boutique HelloAsso du club.</p>
+          <button class="btn btn-gold" onclick="haOpen(HELLOASSO.boutique,'_blank','noopener,noreferrer')">Commander sur HelloAsso</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </div><!-- fin page-adhesion -->
 
 <?php get_footer(); ?>

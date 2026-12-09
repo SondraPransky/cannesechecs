@@ -23,6 +23,14 @@
       "name": "ha_paques",
       "type": "url",
       "instructions": "URL HelloAsso Open Pâques 2027"
+    },
+    {
+      "key": "field_ha_boutique",
+      "label": "Boutique (polo et veste)",
+      "name": "ha_boutique",
+      "type": "url",
+      "instructions": "Lien de la boutique HelloAsso du club : bouton « Commander » de l'encart « La tenue du club » (page Adhésion).",
+      "default_value": "https://www.helloasso.com/associations/association-cannes-echecs/boutiques/polo-et-veste-cannes-echecs"
     }
   ],
   "location": [

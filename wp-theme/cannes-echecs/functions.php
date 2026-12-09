@@ -234,6 +234,7 @@ function ce_site_data_js(): string {
         'adhesion' => ce_opt('ha_adhesion', '#'),
         'fij'      => ce_opt('ha_fij', '#'),
         'paques'   => ce_opt('ha_paques', '#'),
+        'boutique' => ce_opt('ha_boutique', 'https://www.helloasso.com/associations/association-cannes-echecs/boutiques/polo-et-veste-cannes-echecs'),
     ];
 
     // Calendrier — PICO, Rapide du vendredi, autres événements (Réglages CE › Calendrier).
