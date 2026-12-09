@@ -28,7 +28,7 @@
       "date": "2027-01-16",
       "heure": "13h30",
       "nom": "",
-      "lien": ""
+      "lien": "https://www.helloasso.com/associations/association-cannes-echecs/evenements/tournoi-pico-samedi-16-janvier-cannes-echecs"
     },
     {
       "date": "2027-02-13",
@@ -112,6 +112,31 @@
       "desc": "Accueil des nouveaux membres, évaluation de niveau, tous les horaires",
       "cat": "formation",
       "lien": "",
+      "inscription": "",
+      "lieu": "",
+      "vedette": false
+    },
+    {
+      "date": "2026-12-21",
+      "fin": "2026-12-24",
+      "heure": "9h00",
+      "titre": "Stage échecs & activités sportives",
+      "desc": "Enfants de 5 à 12 ans, initiation ou perfectionnement, 9h00–16h30 (garderie possible 8h–9h et 16h30–17h30)",
+      "cat": "stages",
+      "lien": "",
+      "inscription": "https://www.helloasso.com/associations/association-cannes-echecs/evenements/stage-du-21-au-24-decembre-2026",
+      "lieu": "",
+      "vedette": false
+    },
+    {
+      "date": "2026-12-21",
+      "fin": "2026-12-24",
+      "heure": "9h00",
+      "titre": "Stage échecs ados",
+      "desc": "Collégiens et lycéens, perfectionnement, 9h00–16h30 (garderie possible 8h–9h et 16h30–17h30)",
+      "cat": "stages",
+      "lien": "",
+      "inscription": "https://www.helloasso.com/associations/association-cannes-echecs/evenements/stage-ado-du-21-au-24-decembre-2026",
       "lieu": "",
       "vedette": false
     },
@@ -123,6 +148,7 @@
       "desc": "Tournois A, B et C, 9 rondes, homologués FIDE, au Palais des Festivals",
       "cat": "tournois",
       "lien": "fij",
+      "inscription": "https://www.helloasso.com/associations/association-cannes-echecs/evenements/40eme-festival-international-des-jeux-de-la-ville-de-cannes-d-echecs-2027",
       "lieu": "Palais des Festivals, Cannes",
       "vedette": true
     }

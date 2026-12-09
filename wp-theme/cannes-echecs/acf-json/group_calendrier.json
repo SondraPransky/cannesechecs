@@ -224,7 +224,7 @@
           "name": "desc",
           "type": "textarea",
           "wrapper": {
-            "width": "60"
+            "width": "100"
           },
           "rows": 2
         },
@@ -234,9 +234,20 @@
           "name": "lien",
           "type": "text",
           "wrapper": {
-            "width": "40"
+            "width": "50"
           },
           "instructions": "Adresse https://… ou nom d'une page du site : fij, tournois, activites, adhesion, contact"
+        },
+        {
+          "key": "field_cal_evt_inscription",
+          "label": "Lien d'inscription HelloAsso (facultatif)",
+          "name": "inscription",
+          "type": "url",
+          "wrapper": {
+            "width": "50"
+          },
+          "placeholder": "https://www.helloasso.com/…",
+          "instructions": "Affiche un bouton « S'inscrire » dans l'Agenda"
         }
       ]
     }

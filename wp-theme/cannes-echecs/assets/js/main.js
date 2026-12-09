@@ -30,7 +30,8 @@
 //    date : 'AAAA-MM-JJ' · heure : '13h30' (vide = sans horaire)
 //    PICO  : nom facultatif (vide → « PICO Décembre »), lien = page d'inscription HelloAsso
 //    Autres événements : fin = date de fin (facultatif), cat = tournois | formation | stages |
-//      soirees | competitions, lien = page du site (ex. 'fij') ou adresse https://…,
+//      soirees | competitions, lien = page du site (ex. 'fij') ou adresse https://… (bouton « Détails »),
+//      inscription = page HelloAsso (bouton « S'inscrire »),
 //      lieu = vide pour le club, vedette:true = encadré doré.
 //    (Sous WordPress : Réglages CE › Calendrier, sans toucher au code.)
 
@@ -271,7 +272,7 @@ function calNomPico(p) { return p.nom ? p.nom : 'PICO ' + calMaj(CAL_MOIS[p.d.ge
 function calTous() {
   var C = calData(), tous = [];
   calTrier(C.pico).forEach(function (p) {
-    tous.push({ d: p.d, fin: null, heure: p.heure || '', cat: 'tournois', type: 'pico', lien: p.lien || '',
+    tous.push({ d: p.d, fin: null, heure: p.heure || '', cat: 'tournois', type: 'pico', lien: '', inscription: p.lien || '',
       titre: p.nom ? p.nom : 'PICO ' + (/^[aeiouéèêâ]/i.test(CAL_MOIS[p.d.getMonth()]) ? "d'" : 'de ') + CAL_MOIS[p.d.getMonth()] + ' ' + p.d.getFullYear(),
       desc: '5 rondes, ouvert à tous. Gratuit pour les membres, 5 € sinon (premier tournoi offert)', label: 'Tournoi' });
   });
@@ -282,11 +283,12 @@ function calTous() {
   });
   calTrier(C.evenements).forEach(function (e) {
     var cats = { tournois: 'Tournoi', formation: 'Cours & Formation', stages: 'Stage', soirees: 'Soirée', competitions: 'Compétition FFE' };
-    tous.push({ d: e.d, fin: calDate(e.fin), heure: e.heure || '', cat: cats[e.cat] ? e.cat : 'tournois', type: 'evenement', lien: e.lien || '',
+    tous.push({ d: e.d, fin: calDate(e.fin), heure: e.heure || '', cat: cats[e.cat] ? e.cat : 'tournois', type: 'evenement', lien: e.lien || '', inscription: e.inscription || '',
       titre: e.titre || '', desc: e.desc || '', label: cats[e.cat] || 'Événement', vedette: !!e.vedette, lieu: e.lieu || '' });
   });
   return tous.sort(function (a, b) { return a.d - b.d; });
 }
+function calLienOk(u) { return !!u && u !== '#' && u.indexOf('LIEN-') === -1; }
 function calFini(e, auj) { return (e.fin || e.d) < (auj || calAujourdhui()); }
 function calOuvrir(lien) {
   if (!lien) return;
@@ -338,8 +340,10 @@ function renderAgenda() {
     var corps = '<div style="flex:1"><div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">' + quand + '</div>'
       + '<div style="font-family:\'Cormorant Garamond\',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">' + calEsc(e.titre) + '</div>'
       + (e.desc ? '<div style="font-size:13px;color:var(--muted)">' + calEsc(e.desc) + '</div>' : '') + '</div>';
-    var fin = e.lien && e.type === 'evenement'
-      ? '<button class="btn ' + (e.vedette ? 'btn-gold' : 'btn-outline-dark') + ' btn-sm" style="flex-shrink:0" data-lien="' + calEsc(e.lien) + '">Détails</button>'
+    var btns = (calLienOk(e.inscription) ? '<button class="btn btn-gold btn-sm" data-inscription="' + calEsc(e.inscription) + '">S\'inscrire</button>' : '')
+      + (e.lien ? '<button class="btn ' + (e.vedette && !calLienOk(e.inscription) ? 'btn-gold' : 'btn-outline-dark') + ' btn-sm" data-lien="' + calEsc(e.lien) + '">Détails</button>' : '');
+    var fin = btns
+      ? '<div class="ag-btns">' + btns + '</div>'
       : '<div class="badge ' + (e.cat === 'tournois' ? 'badge-gold' : 'badge-bleu') + '" style="font-size:12px;flex-shrink:0">' + { tournois: 'Tournois', formation: 'Formation', stages: 'Stages', soirees: 'Soirées', competitions: 'FFE' }[e.cat] + '</div>';
     return '<div class="' + (e.vedette ? '' : 'card-hover ') + 'agenda-event" data-cat="' + e.cat + '" data-date="' + e.d.getFullYear() + '-' + ('0' + (e.d.getMonth() + 1)).slice(-2) + '-' + ('0' + e.d.getDate()).slice(-2) + '"'
       + (e.fin ? ' data-fin="' + e.fin.getFullYear() + '-' + ('0' + (e.fin.getMonth() + 1)).slice(-2) + '-' + ('0' + e.fin.getDate()).slice(-2) + '"' : '')
@@ -348,6 +352,7 @@ function renderAgenda() {
   }).join('');
   cont.insertAdjacentHTML('afterbegin', html);
   cont.querySelectorAll('[data-lien]').forEach(function (b) { b.addEventListener('click', function () { calOuvrir(b.getAttribute('data-lien')); }); });
+  cont.querySelectorAll('[data-inscription]').forEach(function (b) { b.addEventListener('click', function () { haOpen(b.getAttribute('data-inscription'), '_blank', 'noopener,noreferrer'); }); });
   cont.dataset.rendu = '1';
 }
 function agendaEventDate(ev) { return calDate(ev.dataset.date); }

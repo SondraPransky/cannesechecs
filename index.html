@@ -462,8 +462,9 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .card.card-lg{padding:28px}
 .panel{background:var(--bleu);border-radius:var(--r-card);padding:28px;color:#fff}
 /* Cartes d'événement de l'agenda — styles communs sortis du inline (17 cartes identiques) */
+.ag-btns{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
 .agenda-event{background:#fff;border:1px solid var(--border);border-radius:var(--r-card);padding:20px 24px;display:flex;align-items:flex-start;gap:18px}
-@media(max-width:600px){.agenda-event{flex-wrap:wrap;gap:14px}.agenda-event>.badge{display:none}.agenda-event>div:nth-child(2){flex:1 1 0;min-width:0}.agenda-event>.btn{flex:1 1 100%}}
+@media(max-width:600px){.agenda-event{flex-wrap:wrap;gap:14px}.agenda-event>.badge{display:none}.agenda-event>div:nth-child(2){flex:1 1 0;min-width:0}.agenda-event>.btn{flex:1 1 100%}.ag-btns{flex:1 1 100%;flex-direction:row}.ag-btns .btn{flex:1;justify-content:center}}
 
 /* Section forces */
 .section-forces{background:#fff;padding:80px 0;position:relative;border-top:1px solid var(--border)}
@@ -2755,7 +2756,8 @@ const HELLOASSO = {
 //    date : 'AAAA-MM-JJ' · heure : '13h30' (vide = sans horaire)
 //    PICO  : nom facultatif (vide → « PICO Décembre »), lien = page d'inscription HelloAsso
 //    Autres événements : fin = date de fin (facultatif), cat = tournois | formation | stages |
-//      soirees | competitions, lien = page du site (ex. 'fij') ou adresse https://…,
+//      soirees | competitions, lien = page du site (ex. 'fij') ou adresse https://… (bouton « Détails »),
+//      inscription = page HelloAsso (bouton « S'inscrire »),
 //      lieu = vide pour le club, vedette:true = encadré doré.
 //    (Sous WordPress : Réglages CE › Calendrier, sans toucher au code.)
 const CALENDRIER = {
@@ -2764,7 +2766,7 @@ const CALENDRIER = {
     { date:'2026-10-03', heure:'13h30', nom:'', lien:'' },
     { date:'2026-11-28', heure:'13h30', nom:'', lien:'' },
     { date:'2026-12-12', heure:'13h30', nom:'PICO de Noël', lien:'https://www.helloasso.com/associations/association-cannes-echecs/evenements/tournoi-pico-samedi-12-decembre-cannes-echecs-2' },
-    { date:'2027-01-16', heure:'13h30', nom:'', lien:'' },
+    { date:'2027-01-16', heure:'13h30', nom:'', lien:'https://www.helloasso.com/associations/association-cannes-echecs/evenements/tournoi-pico-samedi-16-janvier-cannes-echecs' },
     { date:'2027-02-13', heure:'13h30', nom:'', lien:'' },
     { date:'2027-03-20', heure:'13h30', nom:'', lien:'' },
     { date:'2027-04-10', heure:'13h30', nom:'', lien:'' },
@@ -2784,8 +2786,10 @@ const CALENDRIER = {
     { date:'2027-06-18', heure:'20h00' },
   ],
   evenements: [
-    { date:'2026-09-09', fin:'', heure:'', titre:'Reprise des cours, rentrée 2026', desc:'Accueil des nouveaux membres, évaluation de niveau, tous les horaires', cat:'formation', lien:'', lieu:'', vedette:false },
-    { date:'2027-02-22', fin:'2027-02-28', heure:'', titre:'Festival International des Jeux 2027', desc:'Tournois A, B et C, 9 rondes, homologués FIDE, au Palais des Festivals', cat:'tournois', lien:'fij', lieu:'Palais des Festivals, Cannes', vedette:true },
+    { date:'2026-09-09', fin:'', heure:'', titre:'Reprise des cours, rentrée 2026', desc:'Accueil des nouveaux membres, évaluation de niveau, tous les horaires', cat:'formation', lien:'', inscription:'', lieu:'', vedette:false },
+    { date:'2026-12-21', fin:'2026-12-24', heure:'9h00', titre:'Stage échecs & activités sportives', desc:'Enfants de 5 à 12 ans, initiation ou perfectionnement, 9h00–16h30 (garderie possible 8h–9h et 16h30–17h30)', cat:'stages', lien:'', inscription:'https://www.helloasso.com/associations/association-cannes-echecs/evenements/stage-du-21-au-24-decembre-2026', lieu:'', vedette:false },
+    { date:'2026-12-21', fin:'2026-12-24', heure:'9h00', titre:'Stage échecs ados', desc:'Collégiens et lycéens, perfectionnement, 9h00–16h30 (garderie possible 8h–9h et 16h30–17h30)', cat:'stages', lien:'', inscription:'https://www.helloasso.com/associations/association-cannes-echecs/evenements/stage-ado-du-21-au-24-decembre-2026', lieu:'', vedette:false },
+    { date:'2027-02-22', fin:'2027-02-28', heure:'', titre:'Festival International des Jeux 2027', desc:'Tournois A, B et C, 9 rondes, homologués FIDE, au Palais des Festivals', cat:'tournois', lien:'fij', inscription:'https://www.helloasso.com/associations/association-cannes-echecs/evenements/40eme-festival-international-des-jeux-de-la-ville-de-cannes-d-echecs-2027', lieu:'Palais des Festivals, Cannes', vedette:true },
   ]
 };
 
@@ -4863,7 +4867,7 @@ function calNomPico(p) { return p.nom ? p.nom : 'PICO ' + calMaj(CAL_MOIS[p.d.ge
 function calTous() {
   var C = calData(), tous = [];
   calTrier(C.pico).forEach(function (p) {
-    tous.push({ d: p.d, fin: null, heure: p.heure || '', cat: 'tournois', type: 'pico', lien: p.lien || '',
+    tous.push({ d: p.d, fin: null, heure: p.heure || '', cat: 'tournois', type: 'pico', lien: '', inscription: p.lien || '',
       titre: p.nom ? p.nom : 'PICO ' + (/^[aeiouéèêâ]/i.test(CAL_MOIS[p.d.getMonth()]) ? "d'" : 'de ') + CAL_MOIS[p.d.getMonth()] + ' ' + p.d.getFullYear(),
       desc: '5 rondes, ouvert à tous. Gratuit pour les membres, 5 € sinon (premier tournoi offert)', label: 'Tournoi' });
   });
@@ -4874,11 +4878,12 @@ function calTous() {
   });
   calTrier(C.evenements).forEach(function (e) {
     var cats = { tournois: 'Tournoi', formation: 'Cours & Formation', stages: 'Stage', soirees: 'Soirée', competitions: 'Compétition FFE' };
-    tous.push({ d: e.d, fin: calDate(e.fin), heure: e.heure || '', cat: cats[e.cat] ? e.cat : 'tournois', type: 'evenement', lien: e.lien || '',
+    tous.push({ d: e.d, fin: calDate(e.fin), heure: e.heure || '', cat: cats[e.cat] ? e.cat : 'tournois', type: 'evenement', lien: e.lien || '', inscription: e.inscription || '',
       titre: e.titre || '', desc: e.desc || '', label: cats[e.cat] || 'Événement', vedette: !!e.vedette, lieu: e.lieu || '' });
   });
   return tous.sort(function (a, b) { return a.d - b.d; });
 }
+function calLienOk(u) { return !!u && u !== '#' && u.indexOf('LIEN-') === -1; }
 function calFini(e, auj) { return (e.fin || e.d) < (auj || calAujourdhui()); }
 function calOuvrir(lien) {
   if (!lien) return;
@@ -4930,8 +4935,10 @@ function renderAgenda() {
     var corps = '<div style="flex:1"><div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">' + quand + '</div>'
       + '<div style="font-family:\'Cormorant Garamond\',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">' + calEsc(e.titre) + '</div>'
       + (e.desc ? '<div style="font-size:13px;color:var(--muted)">' + calEsc(e.desc) + '</div>' : '') + '</div>';
-    var fin = e.lien && e.type === 'evenement'
-      ? '<button class="btn ' + (e.vedette ? 'btn-gold' : 'btn-outline-dark') + ' btn-sm" style="flex-shrink:0" data-lien="' + calEsc(e.lien) + '">Détails</button>'
+    var btns = (calLienOk(e.inscription) ? '<button class="btn btn-gold btn-sm" data-inscription="' + calEsc(e.inscription) + '">S\'inscrire</button>' : '')
+      + (e.lien ? '<button class="btn ' + (e.vedette && !calLienOk(e.inscription) ? 'btn-gold' : 'btn-outline-dark') + ' btn-sm" data-lien="' + calEsc(e.lien) + '">Détails</button>' : '');
+    var fin = btns
+      ? '<div class="ag-btns">' + btns + '</div>'
       : '<div class="badge ' + (e.cat === 'tournois' ? 'badge-gold' : 'badge-bleu') + '" style="font-size:12px;flex-shrink:0">' + { tournois: 'Tournois', formation: 'Formation', stages: 'Stages', soirees: 'Soirées', competitions: 'FFE' }[e.cat] + '</div>';
     return '<div class="' + (e.vedette ? '' : 'card-hover ') + 'agenda-event" data-cat="' + e.cat + '" data-date="' + e.d.getFullYear() + '-' + ('0' + (e.d.getMonth() + 1)).slice(-2) + '-' + ('0' + e.d.getDate()).slice(-2) + '"'
       + (e.fin ? ' data-fin="' + e.fin.getFullYear() + '-' + ('0' + (e.fin.getMonth() + 1)).slice(-2) + '-' + ('0' + e.fin.getDate()).slice(-2) + '"' : '')
@@ -4940,6 +4947,7 @@ function renderAgenda() {
   }).join('');
   cont.insertAdjacentHTML('afterbegin', html);
   cont.querySelectorAll('[data-lien]').forEach(function (b) { b.addEventListener('click', function () { calOuvrir(b.getAttribute('data-lien')); }); });
+  cont.querySelectorAll('[data-inscription]').forEach(function (b) { b.addEventListener('click', function () { haOpen(b.getAttribute('data-inscription'), '_blank', 'noopener,noreferrer'); }); });
   cont.dataset.rendu = '1';
 }
 function agendaEventDate(ev) { return calDate(ev.dataset.date); }

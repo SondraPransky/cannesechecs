@@ -258,7 +258,7 @@ function ce_site_data_js(): string {
     $calendrier = [
         'pico'       => $cal_lire('cal_pico', ['date', 'heure', 'nom', 'lien']),
         'rapide'     => $cal_lire('cal_rapide', ['date', 'heure']),
-        'evenements' => $cal_lire('cal_evenements', ['date', 'fin', 'heure', 'titre', 'desc', 'cat', 'lien', 'lieu', 'vedette']),
+        'evenements' => $cal_lire('cal_evenements', ['date', 'fin', 'heure', 'titre', 'desc', 'cat', 'lien', 'inscription', 'lieu', 'vedette']),
     ];
     foreach (['pico', 'rapide', 'evenements'] as $k) {
         if (!$calendrier[$k]) $calendrier[$k] = $cal_defaut[$k] ?? [];
