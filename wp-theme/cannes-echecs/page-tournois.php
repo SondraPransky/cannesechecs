@@ -49,53 +49,8 @@ get_header(); ?>
           </div>
         </div>
         <div class="pico-cal">
-          <div class="pico-cal-h"><span class="t">Calendrier PICO</span><span class="s">2026–2027</span></div>
-          <div class="pico-rows">
-            <div class="pico-row" data-pico="2026-10-03">
-              <div class="pico-chip"><span class="n">03</span><span class="mo">Oct</span></div>
-              <div class="pico-lbl">PICO Octobre · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.oct,'_blank','noopener,noreferrer')">S'inscrire</button>
-            </div>
-            <div class="pico-row" data-pico="2026-11-28">
-              <div class="pico-chip"><span class="n">28</span><span class="mo">Nov</span></div>
-              <div class="pico-lbl">PICO Novembre · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.nov,'_blank','noopener,noreferrer')">S'inscrire</button>
-            </div>
-            <div class="pico-row" data-pico="2026-12-12">
-              <div class="pico-chip"><span class="n">12</span><span class="mo">Déc</span></div>
-              <div class="pico-lbl">PICO Décembre · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.dec,'_blank','noopener,noreferrer')">S'inscrire</button>
-            </div>
-            <div class="pico-row" data-pico="2027-01-09">
-              <div class="pico-chip"><span class="n">09</span><span class="mo">Jan</span></div>
-              <div class="pico-lbl">PICO Janvier · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.jan,'_blank','noopener,noreferrer')">S'inscrire</button>
-            </div>
-            <div class="pico-row off">
-              <div class="pico-chip"><span class="mo">Fév</span><span class="mo">FIJ</span></div>
-              <div class="pico-lbl">Pas de PICO (<strong>FIJ 2027</strong>)</div>
-            </div>
-            <div class="pico-row" data-pico="2027-03-13">
-              <div class="pico-chip"><span class="n">13</span><span class="mo">Mar</span></div>
-              <div class="pico-lbl">PICO Mars · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.mar,'_blank','noopener,noreferrer')">S'inscrire</button>
-            </div>
-            <div class="pico-row" data-pico="2027-04-10">
-              <div class="pico-chip"><span class="n">10</span><span class="mo">Avr</span></div>
-              <div class="pico-lbl">PICO Avril · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.avr,'_blank','noopener,noreferrer')">S'inscrire</button>
-            </div>
-            <div class="pico-row" data-pico="2027-05-08">
-              <div class="pico-chip"><span class="n">08</span><span class="mo">Mai</span></div>
-              <div class="pico-lbl">PICO Mai · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.mai,'_blank','noopener,noreferrer')">S'inscrire</button>
-            </div>
-            <div class="pico-row" data-pico="2027-06-12">
-              <div class="pico-chip"><span class="n">12</span><span class="mo">Jun</span></div>
-              <div class="pico-lbl">PICO Juin · <strong>13h30</strong></div>
-              <button class="pico-ins" onclick="haOpen(HELLOASSO.pico.jun,'_blank','noopener,noreferrer')">S'inscrire</button>
-            </div>
-          </div>
+          <div class="pico-cal-h"><span class="t">Calendrier PICO</span><span class="s" id="pico-saison">2026–2027</span></div>
+          <div class="pico-rows" id="pico-rows"></div>
           <div class="pico-cal-foot">Un samedi par mois, inscription en ligne sur HelloAsso</div>
         </div>
       </div>
@@ -200,7 +155,7 @@ get_header(); ?>
         <div>
           <div class="badge badge-gold" style="margin-bottom:14px">Mensuel, sans inscription</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Rapide du vendredi</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Un vendredi par mois, la veille du PICO, une soirée de parties rapides au club, ouverte à tous.</p>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Un vendredi par mois, en général la veille du PICO, une soirée de parties rapides au club, ouverte à tous.</p>
           <div class="t-infos" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">10 min + 5 sec/coup</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">4 ou 5 selon le nombre de joueurs</div></div>
@@ -214,45 +169,8 @@ get_header(); ?>
         </div>
         <div style="background:var(--bleu);border-radius:14px;padding:24px">
           <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-bottom:16px">Prochains vendredis</div>
-          <div style="display:flex;flex-direction:column;gap:0">
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)">
-              <div style="background:var(--gold-tint);color:var(--gold-pale);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;min-width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:15px;line-height:1">18</span><span style="font-size:12px;opacity:.8;text-transform:uppercase">SEP</span></div>
-              <div style="font-size:13px;color:rgba(255,255,255,.85)">Rapide · <strong style="color:var(--gold)">20h00</strong> · Veille PICO Sept.</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)">
-              <div style="background:var(--gold-tint);color:var(--gold-pale);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;min-width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:15px;line-height:1">09</span><span style="font-size:12px;opacity:.8;text-transform:uppercase">OCT</span></div>
-              <div style="font-size:13px;color:rgba(255,255,255,.85)">Rapide · <strong style="color:var(--gold)">20h00</strong> · Veille PICO Oct.</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)">
-              <div style="background:var(--gold-tint);color:var(--gold-pale);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;min-width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:15px;line-height:1">13</span><span style="font-size:12px;opacity:.8;text-transform:uppercase">NOV</span></div>
-              <div style="font-size:13px;color:rgba(255,255,255,.85)">Rapide · <strong style="color:var(--gold)">20h00</strong> · Veille PICO Nov.</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)">
-              <div style="background:var(--gold-tint);color:var(--gold-pale);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;min-width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:15px;line-height:1">11</span><span style="font-size:12px;opacity:.8;text-transform:uppercase">DÉC</span></div>
-              <div style="font-size:13px;color:rgba(255,255,255,.85)">Rapide · <strong style="color:var(--gold)">20h00</strong> · Veille PICO Déc.</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)">
-              <div style="background:var(--gold-tint);color:var(--gold-pale);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;min-width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:15px;line-height:1">08</span><span style="font-size:12px;opacity:.8;text-transform:uppercase">JAN</span></div>
-              <div style="font-size:13px;color:rgba(255,255,255,.85)">Rapide · <strong style="color:var(--gold)">20h00</strong> · Veille PICO Jan.</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)">
-              <div style="background:var(--gold-tint);color:var(--gold-pale);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;min-width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:15px;line-height:1">12</span><span style="font-size:12px;opacity:.8;text-transform:uppercase">MAR</span></div>
-              <div style="font-size:13px;color:rgba(255,255,255,.85)">Rapide · <strong style="color:var(--gold)">20h00</strong> · Veille PICO Mars</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)">
-              <div style="background:var(--gold-tint);color:var(--gold-pale);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;min-width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:15px;line-height:1">09</span><span style="font-size:12px;opacity:.8;text-transform:uppercase">AVR</span></div>
-              <div style="font-size:13px;color:rgba(255,255,255,.85)">Rapide · <strong style="color:var(--gold)">20h00</strong> · Veille PICO Avr.</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)">
-              <div style="background:var(--gold-tint);color:var(--gold-pale);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;min-width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:15px;line-height:1">07</span><span style="font-size:12px;opacity:.8;text-transform:uppercase">MAI</span></div>
-              <div style="font-size:13px;color:rgba(255,255,255,.85)">Rapide · <strong style="color:var(--gold)">20h00</strong> · Veille PICO Mai</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 0">
-              <div style="background:var(--gold-tint);color:var(--gold-pale);font-family:'Montserrat',sans-serif;font-weight:700;text-align:center;min-width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:15px;line-height:1">11</span><span style="font-size:12px;opacity:.8;text-transform:uppercase">JUN</span></div>
-              <div style="font-size:13px;color:rgba(255,255,255,.85)">Rapide · <strong style="color:var(--gold)">20h00</strong> · Veille PICO Juin</div>
-            </div>
-          </div>
-          <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.45);font-style:italic">Toujours la veille du PICO du mois</div>
+          <div id="rapide-rows" style="display:flex;flex-direction:column;gap:0"></div>
+          <div id="rapide-foot" style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.45);font-style:italic">Un vendredi par mois, en général la veille du PICO</div>
         </div>
       </div>
     </div>

@@ -1,0 +1,130 @@
+{
+  "pico": [
+    {
+      "date": "2026-09-19",
+      "heure": "13h30",
+      "nom": "Tournoi de rentrée",
+      "lien": ""
+    },
+    {
+      "date": "2026-10-03",
+      "heure": "13h30",
+      "nom": "",
+      "lien": ""
+    },
+    {
+      "date": "2026-11-28",
+      "heure": "13h30",
+      "nom": "",
+      "lien": ""
+    },
+    {
+      "date": "2026-12-12",
+      "heure": "13h30",
+      "nom": "PICO de Noël",
+      "lien": "https://www.helloasso.com/associations/association-cannes-echecs/evenements/tournoi-pico-samedi-12-decembre-cannes-echecs-2"
+    },
+    {
+      "date": "2027-01-16",
+      "heure": "13h30",
+      "nom": "",
+      "lien": ""
+    },
+    {
+      "date": "2027-02-13",
+      "heure": "13h30",
+      "nom": "",
+      "lien": ""
+    },
+    {
+      "date": "2027-03-20",
+      "heure": "13h30",
+      "nom": "",
+      "lien": ""
+    },
+    {
+      "date": "2027-04-10",
+      "heure": "13h30",
+      "nom": "",
+      "lien": ""
+    },
+    {
+      "date": "2027-05-29",
+      "heure": "13h30",
+      "nom": "Championnat scolaire de Cannes",
+      "lien": ""
+    },
+    {
+      "date": "2027-06-19",
+      "heure": "13h30",
+      "nom": "",
+      "lien": ""
+    }
+  ],
+  "rapide": [
+    {
+      "date": "2026-09-19",
+      "heure": ""
+    },
+    {
+      "date": "2026-10-02",
+      "heure": "20h00"
+    },
+    {
+      "date": "2026-11-27",
+      "heure": "20h00"
+    },
+    {
+      "date": "2026-12-11",
+      "heure": "20h00"
+    },
+    {
+      "date": "2027-01-15",
+      "heure": "20h00"
+    },
+    {
+      "date": "2027-02-12",
+      "heure": "20h00"
+    },
+    {
+      "date": "2027-03-19",
+      "heure": "20h00"
+    },
+    {
+      "date": "2027-04-09",
+      "heure": "20h00"
+    },
+    {
+      "date": "2027-05-28",
+      "heure": "20h00"
+    },
+    {
+      "date": "2027-06-18",
+      "heure": "20h00"
+    }
+  ],
+  "evenements": [
+    {
+      "date": "2026-09-09",
+      "fin": "",
+      "heure": "",
+      "titre": "Reprise des cours, rentrée 2026",
+      "desc": "Accueil des nouveaux membres, évaluation de niveau, tous les horaires",
+      "cat": "formation",
+      "lien": "",
+      "lieu": "",
+      "vedette": false
+    },
+    {
+      "date": "2027-02-22",
+      "fin": "2027-02-28",
+      "heure": "",
+      "titre": "Festival International des Jeux 2027",
+      "desc": "Tournois A, B et C, 9 rondes, homologués FIDE, au Palais des Festivals",
+      "cat": "tournois",
+      "lien": "fij",
+      "lieu": "Palais des Festivals, Cannes",
+      "vedette": true
+    }
+  ]
+}

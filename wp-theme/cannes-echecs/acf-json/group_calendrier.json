@@ -1,0 +1,259 @@
+{
+  "key": "group_calendrier",
+  "title": "Calendrier de la saison",
+  "fields": [
+    {
+      "key": "field_cal_aide",
+      "label": "Comment ça marche",
+      "name": "",
+      "type": "message",
+      "new_lines": "wpautop",
+      "esc_html": 0,
+      "message": "Une ligne par date. Pour une nouvelle saison : modifiez les dates, supprimez les lignes en trop (icône « – » à droite d'une ligne) ou ajoutez-en (bouton en bas de chaque liste).\nL'onglet Tournois, l'Agenda, l'accueil et le calendrier à télécharger se mettent à jour tout seuls. Les dates passées s'affichent « Terminé » puis disparaissent de l'Agenda.\nPensez aussi à changer la saison (ex. 2027–2028) dans Réglages CE › Infos Club."
+    },
+    {
+      "key": "field_cal_tab_pico",
+      "label": "♟ PICO",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_cal_pico",
+      "label": "Dates des PICO",
+      "name": "cal_pico",
+      "type": "repeater",
+      "layout": "table",
+      "button_label": "Ajouter un PICO",
+      "instructions": "Le tournoi du samedi. Laisser le nom vide affiche « PICO Décembre ».",
+      "sub_fields": [
+        {
+          "key": "field_cal_pico_date",
+          "label": "Date",
+          "name": "date",
+          "type": "date_picker",
+          "wrapper": {
+            "width": "20"
+          },
+          "required": 1,
+          "display_format": "d/m/Y",
+          "return_format": "Y-m-d",
+          "first_day": 1
+        },
+        {
+          "key": "field_cal_pico_heure",
+          "label": "Heure",
+          "name": "heure",
+          "type": "text",
+          "wrapper": {
+            "width": "12"
+          },
+          "default_value": "13h30",
+          "placeholder": "13h30"
+        },
+        {
+          "key": "field_cal_pico_nom",
+          "label": "Nom (facultatif)",
+          "name": "nom",
+          "type": "text",
+          "wrapper": {
+            "width": "28"
+          },
+          "placeholder": "ex. PICO de Noël"
+        },
+        {
+          "key": "field_cal_pico_lien",
+          "label": "Lien d'inscription HelloAsso",
+          "name": "lien",
+          "type": "url",
+          "wrapper": {
+            "width": "40"
+          },
+          "placeholder": "https://www.helloasso.com/…"
+        }
+      ]
+    },
+    {
+      "key": "field_cal_tab_rapide",
+      "label": "⚡ Rapide du vendredi",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_cal_rapide",
+      "label": "Dates du Rapide",
+      "name": "cal_rapide",
+      "type": "repeater",
+      "layout": "table",
+      "button_label": "Ajouter une date",
+      "instructions": "Soirée de parties rapides, sans inscription. Seules les dates à venir s'affichent dans l'onglet Tournois.",
+      "sub_fields": [
+        {
+          "key": "field_cal_rapide_date",
+          "label": "Date",
+          "name": "date",
+          "type": "date_picker",
+          "wrapper": {
+            "width": "50"
+          },
+          "required": 1,
+          "display_format": "d/m/Y",
+          "return_format": "Y-m-d",
+          "first_day": 1
+        },
+        {
+          "key": "field_cal_rapide_heure",
+          "label": "Heure",
+          "name": "heure",
+          "type": "text",
+          "wrapper": {
+            "width": "50"
+          },
+          "default_value": "20h00",
+          "placeholder": "20h00"
+        }
+      ]
+    },
+    {
+      "key": "field_cal_tab_evt",
+      "label": "📅 Autres événements",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_cal_evt",
+      "label": "Autres événements",
+      "name": "cal_evenements",
+      "type": "repeater",
+      "layout": "block",
+      "button_label": "Ajouter un événement",
+      "instructions": "Tout le reste : reprise des cours, stage, soirée, open, FIJ… Ils apparaissent dans l'Agenda et le calendrier à télécharger.",
+      "sub_fields": [
+        {
+          "key": "field_cal_evt_titre",
+          "label": "Titre",
+          "name": "titre",
+          "type": "text",
+          "wrapper": {
+            "width": "50"
+          },
+          "required": 1,
+          "placeholder": "ex. Stage de Pâques"
+        },
+        {
+          "key": "field_cal_evt_cat",
+          "label": "Catégorie",
+          "name": "cat",
+          "type": "select",
+          "wrapper": {
+            "width": "25"
+          },
+          "choices": {
+            "tournois": "Tournoi",
+            "formation": "Cours & Formation",
+            "stages": "Stage",
+            "soirees": "Soirée",
+            "competitions": "Compétition FFE"
+          },
+          "default_value": "tournois",
+          "return_format": "value",
+          "ui": 0
+        },
+        {
+          "key": "field_cal_evt_vedette",
+          "label": "Mettre en avant",
+          "name": "vedette",
+          "type": "true_false",
+          "wrapper": {
+            "width": "25"
+          },
+          "ui": 1,
+          "message": "Encadré doré"
+        },
+        {
+          "key": "field_cal_evt_date",
+          "label": "Date",
+          "name": "date",
+          "type": "date_picker",
+          "wrapper": {
+            "width": "25"
+          },
+          "required": 1,
+          "display_format": "d/m/Y",
+          "return_format": "Y-m-d",
+          "first_day": 1
+        },
+        {
+          "key": "field_cal_evt_fin",
+          "label": "Date de fin (facultatif)",
+          "name": "fin",
+          "type": "date_picker",
+          "wrapper": {
+            "width": "25"
+          },
+          "instructions": "Pour un événement sur plusieurs jours",
+          "display_format": "d/m/Y",
+          "return_format": "Y-m-d",
+          "first_day": 1
+        },
+        {
+          "key": "field_cal_evt_heure",
+          "label": "Heure (facultatif)",
+          "name": "heure",
+          "type": "text",
+          "wrapper": {
+            "width": "20"
+          },
+          "placeholder": "ex. 14h00"
+        },
+        {
+          "key": "field_cal_evt_lieu",
+          "label": "Lieu (vide = au club)",
+          "name": "lieu",
+          "type": "text",
+          "wrapper": {
+            "width": "30"
+          },
+          "placeholder": "ex. Palais des Festivals, Cannes"
+        },
+        {
+          "key": "field_cal_evt_desc",
+          "label": "Description courte",
+          "name": "desc",
+          "type": "textarea",
+          "wrapper": {
+            "width": "60"
+          },
+          "rows": 2
+        },
+        {
+          "key": "field_cal_evt_lien",
+          "label": "Lien « Détails » (facultatif)",
+          "name": "lien",
+          "type": "text",
+          "wrapper": {
+            "width": "40"
+          },
+          "instructions": "Adresse https://… ou nom d'une page du site : fij, tournois, activites, adhesion, contact"
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "options_page",
+        "operator": "==",
+        "value": "calendrier"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true
+}

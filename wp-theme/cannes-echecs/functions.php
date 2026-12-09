@@ -133,6 +133,7 @@ function ce_register_options_pages() {
     ]);
     acf_add_options_sub_page(['page_title' => 'Réglages FIJ 2027', 'menu_title' => '♟ FIJ 2027',   'menu_slug' => 'reglages-fij',    'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
     acf_add_options_sub_page(['page_title' => 'Liens HelloAsso',   'menu_title' => '🔗 HelloAsso',  'menu_slug' => 'liens-helloasso', 'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
+    acf_add_options_sub_page(['page_title' => 'Calendrier de la saison', 'menu_title' => '📅 Calendrier', 'menu_slug' => 'calendrier', 'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
     acf_add_options_sub_page(['page_title' => 'Infos du Club',     'menu_title' => '🏛 Infos Club', 'menu_slug' => 'infos-club',      'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
 }
 add_action('acf/init', 'ce_register_options_pages');
@@ -231,10 +232,36 @@ function ce_site_data_js(): string {
         'adhesion' => ce_opt('ha_adhesion', '#'),
         'fij'      => ce_opt('ha_fij', '#'),
         'paques'   => ce_opt('ha_paques', '#'),
-        'pico'     => [],
     ];
-    foreach (['sep','oct','nov','dec','jan','mar','avr','mai','jun'] as $m) {
-        $helloasso['pico'][$m] = ce_opt('ha_pico_' . $m, '#');
+
+    // Calendrier — PICO, Rapide du vendredi, autres événements (Réglages CE › Calendrier).
+    // Une liste vide dans l'admin reprend les dates par défaut (calendrier-defaut.json,
+    // généré depuis le site statique par build-wp-theme.js).
+    $cal_defaut = [];
+    $f = get_template_directory() . '/calendrier-defaut.json';
+    if (is_readable($f)) $cal_defaut = json_decode((string) file_get_contents($f), true) ?: [];
+    $cal_lire = function (string $champ, array $cles) {
+        $out = [];
+        if (function_exists('have_rows') && have_rows($champ, 'option')) {
+            while (have_rows($champ, 'option')) {
+                the_row();
+                $ligne = [];
+                foreach ($cles as $k) {
+                    $v = get_sub_field($k);
+                    $ligne[$k] = $k === 'vedette' ? (bool) $v : (is_string($v) ? trim($v) : '');
+                }
+                if (!empty($ligne['date'])) $out[] = $ligne;
+            }
+        }
+        return $out;
+    };
+    $calendrier = [
+        'pico'       => $cal_lire('cal_pico', ['date', 'heure', 'nom', 'lien']),
+        'rapide'     => $cal_lire('cal_rapide', ['date', 'heure']),
+        'evenements' => $cal_lire('cal_evenements', ['date', 'fin', 'heure', 'titre', 'desc', 'cat', 'lien', 'lieu', 'vedette']),
+    ];
+    foreach (['pico', 'rapide', 'evenements'] as $k) {
+        if (!$calendrier[$k]) $calendrier[$k] = $cal_defaut[$k] ?? [];
     }
 
     // FIJ
@@ -337,6 +364,7 @@ function ce_site_data_js(): string {
         . 'const HORAIRES = ' . $json($horaires) . ';'
         . 'const EQUIPE = ' . $json($equipe) . ';'
         . 'const HELLOASSO = ' . $json($helloasso) . ';'
+        . 'const CALENDRIER = ' . $json($calendrier) . ';'
         . 'const FIJ_INSCRITS = ' . $json($fij_inscrits) . ';'
         . 'const FIJ_DATE = new Date(' . $json(ce_opt_date('fij_r1_date', '2027-02-22T16:30:00')) . ');'
         . 'const FIJ_OPEN = new Date(' . $json(ce_opt_date('fij_open_inscriptions', '2026-11-01T00:00:00')) . ');'

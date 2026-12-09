@@ -104,6 +104,7 @@ const REMOVALS = [
   { start: /^const HORAIRES = \[/,       end: '];' },
   { start: /^const EQUIPE = \[/,         end: '];' },
   { start: /^const HELLOASSO = \{/,      end: '};' },
+  { start: /^const CALENDRIER = \{/,     end: '};' },
   { start: /^function goToTab\(/,        end: '}' },
   { start: /^function goToContactSujet\(/, end: '}' },
   { start: /^const pages = /,            end: null },
@@ -368,6 +369,17 @@ const VIDEO_SRC = path.join(__dirname, 'video');
 if (fs.existsSync(VIDEO_SRC)) {
   fs.mkdirSync(path.join(THEME, 'assets', 'video'), { recursive: true });
   for (const f of fs.readdirSync(VIDEO_SRC)) fs.copyFileSync(path.join(VIDEO_SRC, f), path.join(THEME, 'assets', 'video', f));
+}
+
+// Calendrier par défaut (PICO, Rapide, événements) : repris tel quel du site statique,
+// utilisé par functions.php tant que Réglages CE › Calendrier est vide
+{
+  const src = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const m = /\nconst CALENDRIER = (\{[\s\S]*?\n\});/.exec(src);
+  if (!m) throw new Error('const CALENDRIER introuvable dans index.html');
+  const cal = new Function('return ' + m[1])();
+  fs.writeFileSync(path.join(THEME, 'calendrier-defaut.json'), JSON.stringify(cal, null, 2) + '\n');
+  console.log('✓ calendrier-defaut.json (' + cal.pico.length + ' PICO, ' + cal.rapide.length + ' Rapide, ' + cal.evenements.length + ' événements)');
 }
 
 // Logos des partenaires (page Partenaires) copiés dans le thème

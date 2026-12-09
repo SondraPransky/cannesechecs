@@ -22,11 +22,23 @@
 //    avatar : emoji 👤 ou chemin vers photo (ex: 'photos/joffrey.jpg')
 
 
+// 3 bis. CALENDRIER DE LA SAISON
+//    PICO, Rapide du vendredi et autres événements : UNE LIGNE PAR DATE.
+//    Ajouter, retirer ou déplacer une ligne suffit : l'onglet Tournois, l'Agenda,
+//    l'encadré de l'accueil et le calendrier à télécharger (.ics) se mettent à jour seuls.
+//    Les dates passées s'affichent « Terminé » ou disparaissent de l'Agenda automatiquement.
+//    date : 'AAAA-MM-JJ' · heure : '13h30' (vide = sans horaire)
+//    PICO  : nom facultatif (vide → « PICO Décembre »), lien = page d'inscription HelloAsso
+//    Autres événements : fin = date de fin (facultatif), cat = tournois | formation | stages |
+//      soirees | competitions, lien = page du site (ex. 'fij') ou adresse https://…,
+//      lieu = vide pour le club, vedette:true = encadré doré.
+//    (Sous WordPress : Réglages CE › Calendrier, sans toucher au code.)
+
 // ── HELLOASSO — garde-fou liens non renseignés ──────
 // Tant que les URLs réelles ne remplacent pas les LIEN-*, on affiche un
 // message au lieu d'envoyer le visiteur vers une page HelloAsso inexistante.
 function haOpen(url) {
-  if (!url || url.indexOf('LIEN-') > -1) { haNotice(); return; }
+  if (!url || url === '#' || url.indexOf('LIEN-') > -1) { haNotice(); return; }
   var w = window.open(url, '_blank');
   if (w) { try { w.opener = null; } catch (e) {} }
   else window.location.href = url;   // nouvel onglet bloqué : on ouvre ici
@@ -243,61 +255,152 @@ function renderFijInscrits() {
 
 // ── PAGE ARTICLE DYNAMIQUE ────────────────────────────
 
+// ── CALENDRIER — lecture des données (PICO, Rapide, événements) ──
+var CAL_MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+var CAL_MOIS_CHIP = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];
+function calData() { return typeof CALENDRIER !== 'undefined' && CALENDRIER ? CALENDRIER : {}; }
+var CAL_JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+function calEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function calDate(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function calMaj(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+function calAujourdhui() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function calLong(d) { return calMaj(CAL_JOURS[d.getDay()]) + ' ' + d.getDate() + ' ' + CAL_MOIS[d.getMonth()] + ' ' + d.getFullYear(); }
+function calTrier(liste) { return (liste || []).map(function (e) { return Object.assign({}, e, { d: calDate(e.date) }); }).filter(function (e) { return e.d; }).sort(function (a, b) { return a.d - b.d; }); }
+function calNomPico(p) { return p.nom ? p.nom : 'PICO ' + calMaj(CAL_MOIS[p.d.getMonth()]); }
+// Tous les événements de la saison, au même format, triés par date
+function calTous() {
+  var C = calData(), tous = [];
+  calTrier(C.pico).forEach(function (p) {
+    tous.push({ d: p.d, fin: null, heure: p.heure || '', cat: 'tournois', type: 'pico', lien: p.lien || '',
+      titre: p.nom ? p.nom : 'PICO ' + (/^[aeiouéèêâ]/i.test(CAL_MOIS[p.d.getMonth()]) ? "d'" : 'de ') + CAL_MOIS[p.d.getMonth()] + ' ' + p.d.getFullYear(),
+      desc: '5 rondes, ouvert à tous. Gratuit pour les membres, 5 € sinon (premier tournoi offert)', label: 'Tournoi' });
+  });
+  calTrier(C.rapide).forEach(function (r) {
+    tous.push({ d: r.d, fin: null, heure: r.heure || '', cat: 'soirees', type: 'rapide', lien: '',
+      titre: r.d.getDay() === 5 ? 'Rapide du vendredi' : 'Open rapide',
+      desc: 'Parties rapides 10+5, ouvert à tous, 5 €, sans inscription', label: 'Soirée' });
+  });
+  calTrier(C.evenements).forEach(function (e) {
+    var cats = { tournois: 'Tournoi', formation: 'Cours & Formation', stages: 'Stage', soirees: 'Soirée', competitions: 'Compétition FFE' };
+    tous.push({ d: e.d, fin: calDate(e.fin), heure: e.heure || '', cat: cats[e.cat] ? e.cat : 'tournois', type: 'evenement', lien: e.lien || '',
+      titre: e.titre || '', desc: e.desc || '', label: cats[e.cat] || 'Événement', vedette: !!e.vedette, lieu: e.lieu || '' });
+  });
+  return tous.sort(function (a, b) { return a.d - b.d; });
+}
+function calFini(e, auj) { return (e.fin || e.d) < (auj || calAujourdhui()); }
+function calOuvrir(lien) {
+  if (!lien) return;
+  if (/^https?:/.test(lien)) window.open(lien, '_blank', 'noopener');
+  else goTo(lien);
+}
+
+// Onglet Tournois › PICO : une ligne par date
+function renderPicoCal() {
+  var cont = document.getElementById('pico-rows');
+  if (!cont) return;
+  var sais = document.getElementById('pico-saison'); if (sais && typeof SAISON !== 'undefined') sais.textContent = SAISON;
+  var picos = calTrier(calData().pico);
+  if (!picos.length) { cont.innerHTML = '<div class="pico-row off"><div class="pico-lbl">Les dates de la saison arrivent bientôt.</div></div>'; return; }
+  cont.innerHTML = picos.map(function (p, i) {
+    return '<div class="pico-row" data-pico="' + calEsc(p.date) + '" data-heure="' + calEsc(p.heure || '') + '">'
+      + '<div class="pico-chip"><span class="n">' + ('0' + p.d.getDate()).slice(-2) + '</span><span class="mo">' + CAL_MOIS_CHIP[p.d.getMonth()] + '</span></div>'
+      + '<div class="pico-lbl">' + calEsc(calNomPico(p)) + (p.heure ? ' · <strong>' + calEsc(p.heure) + '</strong>' : '') + '</div>'
+      + '<button class="pico-ins" data-i="' + i + '">S\'inscrire</button></div>';
+  }).join('');
+  cont.querySelectorAll('.pico-ins').forEach(function (b) {
+    b.addEventListener('click', function () { haOpen(picos[+b.getAttribute('data-i')].lien, '_blank', 'noopener,noreferrer'); });
+  });
+}
+
+// Onglet Tournois › Rapide : les prochaines dates
+function renderRapide() {
+  var cont = document.getElementById('rapide-rows');
+  if (!cont) return;
+  var C = calData(), auj = calAujourdhui();
+  var lignes = calTrier(C.rapide).filter(function (r) { return r.d >= auj; });
+  if (!lignes.length) { cont.innerHTML = '<div style="font-size:13px;color:rgba(255,255,255,.75);padding:11px 0">Les dates de la prochaine saison arrivent bientôt.</div>'; return; }
+  cont.innerHTML = lignes.map(function (r, i) {
+    return '<div style="display:flex;align-items:center;gap:12px;padding:11px 0' + (i < lignes.length - 1 ? ';border-bottom:1px solid rgba(255,255,255,.1)' : '') + '">'
+      + '<div style="background:var(--gold-tint);color:var(--gold-pale);font-family:\'Montserrat\',sans-serif;font-weight:700;text-align:center;min-width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:15px;line-height:1">' + ('0' + r.d.getDate()).slice(-2) + '</span><span style="font-size:12px;opacity:.8;text-transform:uppercase">' + CAL_MOIS_CHIP[r.d.getMonth()] + '</span></div>'
+      + '<div style="font-size:13px;color:rgba(255,255,255,.85)">' + calMaj(CAL_JOURS[r.d.getDay()]) + ' ' + r.d.getDate() + ' ' + CAL_MOIS[r.d.getMonth()] + (r.heure ? ' · <strong style="color:var(--gold)">' + calEsc(r.heure) + '</strong>' : '') + '</div></div>';
+  }).join('');
+}
+
+// Agenda : cartes générées depuis le calendrier
+function renderAgenda() {
+  var cont = document.getElementById('agenda-events');
+  if (!cont || cont.dataset.rendu === '1') return;
+  var empty = document.getElementById('agenda-empty');
+  var html = calTous().map(function (e, i) {
+    var auj = calAujourdhui(), chip, quand = e.label + (e.heure ? ' · ' + calEsc(e.heure) : '');
+    if (e.fin && e.fin > e.d) quand = 'Du ' + e.d.getDate() + (e.fin.getMonth() !== e.d.getMonth() ? ' ' + CAL_MOIS[e.d.getMonth()] : '') + ' au ' + e.fin.getDate() + ' ' + CAL_MOIS[e.fin.getMonth()] + (e.heure ? ' · ' + calEsc(e.heure) : '');
+    chip = '<div style="background:' + (e.vedette ? 'var(--gold);color:var(--noir)' : 'var(--bleu);color:var(--gold)') + ';font-family:\'Montserrat\',sans-serif;font-weight:700;text-align:center;width:56px;height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px;line-height:1">' + ('0' + e.d.getDate()).slice(-2) + '</span><span style="font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">' + CAL_MOIS_CHIP[e.d.getMonth()] + '</span></div>';
+    var corps = '<div style="flex:1"><div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">' + quand + '</div>'
+      + '<div style="font-family:\'Cormorant Garamond\',serif;font-size:20px;font-weight:700;color:var(--bleu);margin-bottom:4px">' + calEsc(e.titre) + '</div>'
+      + (e.desc ? '<div style="font-size:13px;color:var(--muted)">' + calEsc(e.desc) + '</div>' : '') + '</div>';
+    var fin = e.lien && e.type === 'evenement'
+      ? '<button class="btn ' + (e.vedette ? 'btn-gold' : 'btn-outline-dark') + ' btn-sm" style="flex-shrink:0" data-lien="' + calEsc(e.lien) + '">Détails</button>'
+      : '<div class="badge ' + (e.cat === 'tournois' ? 'badge-gold' : 'badge-bleu') + '" style="font-size:12px;flex-shrink:0">' + { tournois: 'Tournois', formation: 'Formation', stages: 'Stages', soirees: 'Soirées', competitions: 'FFE' }[e.cat] + '</div>';
+    return '<div class="' + (e.vedette ? '' : 'card-hover ') + 'agenda-event" data-cat="' + e.cat + '" data-date="' + e.d.getFullYear() + '-' + ('0' + (e.d.getMonth() + 1)).slice(-2) + '-' + ('0' + e.d.getDate()).slice(-2) + '"'
+      + (e.fin ? ' data-fin="' + e.fin.getFullYear() + '-' + ('0' + (e.fin.getMonth() + 1)).slice(-2) + '-' + ('0' + e.fin.getDate()).slice(-2) + '"' : '')
+      + (e.vedette ? ' style="background:#fff;border-radius:14px;padding:20px 24px;border:2px solid var(--gold);display:flex;align-items:flex-start;gap:18px;box-shadow:var(--sh-gold)"' : '') + '>'
+      + chip + corps + fin + '</div>';
+  }).join('');
+  cont.insertAdjacentHTML('afterbegin', html);
+  cont.querySelectorAll('[data-lien]').forEach(function (b) { b.addEventListener('click', function () { calOuvrir(b.getAttribute('data-lien')); }); });
+  cont.dataset.rendu = '1';
+}
+function agendaEventDate(ev) { return calDate(ev.dataset.date); }
+
 // ── AGENDA — TÉLÉCHARGEMENT ICS ─────────────────────
+function calHeure(h) { var m = /(\d{1,2})\s*h\s*(\d{2})?/i.exec(h || ''); return m ? [('0' + m[1]).slice(-2), m[2] || '00'] : null; }
+function calStamp(d, hm) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + (hm ? 'T' + hm[0] + hm[1] + '00' : ''); }
+// Début / fin d'un événement au format iCalendar (heure de Paris ; sans horaire = journée entière)
+function calIcsDates(e) {
+  var hm = calHeure(e.heure);
+  if (!hm) { var lend = new Date(e.fin || e.d); lend.setDate(lend.getDate() + 1); return { allday: true, start: calStamp(e.d), end: calStamp(lend) }; }
+  var duree = e.type === 'pico' ? 5 : 3, h = +hm[0] + duree;
+  return { allday: false, start: calStamp(e.d, hm), end: calStamp(e.fin || e.d, [('0' + Math.min(h, 23)).slice(-2), hm[1]]) };
+}
 function downloadICS() {
   const CRLF = '\r\n';
-  const loc   = '3 Avenue du Petit Juas\\, 06400 Cannes';
-  const events = [
-    { start:'20260909T073000Z', end:'20260909T173000Z', summary:'Reprise des cours — Cannes Échecs', desc:'Rentrée de la saison 2026-2027, accueil des nouveaux membres' },
-    { start:'20260918T180000Z', end:'20260918T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20261009T180000Z', end:'20261009T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20261003T113000Z', end:'20261003T163000Z', summary:'PICO Octobre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20261113T190000Z', end:'20261113T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20261128T123000Z', end:'20261128T173000Z', summary:'PICO Novembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20261211T190000Z', end:'20261211T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20261212T123000Z', end:'20261212T173000Z', summary:'PICO Décembre — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20270108T190000Z', end:'20270108T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20270109T123000Z', end:'20270109T173000Z', summary:'PICO Janvier — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20270201T090000Z', end:'20270205T180000Z', summary:'FIJ 2027 — Tournois Cannes Échecs', desc:'Festival International des Jeux, tournois A, B et C, Palais des Festivals' },
-    { start:'20270312T190000Z', end:'20270312T220000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20270313T123000Z', end:'20270313T173000Z', summary:'PICO Mars — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20270409T180000Z', end:'20270409T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20270410T113000Z', end:'20270410T163000Z', summary:'PICO Avril — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20270507T180000Z', end:'20270507T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20270508T113000Z', end:'20270508T163000Z', summary:'PICO Mai — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' },
-    { start:'20270611T180000Z', end:'20270611T210000Z', summary:'Rapide du vendredi — Cannes Échecs', desc:'Parties rapides 10+5, ouvert à tous, 5 €, la veille du PICO' },
-    { start:'20270612T113000Z', end:'20270612T163000Z', summary:'PICO Juin — Cannes Échecs', desc:'Tournoi mensuel, 5 rondes, 13h30. Gratuit pour les membres, 5 € sinon (premier tournoi offert)' }
-  ];
-  let ics = 'BEGIN:VCALENDAR' + CRLF
-    + 'VERSION:2.0' + CRLF
-    + 'PRODID:-//Cannes Echecs//FR' + CRLF
-    + 'X-WR-CALNAME:Agenda Cannes Échecs' + CRLF
-    + 'X-WR-TIMEZONE:Europe/Paris' + CRLF;
-  events.forEach(function(e) {
+  const loc = '3 Avenue du Petit Juas\\, 06400 Cannes';
+  const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const esc = function (t) { return String(t).replace(/\\/g, '\\\\').replace(/[,;]/g, '\\$&').replace(/\n/g, '\\n'); };
+  let ics = 'BEGIN:VCALENDAR' + CRLF + 'VERSION:2.0' + CRLF + 'PRODID:-//Cannes Echecs//FR' + CRLF
+    + 'CALSCALE:GREGORIAN' + CRLF + 'X-WR-CALNAME:Agenda Cannes Échecs' + CRLF + 'X-WR-TIMEZONE:Europe/Paris' + CRLF;
+  calTous().forEach(function (e, i) {
+    var t = calIcsDates(e);
     ics += 'BEGIN:VEVENT' + CRLF
-      + 'DTSTART:' + e.start + CRLF
-      + 'DTEND:' + e.end + CRLF
-      + 'SUMMARY:' + e.summary + CRLF
-      + 'DESCRIPTION:' + e.desc + CRLF
-      + 'LOCATION:' + loc + CRLF
+      + 'UID:' + t.start + '-' + e.type + '-' + i + '@cannes-echecs.fr' + CRLF
+      + 'DTSTAMP:' + now + CRLF
+      + (t.allday ? 'DTSTART;VALUE=DATE:' + t.start + CRLF + 'DTEND;VALUE=DATE:' + t.end + CRLF
+                  : 'DTSTART;TZID=Europe/Paris:' + t.start + CRLF + 'DTEND;TZID=Europe/Paris:' + t.end + CRLF)
+      + 'SUMMARY:' + esc(e.titre + ' — Cannes Échecs') + CRLF
+      + (e.desc ? 'DESCRIPTION:' + esc(e.desc) + CRLF : '')
+      + 'LOCATION:' + (e.lieu ? esc(e.lieu) : loc) + CRLF
       + 'END:VEVENT' + CRLF;
   });
   ics += 'END:VCALENDAR';
   const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-  const url  = URL.createObjectURL(blob);
-  const a    = document.createElement('a');
-  a.href = url; a.download = 'agenda-cannes-echecs-2026.ics';
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'agenda-cannes-echecs-' + String(typeof SAISON !== 'undefined' ? SAISON : '').replace(/[^\d]+/g, '-').replace(/^-|-$/g, '') + '.ics';
   document.body.appendChild(a); a.click();
   document.body.removeChild(a); URL.revokeObjectURL(url);
 }
 
+// Google Agenda : ouvre le prochain événement à venir
 function openGoogleCalendar() {
-  // Ouvre le premier événement (reprise des cours) sur Google Calendar
-  const url = 'https://calendar.google.com/calendar/r/eventedit'
-    + '?text=Reprise+des+cours+%E2%80%94+Cann%C3%A8s+%C3%89checs'
-    + '&dates=20260909T073000Z/20260909T173000Z'
-    + '&location=3+Avenue+du+Petit+Juas%2C+06400+Cannes'
-    + '&details=Rentr%C3%A9e+saison+2026-2027';
+  var e = calTous().filter(function (x) { return !calFini(x); })[0];
+  if (!e) return;
+  var t = calIcsDates(e);
+  var url = 'https://calendar.google.com/calendar/r/eventedit'
+    + '?text=' + encodeURIComponent(e.titre + ' — Cannes Échecs')
+    + '&dates=' + t.start + '/' + t.end
+    + (t.allday ? '' : '&ctz=Europe/Paris')
+    + '&location=' + encodeURIComponent(e.lieu || '3 Avenue du Petit Juas, 06400 Cannes')
+    + '&details=' + encodeURIComponent(e.desc || '');
   window.open(url, '_blank', 'noopener');
 }
 
@@ -574,32 +677,22 @@ lbBox.addEventListener('touchcancel', function() { lbTouchX = null; lbSwipeReset
 // Rien à maintenir : l'ordre des cartes dans le HTML suffit.
 var MOIS_ABBR = {jan:0,fev:1,'fév':1,mar:2,avr:3,mai:4,jun:5,juin:5,juil:6,aou:7,'aoû':7,sep:8,oct:9,nov:10,dec:11,'déc':11};
 var MOIS_FULL = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-function agendaEventMonth(ev) {
-  var spans = ev.querySelectorAll('span');
-  var key = (spans[1] ? spans[1].textContent : '').trim().toLowerCase().replace('.', '');
-  var mo = MOIS_ABBR[key] !== undefined ? MOIS_ABBR[key] : MOIS_ABBR[key.slice(0, 3)];
-  return mo;
-}
 function buildAgendaMonths() {
   var cont = document.getElementById('agenda-events');
   if (!cont || cont.dataset.grouped === '1') return;
-  var yrs = SAISON.match(/\d{4}/g) || [];
-  var y1 = parseInt(yrs[0], 10) || new Date().getFullYear();
-  var y2 = parseInt(yrs[1], 10) || y1 + 1;
   var last = null, first = true;
   Array.prototype.slice.call(cont.querySelectorAll('.agenda-event')).forEach(function(ev) {
-    var mo = agendaEventMonth(ev);
-    if (mo === undefined) return;
-    var year = mo >= 6 ? y1 : y2;
-    var id = year + '-' + mo;
+    var d = agendaEventDate(ev);
+    if (!d) return;
+    var id = d.getFullYear() + '-' + d.getMonth();
     if (id !== last) {
       last = id;
       var h = document.createElement('div');
       h.className = 'agenda-month';
       h.dataset.month = id;
       h.style.cssText = 'display:flex;align-items:center;gap:14px;margin:' + (first ? '0' : '18px') + ' 0 2px';
-      h.innerHTML = '<span style="font-family:\'Cormorant Garamond\',serif;font-size:19px;font-weight:700;color:var(--bleu)">' + MOIS_FULL[mo] + '</span>'
-        + '<span style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:600;color:var(--muted)">' + year + '</span>'
+      h.innerHTML = '<span style="font-family:\'Cormorant Garamond\',serif;font-size:19px;font-weight:700;color:var(--bleu)">' + MOIS_FULL[d.getMonth()] + '</span>'
+        + '<span style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:600;color:var(--muted)">' + d.getFullYear() + '</span>'
         + '<span style="flex:1;height:1px;background:var(--border)"></span>';
       cont.insertBefore(h, ev);
       first = false;
@@ -621,62 +714,38 @@ function refreshAgendaMonths() {
   });
 }
 
-// ── AGENDA — masquage automatique des événements passés ──
-// Lit le jour + le mois affichés dans la vignette date de chaque événement ;
-// l'année est déduite de la SAISON (juil–déc → 1re année, jan–juin → 2e année).
+// ── AGENDA — masquage automatique des événements passés (date de fin incluse) ──
 function hideOldAgendaEvents(now) {
-  now = now || new Date();
-  var MOIS = {jan:0,fev:1,'fév':1,mar:2,avr:3,mai:4,jun:5,juin:5,juil:6,aou:7,'aoû':7,sep:8,oct:9,nov:10,dec:11,'déc':11};
-  var yrs = SAISON.match(/\d{4}/g) || [];
-  var y1 = parseInt(yrs[0], 10) || now.getFullYear();
-  var y2 = parseInt(yrs[1], 10) || y1 + 1;
+  var auj = now ? new Date(now) : new Date(); auj.setHours(0, 0, 0, 0);
   var visibles = 0;
   document.querySelectorAll('.agenda-event').forEach(function(ev) {
-    var spans = ev.querySelectorAll('span');
-    var day = parseInt(spans[0] && spans[0].textContent, 10);
-    var key = (spans[1] ? spans[1].textContent : '').trim().toLowerCase().replace('.', '');
-    var mo = MOIS[key] !== undefined ? MOIS[key] : MOIS[key.slice(0, 3)];
-    if (isNaN(day) || mo === undefined) { visibles++; return; }
-    var year = mo >= 6 ? y1 : y2;
-    if (new Date(year, mo, day, 23, 59, 59) < now) {
-      ev.dataset.past = '1';
-      ev.style.display = 'none';
-    } else { visibles++; }
+    var fin = calDate(ev.dataset.fin) || agendaEventDate(ev);
+    if (fin && fin < auj) { ev.dataset.past = '1'; ev.style.display = 'none'; }
+    else visibles++;
   });
   var empty = document.getElementById('agenda-empty');
-  if (empty && visibles === 0) empty.style.display = 'block';
+  if (empty) empty.style.display = visibles === 0 ? 'block' : 'none';
 }
-// Encadré « Prochain événement » : rempli à partir des 3 premières cartes encore visibles
-// (avant : texte figé sur la rentrée de septembre, resté affiché après la date).
+// Encadré « Prochain événement » : les 3 prochains événements du calendrier
 function renderAgendaNext() {
-  var cont = document.getElementById('agenda-events'), titre = document.getElementById('ag-next-titre');
-  if (!cont || !titre) return;
-  var yrs = SAISON.match(/\d{4}/g) || [];
-  var y1 = parseInt(yrs[0], 10) || new Date().getFullYear(), y2 = parseInt(yrs[1], 10) || y1 + 1;
-  var JOURS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  var titre = document.getElementById('ag-next-titre');
+  if (!titre) return;
   var MCOURT = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-  var evs = Array.prototype.slice.call(cont.querySelectorAll('.agenda-event')).filter(function (e) { return e.dataset.past !== '1'; }).slice(0, 3);
-  var infos = evs.map(function (ev) {
-    var spans = ev.querySelectorAll('span'), mo = agendaEventMonth(ev), day = parseInt(spans[0] && spans[0].textContent, 10);
-    if (mo === undefined || isNaN(day)) return null;
-    var d = new Date(mo >= 6 ? y1 : y2, mo, day);
-    var corps = ev.querySelector('div[style*="flex:1"]'), lignes = corps ? corps.children : [];
-    var label = lignes[0] ? lignes[0].textContent.trim() : '', heure = (label.split('·')[1] || '').trim().toLowerCase();
-    return { d: d, titre: lignes[1] ? lignes[1].textContent.trim() : '', desc: lignes[2] ? lignes[2].textContent.trim() : '', heure: heure };
-  }).filter(Boolean);
+  var infos = calTous().filter(function (e) { return !calFini(e); }).slice(0, 3);
   var bloc = titre.parentElement;
   if (!infos.length) { bloc.style.display = 'none'; return; }
   var a = infos[0];
   titre.textContent = a.titre;
-  document.getElementById('ag-next-date').textContent = JOURS[a.d.getDay()] + ' ' + a.d.getDate() + ' ' + MOIS_FULL[a.d.getMonth()].toLowerCase() + ' ' + a.d.getFullYear() + (a.heure ? ' · ' + a.heure : '');
+  document.getElementById('ag-next-date').textContent = calLong(a.d) + (a.fin && a.fin > a.d ? ' au ' + calLong(a.fin).toLowerCase() : '') + (a.heure ? ' · ' + a.heure : '');
   document.getElementById('ag-next-desc').textContent = a.desc;
   var puis = document.getElementById('ag-next-puis');
   if (infos.length < 2) { puis.style.display = 'none'; return; }
   var lignesPuis = infos.slice(1).map(function (x) {
-    return '<div style="font-size:13px;color:rgba(255,255,255,.75);margin-bottom:4px">' + JOURS[x.d.getDay()].slice(0, 3) + '. ' + x.d.getDate() + ' ' + MCOURT[x.d.getMonth()] + ' — ' + x.titre.replace(/[<>&]/g, '') + (x.heure ? ' · ' + x.heure : '') + '</div>';
+    return '<div style="font-size:13px;color:rgba(255,255,255,.75);margin-bottom:4px">' + calMaj(CAL_JOURS[x.d.getDay()]).slice(0, 3) + '. ' + x.d.getDate() + ' ' + MCOURT[x.d.getMonth()] + ' — ' + calEsc(x.titre) + (x.heure ? ' · ' + calEsc(x.heure) : '') + '</div>';
   }).join('');
   puis.innerHTML = puis.firstElementChild.outerHTML + lignesPuis;
 }
+renderAgenda();
 buildAgendaMonths();
 hideOldAgendaEvents();
 refreshAgendaMonths();
@@ -933,12 +1002,12 @@ const HERO_WIDGETS = {
     <div class="fij-hero-card-label">PICO, tournoi mensuel</div>
     <h2 style="font-size:22px">Prochain PICO<br>Cannes Échecs</h2>
     <div class="cd-title" style="margin-bottom:10px">Prochaine date</div>
-    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda</div>
-    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Ouvert à tous les niveaux, dès 13h30<br>Gratuit pour les membres, 5 € sinon (premier tournoi offert)</div>
+    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('tournois')">${(function(){ var p = calTrier(calData().pico).filter(function(x){ return x.d >= calAujourdhui(); })[0]; return p ? calEsc(calLong(p.d) + (p.heure ? ' · ' + p.heure : '')) : 'Voir le calendrier'; })()}</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Ouvert à tous les niveaux<br>Gratuit pour les membres, 5 € sinon (premier tournoi offert)</div>
     <button class="btn btn-gold btn-full btn-sm" onclick="goTo('tournois')">Voir les PICO</button>
     <div class="fij-hero-stats">
-      <div class="fij-hs"><div class="n">9</div><div class="l">dates / saison</div></div>
-      <div class="fij-hs"><div class="n">13h30</div><div class="l">début</div></div>
+      <div class="fij-hs"><div class="n">${calTrier(calData().pico).length}</div><div class="l">dates / saison</div></div>
+      <div class="fij-hs"><div class="n">5</div><div class="l">rondes</div></div>
     </div>`,
   paques: () => `
     <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Tournoi open de Pâques 2027</div>
@@ -1053,6 +1122,8 @@ function renderSaison() {
 
 // ── TOURNOIS : surligne le prochain PICO selon la date du jour (aucune action manuelle) ──
 function initPicoNext() {
+  renderPicoCal();
+  renderRapide();
   var rows = document.querySelectorAll('#tab-t-pico .pico-row[data-pico]');
   if (!rows.length) return;
   var today = new Date(); today.setHours(0,0,0,0);
@@ -1080,7 +1151,7 @@ function initPicoNext() {
     var dEl = focal.querySelector('.pn-cal .d'); if (dEl) dEl.textContent = d.getDate();
     var mEl = focal.querySelector('.pn-cal .m'); if (mEl && mo) mEl.textContent = mo.textContent;
     var dateEl = focal.querySelector('.pn-date');
-    if (dateEl) { var j = jours[d.getDay()]; dateEl.textContent = j.charAt(0).toUpperCase() + j.slice(1) + ' ' + d.getDate() + ' ' + mois[d.getMonth()] + ' ' + d.getFullYear() + ' · 13h30'; }
+    if (dateEl) { var j = jours[d.getDay()]; dateEl.textContent = j.charAt(0).toUpperCase() + j.slice(1) + ' ' + d.getDate() + ' ' + mois[d.getMonth()] + ' ' + d.getFullYear() + (next.getAttribute('data-heure') ? ' · ' + next.getAttribute('data-heure') : ''); }
   }
 }
 
