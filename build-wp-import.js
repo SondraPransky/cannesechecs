@@ -67,7 +67,7 @@ const php = `<?php
  *   1. Le thème Cannes Échecs et Secure Custom Fields (ou ACF Pro) doivent être actifs.
  *   2. Copier ce fichier à la racine de WordPress (à côté de wp-load.php).
  *   3. Visiter : https://VOTRE-SITE/wp-import-articles.php?key=cannes-import-2027
- *      (patienter : ~${payload.length} articles + téléchargement des photos depuis cannes-echecs.fr)
+ *      (patienter : ~${payload.length} articles + téléchargement des photos depuis le site GitHub Pages)
  *   4. ⚠️ SUPPRIMER CE FICHIER du serveur une fois l'import terminé.
  *
  * Relançable sans risque : les articles déjà importés (même slug) sont ignorés,
@@ -75,7 +75,7 @@ const php = `<?php
  */
 
 define('CE_IMPORT_KEY', 'cannes-import-2027');
-define('CE_IMG_BASE', 'https://cannes-echecs.fr/');
+define('CE_IMG_BASE', 'https://sondrapransky.github.io/cannesechecs/');
 
 require __DIR__ . '/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
