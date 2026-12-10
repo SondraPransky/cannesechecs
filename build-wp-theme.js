@@ -49,7 +49,7 @@ function transformLinks(frag) {
   frag = frag.replace(/<a\b([^>]*?)onclick="goTo\('(\w+)'\)"([^>]*)>/g,
     (m, pre, slug, post) => '<a' + pre + 'href="' + phpUrl(slug) + '"' + post + '>');
   // <a onclick="goToTab('x','y')" ...> → <a href="...#x-y" ...>
-  frag = frag.replace(/<a\b([^>]*?)onclick="goToTab\('(\w+)','(\w+)'\)"([^>]*)>/g,
+  frag = frag.replace(/<a\b([^>]*?)onclick="goToTab\('(\w+)','([\w-]+)'\)"([^>]*)>/g,
     (m, pre, page, tab, post) => '<a' + pre + 'href="' + phpUrl(page) + '#' + page + '-' + tab + '"' + post + '>');
   // Boutons navbar → liens
   frag = frag.replace(/<button class="(nav-link[^"]*)" id="(nav-\w+)" onclick="goTo\('(\w+)'\)">([\s\S]*?)<\/button>/g,
@@ -59,7 +59,7 @@ function transformLinks(frag) {
   // Menu mobile → liens
   frag = frag.replace(/<button class="((?:nav-mobile-link|nav-mobile-cta)[^"]*)" onclick="mobileGoTo\('(\w+)'\)">([\s\S]*?)<\/button>/g,
     (m, cls, slug, label) => '<a class="' + cls + '" href="' + phpUrl(slug) + '">' + label + '</a>');
-  frag = frag.replace(/<button class="(nav-mobile-link[^"]*)" onclick="mobileGoTo\('(\w+)','(\w+)'\)">([\s\S]*?)<\/button>/g,
+  frag = frag.replace(/<button class="(nav-mobile-link[^"]*)" onclick="mobileGoTo\('(\w+)','([\w-]+)'\)">([\s\S]*?)<\/button>/g,
     (m, cls, page, tab, label) => '<a class="' + cls + '" href="' + phpUrl(page) + '#' + page + '-' + tab + '">' + label + '</a>');
   // Photo de présentation du club (modifiable dans Réglages CE)
   frag = frag.replace(/src="photos\/francejeunes_albi13\.jpg"/g, 'src="<?php echo esc_url(ce_photo_club_url()); ?>"');
@@ -247,8 +247,8 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
   });
 })();
 
-// Hash à l'arrivée : #page-onglet (onglets) ou #sujet-xxx (objet contact)
-(function() {
+// Hash à l'arrivée (et quand il change sur la même page, ex. menu Tournois › Rapide) : #page-onglet ou #sujet-xxx
+function ceOngletDuHash() {
   var hash = location.hash.replace('#', '');
   if (!hash) return;
   if (hash.indexOf('sujet-') === 0) {
@@ -261,7 +261,9 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
     var btn = document.querySelector('[data-tab="' + hash.slice(i + 1) + '"]');
     if (btn) btn.click();
   }
-})();
+}
+ceOngletDuHash();
+window.addEventListener('hashchange', ceOngletDuHash);
 
 // Widget héro — mode choisi dans WP admin (Réglages CE → Infos Club)
 (function() {

@@ -65,7 +65,12 @@
         </div>
       </div>
       <div class="nav-item">
-        <a class="nav-link" id="nav-tournois" href="<?php echo esc_url(home_url('/tournois/')); ?>">Tournois</a>
+        <button class="nav-link" id="nav-tournois">Tournois <span class="chevron">▾</span></button>
+        <div class="dropdown">
+          <a href="<?php echo esc_url(home_url('/tournois/')); ?>#tournois-t-pico">PICO jeunes</a>
+          <a href="<?php echo esc_url(home_url('/tournois/')); ?>#tournois-t-rapide">Rapide du vendredi</a>
+          <a href="<?php echo esc_url(home_url('/tournois/')); ?>#tournois-t-paques">Open de Pâques</a>
+        </div>
       </div>
       <div class="nav-item">
         <?php if (ce_fij_visible()) : ?><a class="nav-link nav-link-fij" id="nav-fij" href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ <?php echo ce_fij_annee(); ?></a><?php endif; ?>
@@ -94,7 +99,7 @@
   </div>
   <!-- Menu mobile overlay -->
   <div class="nav-mobile" id="nav-mobile">
-    <!-- Même découpage que le menu ordinateur : Club et Activités se déplient -->
+    <!-- Même découpage que le menu ordinateur : Club, Tournois et Activités se déplient -->
     <details class="nav-mobile-groupe">
       <summary class="nav-mobile-link">Club</summary>
       <div class="nav-mobile-sous">
@@ -106,7 +111,14 @@
         <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
       </div>
     </details>
-    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/tournois/')); ?>">Tournois</a>
+    <details class="nav-mobile-groupe">
+      <summary class="nav-mobile-link">Tournois</summary>
+      <div class="nav-mobile-sous">
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/tournois/')); ?>#tournois-t-pico">PICO jeunes</a>
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/tournois/')); ?>#tournois-t-rapide">Rapide du vendredi</a>
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/tournois/')); ?>#tournois-t-paques">Open de Pâques</a>
+      </div>
+    </details>
     <?php if (ce_fij_visible()) : ?><a class="nav-mobile-link gold" href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ <?php echo ce_fij_annee(); ?></a><?php endif; ?>
     <details class="nav-mobile-groupe">
       <summary class="nav-mobile-link">Activités</summary>

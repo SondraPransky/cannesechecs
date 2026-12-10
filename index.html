@@ -1279,7 +1279,12 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
         </div>
       </div>
       <div class="nav-item">
-        <button class="nav-link" id="nav-tournois" onclick="goTo('tournois')">Tournois</button>
+        <button class="nav-link" id="nav-tournois">Tournois <span class="chevron">▾</span></button>
+        <div class="dropdown">
+          <a onclick="goToTab('tournois','t-pico')">PICO jeunes</a>
+          <a onclick="goToTab('tournois','t-rapide')">Rapide du vendredi</a>
+          <a onclick="goToTab('tournois','t-paques')">Open de Pâques</a>
+        </div>
       </div>
       <div class="nav-item">
         <button class="nav-link nav-link-fij" id="nav-fij" onclick="goTo('fij')">FIJ 2027</button>
@@ -1308,7 +1313,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
   </div>
   <!-- Menu mobile overlay -->
   <div class="nav-mobile" id="nav-mobile">
-    <!-- Même découpage que le menu ordinateur : Club et Activités se déplient -->
+    <!-- Même découpage que le menu ordinateur : Club, Tournois et Activités se déplient -->
     <details class="nav-mobile-groupe">
       <summary class="nav-mobile-link">Club</summary>
       <div class="nav-mobile-sous">
@@ -1320,7 +1325,14 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
         <button class="nav-mobile-link" onclick="mobileGoTo('contact')">Contact</button>
       </div>
     </details>
-    <button class="nav-mobile-link" onclick="mobileGoTo('tournois')">Tournois</button>
+    <details class="nav-mobile-groupe">
+      <summary class="nav-mobile-link">Tournois</summary>
+      <div class="nav-mobile-sous">
+        <button class="nav-mobile-link" onclick="mobileGoTo('tournois','t-pico')">PICO jeunes</button>
+        <button class="nav-mobile-link" onclick="mobileGoTo('tournois','t-rapide')">Rapide du vendredi</button>
+        <button class="nav-mobile-link" onclick="mobileGoTo('tournois','t-paques')">Open de Pâques</button>
+      </div>
+    </details>
     <button class="nav-mobile-link gold" onclick="mobileGoTo('fij')">FIJ 2027</button>
     <details class="nav-mobile-groupe">
       <summary class="nav-mobile-link">Activités</summary>
@@ -1922,7 +1934,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
         </div>
         <div class="tarifs-chiffres" style="display:flex;gap:28px;flex-wrap:wrap">
           <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums">60€</div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">Accès libre</div></div>
-          <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums">200€</div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">Pitchounets</div></div>
+          <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums">220€</div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">Pitchounets</div></div>
           <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums">290€</div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">École Échecs</div></div>
         </div>
         <button class="btn btn-gold" style="flex-shrink:0" onclick="goTo('adhesion')">Voir les 6 formules</button>
@@ -1965,7 +1977,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
         <div class="pcard">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
             <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Pitchounets</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">4–6 ans</div></div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">200€</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">220€</div>
           </div>
           <ul style="list-style:none;margin-bottom:20px">
             <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">1 h d'atelier ludique par semaine</li>
@@ -1979,7 +1991,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
         <div class="pcard">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
             <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Compétition</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">Tous âges</div></div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">120€</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">140€</div>
           </div>
           <ul style="list-style:none;margin-bottom:20px">
             <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Adhésion sans cours</li>
@@ -2022,12 +2034,12 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
           <div style="position:absolute;top:-12px;left:24px"><div class="badge badge-gold">Famille</div></div>
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
             <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">École Famille</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">2 membres</div></div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">500€</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">550€</div>
           </div>
           <ul style="list-style:none;margin-bottom:20px">
             <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">2 membres du même foyer</li>
             <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Licences FFE incluses</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0">3 membres : <strong>750€</strong></li>
+            <li style="font-size:13px;color:var(--text);padding:5px 0">3 membres : <strong>830€</strong></li>
           </ul>
           <button class="btn btn-gold btn-full" onclick="haOpen(HELLOASSO.adhesion,'_blank','noopener,noreferrer')">S'inscrire via HelloAsso</button>
         </div>
@@ -2934,7 +2946,8 @@ function goToTab(page, tab) {
   const container = document.getElementById('page-' + page);
   if (!container) return;
   const btn = container.querySelector('[data-tab="' + tab + '"]');
-  if (btn) btn.click();
+  // après la restauration d'onglet que goTo() programme depuis l'ancien hash
+  if (btn) setTimeout(function () { btn.click(); }, 0);
 }
 
 // Naviguer vers Contact avec l'objet du message pré-rempli

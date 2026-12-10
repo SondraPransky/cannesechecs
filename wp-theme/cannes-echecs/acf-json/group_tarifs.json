@@ -65,7 +65,7 @@
           "type": "textarea",
           "rows": 3,
           "new_lines": "",
-          "instructions": "Pour mettre un prix en gras : **750€**"
+          "instructions": "Pour mettre un prix en gras : **830€**"
         },
         {
           "key": "field_formule_vedette",

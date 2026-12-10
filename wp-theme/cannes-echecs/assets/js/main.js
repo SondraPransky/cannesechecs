@@ -1449,8 +1449,8 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
   });
 })();
 
-// Hash à l'arrivée : #page-onglet (onglets) ou #sujet-xxx (objet contact)
-(function() {
+// Hash à l'arrivée (et quand il change sur la même page, ex. menu Tournois › Rapide) : #page-onglet ou #sujet-xxx
+function ceOngletDuHash() {
   var hash = location.hash.replace('#', '');
   if (!hash) return;
   if (hash.indexOf('sujet-') === 0) {
@@ -1463,7 +1463,9 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
     var btn = document.querySelector('[data-tab="' + hash.slice(i + 1) + '"]');
     if (btn) btn.click();
   }
-})();
+}
+ceOngletDuHash();
+window.addEventListener('hashchange', ceOngletDuHash);
 
 // Widget héro — mode choisi dans WP admin (Réglages CE → Infos Club)
 (function() {

@@ -29,11 +29,11 @@ function ce_euros(string $p): string {
 // ══════════════════════════════════════════════════════════
 function ce_formules(): array {
     return ce_rep('formules', [
-        ['nom' => 'Pitchounets',  'public' => '4–6 ans',        'prix' => '200', 'details' => "1 h d'atelier ludique par semaine\nLicence FFE incluse\nMercredi 13h30–14h30", 'vedette' => 0, 'badge' => ''],
-        ['nom' => 'Compétition',  'public' => 'Tous âges',      'prix' => '120', 'details' => "Adhésion sans cours\nInterclubs FFE inclus\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
+        ['nom' => 'Pitchounets',  'public' => '4–6 ans',        'prix' => '220', 'details' => "1 h d'atelier ludique par semaine\nLicence FFE incluse\nMercredi 13h30–14h30", 'vedette' => 0, 'badge' => ''],
+        ['nom' => 'Compétition',  'public' => 'Tous âges',      'prix' => '140', 'details' => "Adhésion sans cours\nInterclubs FFE inclus\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
         ['nom' => 'École Échecs', 'public' => 'Enfants',        'prix' => '290', 'details' => "1 h de cours collectif par semaine\n1 h de pratique encadrée\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
         ['nom' => 'Cours adultes','public' => 'Échecs Adultes', 'prix' => '290', 'details' => "Cours collectif du mercredi\nDébutants 17h30–18h30, confirmés 18h30–20h\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
-        ['nom' => 'École Famille','public' => '2 membres',      'prix' => '500', 'details' => "2 membres du même foyer\nLicences FFE incluses\n3 membres : **750€**", 'vedette' => 1, 'badge' => 'Famille'],
+        ['nom' => 'École Famille','public' => '2 membres',      'prix' => '550', 'details' => "2 membres du même foyer\nLicences FFE incluses\n3 membres : **830€**", 'vedette' => 1, 'badge' => 'Famille'],
         ['nom' => 'Licence A',    'public' => 'Accès libre',    'prix' => '60',  'details' => "Adhésion sans cours ni interclubs\nAccès libre au club\nParticipation PICO gratuite", 'vedette' => 0, 'badge' => ''],
     ]);
 }
