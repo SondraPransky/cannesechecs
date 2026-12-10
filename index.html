@@ -1056,6 +1056,9 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .fij-cd-n .sep{font-family:'Cormorant Garamond',serif;font-size:42px;color:rgba(201,168,76,.45);line-height:1;margin-top:6px}
 .fij-cd-info{margin-top:14px;font-size:13px;color:rgba(255,255,255,.72)}
 .fij-presentation > div{max-width:860px}
+.fij-affiche{margin:4px 0 32px;max-width:738px}
+.fij-affiche img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:14px;box-shadow:0 2px 6px rgba(43,18,84,.10),0 14px 34px rgba(43,18,84,.16);outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+@media(max-width:480px){.fij-affiche{margin:0 0 24px}.fij-affiche img{border-radius:10px}}
 .fij-open{display:flex;flex-direction:column}
 .fij-open > div:last-child{flex:1}
 .fij-tarifs{margin-top:28px;border:1px solid var(--border);border-radius:14px;padding:22px 24px;background:#fff}
@@ -2418,6 +2421,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
         <div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:16px">Le plus grand festival de jeux du monde, avec les échecs en vedette</h2>
           <div class="gold-bar"></div>
+          <figure class="fij-affiche"><img src="photos/FIJ2027.jpg" alt="Affiche du 40e Festival International des Jeux de Cannes" width="738" height="369" loading="lazy" decoding="async"></figure>
           <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:16px">Le <strong>Festival International des Jeux</strong> se tient chaque année en février au Palais des Festivals de Cannes. Avec plus de 100 000 visiteurs et 60 000 m² d'exposition, c'est l'un des plus grands rendez-vous de jeux au monde. Cannes Échecs y organise les tournois d'échecs officiels depuis de nombreuses années.</p>
           <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:28px">Les tournois sont homologués <strong>FIDE</strong>, avec des normes de Maître International (MI) et de Grand Maître International (GMI) possibles dans le tournoi A. La cadence est de 1h30 pour 40 coups, puis 30 minutes avec 30 secondes par coup dès le 1er coup.</p>
           <div style="background:var(--gold-pale);border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:16px 20px;font-style:italic;color:var(--bleu);font-size:16px;line-height:1.6;margin-bottom:28px">« Le tournoi du FIJ, c'est jouer aux échecs dans l'une des plus belles villes de France, au cœur d'un festival qui fait vibrer 100 000 passionnés de jeux. »</div>

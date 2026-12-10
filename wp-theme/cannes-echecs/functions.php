@@ -178,6 +178,11 @@ function ce_opt_date(string $key, string $default): string {
 }
 
 // Photo de présentation de la page Club (Réglages CE › Infos club › Équipe, sinon photo d'Albi du thème)
+function ce_fij_affiche_url(): string {
+    $img = function_exists('get_field') ? get_field('fij_affiche', 'option') : null;
+    if (is_array($img)) return $img['sizes']['large'] ?? $img['url'];
+    return get_template_directory_uri() . '/assets/img/fij-affiche.jpg';
+}
 function ce_photo_club_url(): string {
     $img = function_exists('get_field') ? get_field('photo_presentation', 'option') : null;
     if (is_array($img)) return $img['sizes']['large'] ?? $img['url'];
