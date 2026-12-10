@@ -152,18 +152,18 @@ get_header(); ?>
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
         <div>
-          <div class="badge badge-gold" style="margin-bottom:14px">Mensuel, sans inscription</div>
+          <div class="badge badge-gold" style="margin-bottom:14px">Mensuel, homologué FIDE</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Rapide du vendredi</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Un vendredi par mois, en général la veille du PICO, une soirée de parties rapides au club, ouverte à tous.</p>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Un vendredi par mois, en général la veille du PICO, un tournoi rapide homologué FIDE au club, ouvert à tous. 50 € de prix.</p>
           <div class="t-infos" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">10 min + 5 s/coup</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">4 ou 5 selon le nombre de joueurs</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Horaire</div><div style="font-size:14px;color:var(--bleu);font-weight:600">20h00, sur place</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">10 min + 3 s/coup</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">5 rondes</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Horaire</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Pointage à 19h00</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Tarif</div><div style="font-size:14px;color:var(--bleu);font-weight:600">5 €, ouvert à tous</div></div>
           </div>
           <div style="background:var(--ivoire2);border:1px solid var(--border);border-radius:8px;padding:14px 18px">
             <div style="font-size:14px;color:var(--bleu);font-weight:600">Aucune inscription préalable.</div>
-            <div style="font-size:13px;color:var(--muted);margin-top:2px">Venez directement le vendredi soir à 20h.</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:2px">Venez directement le vendredi soir : pointage à 19h00.</div>
           </div>
         </div>
         <div style="background:var(--bleu);border-radius:14px;padding:24px">

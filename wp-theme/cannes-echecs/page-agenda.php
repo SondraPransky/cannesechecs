@@ -46,7 +46,7 @@ get_header(); ?>
             <div id="ag-next-desc" style="font-size:13px;color:rgba(255,255,255,.72);margin-bottom:16px">Rentrée saison <?php echo esc_html(ce_saison()); ?></div>
             <div id="ag-next-puis" style="border-top:1px solid rgba(255,255,255,.1);padding-top:14px;margin-bottom:8px">
               <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:6px">Puis</div>
-              <div style="font-size:13px;color:rgba(255,255,255,.75);margin-bottom:4px">Ven. 18 sept. — Rapide du vendredi · 20h</div>
+              <div style="font-size:13px;color:rgba(255,255,255,.75);margin-bottom:4px">Ven. 18 sept. — Rapide du vendredi · 19h</div>
               <div style="font-size:13px;color:rgba(255,255,255,.75)">Sam. 12 déc. — PICO Décembre · 13h30</div>
             </div>
           </div>

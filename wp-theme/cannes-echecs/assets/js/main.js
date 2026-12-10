@@ -300,7 +300,7 @@ function calTous() {
   calTrier(C.rapide).forEach(function (r) {
     tous.push({ d: r.d, fin: null, heure: r.heure || '', cat: 'soirees', type: 'rapide', lien: '',
       titre: r.d.getDay() === 5 ? 'Rapide du vendredi' : 'Open rapide',
-      desc: 'Parties rapides 10+5, ouvert à tous, 5 €, sans inscription', label: 'Soirée' });
+      desc: '5 rondes de 10 min + 3 s, homologué FIDE, 5 €, 50 € de prix. Pointage à 19h00, sans inscription', label: 'Soirée' });
   });
   calTrier(C.evenements).forEach(function (e) {
     var cats = { tournois: 'Tournoi', formation: 'Cours & Formation', stages: 'Stage', soirees: 'Soirée', competitions: 'Compétition FFE' };
