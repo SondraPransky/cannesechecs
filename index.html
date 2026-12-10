@@ -5450,6 +5450,40 @@ function renderAgendaNext() {
   puis.innerHTML = puis.firstElementChild.outerHTML + lignesPuis;
 }
 renderAgenda();
+
+// Activités › Stages : les stages à venir du calendrier (Réglages CE › Calendrier sous WordPress),
+// avec leur bouton d'inscription HelloAsso. Sans stage à venir, les cartes « à confirmer » restent.
+function renderStages() {
+  var box = document.getElementById('stages-cards'); if (!box) return;
+  var auj = calAujourdhui();
+  var st = calTous().filter(function (e) { return e.cat === 'stages' && !calFini(e, auj); });
+  if (!st.length) return;
+  function periode(e) {
+    if (!e.fin || +e.fin === +e.d) return calLong(e.d);
+    var memeMois = e.d.getMonth() === e.fin.getMonth();
+    return 'Du ' + e.d.getDate() + (memeMois ? '' : ' ' + CAL_MOIS[e.d.getMonth()]) + ' au ' + e.fin.getDate() + ' ' + CAL_MOIS[e.fin.getMonth()] + ' ' + e.fin.getFullYear();
+  }
+  function icone(d) { var m = d.getMonth(); return m === 11 || m < 2 ? 'snow' : m < 5 ? 'sprout' : m < 8 ? 'sun' : 'calendar'; }
+  function ligne(ic, t) { return '<div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-' + ic + '"/></svg></span><span>' + calEsc(t) + '</span></div>'; }
+  box.innerHTML = st.map(function (e) {
+    var ok = calLienOk(e.inscription);
+    return '<div style="background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh-sm);display:flex;flex-direction:column">'
+      + '<div style="background:var(--bleu);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px">'
+      + '<div><div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">' + calEsc(periode(e)) + '</div>'
+      + '<div style="font-family:\'Cormorant Garamond\',serif;font-size:22px;font-weight:700;color:#fff">' + calEsc(e.titre) + '</div></div>'
+      + '<span style="font-size:32px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-' + icone(e.d) + '"/></svg></span></div>'
+      + '<div style="padding:20px 22px;display:flex;flex-direction:column;flex:1">'
+      + '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">'
+      + (e.desc ? ligne('users', e.desc) : '')
+      + (e.heure ? ligne('clock', 'À partir de ' + e.heure) : '')
+      + ligne('calendar', e.lieu || 'Au club, 3 av. du Petit Juas')
+      + '</div>'
+      + (ok ? '<button class="btn btn-gold btn-sm btn-full" style="margin-top:auto" data-lien="' + calEsc(e.inscription) + '" onclick="calOuvrir(this.dataset.lien)">S\'inscrire sur HelloAsso</button>'
+            : '<button class="btn btn-outline-dark btn-sm btn-full" disabled style="opacity:.45;cursor:not-allowed;margin-top:auto">Inscriptions à venir</button>')
+      + '</div></div>';
+  }).join('');
+}
+renderStages();
 renderStages();
 buildAgendaMonths();
 hideOldAgendaEvents();
