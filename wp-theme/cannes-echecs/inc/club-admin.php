@@ -278,3 +278,22 @@ function ce_mode_emploi() {
     echo '<style>.ce-guide{max-width:820px}.ce-guide-intro{font-size:14px;color:#3c434a}.ce-fiche{background:#fff;border:1px solid #e5e0d8;border-radius:12px;padding:6px 24px 14px;margin:16px 0;break-inside:avoid}.ce-fiche h2{color:#1E3A5F;font-size:18px}.ce-fiche li{font-size:14px;line-height:1.6;margin-bottom:6px}.ce-fiche-lien{margin:4px 0 0}'
         . '@media print{#adminmenumain,#wpadminbar,#wpfooter,.ce-fiche-lien,.ce-guide-intro .button,.notice{display:none!important}#wpcontent{margin-left:0!important}.ce-fiche{border-color:#999}}</style>';
 }
+
+/**
+ * Nombre d'inscrits d'un Open du FIJ, compté sur la liste FFE (lien « Joueurs » de la fiche du tournoi).
+ * Relu toutes les 6 h ; si la FFE ne répond pas, 0 (le nombre saisi à la main prend alors le relais), réessai dans 1 h.
+ */
+function ce_fij_nb_inscrits(string $url): int {
+    if ($url === '' || stripos($url, 'echecs.asso.fr') === false) return 0;
+    $cle = 'ce_fij_insc_' . md5($url);
+    $n = get_transient($cle);
+    if ($n !== false) return (int) $n;
+    $r = wp_remote_get($url, ['timeout' => 5]);
+    if (is_wp_error($r) || (int) wp_remote_retrieve_response_code($r) !== 200) {
+        set_transient($cle, 0, HOUR_IN_SECONDS);
+        return 0;
+    }
+    $n = (int) preg_match_all('/<tr class="?papi_liste_[cf]"?>/i', (string) wp_remote_retrieve_body($r));
+    set_transient($cle, $n, 6 * HOUR_IN_SECONDS);
+    return $n;
+}

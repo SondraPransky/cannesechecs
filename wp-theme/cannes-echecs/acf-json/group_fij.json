@@ -225,19 +225,28 @@
       "placement": "top"
     },
     {
+      "key": "field_fij_inscrits_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "<p>Pour chaque Open : sur echecs.asso.fr, ouvrez la fiche du tournoi, cliquez sur <strong>Joueurs</strong> puis triez par Elo (l'adresse finit par <code>Action=Cl</code>), et collez l'adresse ici. Le nombre d'inscrits se met à jour tout seul (toutes les 6 heures) : la case « nb inscrits » ne sert qu'en secours.</p>",
+      "new_lines": "",
+      "esc_html": 0
+    },
+    {
       "key": "field_fij_inscrits_a_count",
       "label": "Open A — nb inscrits",
       "name": "fij_inscrits_a_count",
       "type": "number",
       "default_value": 0,
-      "instructions": "Nombre d'inscrits Open A (mis à jour manuellement)"
+      "instructions": "En secours seulement : compté automatiquement depuis la liste FFE."
     },
     {
       "key": "field_fij_inscrits_a_url",
       "label": "Open A — URL liste inscrits",
       "name": "fij_inscrits_a_url",
       "type": "url",
-      "instructions": "Lien vers la liste des inscrits Open A (Chess-Results, FFE...)"
+      "instructions": "Liste des joueurs par Elo sur echecs.asso.fr (adresse finissant par Action=Cl)"
     },
     {
       "key": "field_fij_inscrits_a_pairings",
@@ -251,13 +260,15 @@
       "label": "Open B — nb inscrits",
       "name": "fij_inscrits_b_count",
       "type": "number",
-      "default_value": 0
+      "default_value": 0,
+      "instructions": "En secours seulement : compté automatiquement depuis la liste FFE."
     },
     {
       "key": "field_fij_inscrits_b_url",
       "label": "Open B — URL liste inscrits",
       "name": "fij_inscrits_b_url",
-      "type": "url"
+      "type": "url",
+      "instructions": "Liste des joueurs par Elo sur echecs.asso.fr (adresse finissant par Action=Cl)"
     },
     {
       "key": "field_fij_inscrits_b_pairings",
@@ -270,13 +281,15 @@
       "label": "Open C — nb inscrits",
       "name": "fij_inscrits_c_count",
       "type": "number",
-      "default_value": 0
+      "default_value": 0,
+      "instructions": "En secours seulement : compté automatiquement depuis la liste FFE."
     },
     {
       "key": "field_fij_inscrits_c_url",
       "label": "Open C — URL liste inscrits",
       "name": "fij_inscrits_c_url",
-      "type": "url"
+      "type": "url",
+      "instructions": "Liste des joueurs par Elo sur echecs.asso.fr (adresse finissant par Action=Cl)"
     },
     {
       "key": "field_fij_inscrits_c_pairings",

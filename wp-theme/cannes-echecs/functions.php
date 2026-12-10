@@ -358,7 +358,7 @@ function ce_site_data_js(): string {
     foreach (['a' => 'openA', 'b' => 'openB', 'c' => 'openC'] as $k => $key) {
         $fij_inscrits[$key] = [
             'url'      => ce_opt('fij_inscrits_' . $k . '_url', ''),
-            'count'    => ce_opt_int('fij_inscrits_' . $k . '_count', 0),
+            'count'    => ce_fij_nb_inscrits(ce_opt('fij_inscrits_' . $k . '_url', '')) ?: ce_opt_int('fij_inscrits_' . $k . '_count', 0),
             'pairings' => ce_opt('fij_inscrits_' . $k . '_pairings', ''),
         ];
     }
