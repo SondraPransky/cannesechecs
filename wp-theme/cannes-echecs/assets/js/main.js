@@ -1099,6 +1099,32 @@ const HERO_WIDGETS = {
       <div class="fij-hs"><div class="n">FFE</div><div class="l">homologué</div></div>
       <div class="fij-hs"><div class="n">Top 16</div><div class="l">Top 12 Féminin</div></div>
     </div>`,
+  evenement: (d = {}) => {
+    // Événement du calendrier (PICO, scolaire, stage…) — jamais le Rapide du vendredi
+    var auj = calAujourdhui(), cle = d.cle || '';
+    var liste = calTous().filter(function (e) { return e.type !== 'rapide' && !calFini(e, auj); });
+    var ev = null;
+    if (cle) ev = liste.filter(function (e) {
+      var iso = e.d.getFullYear() + '-' + ('0' + (e.d.getMonth() + 1)).slice(-2) + '-' + ('0' + e.d.getDate()).slice(-2);
+      return cle.indexOf('p|') === 0 ? (e.type === 'pico' && 'p|' + iso === cle) : (e.type === 'evenement' && 'e|' + iso + '|' + e.titre === cle);
+    })[0] || null;
+    if (!ev) ev = liste.filter(function (e) { return calLienOk(e.inscription); })[0] || liste[0];
+    if (!ev) return HERO_WIDGETS.pico();
+    var jours = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+    var date = jours[ev.d.getDay()] + ' ' + ev.d.getDate() + ' ' + CAL_MOIS[ev.d.getMonth()] + ' ' + ev.d.getFullYear();
+    if (ev.fin && ev.fin > ev.d) date = 'Du ' + ev.d.getDate() + ' au ' + ev.fin.getDate() + ' ' + CAL_MOIS[ev.fin.getMonth()] + ' ' + ev.fin.getFullYear();
+    date = date.charAt(0).toUpperCase() + date.slice(1);
+    var ok = calLienOk(ev.inscription);
+    window.__heroLien = ev.inscription;
+    return `
+    <div class="fij-hero-card-label">${calEsc(ev.label)}</div>
+    <h2 style="font-size:22px">${calEsc(ev.titre)}</h2>
+    <div class="cd-title" style="margin-bottom:10px">Date</div>
+    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px">${calEsc(date)}${ev.heure ? ' · ' + calEsc(ev.heure) : ''}</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.6);margin-bottom:18px;line-height:1.7">${calEsc(ev.desc || '')}${ev.lieu ? '<br>' + calEsc(ev.lieu) : ''}</div>
+    ${ok ? '<button class="btn btn-gold btn-full btn-sm" onclick="calOuvrir(window.__heroLien)">S\'inscrire</button>' : '<button class="btn btn-gold btn-full btn-sm" disabled style="opacity:.6;cursor:default">Inscriptions à venir</button>'}
+    <button class="btn btn-full btn-sm" style="margin-top:8px;background:none;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2)" onclick="goTo('agenda')">Voir l'agenda</button>`;
+  },
   actu: (d = {}) => `
     <div class="fij-hero-card-label">${d.label || 'À la une'}</div>
     <h2 style="font-size:20px;line-height:1.35">${d.titre || 'Titre de l\'actualité à mettre en avant'}</h2>
@@ -1381,10 +1407,10 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
   if (!document.getElementById('hero-widget')) return;
   var mode = window.CE_HERO_MODE;
   if (mode && typeof HERO_WIDGETS !== 'undefined' && HERO_WIDGETS[mode]) { setHeroWidget(mode, window.CE_HERO_DATA); return; }
-  // Auto : rentrée l'été, FIJ jusqu'à la fin du tournoi, Open de Pâques en mars-avril, sinon PICO du mois
+  // Auto : rentrée l'été, FIJ jusqu'à la fin du tournoi, Open de Pâques en mars-avril, sinon le prochain événement du calendrier avec inscription ouverte
   var now = new Date(), m = now.getMonth() + 1;
   var finFij = typeof FIJ_FIN !== 'undefined' ? FIJ_FIN : null;
-  var cle = (m >= 6 && m <= 8) ? 'rentree' : (finFij && now <= finFij) ? 'fij' : (m >= 3 && m <= 4) ? 'paques' : 'pico';
+  var cle = (m >= 6 && m <= 8) ? 'rentree' : (finFij && now <= finFij) ? 'fij' : (m >= 3 && m <= 4) ? 'paques' : 'evenement';
   setHeroWidget(HERO_WIDGETS[cle] ? cle : 'fij');
 })();
 

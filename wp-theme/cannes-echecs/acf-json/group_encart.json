@@ -9,7 +9,7 @@
       "type": "message",
       "new_lines": "wpautop",
       "esc_html": 0,
-      "message": "<strong>Auto</strong> (conseillé) : de juin à août, l'encart <em>Rentrée</em> ; ensuite le <em>FIJ</em> jusqu'à la fin du tournoi ; en mars et avril l'<em>Open de Pâques</em> ; le reste du temps le <em>PICO du mois</em>.\n\n<strong>Actualité à la une</strong> : pour mettre en avant une nouvelle (résultat, événement…). Remplissez les champs qui apparaissent dessous. Pensez à remettre « Auto » quand ce n'est plus d'actualité."
+      "message": "<strong>Auto</strong> (conseillé) : de juin à août, l'encart <em>Rentrée</em> ; ensuite le <em>FIJ</em> jusqu'à la fin du tournoi ; en mars et avril l'<em>Open de Pâques</em> ; le reste du temps, <em>le prochain événement du calendrier dont l'inscription est ouverte</em> (PICO, championnat scolaire, stage…), avec son bouton « S'inscrire ».\n\n<strong>Événement du calendrier</strong> : pour choisir vous-même l'événement mis en avant. Les événements viennent de Réglages CE › Calendrier ; le lien d'inscription est celui saisi là-bas.\n\n<strong>Actualité à la une</strong> : pour mettre en avant une nouvelle (résultat, événement…). Remplissez les champs qui apparaissent dessous. Pensez à remettre « Auto » quand ce n'est plus d'actualité."
     },
     {
       "key": "field_club_hero_widget",
@@ -22,12 +22,35 @@
         "fij": "★ FIJ",
         "rentree": "🍂 Rentrée",
         "pico": "♟ PICO mensuel",
+        "evenement": "📅 Événement du calendrier (PICO, scolaire, stage…) avec bouton d'inscription",
         "paques": "🐣 Open de Pâques",
         "qualification": "🏅 Qualifications",
         "actu": "📰 Actualité à la une"
       },
       "default_value": "",
       "allow_null": 1
+    },
+    {
+      "key": "field_encart_evenement",
+      "label": "Événement à afficher",
+      "name": "hero_evenement",
+      "type": "select",
+      "choices": {
+        "": "Le prochain événement avec inscription ouverte (automatique)"
+      },
+      "default_value": "",
+      "allow_null": 0,
+      "ui": 0,
+      "instructions": "La liste se remplit toute seule avec les événements à venir du calendrier.",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_club_hero_widget",
+            "operator": "==",
+            "value": "evenement"
+          }
+        ]
+      ]
     },
     {
       "key": "field_club_hero_actu_label",

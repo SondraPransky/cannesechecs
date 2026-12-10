@@ -211,10 +211,10 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
   if (!document.getElementById('hero-widget')) return;
   var mode = window.CE_HERO_MODE;
   if (mode && typeof HERO_WIDGETS !== 'undefined' && HERO_WIDGETS[mode]) { setHeroWidget(mode, window.CE_HERO_DATA); return; }
-  // Auto : rentrée l'été, FIJ jusqu'à la fin du tournoi, Open de Pâques en mars-avril, sinon PICO du mois
+  // Auto : rentrée l'été, FIJ jusqu'à la fin du tournoi, Open de Pâques en mars-avril, sinon le prochain événement du calendrier avec inscription ouverte
   var now = new Date(), m = now.getMonth() + 1;
   var finFij = typeof FIJ_FIN !== 'undefined' ? FIJ_FIN : null;
-  var cle = (m >= 6 && m <= 8) ? 'rentree' : (finFij && now <= finFij) ? 'fij' : (m >= 3 && m <= 4) ? 'paques' : 'pico';
+  var cle = (m >= 6 && m <= 8) ? 'rentree' : (finFij && now <= finFij) ? 'fij' : (m >= 3 && m <= 4) ? 'paques' : 'evenement';
   setHeroWidget(HERO_WIDGETS[cle] ? cle : 'fij');
 })();
 

@@ -255,26 +255,10 @@ function ce_actu_card(WP_Post $post, bool $show_extrait = false): string {
         . '</div></a>';
 }
 
-// ══════════════════════════════════════════════════════════
-// DONNÉES JS — injectées avant main.js (remplace les const du site statique)
-// ══════════════════════════════════════════════════════════
-function ce_site_data_js(): string {
-    $json = fn($v) => wp_json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-
-    // URLs des pages (utilisées par le shim de navigation)
-    $urls = ['home' => home_url('/'), 'actualites' => home_url('/actualites/'), 'article' => home_url('/actualites/')];
-    foreach (['club','activites','horaires','adhesion','contact','tournois','fij','partenaires','agenda','direct'] as $s) {
-        $urls[$s] = home_url('/' . $s . '/');
-    }
-
-    // HelloAsso — le garde-fou haOpen() s'applique tant que les URLs sont vides ('#')
-    $helloasso = [
-        'adhesion' => ce_opt('ha_adhesion', '#'),
-        'fij'      => ce_opt('ha_fij', '#'),
-        'paques'   => ce_opt('ha_paques', '#'),
-        'boutique' => ce_opt('ha_boutique', 'https://www.helloasso.com/associations/association-cannes-echecs/boutiques/polo-et-veste-cannes-echecs'),
-    ];
-
+// Calendrier de la saison (Réglages CE › Calendrier, sinon dates par défaut, + HelloAsso)
+function ce_calendrier(): array {
+    static $cache = null;
+    if ($cache !== null) return $cache;
     // Calendrier — PICO, Rapide du vendredi, autres événements (Réglages CE › Calendrier).
     // Une liste vide dans l'admin reprend les dates par défaut (calendrier-defaut.json,
     // généré depuis le site statique par build-wp-theme.js).
@@ -306,6 +290,57 @@ function ce_site_data_js(): string {
     }
     // + événements publics lus sur HelloAsso (si activé dans l'onglet HelloAsso)
     $calendrier = ce_cal_fusion($calendrier, ce_ha_evenements());
+    return $cache = $calendrier;
+
+}
+
+// Encart d'accueil : la liste « Événement à afficher » propose les événements à venir du calendrier
+add_filter('acf/load_field/name=hero_evenement', function ($field) {
+    $mois = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+    $nomMois = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    $auj = wp_date('Y-m-d');
+    $fmt = function ($d) use ($mois) { $t = strtotime($d); return $t ? (int) date('j', $t) . ' ' . $mois[(int) date('n', $t) - 1] . ' ' . date('Y', $t) : $d; };
+    $choix = ['' => 'Le prochain événement avec inscription ouverte (automatique)'];
+    $cal = ce_calendrier();
+    $lignes = [];
+    foreach ($cal['pico'] ?? [] as $p) {
+        if (empty($p['date']) || $p['date'] < $auj) continue;
+        $m = $nomMois[(int) date('n', strtotime($p['date'])) - 1];
+        $nom = !empty($p['nom']) ? $p['nom'] : 'PICO ' . (preg_match('/^[aeiouéèêâ]/u', $m) ? "d'" : 'de ') . $m;
+        $lignes['p|' . $p['date']] = [$p['date'], $fmt($p['date']) . ' — ' . $nom . (empty($p['lien']) ? ' (sans lien d\'inscription)' : '')];
+    }
+    foreach ($cal['evenements'] ?? [] as $e) {
+        $fin = !empty($e['fin']) ? $e['fin'] : ($e['date'] ?? '');
+        if (empty($e['date']) || $fin < $auj || !empty($e['masquer'])) continue;
+        $lignes['e|' . $e['date'] . '|' . ($e['titre'] ?? '')] = [$e['date'], $fmt($e['date']) . ' — ' . ($e['titre'] ?? '') . (empty($e['inscription']) ? ' (sans lien d\'inscription)' : '')];
+    }
+    uasort($lignes, fn($a, $b) => strcmp($a[0], $b[0]));
+    foreach ($lignes as $k => $v) $choix[$k] = $v[1];
+    $field['choices'] = $choix;
+    return $field;
+});
+
+// ══════════════════════════════════════════════════════════
+// DONNÉES JS — injectées avant main.js (remplace les const du site statique)
+// ══════════════════════════════════════════════════════════
+function ce_site_data_js(): string {
+    $json = fn($v) => wp_json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+    // URLs des pages (utilisées par le shim de navigation)
+    $urls = ['home' => home_url('/'), 'actualites' => home_url('/actualites/'), 'article' => home_url('/actualites/')];
+    foreach (['club','activites','horaires','adhesion','contact','tournois','fij','partenaires','agenda','direct'] as $s) {
+        $urls[$s] = home_url('/' . $s . '/');
+    }
+
+    // HelloAsso — le garde-fou haOpen() s'applique tant que les URLs sont vides ('#')
+    $helloasso = [
+        'adhesion' => ce_opt('ha_adhesion', '#'),
+        'fij'      => ce_opt('ha_fij', '#'),
+        'paques'   => ce_opt('ha_paques', '#'),
+        'boutique' => ce_opt('ha_boutique', 'https://www.helloasso.com/associations/association-cannes-echecs/boutiques/polo-et-veste-cannes-echecs'),
+    ];
+
+    $calendrier = ce_calendrier();
 
     // FIJ
     $fij_inscrits = [];
@@ -390,6 +425,9 @@ function ce_site_data_js(): string {
     // Widget héro — choisi dans WP admin (vide = auto selon la saison)
     $hero_mode = (string) ce_opt('hero_widget', '');
     $hero_data = null;
+    if ($hero_mode === 'evenement') {
+        $hero_data = ['cle' => (string) ce_opt('hero_evenement', '')];
+    }
     if ($hero_mode === 'actu') {
         $hero_data = [
             'label' => ce_opt('hero_actu_label', 'À la une'),
