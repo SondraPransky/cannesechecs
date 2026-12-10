@@ -485,13 +485,15 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .pico-row.is-next .pico-ins{background:var(--gold);color:var(--noir);border-color:var(--gold)}
 .pico-cal-foot{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.65);font-style:italic}
 .club-equipe{padding:80px 0;background:#fff}
-.equipe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.equipe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .team-card{text-align:center;padding:28px 20px;background:var(--ivoire);border-radius:14px;border:1px solid var(--border);transition:border-color .2s,box-shadow .2s,transform .2s var(--ease-out)}
 .team-card:hover{border-color:var(--gold)}
-.team-avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--bleu),var(--bleu-mid));border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:30px;font-weight:700;color:var(--gold-pale);letter-spacing:.02em;margin:0 auto 14px}
-.team-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid var(--gold);display:block;margin:0 auto 14px}
-.team-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--bleu);margin-bottom:4px}
+.team-avatar{width:184px;height:184px;border-radius:50%;background:linear-gradient(135deg,var(--bleu),var(--bleu-mid));border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:54px;font-weight:700;color:var(--gold-pale);letter-spacing:.02em;margin:0 auto 18px}
+.team-photo{width:184px;height:184px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid var(--gold);display:block;margin:0 auto 18px;box-shadow:0 10px 24px -12px rgba(10,31,56,.45)}
+.team-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:4px}
 .team-role{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}
+.team-photo,.team-avatar{max-width:100%;height:auto;aspect-ratio:1}
+@media(max-width:480px){.team-photo,.team-avatar{width:112px}.team-avatar{font-size:34px}.team-card{padding:22px 12px}}
 /* Palmarès — grille des années de titre */
 /* Palmarès — hall des champions (page Club) */
 .club-palmares{position:relative;overflow:hidden;color:#fff;padding:var(--sp-8) 0;background:radial-gradient(130% 120% at 78% 16%,var(--bleu-mid) 0%,var(--bleu-deep) 50%,#070A12 100%)}
