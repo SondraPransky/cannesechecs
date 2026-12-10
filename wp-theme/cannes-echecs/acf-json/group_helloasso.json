@@ -3,6 +3,15 @@
   "title": "HelloAsso — URLs",
   "fields": [
     {
+      "key": "field_ha_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "<p>Les liens d'inscription HelloAsso. Collez l'adresse de la page HelloAsso (elle commence par https://www.helloasso.com/…). Un lien vide affiche « Inscriptions à venir ».</p>",
+      "new_lines": "",
+      "esc_html": 0
+    },
+    {
       "key": "field_ha_adhesion",
       "label": "Adhésion",
       "name": "ha_adhesion",
@@ -16,13 +25,6 @@
       "name": "ha_fij",
       "type": "url",
       "instructions": "URL HelloAsso inscription FIJ"
-    },
-    {
-      "key": "field_ha_paques",
-      "label": "Open de Pâques",
-      "name": "ha_paques",
-      "type": "url",
-      "instructions": "URL HelloAsso Open Pâques 2027"
     },
     {
       "key": "field_ha_boutique",

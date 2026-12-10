@@ -3,6 +3,15 @@
   "title": "Infos du Club",
   "fields": [
     {
+      "key": "field_club_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "<p>Les informations du club : <strong>planning de la semaine</strong> (page Horaires), <strong>équipe</strong> et photos (page Club), <strong>chiffres clés</strong> (accueil, Club).</p>",
+      "new_lines": "",
+      "esc_html": 0
+    },
+    {
       "key": "field_club_tab_horaires",
       "label": "🕐 Horaires",
       "name": "",
@@ -122,6 +131,70 @@
       "return_format": "array",
       "preview_size": "medium",
       "instructions": "Photo en largeur (format paysage). Laisser vide pour garder la photo de l'équipe à Albi."
+    },
+    {
+      "key": "field_club_tab_chiffres",
+      "label": "📊 Chiffres clés",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_chiffres_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "<p>Repris sur l'accueil (bandeau bleu et texte), la page Club et l'onglet Scolaire.</p>",
+      "new_lines": "",
+      "esc_html": 0
+    },
+    {
+      "key": "field_chiffre_membres",
+      "label": "Nombre de membres (« plus de … »)",
+      "name": "chiffre_membres",
+      "type": "text",
+      "placeholder": "200",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_chiffre_ans_scolaire",
+      "label": "Années d'intervention scolaire (« plus de … »)",
+      "name": "chiffre_ans_scolaire",
+      "type": "text",
+      "placeholder": "30",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_titres_annees",
+      "label": "Années de titre de champion de France Jeunes",
+      "name": "titres_annees",
+      "type": "text",
+      "placeholder": "2007, 2008, 2009, 2010, 2011, 2012, 2015, 2019, 2020, 2022",
+      "instructions": "Ajoutez l'année d'un nouveau titre : le « 10× » se met à jour tout seul."
+    },
+    {
+      "key": "field_vice_annees",
+      "label": "Années de vice-champion",
+      "name": "vice_annees",
+      "type": "text",
+      "placeholder": "1995, 1998, 2013, 2016",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_bronze_annees",
+      "label": "Années de médaille de bronze",
+      "name": "bronze_annees",
+      "type": "text",
+      "placeholder": "1990, 2005, 2006, 2017, 2018",
+      "wrapper": {
+        "width": "50"
+      }
     }
   ],
   "location": [

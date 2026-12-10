@@ -144,9 +144,7 @@ get_header(); ?>
           <div class="fij-tarifs" id="fij-tarifs">
             <h3 class="fij-tarifs-titre">Inscription <span>Mêmes tarifs pour les tournois A, B et C</span></h3>
             <div class="fij-tarifs-grille">
-              <div class="fij-tarif" data-jusqua="<?php echo ce_fij_tarif_date(1); ?>"><div class="fij-tarif-per">Jusqu'au 31 décembre</div><div class="fij-tarif-prix"><b>45 €</b> junior</div><div class="fij-tarif-prix"><b>75 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
-              <div class="fij-tarif" data-jusqua="<?php echo ce_fij_tarif_date(2); ?>"><div class="fij-tarif-per">À partir du 1er janvier</div><div class="fij-tarif-prix"><b>55 €</b> junior</div><div class="fij-tarif-prix"><b>85 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
-              <div class="fij-tarif" data-jusqua="<?php echo ce_fij_tarif_date(3); ?>"><div class="fij-tarif-per">Sur place</div><div class="fij-tarif-prix"><b>60 €</b> junior</div><div class="fij-tarif-prix"><b>95 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
+              <?php echo ce_html_fij_tarifs(); ?>
             </div>
             <p class="fij-tarifs-pied">MI et GMI : participation gratuite · <a onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</a></p>
           </div>
@@ -165,50 +163,7 @@ get_header(); ?>
         <h2 style="font-size:var(--fs-h2);color:var(--bleu)">Programme</h2>
       </div>
       <div class="fij-prog" style="max-width:640px;margin:0 auto;position:relative;padding-left:40px">
-        <div style="position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,.1))"></div>
-        <div style="position:relative;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)">
-          <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Lundi 22 février</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px">Pointage et ronde 1</div>
-          <div style="font-size:14px;color:var(--muted)">Pointage obligatoire de 12h00 à 14h30, ronde 1 à 16h30</div>
-        </div>
-        <div style="position:relative;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)">
-          <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Mardi 23 février</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px">Rondes 2 et 3</div>
-          <div style="font-size:14px;color:var(--muted)">Ronde 2 à 9h00, ronde 3 à 16h00</div>
-        </div>
-        <div style="position:relative;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)">
-          <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Mercredi 24 février</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px">Ronde 4</div>
-          <div style="font-size:14px;color:var(--muted)">À 15h00</div>
-        </div>
-        <div style="position:relative;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)">
-          <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Jeudi 25 février</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px">Rondes 5 et 6</div>
-          <div style="font-size:14px;color:var(--muted)">Ronde 5 à 9h00, ronde 6 à 16h00</div>
-        </div>
-        <div style="position:relative;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)">
-          <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Vendredi 26 février</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px">Ronde 7</div>
-          <div style="font-size:14px;color:var(--muted)">À 15h00</div>
-        </div>
-        <div style="position:relative;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)">
-          <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Samedi 27 février</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px">Ronde 8</div>
-          <div style="font-size:14px;color:var(--muted)">À 15h00</div>
-        </div>
-        <div style="position:relative">
-          <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
-          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Dimanche 28 février (clôture)</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px">Ronde 9 et remise des prix</div>
-          <div style="font-size:14px;color:var(--muted)">Ronde 9 à 10h00, remise des prix et trophées à 16h30</div>
-        </div>
-      </div>
+        <div style="position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,.1))"></div><?php echo ce_html_fij_programme(); ?></div>
       <p class="fij-rappel-bye" style="max-width:640px;margin:40px auto 0;padding:16px 20px;background:rgba(201,168,76,.08);border:1px solid var(--gold-tint-border);border-radius:8px;font-size:15px;line-height:1.6;color:var(--text)"><strong style="color:var(--bleu)">Rappel :</strong> les joueurs ont la possibilité de prendre au maximum 2 « byes » dans les 6 premières rondes, à savoir sortir du tournoi pendant une ronde en marquant un demi-point.</p>
     </div>
   </section>

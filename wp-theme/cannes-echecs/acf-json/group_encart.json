@@ -9,7 +9,7 @@
       "type": "message",
       "new_lines": "wpautop",
       "esc_html": 0,
-      "message": "<strong>Auto</strong> (conseillé) : de juin à août, l'encart <em>Rentrée</em> ; ensuite le <em>FIJ</em> jusqu'à la fin du tournoi ; en mars et avril l'<em>Open de Pâques</em> ; le reste du temps, <em>le prochain événement du calendrier dont l'inscription est ouverte</em> (PICO, championnat scolaire, stage…), avec son bouton « S'inscrire ».\n\n<strong>Événement du calendrier</strong> : pour choisir vous-même l'événement mis en avant. Les événements viennent de Réglages CE › Calendrier ; le lien d'inscription est celui saisi là-bas.\n\n<strong>Actualité à la une</strong> : pour mettre en avant une nouvelle (résultat, événement…). Remplissez les champs qui apparaissent dessous. Pensez à remettre « Auto » quand ce n'est plus d'actualité."
+      "message": "<p><strong>🔄 Auto</strong> (conseillé) : l'encart suit l'année tout seul.</p><ul style=\"list-style:disc;margin-left:18px\"><li>du 15 juin à la reprise des cours : la <em>Rentrée</em> ;</li><li>puis le <em>prochain événement</em> avec inscription (PICO, stage…) ;</li><li>de l'ouverture des inscriptions du FIJ à sa fin : le <em>FIJ</em>, sauf la semaine d'un PICO, où c'est ce PICO ;</li><li>après le FIJ jusqu'à fin avril : l'<em>Open de Pâques</em> s'il a son lien d'inscription ;</li><li>sinon le prochain événement.</li></ul><p>Pour annoncer un événement précis, choisissez « Événement du calendrier » : une fois sa date passée, l'encart repasse tout seul en Auto.</p>"
     },
     {
       "key": "field_club_hero_widget",

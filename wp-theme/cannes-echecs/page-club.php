@@ -25,7 +25,7 @@ get_header(); ?>
           <div class="gold-bar"></div>
           <p>Fondé en 1985, Cannes Échecs est installé depuis 2006 en plein cœur de Cannes, dans des locaux entièrement rénovés.</p>
           <p>Nous accueillons aussi bien les enfants qui découvrent le jeu que les joueurs classés, et nous enseignons les échecs dans les écoles depuis plus de trente ans.</p>
-          <p>Plus de 200 membres et dix titres de champion de France jeunes plus tard, notre ambition reste la même : rendre les échecs accessibles à tous.</p>
+          <p>Plus de <?php echo esc_html(ce_membres()); ?> membres et <?php echo ce_nb_mot(ce_nb_titres()); ?> titres de champion de France jeunes plus tard, notre ambition reste la même : rendre les échecs accessibles à tous.</p>
         </div>
         <figure class="club-histoire-img club-histoire-photo"><img src="<?php echo esc_url(ce_photo_club_url()); ?>" alt="Les jeunes de Cannes Échecs au Championnat de France Jeunes à Albi" width="1000" height="750" loading="lazy" decoding="async"><figcaption class="chi-cap">Championnat de France Jeunes, Albi</figcaption></figure>
       </div>
@@ -38,35 +38,15 @@ get_header(); ?>
       <div class="palm-in">
         <span class="palm-eyebrow">Palmarès national</span>
         <div class="palm-lead">
-          <div class="palm-x">10×</div>
+          <div class="palm-x"><?php echo ce_nb_titres(); ?>×</div>
           <div class="palm-lead-txt">
             <h2>Champion de <em>France</em> Jeunes</h2>
             <p>Interclubs Jeunes (Top Jeunes) : le <strong>record national de titres</strong>.</p>
           </div>
         </div>
-        <div class="palm-groups">
-          <div class="palm-group">
-            <div class="palm-chips">
-              <div class="palm-chip"><span class="y">2007</span><span class="l">Champion</span></div>
-              <div class="palm-chip"><span class="y">2008</span><span class="l">Champion</span></div>
-              <div class="palm-chip"><span class="y">2009</span><span class="l">Champion</span></div>
-              <div class="palm-chip"><span class="y">2010</span><span class="l">Champion</span></div>
-              <div class="palm-chip"><span class="y">2011</span><span class="l">Champion</span></div>
-              <div class="palm-chip"><span class="y">2012</span><span class="l">Champion</span></div>
-            </div>
-            <span class="streak-tag">6 titres consécutifs, un record</span>
-          </div>
-          <div class="palm-group">
-            <div class="palm-chips">
-              <div class="palm-chip"><span class="y">2015</span><span class="l">Champion</span></div>
-              <div class="palm-chip"><span class="y">2019</span><span class="l">Champion</span></div>
-              <div class="palm-chip"><span class="y">2020</span><span class="l">Champion</span></div>
-              <div class="palm-chip"><span class="y">2022</span><span class="l">Champion</span></div>
-            </div>
-          </div>
-        </div>
+        <div class="palm-groups"><?php echo ce_html_palmares(); ?></div>
         <div class="palm-second">
-          Également <strong>4× vice-champion</strong> (1995, 1998, 2013, 2016) et <strong>5× médaille de bronze</strong> (1990, 2005, 2006, 2017, 2018).
+          <?php echo ce_html_palmares_second(); ?>
           <br><a href="https://www.echecs.asso.fr/Tournois/Palmares/TOPJeunes_Palmares.pdf" target="_blank" rel="noopener noreferrer" class="palm-link">Palmarès officiel de la Fédération Française des Échecs</a>
         </div>
       </div>

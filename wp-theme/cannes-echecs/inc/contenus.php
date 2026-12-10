@@ -1,0 +1,288 @@
+<?php
+/**
+ * Contenus modifiables dans Réglages CE (tarifs, créneaux de cours, chiffres clés,
+ * palmarès, scolaire, tarifs FIJ, Open de Pâques).
+ * Chaque fonction a une valeur par défaut identique au site d'origine : tant que
+ * rien n'est saisi dans l'admin, la page ne change pas.
+ *
+ * Fichier écrit à la main (pas généré par build-wp-theme.js) ; les pages y font
+ * appel via les remplacements de build-wp-theme.js.
+ */
+if (!defined('ABSPATH')) exit;
+
+/** Répéteur SCF/ACF des options (tableau de lignes), ou $defaut s'il est vide. */
+function ce_rep(string $cle, array $defaut): array {
+    $v = function_exists('get_field') ? get_field($cle, 'option') : null;
+    return (is_array($v) && $v) ? $v : $defaut;
+}
+function ce_lignes(string $txt): array {
+    return array_values(array_filter(array_map('trim', preg_split('/\R/', $txt))));
+}
+/** « 200 € » → « 200€ » (écriture du site), « 200 » → « 200€ » */
+function ce_euros(string $p): string {
+    $p = trim(str_replace(' ', '', $p));
+    return $p === '' ? '' : (preg_match('/€$/u', $p) ? $p : $p . '€');
+}
+
+// ══════════════════════════════════════════════════════════
+// TARIFS D'ADHÉSION (Réglages CE › 💶 Tarifs et cours)
+// ══════════════════════════════════════════════════════════
+function ce_formules(): array {
+    return ce_rep('formules', [
+        ['nom' => 'Pitchounets',  'public' => '4–6 ans',        'prix' => '200', 'details' => "1 h d'atelier ludique par semaine\nLicence FFE incluse\nMercredi 13h30–14h30", 'vedette' => 0, 'badge' => ''],
+        ['nom' => 'Compétition',  'public' => 'Tous âges',      'prix' => '120', 'details' => "Adhésion sans cours\nInterclubs FFE inclus\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
+        ['nom' => 'École Échecs', 'public' => 'Enfants',        'prix' => '290', 'details' => "1 h de cours collectif par semaine\n1 h de pratique encadrée\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
+        ['nom' => 'Cours adultes','public' => 'Échecs Adultes', 'prix' => '290', 'details' => "Cours collectif du mercredi\nMercredi 18h–20h\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
+        ['nom' => 'École Famille','public' => '2 membres',      'prix' => '500', 'details' => "2 membres du même foyer\nLicences FFE incluses\n3 membres : **750€**", 'vedette' => 1, 'badge' => 'Famille'],
+        ['nom' => 'Licence A',    'public' => 'Accès libre',    'prix' => '60',  'details' => "Adhésion sans cours ni interclubs\nAccès libre au club\nParticipation PICO gratuite", 'vedette' => 0, 'badge' => ''],
+    ]);
+}
+/** Prix le plus bas des formules (« Dès 60€/an »). */
+function ce_prix_min(): string {
+    $min = null;
+    foreach (ce_formules() as $f) {
+        $n = (float) str_replace([',', ' ', '€'], ['.', '', ''], (string) ($f['prix'] ?? ''));
+        if ($n > 0 && ($min === null || $n < $min)) $min = $n;
+    }
+    return $min === null ? '60€' : rtrim(rtrim(number_format($min, 2, ',', ''), '0'), ',') . '€';
+}
+/** « **750€** » → <strong>750€</strong> (seule mise en forme autorisée) */
+function ce_gras(string $t): string {
+    return preg_replace('/\*\*(.+?)\*\*/u', '<strong>$1</strong>', esc_html($t));
+}
+function ce_html_formules(): string {
+    $h = '';
+    foreach (ce_formules() as $f) {
+        $lignes = ce_lignes((string) ($f['details'] ?? ''));
+        $h .= "\n        <div class=\"pcard" . (!empty($f['vedette']) ? ' feature' : '') . "\">\n";
+        if (!empty($f['badge'])) $h .= '          <div style="position:absolute;top:-12px;left:24px"><div class="badge badge-gold">' . esc_html($f['badge']) . "</div></div>\n";
+        $h .= '          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">'
+            . '<div><div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">' . esc_html($f['nom'] ?? '') . '</div>'
+            . '<div style="font-family:\'Cormorant Garamond\',serif;font-size:22px;font-weight:700;color:var(--bleu)">' . esc_html($f['public'] ?? '') . '</div></div>'
+            . '<div style="font-family:\'Cormorant Garamond\',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">' . esc_html(ce_euros((string) ($f['prix'] ?? ''))) . "</div></div>\n";
+        $h .= '          <ul style="list-style:none;margin-bottom:20px">';
+        foreach ($lignes as $i => $l) {
+            $h .= '<li style="font-size:13px;color:var(--text);padding:5px 0' . ($i < count($lignes) - 1 ? ';border-bottom:1px solid var(--border)' : '') . '">' . ce_gras($l) . '</li>';
+        }
+        $h .= "</ul>\n";
+        $h .= '          <button class="btn btn-gold btn-full" onclick="haOpen(HELLOASSO.adhesion,\'_blank\',\'noopener,noreferrer\')">S\'inscrire via HelloAsso</button>' . "\n        </div>\n";
+    }
+    return $h;
+}
+function ce_cours_part(string $qui): string {
+    return ce_euros((string) ce_opt($qui === 'adh' ? 'cours_part_adherent' : 'cours_part_exterieur', $qui === 'adh' ? '40' : '50'));
+}
+
+// ══════════════════════════════════════════════════════════
+// CRÉNEAUX DES COURS (page Activités › Cours)
+// ══════════════════════════════════════════════════════════
+function ce_creneaux(): array {
+    return ce_rep('creneaux', [
+        ['groupe' => 'jeunes',  'nom' => 'Pitchounets',              'precision' => '4–6 ans',          'horaire' => 'Mer. 13h30'],
+        ['groupe' => 'jeunes',  'nom' => 'Jeunes débutants',         'precision' => '6–12 ans',         'horaire' => 'Mar. 17h–19h'],
+        ['groupe' => 'jeunes',  'nom' => 'Jeunes confirmés',         'precision' => '8–18 ans',         'horaire' => 'Mar. 17h–19h'],
+        ['groupe' => 'jeunes',  'nom' => 'Cours jeunes du mercredi', 'precision' => '',                 'horaire' => 'Mer. 13h30–18h'],
+        ['groupe' => 'adultes', 'nom' => 'Adultes débutants',        'precision' => '',                 'horaire' => 'Mer. 18h–20h'],
+        ['groupe' => 'adultes', 'nom' => 'Adultes confirmés',        'precision' => '',                 'horaire' => 'Mer. 18h–20h'],
+        ['groupe' => 'adultes', 'nom' => 'Cours particuliers',       'precision' => 'sur rendez-vous',  'horaire' => '{cours_particuliers}'],
+    ]);
+}
+function ce_html_creneaux(): string {
+    $groupes = ['jeunes' => ['Enfants &amp; jeunes', 'De 4 à 18 ans'], 'adultes' => ['Adultes', 'Débutant à confirmé']];
+    $h = '';
+    foreach ($groupes as $g => [$titre, $sous]) {
+        $h .= "\n        <div class=\"card\" style=\"padding:24px 26px\">\n"
+            . '          <div style="font-family:\'Cormorant Garamond\',serif;font-size:22px;font-weight:700;color:var(--bleu)">' . $titre . "</div>\n"
+            . '          <div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin-bottom:14px">' . $sous . "</div>\n";
+        foreach (ce_creneaux() as $c) {
+            if (($c['groupe'] ?? 'jeunes') !== $g) continue;
+            $hor = str_replace('{cours_particuliers}', ce_cours_part('adh') . ' / h', (string) ($c['horaire'] ?? ''));
+            $h .= '          <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)">'
+                . '<span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">' . esc_html($c['nom'] ?? '')
+                . (!empty($c['precision']) ? ' <span style="font-weight:400;color:var(--muted);font-size:12px">' . esc_html($c['precision']) . '</span>' : '') . '</span>'
+                . '<span style="font-family:\'Cormorant Garamond\',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">' . esc_html($hor) . "</span></div>\n";
+        }
+        $h .= "        </div>";
+    }
+    return $h;
+}
+
+// ══════════════════════════════════════════════════════════
+// CHIFFRES CLÉS ET PALMARÈS (Réglages CE › Infos club › Chiffres clés)
+// ══════════════════════════════════════════════════════════
+function ce_membres(): string { return (string) ce_opt('chiffre_membres', '200'); }
+function ce_ans_scolaire(): string { return (string) ce_opt('chiffre_ans_scolaire', '30'); }
+function ce_titres(): array {
+    preg_match_all('/\d{4}/', (string) ce_opt('titres_annees', '2007, 2008, 2009, 2010, 2011, 2012, 2015, 2019, 2020, 2022'), $m);
+    $a = array_map('intval', $m[0]); sort($a);
+    return array_values(array_unique($a));
+}
+function ce_nb_titres(): int { return count(ce_titres()); }
+function ce_nb_mot(int $n): string {
+    $m = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt'];
+    return $m[$n] ?? (string) $n;
+}
+/** Puces du palmarès : la plus longue série d'années consécutives (≥ 3) à part, avec « N titres consécutifs, un record ». */
+function ce_html_palmares(): string {
+    $t = ce_titres();
+    $best = [0, 0]; $i = 0;
+    while ($i < count($t)) {
+        $j = $i; while ($j + 1 < count($t) && $t[$j + 1] === $t[$j] + 1) $j++;
+        if ($j - $i + 1 > $best[1]) $best = [$i, $j - $i + 1];
+        $i = $j + 1;
+    }
+    $chip = fn($y) => '<div class="palm-chip"><span class="y">' . $y . '</span><span class="l">Champion</span></div>';
+    $groupe = fn(array $ys, string $tag = '') => "\n          <div class=\"palm-group\">\n            <div class=\"palm-chips\">\n              "
+        . implode("\n              ", array_map($chip, $ys)) . "\n            </div>" . ($tag ? "\n            <span class=\"streak-tag\">" . esc_html($tag) . '</span>' : '') . "\n          </div>";
+    if ($best[1] >= 3) {
+        $serie = array_slice($t, $best[0], $best[1]);
+        $reste = array_values(array_diff($t, $serie));
+        $avant = array_values(array_filter($reste, fn($y) => $y < $serie[0]));
+        $apres = array_values(array_filter($reste, fn($y) => $y > $serie[0]));
+        return ($avant ? $groupe($avant) : '') . $groupe($serie, $best[1] . ' titres consécutifs, un record') . ($apres ? $groupe($apres) : '') . "\n        ";
+    }
+    return $groupe($t) . "\n        ";
+}
+function ce_html_palmares_second(): string {
+    $liste = function (string $k, string $def) { preg_match_all('/\d{4}/', (string) ce_opt($k, $def), $m); return $m[0]; };
+    $v = $liste('vice_annees', '1995, 1998, 2013, 2016');
+    $b = $liste('bronze_annees', '1990, 2005, 2006, 2017, 2018');
+    $p = [];
+    if ($v) $p[] = '<strong>' . count($v) . '× vice-champion</strong> (' . implode(', ', $v) . ')';
+    if ($b) $p[] = '<strong>' . count($b) . '× médaille de bronze</strong> (' . implode(', ', $b) . ')';
+    return $p ? 'Également ' . implode(' et ', $p) . '.' : '';
+}
+
+// ══════════════════════════════════════════════════════════
+// SCOLAIRE (Réglages CE › 🏫 Scolaire)
+// ══════════════════════════════════════════════════════════
+function ce_scol(string $k): string {
+    $d = ['ecoles' => '12', 'eleves' => '600+', 'bilan_saison' => '2025–2026', 'bilan_resume' => 'Saison terminée, 4 titres majeurs'];
+    return (string) ce_opt('scolaire_' . $k, $d[$k] ?? '');
+}
+function ce_html_scolaire_bilan(): string {
+    $lignes = ce_rep('scolaire_bilan', [
+        ['texte' => 'Ville de Cannes : 130 enfants, 5 catégories', 'icone' => 'trophy'],
+        ['texte' => "Sainte-Marie : championne d'académie, qualifiée pour la finale nationale", 'icone' => 'medal'],
+        ['texte' => 'Stanislas : champion académique collèges', 'icone' => 'medal'],
+        ['texte' => 'Stanislas : champion départemental écoles et collèges', 'icone' => 'medal'],
+    ]);
+    $h = '';
+    foreach (array_values($lignes) as $i => $l) {
+        $fond = $i === 0 ? 'rgba(201,168,76,.18)' : ($i === 1 ? 'rgba(201,168,76,.12)' : 'rgba(255,255,255,.07)');
+        $coul = $i < 2 ? 'var(--gold-pale)' : '#fff';
+        $ic = ($l['icone'] ?? 'medal') === 'trophy' ? 'trophy' : 'medal';
+        $h .= "\n            <div style=\"background:$fond;border-radius:8px;padding:12px 16px\"><div style=\"font-size:13px;font-weight:600;color:$coul\"><svg class=\"ic\" style=\"color:var(--gold-pale)\" viewBox=\"0 0 24 24\"><use href=\"#ic-$ic\"/></svg> " . esc_html($l['texte'] ?? '') . '</div></div>';
+    }
+    return $h . "\n          ";
+}
+
+// ══════════════════════════════════════════════════════════
+// TARIFS DU FIJ (Réglages CE › FIJ › Tarifs)
+// ══════════════════════════════════════════════════════════
+function ce_html_fij_tarifs(): string {
+    $per = [1 => "Jusqu'au 31 décembre", 2 => 'À partir du 1er janvier', 3 => 'Sur place'];
+    $def = [1 => ['45', '75'], 2 => ['55', '85'], 3 => ['60', '95']];
+    $h = '';
+    foreach ($per as $n => $lib) {
+        $j = ce_euros((string) ce_opt("fij_tarif_{$n}_junior", $def[$n][0]));
+        $s = ce_euros((string) ce_opt("fij_tarif_{$n}_senior", $def[$n][1]));
+        $j = str_replace('€', ' €', $j); $s = str_replace('€', ' €', $s);
+        $h .= ($n > 1 ? "\n              " : '') . '<div class="fij-tarif" data-jusqua="' . ce_fij_tarif_date($n) . '"><div class="fij-tarif-per">' . esc_html($lib) . '</div><div class="fij-tarif-prix"><b>' . esc_html($j) . '</b> junior</div><div class="fij-tarif-prix"><b>' . esc_html($s) . '</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>';
+    }
+    return $h;
+}
+
+// ══════════════════════════════════════════════════════════
+// OPEN DE PÂQUES (Réglages CE › 🐣 Open de Pâques)
+// ══════════════════════════════════════════════════════════
+function ce_paques_ts(string $k, string $def): int {
+    $v = (string) ce_opt($k, $def);
+    return strtotime(strlen($v) === 8 ? substr($v, 0, 4) . '-' . substr($v, 4, 2) . '-' . substr($v, 6, 2) : $v) ?: 0;
+}
+function ce_paques_debut(): int { return ce_paques_ts('paques_debut', '20270327'); }
+function ce_paques_fin(): int { return ce_paques_ts('paques_fin', '20270329'); }
+function ce_paques_passe(): bool { return time() > ce_paques_fin() + DAY_IN_SECONDS; }
+function ce_paques_lien(): string { return (string) ce_opt('ha_paques', ''); }
+function ce_paques_ouvert(): bool {
+    $u = ce_paques_lien();
+    return !ce_paques_passe() && $u !== '' && $u !== '#' && strpos($u, 'LIEN-') === false;
+}
+/** « Samedi 27 au lundi 29 mars 2027 », ou « Prochaine édition : dates à venir » une fois passé. */
+function ce_paques_dates_txt(): string {
+    if (ce_paques_passe()) return 'Prochaine édition : dates à venir';
+    $d = ce_paques_debut(); $f = ce_paques_fin();
+    $jours = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+    $m = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    $deb = $jours[(int) date('w', $d)] . ' ' . (int) date('j', $d) . (date('n', $d) !== date('n', $f) ? ' ' . $m[(int) date('n', $d) - 1] : '');
+    return ucfirst($deb) . ' au ' . $jours[(int) date('w', $f)] . ' ' . (int) date('j', $f) . ' ' . $m[(int) date('n', $f) - 1] . ' ' . date('Y', $f);
+}
+function ce_paques_annee(): int { return (int) date('Y', ce_paques_fin()); }
+function ce_html_paques_bouton(): string {
+    return ce_paques_ouvert()
+        ? '<button class="btn btn-gold" onclick="haOpen(HELLOASSO.paques,\'_blank\',\'noopener,noreferrer\')">S\'inscrire via HelloAsso</button>'
+        : '<button class="btn btn-gold" disabled style="opacity:.6;cursor:default">Inscriptions à venir</button>';
+}
+
+// ══════════════════════════════════════════════════════════
+// PROGRAMME DU FIJ (page FIJ) : construit à partir des dates des rondes
+// ══════════════════════════════════════════════════════════
+function ce_fij_rondes_ts(): array {
+    $def = ['2027-02-22 16:30:00','2027-02-23 09:00:00','2027-02-23 16:00:00','2027-02-24 15:00:00','2027-02-25 09:00:00','2027-02-25 16:00:00','2027-02-26 15:00:00','2027-02-27 15:00:00','2027-02-28 10:00:00','2027-02-28 16:30:00'];
+    $r = [];
+    foreach ($def as $i => $d) {
+        $champ = $i === 9 ? 'fij_remise_date' : 'fij_r' . ($i + 1) . '_date';
+        $t = strtotime(str_replace('T', ' ', (string) ce_opt($champ, $d)));
+        if ($t) $r[$i + 1] = $t;   // 1..9 = rondes, 10 = remise des prix
+    }
+    return $r;
+}
+function ce_heure(int $t): string { return (int) date('G', $t) . 'h' . date('i', $t); }
+function ce_html_fij_programme(): string {
+    $jours = []; foreach (ce_fij_rondes_ts() as $n => $t) $jours[date('Y-m-d', $t)][$n] = $t;
+    ksort($jours);
+    $noms = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+    $mois = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    $pointage = (string) ce_opt('fij_pointage', 'de 12h00 à 14h30');
+    $h = ''; $k = 0; $nb = count($jours);
+    foreach ($jours as $jour => $ev) {
+        $k++; $t0 = reset($ev);
+        $date = ucfirst($noms[(int) date('w', $t0)]) . ' ' . (int) date('j', $t0) . ' ' . $mois[(int) date('n', $t0) - 1] . ($k === $nb ? ' (clôture)' : '');
+        $rondes = array_filter(array_keys($ev), fn($n) => $n <= 9);
+        $remise = isset($ev[10]);
+        if ($k === 1 && in_array(1, $rondes, true)) {
+            $titre = 'Pointage et ronde 1';
+            $desc = 'Pointage obligatoire ' . $pointage . ', ronde 1 à ' . ce_heure($ev[1]);
+        } else {
+            $titre = count($rondes) > 1 ? 'Rondes ' . implode(' et ', $rondes) : ($rondes ? 'Ronde ' . reset($rondes) : '');
+            if ($remise) $titre = $titre ? $titre . ' et remise des prix' : 'Remise des prix';
+            $parts = [];
+            foreach ($rondes as $n) $parts[] = 'ronde ' . $n . ' à ' . ce_heure($ev[$n]);
+            if ($remise) $parts[] = 'remise des prix et trophées à ' . ce_heure($ev[10]);
+            $desc = (count($rondes) === 1 && !$remise) ? 'À ' . ce_heure($ev[reset($rondes)]) : ucfirst(implode(', ', $parts));
+        }
+        $h .= "\n        <div style=\"position:relative" . ($k < $nb ? ';margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)' : '') . "\">\n"
+            . "          <div style=\"position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)\"></div>\n"
+            . "          <div style=\"font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px\">" . esc_html($date) . "</div>\n"
+            . "          <div style=\"font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px\">" . esc_html($titre) . "</div>\n"
+            . "          <div style=\"font-size:14px;color:var(--muted)\">" . esc_html($desc) . "</div>\n        </div>";
+    }
+    return $h . "\n      ";
+}
+
+// ══════════════════════════════════════════════════════════
+// APERÇU DES TARIFS (page Horaires) : nombre de formules + 3 prix repères
+// ══════════════════════════════════════════════════════════
+function ce_html_tarifs_reperes(): string {
+    $f = ce_formules();
+    $prix = fn($x) => (float) str_replace([',', ' ', '€'], ['.', '', ''], (string) ($x['prix'] ?? ''));
+    $iMin = 0; foreach ($f as $i => $x) if ($prix($x) > 0 && $prix($x) < $prix($f[$iMin])) $iMin = $i;
+    $autres = array_values(array_filter($f, fn($x, $i) => $i !== $iMin, ARRAY_FILTER_USE_BOTH));
+    $choix = array_filter([$f[$iMin] ?? null, $autres[0] ?? null, $autres[2] ?? ($autres[1] ?? null)]);
+    $lib = fn($x) => (($x['public'] ?? '') === 'Accès libre') ? 'Accès libre' : ($x['nom'] ?? '');
+    $h = '';
+    foreach ($choix as $x) {
+        $h .= "\n          <div style=\"text-align:center\"><div style=\"font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums\">" . esc_html(ce_euros((string) $x['prix'])) . '</div><div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">' . esc_html($lib($x)) . '</div></div>';
+    }
+    return $h . "\n        ";
+}

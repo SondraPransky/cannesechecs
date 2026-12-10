@@ -1064,7 +1064,7 @@ const HERO_WIDGETS = {
     <button class="btn btn-gold btn-full btn-sm" onclick="goTo('adhesion')">S'inscrire maintenant</button>
     <div class="fij-hero-stats">
       <div class="fij-hs"><div class="n">200+</div><div class="l">membres</div></div>
-      <div class="fij-hs"><div class="n">Dès 60€</div><div class="l">/saison</div></div>
+      <div class="fij-hs"><div class="n">Dès ${PRIX_MIN}</div><div class="l">/saison</div></div>
     </div>`,
   pico: () => `
     <div class="fij-hero-card-label">PICO, tournoi mensuel</div>
@@ -1078,15 +1078,15 @@ const HERO_WIDGETS = {
       <div class="fij-hs"><div class="n">5</div><div class="l">rondes</div></div>
     </div>`,
   paques: () => `
-    <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Tournoi open de Pâques ${SAISON_AN2}</div>
+    <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Tournoi open de Pâques ${PAQUES_ANNEE}</div>
     <h2 style="font-size:22px">Open de Pâques<br>Cannes Échecs</h2>
     <div class="cd-title" style="margin-bottom:10px">Date du tournoi</div>
-    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda</div>
+    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px">${PAQUES_TXT}</div>
     <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi open homologué FFE, tous niveaux<br>Prix garantis, inscription sur HelloAsso</div>
-    <button class="btn btn-gold btn-full btn-sm" onclick="haOpen(HELLOASSO.paques,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</button>
+    ${PAQUES_OUVERT ? '<button class="btn btn-gold btn-full btn-sm" onclick="haOpen(HELLOASSO.paques,\'_blank\',\'noopener,noreferrer\')">S\'inscrire sur HelloAsso</button>' : '<button class="btn btn-gold btn-full btn-sm" disabled style="opacity:.6;cursor:default">Inscriptions à venir</button>'}
     <div class="fij-hero-stats">
       <div class="fij-hs"><div class="n">Open</div><div class="l">homologué FFE</div></div>
-      <div class="fij-hs"><div class="n">Pâques</div><div class="l">${SAISON_AN2}</div></div>
+      <div class="fij-hs"><div class="n">Pâques</div><div class="l">${PAQUES_ANNEE}</div></div>
     </div>`,
   qualification: () => `
     <div class="fij-hero-card-label">Championnats et qualifications</div>
@@ -1406,12 +1406,34 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
 (function() {
   if (!document.getElementById('hero-widget')) return;
   var mode = window.CE_HERO_MODE;
+  // Événement choisi à la main : une fois passé, l'encart repasse en Auto
+  var aVenir = calTous().filter(function (e) { return !calFini(e, calAujourdhui()); });
+  var isoDe = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var trouve = function (cle) { return aVenir.some(function (e) { var iso = isoDe(e.d); return cle === (e.type === 'pico' ? 'p|' + iso : e.type === 'rapide' ? 'r|' + iso : 'e|' + iso + '|' + e.titre); }); };
+  if (mode === 'evenement' && window.CE_HERO_DATA && CE_HERO_DATA.cle && !trouve(CE_HERO_DATA.cle)) mode = null;
   if (mode && typeof HERO_WIDGETS !== 'undefined' && HERO_WIDGETS[mode]) { setHeroWidget(mode, window.CE_HERO_DATA); return; }
-  // Auto : rentrée l'été, FIJ jusqu'à la fin du tournoi, Open de Pâques en mars-avril, sinon le prochain événement du calendrier avec inscription ouverte
-  var now = new Date(), m = now.getMonth() + 1;
-  var finFij = typeof FIJ_FIN !== 'undefined' ? FIJ_FIN : null;
-  var cle = (m >= 6 && m <= 8) ? 'rentree' : (finFij && now <= finFij) ? 'fij' : (m >= 3 && m <= 4) ? 'paques' : 'evenement';
-  setHeroWidget(HERO_WIDGETS[cle] ? cle : 'fij');
+  // Auto (choix de Mathilde, 2026-12-10) :
+  //   15 juin → reprise des cours : Rentrée
+  //   reprise → ouverture des inscriptions FIJ : prochain événement
+  //   ouverture → fin du FIJ : FIJ, sauf la semaine d'un PICO (du lundi au samedi) : ce PICO
+  //   fin du FIJ → fin avril : Open de Pâques s'il a son lien d'inscription, sinon prochain événement
+  //   mai → 14 juin : prochain événement
+  var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1;
+  var debEte = new Date(y, 5, 15);
+  var rep = window.CE_REPRISE ? new Date(CE_REPRISE + 'T00:00:00') : null;
+  var finEte = (rep && rep > debEte) ? rep : new Date(y, 8, 15);
+  var ouvFij = typeof FIJ_OPEN !== 'undefined' ? FIJ_OPEN : null, finFij = typeof FIJ_FIN !== 'undefined' ? FIJ_FIN : null;
+  var cle = 'evenement', data;
+  if (now >= debEte && now < finEte) cle = 'rentree';
+  else if (ouvFij && finFij && now >= ouvFij && now <= finFij) {
+    cle = 'fij';
+    var lundi = calAujourdhui(); lundi.setDate(lundi.getDate() - ((lundi.getDay() + 6) % 7));
+    var dim = new Date(lundi); dim.setDate(dim.getDate() + 6);
+    var pico = aVenir.filter(function (e) { return e.type === 'pico' && e.d >= lundi && e.d <= dim; })[0];
+    if (pico) { cle = 'evenement'; data = { cle: 'p|' + isoDe(pico.d) }; }
+  }
+  else if (finFij && now > finFij && m <= 4 && window.PAQUES_OUVERT) cle = 'paques';
+  setHeroWidget(HERO_WIDGETS[cle] ? cle : 'fij', data);
 })();
 
 // Galerie d'article (single-actualite.php) + bouton de partage natif

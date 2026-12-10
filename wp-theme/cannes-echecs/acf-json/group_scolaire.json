@@ -1,0 +1,104 @@
+{
+  "key": "group_scolaire",
+  "title": "Scolaire",
+  "fields": [
+    {
+      "key": "field_scol_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "<p>Page Activités › Scolaire. Le bilan reste celui que vous avez saisi : changez la <strong>saison du bilan</strong> en même temps que les résultats (en général en juillet).</p>",
+      "new_lines": "",
+      "esc_html": 0
+    },
+    {
+      "key": "field_scol_ecoles",
+      "label": "Écoles partenaires",
+      "name": "scolaire_ecoles",
+      "type": "text",
+      "placeholder": "12",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_scol_eleves",
+      "label": "Élèves par an",
+      "name": "scolaire_eleves",
+      "type": "text",
+      "placeholder": "600+",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_scol_saison",
+      "label": "Saison du bilan",
+      "name": "scolaire_bilan_saison",
+      "type": "text",
+      "placeholder": "2025–2026",
+      "wrapper": {
+        "width": "35"
+      }
+    },
+    {
+      "key": "field_scol_resume",
+      "label": "Phrase sous le titre",
+      "name": "scolaire_bilan_resume",
+      "type": "text",
+      "placeholder": "Saison terminée, 4 titres majeurs",
+      "wrapper": {
+        "width": "65"
+      }
+    },
+    {
+      "key": "field_scol_bilan",
+      "label": "Résultats",
+      "name": "scolaire_bilan",
+      "type": "repeater",
+      "layout": "table",
+      "button_label": "Ajouter un résultat",
+      "instructions": "Les deux premières lignes sont mises en avant (fond doré).",
+      "sub_fields": [
+        {
+          "key": "field_scol_bilan_texte",
+          "label": "Résultat",
+          "name": "texte",
+          "type": "text",
+          "wrapper": {
+            "width": "75"
+          }
+        },
+        {
+          "key": "field_scol_bilan_icone",
+          "label": "Icône",
+          "name": "icone",
+          "type": "select",
+          "choices": {
+            "trophy": "🏆 Coupe",
+            "medal": "🏅 Médaille"
+          },
+          "default_value": "medal",
+          "wrapper": {
+            "width": "25"
+          }
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "options_page",
+        "operator": "==",
+        "value": "scolaire"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true
+}

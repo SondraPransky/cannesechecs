@@ -133,6 +133,7 @@ add_action('admin_notices', function() {
 require_once get_template_directory() . '/inc/helloasso.php';
 require_once get_template_directory() . '/inc/actus-complement.php';
 require_once get_template_directory() . '/inc/club-admin.php';
+require_once get_template_directory() . '/inc/contenus.php';
 
 function ce_register_options_pages() {
     if (!function_exists('acf_add_options_page')) return;
@@ -457,6 +458,11 @@ function ce_site_data_js(): string {
         . 'var FIJ_ANNEE = ' . ce_fij_annee() . ';'
         . 'var SAISON_AN2 = ' . ce_saison_an2() . ';'
         . 'var REPRISE_TXT = ' . $json(ce_reprise_txt()) . ';'
+        . 'var CE_REPRISE = ' . $json(preg_match('/^(\d{4})(\d{2})(\d{2})$/', (string) ce_opt('reprise_cours', ''), $rp) ? "$rp[1]-$rp[2]-$rp[3]" : null) . ';'
+        . 'var PRIX_MIN = ' . $json(ce_prix_min()) . ';'
+        . 'var PAQUES_TXT = ' . $json(ce_paques_dates_txt()) . ';'
+        . 'var PAQUES_ANNEE = ' . ce_paques_annee() . ';'
+        . 'var PAQUES_OUVERT = ' . (ce_paques_ouvert() ? 'true' : 'false') . ';'
         . 'const HORAIRES = ' . $json($horaires) . ';'
         . 'const EQUIPE = ' . $json($equipe) . ';'
         . 'const HELLOASSO = ' . $json($helloasso) . ';'

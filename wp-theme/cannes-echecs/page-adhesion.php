@@ -23,98 +23,14 @@ get_header(); ?>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto">
 
-        <!-- Pitchounets -->
-        <div class="pcard">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Pitchounets</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">4–6 ans</div></div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">200€</div>
-          </div>
-          <ul style="list-style:none;margin-bottom:20px">
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">1 h d'atelier ludique par semaine</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Licence FFE incluse</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0">Mercredi 13h30–14h30</li>
-          </ul>
-          <button class="btn btn-gold btn-full" onclick="haOpen(HELLOASSO.adhesion,'_blank','noopener,noreferrer')">S'inscrire via HelloAsso</button>
-        </div>
-
-        <!-- Compétition -->
-        <div class="pcard">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Compétition</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">Tous âges</div></div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">120€</div>
-          </div>
-          <ul style="list-style:none;margin-bottom:20px">
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Adhésion sans cours</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Interclubs FFE inclus</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0">Licence FFE incluse</li>
-          </ul>
-          <button class="btn btn-gold btn-full" onclick="haOpen(HELLOASSO.adhesion,'_blank','noopener,noreferrer')">S'inscrire via HelloAsso</button>
-        </div>
-
-        <!-- École Échecs Enfants -->
-        <div class="pcard">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">École Échecs</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">Enfants</div></div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">290€</div>
-          </div>
-          <ul style="list-style:none;margin-bottom:20px">
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">1 h de cours collectif par semaine</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">1 h de pratique encadrée</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0">Licence FFE incluse</li>
-          </ul>
-          <button class="btn btn-gold btn-full" onclick="haOpen(HELLOASSO.adhesion,'_blank','noopener,noreferrer')">S'inscrire via HelloAsso</button>
-        </div>
-
-        <!-- Échecs Adultes -->
-        <div class="pcard">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Cours adultes</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">Échecs Adultes</div></div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">290€</div>
-          </div>
-          <ul style="list-style:none;margin-bottom:20px">
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Cours collectif du mercredi</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Mercredi 18h–20h</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0">Licence FFE incluse</li>
-          </ul>
-          <button class="btn btn-gold btn-full" onclick="haOpen(HELLOASSO.adhesion,'_blank','noopener,noreferrer')">S'inscrire via HelloAsso</button>
-        </div>
-
-        <!-- Famille -->
-        <div class="pcard feature">
-          <div style="position:absolute;top:-12px;left:24px"><div class="badge badge-gold">Famille</div></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">École Famille</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">2 membres</div></div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">500€</div>
-          </div>
-          <ul style="list-style:none;margin-bottom:20px">
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">2 membres du même foyer</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Licences FFE incluses</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0">3 membres : <strong>750€</strong></li>
-          </ul>
-          <button class="btn btn-gold btn-full" onclick="haOpen(HELLOASSO.adhesion,'_blank','noopener,noreferrer')">S'inscrire via HelloAsso</button>
-        </div>
-
-        <!-- Licence A -->
-        <div class="pcard">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
-            <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Licence A</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">Accès libre</div></div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bleu);line-height:.9;font-variant-numeric:tabular-nums">60€</div>
-          </div>
-          <ul style="list-style:none;margin-bottom:20px">
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Adhésion sans cours ni interclubs</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Accès libre au club</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0">Participation PICO gratuite</li>
-          </ul>
-          <button class="btn btn-gold btn-full" onclick="haOpen(HELLOASSO.adhesion,'_blank','noopener,noreferrer')">S'inscrire via HelloAsso</button>
-        </div>
-
+        <?php echo ce_html_formules(); ?>
       </div>
       <!-- Cours particuliers -->
       <div style="max-width:1100px;margin:24px auto 0;background:var(--ivoire);border-radius:14px;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border)">
         <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Cours particuliers</div><div style="font-size:14px;color:var(--muted)">Sur rendez-vous avec l'un de nos entraîneurs</div></div>
         <div style="display:flex;gap:32px;text-align:center">
-          <div><div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--bleu)">40€</div><div style="font-size:12px;color:var(--muted)">/ heure (adhérents)</div></div>
-          <div><div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--bleu)">50€</div><div style="font-size:12px;color:var(--muted)">/ heure (non-adhérents)</div></div>
+          <div><div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--bleu)"><?php echo esc_html(ce_cours_part('adh')); ?></div><div style="font-size:12px;color:var(--muted)">/ heure (adhérents)</div></div>
+          <div><div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--bleu)"><?php echo esc_html(ce_cours_part('ext')); ?></div><div style="font-size:12px;color:var(--muted)">/ heure (non-adhérents)</div></div>
         </div>
       </div>
     </div>

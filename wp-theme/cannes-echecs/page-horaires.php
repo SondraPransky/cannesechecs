@@ -61,15 +61,11 @@ get_header(); ?>
       <!-- Aperçu tarifs — 3 prix repères, la page Adhésion reste la source unique -->
       <div style="max-width:960px;margin:0 auto;background:var(--bleu);border-radius:16px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px">
         <div style="max-width:240px">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:4px">6 formules d'adhésion</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:4px"><?php echo count(ce_formules()); ?> formules d'adhésion</div>
           <div style="font-size:13px;color:rgba(255,255,255,.6);line-height:1.5">De l'accès libre à la formule Famille, un tarif pour chaque profil.</div>
         </div>
-        <div class="tarifs-chiffres" style="display:flex;gap:28px;flex-wrap:wrap">
-          <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums">60€</div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">Accès libre</div></div>
-          <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums">200€</div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">Pitchounets</div></div>
-          <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums">290€</div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">École Échecs</div></div>
-        </div>
-        <button class="btn btn-gold" style="flex-shrink:0" onclick="goTo('adhesion')">Voir les 6 formules</button>
+        <div class="tarifs-chiffres" style="display:flex;gap:28px;flex-wrap:wrap"><?php echo ce_html_tarifs_reperes(); ?></div>
+        <button class="btn btn-gold" style="flex-shrink:0" onclick="goTo('adhesion')">Voir les <?php echo count(ce_formules()); ?> formules</button>
       </div>
     </div>
   </section>

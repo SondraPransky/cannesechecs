@@ -3,6 +3,15 @@
   "title": "FIJ 2027 — Réglages",
   "fields": [
     {
+      "key": "field_fij_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "<p>Tout le Festival International des Jeux : affiche, dates des rondes, inscrits, tarifs et, une fois fini, le bilan. Le menu, l'encart d'accueil et le compte à rebours suivent ces dates tout seuls.</p>",
+      "new_lines": "",
+      "esc_html": 0
+    },
+    {
       "key": "field_fij_affiche",
       "label": "Affiche du festival",
       "name": "fij_affiche",
@@ -39,6 +48,14 @@
       "display_format": "d/m/Y H:i",
       "return_format": "Y-m-d H:i:s",
       "first_day": 1
+    },
+    {
+      "key": "field_fij_pointage",
+      "label": "Horaires du pointage (1er jour)",
+      "name": "fij_pointage",
+      "type": "text",
+      "placeholder": "de 12h00 à 14h30",
+      "instructions": "Le programme de la page FIJ se construit tout seul à partir des dates des rondes ci-dessous."
     },
     {
       "key": "field_fij_r1_date",
@@ -336,6 +353,82 @@
       "name": "fij_dotation_c_3",
       "type": "text",
       "default_value": "Trophée"
+    },
+    {
+      "key": "field_fij_tab_tarifs",
+      "label": "💶 Tarifs",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_fij_tarifs_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "<p>Les dates de changement de tarif suivent toutes seules les dates du tournoi (onglet Dates).</p>",
+      "new_lines": "",
+      "esc_html": 0
+    },
+    {
+      "key": "field_fij_tarif_1_junior",
+      "label": "Jusqu'au 31 décembre — junior (€)",
+      "name": "fij_tarif_1_junior",
+      "type": "text",
+      "placeholder": "45",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_fij_tarif_1_senior",
+      "label": "Jusqu'au 31 décembre — senior (€)",
+      "name": "fij_tarif_1_senior",
+      "type": "text",
+      "placeholder": "75",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_fij_tarif_2_junior",
+      "label": "À partir du 1er janvier — junior (€)",
+      "name": "fij_tarif_2_junior",
+      "type": "text",
+      "placeholder": "55",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_fij_tarif_2_senior",
+      "label": "À partir du 1er janvier — senior (€)",
+      "name": "fij_tarif_2_senior",
+      "type": "text",
+      "placeholder": "85",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_fij_tarif_3_junior",
+      "label": "Sur place — junior (€)",
+      "name": "fij_tarif_3_junior",
+      "type": "text",
+      "placeholder": "60",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_fij_tarif_3_senior",
+      "label": "Sur place — senior (€)",
+      "name": "fij_tarif_3_senior",
+      "type": "text",
+      "placeholder": "95",
+      "wrapper": {
+        "width": "50"
+      }
     },
     {
       "key": "field_fij_tab_bilan",

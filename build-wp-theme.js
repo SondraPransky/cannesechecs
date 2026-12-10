@@ -64,6 +64,37 @@ function transformLinks(frag) {
   // Photo de présentation du club (modifiable dans Réglages CE)
   frag = frag.replace(/src="photos\/francejeunes_albi13\.jpg"/g, 'src="<?php echo esc_url(ce_photo_club_url()); ?>"');
   frag = frag.replace(/src="photos\/FIJ2027\.jpg"/g, 'src="<?php echo esc_url(ce_fij_affiche_url()); ?>"');
+  // ── Contenus modifiables (inc/contenus.php) : remplacés AVANT les années ci-dessous ──
+  frag = frag.replace(/<!-- Pitchounets -->[\s\S]*?(\n      <\/div>\n      <!-- Cours particuliers -->)/, '<?php echo ce_html_formules(); ?>$1');
+  frag = frag.replace(/>40€<\/div>(<div style="font-size:12px;color:var\(--muted\)">\/ heure \(adhérents\))/, '><?php echo esc_html(ce_cours_part(\'adh\')); ?></div>$1');
+  frag = frag.replace(/>50€<\/div>(<div style="font-size:12px;color:var\(--muted\)">\/ heure \(non-adhérents\))/, '><?php echo esc_html(ce_cours_part(\'ext\')); ?></div>$1');
+  frag = frag.replace(/(<div class="cours-creneaux"[^>]*>)[\s\S]*?(\n      <\/div>\n\n      <div style="background:var\(--bleu\))/, '$1<?php echo ce_html_creneaux(); ?>$2');
+  frag = frag.replace('<div class="sb-num">200+</div>', '<div class="sb-num"><?php echo esc_html(ce_membres()); ?>+</div>')
+             .replace('<div class="sb-num">10×</div>', '<div class="sb-num"><?php echo ce_nb_titres(); ?>×</div>')
+             .replace('<div class="sb-num">30+</div>', '<div class="sb-num"><?php echo esc_html(ce_ans_scolaire()); ?>+</div>')
+             .replace('une équipe jeunes dix fois championne de France. Un club de plus de 200 membres', 'une équipe jeunes <?php echo ce_nb_mot(ce_nb_titres()); ?> fois championne de France. Un club de plus de <?php echo esc_html(ce_membres()); ?> membres')
+             .replace('Plus de 200 membres et dix titres de champion', 'Plus de <?php echo esc_html(ce_membres()); ?> membres et <?php echo ce_nb_mot(ce_nb_titres()); ?> titres de champion')
+             .replace('<div class="palm-x">10×</div>', '<div class="palm-x"><?php echo ce_nb_titres(); ?>×</div>')
+             .replace(/(<div class="palm-groups">)[\s\S]*?(<\/div>\n        <div class="palm-second">)/, '$1<?php echo ce_html_palmares(); ?>$2')
+             .replace(/Également <strong>4× vice-champion<\/strong>[^<]*<strong>5× médaille de bronze<\/strong>[^<]*\./, '<?php echo ce_html_palmares_second(); ?>')
+             .replace('Dès 60€/an', 'Dès <?php echo esc_html(ce_prix_min()); ?>/an');
+  // Scolaire
+  frag = frag.replace('depuis plus de 30 ans. Nos formateurs', 'depuis plus de <?php echo esc_html(ce_ans_scolaire()); ?> ans. Nos formateurs')
+             .replace(/(font-weight:700">)12(<\/div><div[^>]*>Écoles partenaires)/, '$1<?php echo esc_html(ce_scol(\'ecoles\')); ?>$2')
+             .replace(/(font-weight:700">)600\+(<\/div><div[^>]*>Élèves\/an)/, '$1<?php echo esc_html(ce_scol(\'eleves\')); ?>$2')
+             .replace(/(font-weight:700">)30\+(<\/div><div[^>]*>Ans de partenariat)/, '$1<?php echo esc_html(ce_ans_scolaire()); ?>+$2')
+             .replace('margin-bottom:2px">Bilan 2025–2026</div>', 'margin-bottom:2px">Bilan <?php echo esc_html(ce_scol(\'bilan_saison\')); ?></div>')
+             .replace(/(letter-spacing:\.04em">)Saison terminée, 4 titres majeurs(<\/div>\n\s*<div style="display:flex;flex-direction:column;gap:10px">)[\s\S]*?(<\/div>\n\s*<button class="btn btn-outline-white btn-sm btn-full")/, '$1<?php echo esc_html(ce_scol(\'bilan_resume\')); ?>$2<?php echo ce_html_scolaire_bilan(); ?>$3');
+  // Tarifs FIJ
+  frag = frag.replace(/<div class="fij-tarif" data-jusqua="2027-01-01T00:00:00">[\s\S]*?data-jusqua="2027-03-01T00:00:00">.*?Tarif actuel<\/div><\/div>/, '<?php echo ce_html_fij_tarifs(); ?>');
+  // Programme du FIJ (dates des rondes) et aperçu des tarifs (page Horaires)
+  frag = frag.replace(/(<div class="fij-prog"[^>]*>\n\s*<div style="position:absolute;left:10px[^>]*><\/div>)[\s\S]*?(<\/div>\n      <p class="fij-rappel-bye")/, '$1<?php echo ce_html_fij_programme(); ?>$2');
+  frag = frag.replace(/(<div class="tarifs-chiffres"[^>]*>)[\s\S]*?(<\/div>\n\s*<button class="btn btn-gold" style="flex-shrink:0")/, '$1<?php echo ce_html_tarifs_reperes(); ?>$2')
+             .replace(/>6 formules d'adhésion</, '><?php echo count(ce_formules()); ?> formules d\'adhésion<')
+             .replace('>Voir les 6 formules<', '>Voir les <?php echo count(ce_formules()); ?> formules<');
+  // Open de Pâques
+  frag = frag.replace('Samedi 27 au lundi 29 mars 2027', '<?php echo esc_html(ce_paques_dates_txt()); ?>')
+             .replace('<button class="btn btn-gold" onclick="haOpen(HELLOASSO.paques,\'_blank\',\'noopener,noreferrer\')">S\'inscrire via HelloAsso</button>', '<?php echo ce_html_paques_bouton(); ?>');
   // ── États du site : années et dates tirées des Réglages CE (inc/club-admin.php) ──
   frag = frag.replace('Merci à tous les participants.<br>Rendez-vous pour le FIJ 2028 !', '<?php echo ce_fij_bilan_html(); ?>');
   // Menu FIJ caché entre deux éditions
@@ -228,12 +259,34 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
 (function() {
   if (!document.getElementById('hero-widget')) return;
   var mode = window.CE_HERO_MODE;
+  // Événement choisi à la main : une fois passé, l'encart repasse en Auto
+  var aVenir = calTous().filter(function (e) { return !calFini(e, calAujourdhui()); });
+  var isoDe = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var trouve = function (cle) { return aVenir.some(function (e) { var iso = isoDe(e.d); return cle === (e.type === 'pico' ? 'p|' + iso : e.type === 'rapide' ? 'r|' + iso : 'e|' + iso + '|' + e.titre); }); };
+  if (mode === 'evenement' && window.CE_HERO_DATA && CE_HERO_DATA.cle && !trouve(CE_HERO_DATA.cle)) mode = null;
   if (mode && typeof HERO_WIDGETS !== 'undefined' && HERO_WIDGETS[mode]) { setHeroWidget(mode, window.CE_HERO_DATA); return; }
-  // Auto : rentrée l'été, FIJ jusqu'à la fin du tournoi, Open de Pâques en mars-avril, sinon le prochain événement du calendrier avec inscription ouverte
-  var now = new Date(), m = now.getMonth() + 1;
-  var finFij = typeof FIJ_FIN !== 'undefined' ? FIJ_FIN : null;
-  var cle = (m >= 6 && m <= 8) ? 'rentree' : (finFij && now <= finFij) ? 'fij' : (m >= 3 && m <= 4) ? 'paques' : 'evenement';
-  setHeroWidget(HERO_WIDGETS[cle] ? cle : 'fij');
+  // Auto (choix de Mathilde, 2026-12-10) :
+  //   15 juin → reprise des cours : Rentrée
+  //   reprise → ouverture des inscriptions FIJ : prochain événement
+  //   ouverture → fin du FIJ : FIJ, sauf la semaine d'un PICO (du lundi au samedi) : ce PICO
+  //   fin du FIJ → fin avril : Open de Pâques s'il a son lien d'inscription, sinon prochain événement
+  //   mai → 14 juin : prochain événement
+  var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1;
+  var debEte = new Date(y, 5, 15);
+  var rep = window.CE_REPRISE ? new Date(CE_REPRISE + 'T00:00:00') : null;
+  var finEte = (rep && rep > debEte) ? rep : new Date(y, 8, 15);
+  var ouvFij = typeof FIJ_OPEN !== 'undefined' ? FIJ_OPEN : null, finFij = typeof FIJ_FIN !== 'undefined' ? FIJ_FIN : null;
+  var cle = 'evenement', data;
+  if (now >= debEte && now < finEte) cle = 'rentree';
+  else if (ouvFij && finFij && now >= ouvFij && now <= finFij) {
+    cle = 'fij';
+    var lundi = calAujourdhui(); lundi.setDate(lundi.getDate() - ((lundi.getDay() + 6) % 7));
+    var dim = new Date(lundi); dim.setDate(dim.getDate() + 6);
+    var pico = aVenir.filter(function (e) { return e.type === 'pico' && e.d >= lundi && e.d <= dim; })[0];
+    if (pico) { cle = 'evenement'; data = { cle: 'p|' + isoDe(pico.d) }; }
+  }
+  else if (finFij && now > finFij && m <= 4 && window.PAQUES_OUVERT) cle = 'paques';
+  setHeroWidget(HERO_WIDGETS[cle] ? cle : 'fij', data);
 })();
 
 // Galerie d'article (single-actualite.php) + bouton de partage natif
@@ -257,7 +310,13 @@ js = js.replace("new Date('2027-01-01T00:00:00')", "new Date(FIJ_ANNEE + '-01-01
        .replace("Découvrir le FIJ 2027</button>", "Découvrir le FIJ ${FIJ_ANNEE}</button>")
        .replace('margin-bottom:6px">Mercredi 9 septembre 2026</div>', 'margin-bottom:6px">${REPRISE_TXT}</div>')
        .replace('Tournoi open de Pâques 2027</div>', 'Tournoi open de Pâques ${SAISON_AN2}</div>')
-       .replace('<div class="l">2027</div></div>', '<div class="l">${SAISON_AN2}</div></div>');
+       .replace('<div class="l">2027</div></div>', '<div class="l">${PAQUES_ANNEE}</div></div>')
+       .replace("Tournoi open de Pâques ${SAISON_AN2}</div>", "Tournoi open de Pâques ${PAQUES_ANNEE}</div>")
+       .replace(`margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi open homologué`, `margin-bottom:6px">\${PAQUES_TXT}</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi open homologué`)
+       .replace(`<button class="btn btn-gold btn-full btn-sm" onclick="haOpen(HELLOASSO.paques,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</button>`, `\${PAQUES_OUVERT ? '<button class="btn btn-gold btn-full btn-sm" onclick="haOpen(HELLOASSO.paques,\\'_blank\\',\\'noopener,noreferrer\\')">S\\'inscrire sur HelloAsso</button>' : '<button class="btn btn-gold btn-full btn-sm" disabled style="opacity:.6;cursor:default">Inscriptions à venir</button>'}`)
+       .replace('<div class="n">Dès 60€</div>', '<div class="n">Dès ${PRIX_MIN}</div>');
 
 // Équipe : sous WP les photos sont des URLs absolues, pas des chemins photos/
 js = js.replace("m.avatar.indexOf('photos/') === 0", "/^(https?:|photos\\/)/.test(m.avatar)");

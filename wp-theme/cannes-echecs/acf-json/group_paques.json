@@ -1,0 +1,61 @@
+{
+  "key": "group_paques",
+  "title": "Open de Pâques",
+  "fields": [
+    {
+      "key": "field_paques_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "<p>Page Tournois › Open de Pâques et encart d'accueil. Une fois l'Open passé, la page affiche « Prochaine édition : dates à venir » jusqu'à ce que vous saisissiez les nouvelles dates.</p>",
+      "new_lines": "",
+      "esc_html": 0
+    },
+    {
+      "key": "field_paques_debut",
+      "label": "Premier jour",
+      "name": "paques_debut",
+      "type": "date_picker",
+      "display_format": "d/m/Y",
+      "return_format": "Ymd",
+      "first_day": 1,
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_paques_fin",
+      "label": "Dernier jour",
+      "name": "paques_fin",
+      "type": "date_picker",
+      "display_format": "d/m/Y",
+      "return_format": "Ymd",
+      "first_day": 1,
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_ha_paques",
+      "label": "Lien d'inscription HelloAsso",
+      "name": "ha_paques",
+      "type": "url",
+      "instructions": "Tant qu'il est vide, le bouton affiche « Inscriptions à venir »."
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "options_page",
+        "operator": "==",
+        "value": "open-paques"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true
+}

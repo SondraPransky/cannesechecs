@@ -1,0 +1,195 @@
+{
+  "key": "group_tarifs",
+  "title": "Tarifs et cours",
+  "fields": [
+    {
+      "key": "field_tarifs_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "<p>Ici, les <strong>prix des adhésions</strong> (page Adhésion) et les <strong>créneaux des cours</strong> (page Activités › Cours). Le « Dès … €/an » de l'accueil prend tout seul le prix le plus bas. Vide = contenu d'origine du site.</p>",
+      "new_lines": "",
+      "esc_html": 0
+    },
+    {
+      "key": "field_tarifs_tab_formules",
+      "label": "💶 Formules d'adhésion",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_formules",
+      "label": "Formules",
+      "name": "formules",
+      "type": "repeater",
+      "layout": "block",
+      "button_label": "Ajouter une formule",
+      "collapsed": "field_formule_nom",
+      "instructions": "Une carte par formule, dans l'ordre affiché. Glissez une formule pour la déplacer.",
+      "sub_fields": [
+        {
+          "key": "field_formule_nom",
+          "label": "Nom",
+          "name": "nom",
+          "type": "text",
+          "wrapper": {
+            "width": "35"
+          },
+          "placeholder": "Pitchounets"
+        },
+        {
+          "key": "field_formule_public",
+          "label": "Pour qui",
+          "name": "public",
+          "type": "text",
+          "wrapper": {
+            "width": "35"
+          },
+          "placeholder": "4–6 ans"
+        },
+        {
+          "key": "field_formule_prix",
+          "label": "Prix (€ / an)",
+          "name": "prix",
+          "type": "text",
+          "wrapper": {
+            "width": "30"
+          },
+          "placeholder": "200"
+        },
+        {
+          "key": "field_formule_details",
+          "label": "Ce qui est compris (une ligne par point)",
+          "name": "details",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "instructions": "Pour mettre un prix en gras : **750€**"
+        },
+        {
+          "key": "field_formule_vedette",
+          "label": "Mise en avant (carte dorée)",
+          "name": "vedette",
+          "type": "true_false",
+          "ui": 1,
+          "wrapper": {
+            "width": "50"
+          }
+        },
+        {
+          "key": "field_formule_badge",
+          "label": "Pastille (facultatif)",
+          "name": "badge",
+          "type": "text",
+          "wrapper": {
+            "width": "50"
+          },
+          "placeholder": "Famille"
+        }
+      ]
+    },
+    {
+      "key": "field_tarifs_tab_part",
+      "label": "👤 Cours particuliers",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_cours_part_adherent",
+      "label": "Prix de l'heure — adhérents (€)",
+      "name": "cours_part_adherent",
+      "type": "text",
+      "placeholder": "40",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_cours_part_exterieur",
+      "label": "Prix de l'heure — non-adhérents (€)",
+      "name": "cours_part_exterieur",
+      "type": "text",
+      "placeholder": "50",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_tarifs_tab_creneaux",
+      "label": "🕐 Créneaux des cours",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_creneaux",
+      "label": "Créneaux (page Activités › Cours)",
+      "name": "creneaux",
+      "type": "repeater",
+      "layout": "table",
+      "button_label": "Ajouter un créneau",
+      "instructions": "Pensez aussi au planning de la semaine (Infos club › Horaires) si un horaire change.",
+      "sub_fields": [
+        {
+          "key": "field_creneau_groupe",
+          "label": "Colonne",
+          "name": "groupe",
+          "type": "select",
+          "choices": {
+            "jeunes": "Enfants & jeunes",
+            "adultes": "Adultes"
+          },
+          "default_value": "jeunes",
+          "wrapper": {
+            "width": "18"
+          }
+        },
+        {
+          "key": "field_creneau_nom",
+          "label": "Cours",
+          "name": "nom",
+          "type": "text",
+          "wrapper": {
+            "width": "32"
+          }
+        },
+        {
+          "key": "field_creneau_precision",
+          "label": "Précision (âge…)",
+          "name": "precision",
+          "type": "text",
+          "wrapper": {
+            "width": "22"
+          }
+        },
+        {
+          "key": "field_creneau_horaire",
+          "label": "Horaire",
+          "name": "horaire",
+          "type": "text",
+          "wrapper": {
+            "width": "28"
+          },
+          "placeholder": "Mer. 18h–20h"
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "options_page",
+        "operator": "==",
+        "value": "tarifs-cours"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true
+}

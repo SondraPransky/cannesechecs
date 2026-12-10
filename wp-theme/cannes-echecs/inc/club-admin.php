@@ -130,7 +130,9 @@ add_action('admin_head-index.php', function () {
         . '.ce-action:hover,.ce-action:focus{border-color:#C9A84C;box-shadow:0 4px 14px rgba(30,58,95,.08);color:#1E3A5F}'
         . '.ce-action .t{display:block;font-size:15px;font-weight:600;margin-bottom:4px}.ce-action .d{display:block;font-size:13px;color:#5b5968;line-height:1.45}'
         . '.ce-action.or{background:#1E3A5F;border-color:#1E3A5F;color:#fff}.ce-action.or .d{color:rgba(255,255,255,.75)}.ce-action.or:hover{color:#fff}'
-        . '.ce-aide{margin:22px 0 0;font-size:13px;color:#5b5968}</style>';
+        . '.ce-aide{margin:22px 0 0;font-size:13px;color:#5b5968}'
+        . '.ce-rappel{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fbf4e0;border:1px solid #C9A84C;border-radius:12px;padding:14px 18px;margin:0 0 14px;font-size:14px;color:#1E3A5F;font-weight:600}'
+        . '#ce_accueil_club .inside{position:relative}.ce-mode{position:absolute;top:24px;right:26px;font-size:13px;text-decoration:none}</style>';
 });
 function ce_accueil_club() {
     $now = time(); $fin = ce_fij_fin_ts(); $deb = ce_fij_debut_ts();
@@ -138,6 +140,10 @@ function ce_accueil_club() {
     $encart = (string) ce_opt('hero_widget', 'auto');
     $noms = ['auto' => 'Auto', '' => 'Auto', 'fij' => 'FIJ', 'rentree' => 'Rentrée', 'pico' => 'PICO', 'evenement' => 'Événement du calendrier', 'paques' => 'Open de Pâques', 'qualification' => 'Qualifications', 'actu' => 'Actualité à la une'];
     $a = fn($url, $t, $d, $cls = '') => '<a class="ce-action ' . $cls . '" href="' . esc_url($url) . '"><span class="t">' . esc_html($t) . '</span><span class="d">' . esc_html($d) . '</span></a>';
+    foreach (ce_rappels() as [$texte, $url, $bouton]) {
+        echo '<div class="ce-rappel"><span>' . esc_html($texte) . '</span><a class="button button-primary" href="' . esc_url($url) . '">' . esc_html($bouton) . '</a></div>';
+    }
+    echo '<a class="ce-mode" href="' . esc_url(admin_url('index.php?page=ce-mode-emploi')) . '">📖 Mode d\'emploi</a>';
     echo '<div class="ce-etat"><span>Saison <b>' . esc_html(ce_saison()) . '</b></span><span>FIJ ' . ce_fij_annee() . ' : <b>' . esc_html($fij) . '</b></span><span>Encart d\'accueil : <b>' . esc_html($noms[$encart] ?? $encart) . '</b></span></div>';
     echo '<div class="ce-actions">'
         . $a(admin_url('post-new.php?post_type=actualite'), '📰 Publier une actualité', 'Un résultat, un événement, une photo : titre, texte, photo, puis « Publier ».', 'or')
@@ -158,7 +164,10 @@ function ce_accueil_club() {
 // ══════════════════════════════════════════════════════════
 add_action('acf/init', function () {
     if (!function_exists('acf_add_options_sub_page')) return;
-    acf_add_options_sub_page(['page_title' => 'Nouvelle saison', 'menu_title' => '🍂 Nouvelle saison', 'menu_slug' => 'nouvelle-saison', 'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
+    acf_add_options_sub_page(['page_title' => 'Tarifs et cours',  'menu_title' => '💶 Tarifs et cours', 'menu_slug' => 'tarifs-cours',    'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
+    acf_add_options_sub_page(['page_title' => 'Open de Pâques',   'menu_title' => '🐣 Open de Pâques',  'menu_slug' => 'open-paques',     'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
+    acf_add_options_sub_page(['page_title' => 'Scolaire',         'menu_title' => '🏫 Scolaire',        'menu_slug' => 'scolaire',        'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
+    acf_add_options_sub_page(['page_title' => 'Nouvelle saison',  'menu_title' => '🍂 Nouvelle saison', 'menu_slug' => 'nouvelle-saison', 'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
 }, 20);
 add_action('acf/input/admin_footer', function () {
     $s = get_current_screen();
@@ -181,3 +190,85 @@ add_action('acf/input/admin_footer', function () {
 })();
 </script>
 <?php });
+
+// ══════════════════════════════════════════════════════════
+// 5. RAPPELS (accueil de l'admin)
+// ══════════════════════════════════════════════════════════
+/** [texte, lien, bouton] des choses à faire maintenant. */
+function ce_rappels(): array {
+    $r = []; $now = time(); $y = (int) wp_date('Y'); $m = (int) wp_date('n'); $j = (int) wp_date('j');
+    // Nouvelle saison : à partir du 15 juin, tant que la saison n'a pas été changée
+    if (($m > 6 || ($m === 6 && $j >= 15)) && ce_saison_an1() < $y) {
+        $r[] = ['C\'est bientôt la rentrée : préparez la saison ' . $y . '–' . ($y + 1) . '.', admin_url('admin.php?page=nouvelle-saison'), 'Préparer la saison'];
+    }
+    $fin = ce_fij_fin_ts();
+    // Bilan du FIJ : dès la fin, jusqu'à ce qu'un podium soit saisi (un mois au plus)
+    $podium = ce_opt('fij_podium_a_1', '') || ce_opt('fij_podium_b_1', '') || ce_opt('fij_podium_c_1', '');
+    if ($now > $fin && $now < $fin + 30 * DAY_IN_SECONDS && !$podium) {
+        $r[] = ['Le FIJ ' . ce_fij_annee() . ' est terminé : ajoutez le podium et les liens.', admin_url('admin.php?page=reglages-fij'), 'Remplir le bilan'];
+    }
+    // Dates du FIJ suivant : à partir du 1er septembre, tant que ce sont celles du FIJ passé
+    if ($now > $fin && ($m >= 9 || $y > (int) date('Y', $fin))) {
+        $r[] = ['Saisissez les dates du FIJ ' . (ce_fij_annee() + 1) . ' pour le remettre dans le menu du site.', admin_url('admin.php?page=reglages-fij'), 'Saisir les dates'];
+    }
+    return $r;
+}
+
+// ══════════════════════════════════════════════════════════
+// 6. MODE D'EMPLOI (page d'aide imprimable dans l'admin)
+// ══════════════════════════════════════════════════════════
+add_action('admin_menu', function () {
+    add_dashboard_page('Mode d\'emploi du site', '📖 Mode d\'emploi', 'edit_posts', 'ce-mode-emploi', 'ce_mode_emploi');
+});
+function ce_mode_emploi() {
+    $u = fn($p) => esc_url(admin_url($p));
+    $fiches = [
+        ['📰 Publier une actualité', [
+            'Menu <b>Actualités › Ajouter une actualité</b>.',
+            'Écrivez le <b>titre</b> et le texte.',
+            'À droite, choisissez la <b>catégorie</b>, un <b>résumé</b> d\'une phrase (affiché sur la carte) et la <b>photo principale</b>. Le <b>badge</b> (« 2e U12 », « Champion ») est facultatif.',
+            'Cliquez sur <b>Publier</b>. L\'actualité apparaît tout de suite sur le site.',
+        ], $u('post-new.php?post_type=actualite')],
+        ['🏠 Changer l\'encart sous la vidéo', [
+            'Menu <b>Réglages CE › Encart d\'accueil</b>.',
+            'Laissez sur <b>🔄 Auto</b> la plupart du temps : l\'encart suit la période (rentrée, FIJ, PICO de la semaine, Pâques…).',
+            'Pour annoncer un événement précis, choisissez <b>Événement du calendrier</b> puis l\'événement. Après sa date, l\'encart repasse tout seul en Auto.',
+            'Cliquez sur <b>Mettre à jour</b>.',
+        ], $u('admin.php?page=encart-accueil')],
+        ['📅 Ajouter un PICO ou un événement', [
+            'Menu <b>Réglages CE › Calendrier</b>.',
+            'Onglet PICO : ajoutez une ligne avec la <b>date</b> et le <b>lien HelloAsso</b> (s\'il n\'existe pas encore, laissez vide : le site affiche « Inscriptions à venir »).',
+            'Onglet Événements : stages, championnats, sorties… avec date, heure, lieu et lien d\'inscription.',
+            'Cliquez sur <b>Mettre à jour</b>. L\'agenda, la page Tournois et l\'encart se mettent à jour seuls ; un événement passé s\'affiche « Terminé ».',
+        ], $u('admin.php?page=calendrier')],
+        ['♟ Suivre un joueur en tournoi', [
+            'Menu <b>Suivi tournoi › Joueurs</b> : tapez le nom ou le code FFE du joueur, puis <b>Ajouter</b>.',
+            'Ses tournois apparaissent sur la page « En direct » du site après la prochaine mise à jour (toutes les quelques heures).',
+            'Un tournoi à ne pas montrer ? Onglet <b>Suivi</b>, bouton <b>Masquer</b> sur la ligne. On le réaffiche dans <b>Tournois masqués</b>.',
+        ], $u('admin.php?page=suivi-tournoi')],
+        ['🏆 Publier le classement Pico', [
+            'Après chaque PICO, menu <b>Classement Pico › Calculer le classement</b>.',
+            'Déposez les grilles du tournoi (fichiers FFE), vérifiez le classement, puis cliquez sur <b>Publier sur le site</b>.',
+        ], $u('admin.php?page=classement-pico-outil')],
+        ['🍂 Passer à la nouvelle saison (en juillet)', [
+            'Un bandeau doré vous le rappelle sur l\'accueil de l\'admin à partir du 15 juin.',
+            'Menu <b>Réglages CE › Nouvelle saison</b> : bouton <b>Préparer la saison suivante</b>, choisissez la <b>date de reprise des cours</b>, puis <b>Mettre à jour</b>. Toutes les années du site suivent.',
+            'Suivez ensuite la liste de la page : lien d\'adhésion HelloAsso, tarifs et créneaux, PICO de la saison, bilan scolaire, dates de l\'Open de Pâques.',
+        ], $u('admin.php?page=nouvelle-saison')],
+        ['★ Le FIJ, avant et après', [
+            'Menu <b>Réglages CE › FIJ</b> : dates des rondes, nombre d\'inscrits et liens vers les listes, tarifs.',
+            'Après le festival, onglet <b>Bilan</b> : le podium des Opens A, B, C et les liens vers l\'article et les photos. La page FIJ affiche « FIJ terminé » avec ce bilan.',
+            'Deux semaines après, le FIJ disparaît du menu ; il revient dès que vous saisissez les dates de l\'édition suivante (un rappel s\'affiche à partir du 1er septembre).',
+        ], $u('admin.php?page=reglages-fij')],
+    ];
+    echo '<div class="wrap ce-guide"><h1>📖 Mode d\'emploi du site</h1>'
+        . '<p class="ce-guide-intro">Le site change tout seul selon la date. Ces fiches servent à mettre à jour les informations. <button type="button" class="button" onclick="window.print()">Imprimer</button></p>';
+    foreach ($fiches as [$t, $etapes, $lien]) {
+        echo '<section class="ce-fiche"><h2>' . esc_html($t) . '</h2><ol>';
+        foreach ($etapes as $e) echo '<li>' . wp_kses($e, ['b' => []]) . '</li>';
+        echo '</ol><p class="ce-fiche-lien"><a href="' . $lien . '">Ouvrir cette page →</a></p></section>';
+    }
+    echo '<p class="ce-guide-intro">Un doute, une erreur ? Rien n\'est grave : tout se corrige en revenant sur la même page. Les actualités supprimées restent 30 jours dans la corbeille.</p></div>';
+    echo '<style>.ce-guide{max-width:820px}.ce-guide-intro{font-size:14px;color:#3c434a}.ce-fiche{background:#fff;border:1px solid #e5e0d8;border-radius:12px;padding:6px 24px 14px;margin:16px 0;break-inside:avoid}.ce-fiche h2{color:#1E3A5F;font-size:18px}.ce-fiche li{font-size:14px;line-height:1.6;margin-bottom:6px}.ce-fiche-lien{margin:4px 0 0}'
+        . '@media print{#adminmenumain,#wpadminbar,#wpfooter,.ce-fiche-lien,.ce-guide-intro .button,.notice{display:none!important}#wpcontent{margin-left:0!important}.ce-fiche{border-color:#999}}</style>';
+}

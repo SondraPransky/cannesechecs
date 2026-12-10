@@ -19,7 +19,7 @@ get_header(); ?>
 
           <h1>Cannes <em>Échecs</em></h1>
           <p class="sub">Club d'excellence depuis 1985</p>
-          <p class="desc">Des cours pour enfants et adultes, des tournois toute la saison et une équipe jeunes dix fois championne de France. Un club de plus de 200 membres, en plein cœur de Cannes.</p>
+          <p class="desc">Des cours pour enfants et adultes, des tournois toute la saison et une équipe jeunes <?php echo ce_nb_mot(ce_nb_titres()); ?> fois championne de France. Un club de plus de <?php echo esc_html(ce_membres()); ?> membres, en plein cœur de Cannes.</p>
           <div class="home-hero-btns">
             <button class="btn btn-gold" onclick="goTo('adhesion')">Rejoindre le club</button>
             <button class="btn btn-outline-white" onclick="goTo('club')">Découvrir le club</button>
@@ -60,9 +60,9 @@ get_header(); ?>
   <!-- Barre stats -->
   <div class="stats-band">
     <div class="container stats-band-inner">
-      <div class="sb-item"><div class="sb-num">200+</div><div class="sb-label">Membres actifs</div></div>
-      <div class="sb-item"><div class="sb-num">10×</div><div class="sb-label">Champion de France Jeunes</div></div>
-      <div class="sb-item"><div class="sb-num">30+</div><div class="sb-label">Ans d'intervention scolaire</div></div>
+      <div class="sb-item"><div class="sb-num"><?php echo esc_html(ce_membres()); ?>+</div><div class="sb-label">Membres actifs</div></div>
+      <div class="sb-item"><div class="sb-num"><?php echo ce_nb_titres(); ?>×</div><div class="sb-label">Champion de France Jeunes</div></div>
+      <div class="sb-item"><div class="sb-num"><?php echo esc_html(ce_ans_scolaire()); ?>+</div><div class="sb-label">Ans d'intervention scolaire</div></div>
       <div class="sb-item"><div class="sb-num">FFE</div><div class="sb-label">Label Club Formateur</div></div>
     </div>
   </div>
@@ -152,7 +152,7 @@ get_header(); ?>
   <section class="section-cta">
     <div class="cta-inner">
       <h2>Rejoignez<br><em>Cannes Échecs</em></h2>
-      <p>Inscription en ligne sécurisée via HelloAsso. Dès 60€/an, licence FFE incluse. Tous niveaux, tous âges.</p>
+      <p>Inscription en ligne sécurisée via HelloAsso. Dès <?php echo esc_html(ce_prix_min()); ?>/an, licence FFE incluse. Tous niveaux, tous âges.</p>
       <div class="cta-btns">
         <button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">S'inscrire maintenant</button>
         <button class="btn btn-outline-white btn-lg" onclick="goTo('club')">Découvrir le club</button>
