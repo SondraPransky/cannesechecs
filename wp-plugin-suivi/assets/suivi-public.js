@@ -69,17 +69,26 @@
 
   // ---------- Noms ----------
   // « NEGRE Emilie » → « Emilie NEGRE » ; « Nikolaidis, Konstantinos » → « Konstantinos Nikolaidis ».
+  // « SHUKHMAN Anna », « ADHIBAN B. », « Sarana, Alexey » → « Anna Shukhman », « Adhiban B. », « Alexey Sarana »
+  var PARTICULES = /^(de|du|des|d'|van|von|der|den|da|di|del|della|le|la)$/;
+  function casse(m, i) {
+    if (!/[A-ZÀ-Ý]{2}/.test(m) || /[a-zà-ÿ]/.test(m)) return m;            // déjà en minuscules, ou initiale « B. »
+    var b = m.toLowerCase();
+    if (i > 0 && PARTICULES.test(b)) return b;
+    return b.replace(/(^|[-'’])([a-zà-ÿ])/g, function (x, a, c) { return a + c.toUpperCase(); });
+  }
+  function joli(t) { return t.split(/\s+/).map(casse).join(' '); }
   function prenomNom(n) {
     var s = String(n || '').trim();
     if (!s) return '';
     if (s.indexOf(',') > 0) {
       var p = s.split(',');
-      return esc(p.slice(1).join(',').trim() + ' ' + p[0].trim());
+      return esc(joli(p.slice(1).join(',').trim()) + ' ' + joli(p[0].trim()));
     }
     var mots = s.split(/\s+/), nom = [];
     while (mots.length && !/[a-zà-ÿ]/.test(mots[0])) nom.push(mots.shift());
-    if (!mots.length || !nom.length) return esc(s);
-    return esc(mots.join(' ')) + ' <span class="sd-nom-f">' + esc(nom.join(' ')) + '</span>';
+    if (!mots.length || !nom.length) return esc(joli(s));
+    return esc(mots.join(' ')) + ' <span class="sd-nom-f">' + esc(joli(nom.join(' '))) + '</span>';
   }
   function prenomNomTexte(n) { return prenomNom(n).replace(/<[^>]+>/g, ''); }
 
