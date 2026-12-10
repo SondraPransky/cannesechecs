@@ -1007,8 +1007,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 // ── HERO WIDGET ─────────────────────────────────────
 const HERO_WIDGETS = {
   fij: () => `
-    <div class="fij-hero-card-label">Tournois d'échecs du FIJ 2027</div>
-    <h2>Festival International <br>des Jeux de Cannes</h2>
+    <h2>Festival International des Jeux 2027</h2>
     <div class="cd-title">Ouverture des inscriptions dans</div>
     <div class="cd cd-sm" style="margin-bottom:20px">
       <div class="u"><span class="n" id="h-cd-j">--</span><span class="l">Jours</span></div>
