@@ -35,6 +35,7 @@ function ce_formules(): array {
         ['nom' => 'Cours adultes','public' => 'Échecs Adultes', 'prix' => '290', 'details' => "Cours collectif du mercredi\nDébutants 17h30–18h30, confirmés 18h30–20h\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
         ['nom' => 'École Famille','public' => '2 membres',      'prix' => '550', 'details' => "2 membres du même foyer\nLicences FFE incluses\n3 membres : **830€**", 'vedette' => 1, 'badge' => 'Famille'],
         ['nom' => 'Licence A',    'public' => 'Accès libre',    'prix' => '60',  'details' => "Adhésion sans cours ni interclubs\nAccès libre au club\nParticipation PICO gratuite", 'vedette' => 0, 'badge' => ''],
+        ['nom' => 'Licence B',    'public' => 'Loisir',         'prix' => '10',  'details' => "Adhésion au club\nLicence FFE B incluse\nTournois rapides et blitz", 'vedette' => 0, 'badge' => ''],
     ]);
 }
 /** Prix le plus bas des formules (« Dès 60€/an »). */

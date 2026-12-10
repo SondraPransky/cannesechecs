@@ -77,7 +77,7 @@ function transformLinks(frag) {
              .replace('<div class="palm-x">10×</div>', '<div class="palm-x"><?php echo ce_nb_titres(); ?>×</div>')
              .replace(/(<div class="palm-groups">)[\s\S]*?(<\/div>\n        <div class="palm-second">)/, '$1<?php echo ce_html_palmares(); ?>$2')
              .replace(/Également <strong>4× vice-champion<\/strong>[^<]*<strong>5× médaille de bronze<\/strong>[^<]*\./, '<?php echo ce_html_palmares_second(); ?>')
-             .replace('Dès 60€/an', 'Dès <?php echo esc_html(ce_prix_min()); ?>/an');
+             .replace(/Dès \d+€\/an/, 'Dès <?php echo esc_html(ce_prix_min()); ?>/an');
   // Scolaire
   frag = frag.replace('depuis plus de 30 ans. Nos formateurs', 'depuis plus de <?php echo esc_html(ce_ans_scolaire()); ?> ans. Nos formateurs')
              .replace(/(font-weight:700">)12(<\/div><div[^>]*>Écoles partenaires)/, '$1<?php echo esc_html(ce_scol(\'ecoles\')); ?>$2')
@@ -90,8 +90,8 @@ function transformLinks(frag) {
   // Programme du FIJ (dates des rondes) et aperçu des tarifs (page Horaires)
   frag = frag.replace(/(<div class="fij-prog"[^>]*>\n\s*<div style="position:absolute;left:10px[^>]*><\/div>)[\s\S]*?(<\/div>\n      <p class="fij-rappel-bye")/, '$1<?php echo ce_html_fij_programme(); ?>$2');
   frag = frag.replace(/(<div class="tarifs-chiffres"[^>]*>)[\s\S]*?(<\/div>\n\s*<button class="btn btn-gold" style="flex-shrink:0")/, '$1<?php echo ce_html_tarifs_reperes(); ?>$2')
-             .replace(/>6 formules d'adhésion</, '><?php echo count(ce_formules()); ?> formules d\'adhésion<')
-             .replace('>Voir les 6 formules<', '>Voir les <?php echo count(ce_formules()); ?> formules<');
+             .replace(/>\d+ formules d'adhésion</, '><?php echo count(ce_formules()); ?> formules d\'adhésion<')
+             .replace(/>Voir les \d+ formules</, '>Voir les <?php echo count(ce_formules()); ?> formules<');
   // Bloc FIJ de l'accueil (Réglages CE › FIJ › Accueil)
   frag = frag.replace("<p class=\"desc\">Chaque février au Palais des Festivals, Cannes Échecs organise les tournois d'échecs du plus grand festival de jeux du monde.</p>", "<p class=\"desc\"><?php echo esc_html(ce_opt('fij_accueil_texte', 'Chaque février au Palais des Festivals, Cannes Échecs organise les tournois d\\'échecs du plus grand festival de jeux du monde.')); ?></p>")
              .replace('<dd>2 100 Elo et plus</dd>', "<dd><?php echo esc_html(ce_opt('fij_open_a', '2 100 Elo et plus')); ?></dd>")
@@ -326,7 +326,7 @@ js = js.replace("new Date('2027-01-01T00:00:00')", "new Date(FIJ_ANNEE + '-01-01
     <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi open homologué`, `margin-bottom:6px">\${PAQUES_TXT}</div>
     <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi open homologué`)
        .replace(`<button class="btn btn-gold btn-full btn-sm" onclick="haOpen(HELLOASSO.paques,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</button>`, `\${PAQUES_OUVERT ? '<button class="btn btn-gold btn-full btn-sm" onclick="haOpen(HELLOASSO.paques,\\'_blank\\',\\'noopener,noreferrer\\')">S\\'inscrire sur HelloAsso</button>' : '<button class="btn btn-gold btn-full btn-sm" disabled style="opacity:.6;cursor:default">Inscriptions à venir</button>'}`)
-       .replace('<div class="n">Dès 60€</div>', '<div class="n">Dès ${PRIX_MIN}</div>');
+       .replace(/<div class="n">Dès \d+€<\/div>/, '<div class="n">Dès ${PRIX_MIN}</div>');
 
 // Équipe : sous WP les photos sont des URLs absolues, pas des chemins photos/
 js = js.replace("m.avatar.indexOf('photos/') === 0", "/^(https?:|photos\\/)/.test(m.avatar)");
