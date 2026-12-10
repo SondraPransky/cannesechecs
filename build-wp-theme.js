@@ -61,6 +61,8 @@ function transformLinks(frag) {
     (m, cls, slug, label) => '<a class="' + cls + '" href="' + phpUrl(slug) + '">' + label + '</a>');
   frag = frag.replace(/<button class="(nav-mobile-link[^"]*)" onclick="mobileGoTo\('(\w+)','(\w+)'\)">([\s\S]*?)<\/button>/g,
     (m, cls, page, tab, label) => '<a class="' + cls + '" href="' + phpUrl(page) + '#' + page + '-' + tab + '">' + label + '</a>');
+  // Photo de présentation du club (modifiable dans Réglages CE)
+  frag = frag.replace(/src="photos\/francejeunes_albi13\.jpg"/g, 'src="<?php echo esc_url(ce_photo_club_url()); ?>"');
   // Logo du thème
   frag = frag.replace(/src="logo-cannes-echecs\.png"/g,
     'src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/logo-cannes-echecs.png"');
@@ -391,6 +393,7 @@ if (fs.existsSync(LOGOS_SRC)) {
 
 // Photos de l'équipe (page Club) : valeurs par défaut tant que Réglages CE › Infos club › Équipe est vide
 fs.mkdirSync(path.join(THEME, 'assets', 'img', 'equipe'), { recursive: true });
+fs.copyFileSync(path.join(__dirname, 'photos', 'francejeunes_albi13.jpg'), path.join(THEME, 'assets', 'img', 'club-presentation.jpg'));
 for (const f of ['joffrey.jpg', 'delphine.jpg', 'romuald_photostaff.jpg', 'marlies.jpg']) {
   fs.copyFileSync(path.join(__dirname, 'photos', f), path.join(THEME, 'assets', 'img', 'equipe', f));
 }

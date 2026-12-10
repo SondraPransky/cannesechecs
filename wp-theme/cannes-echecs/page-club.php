@@ -27,7 +27,7 @@ get_header(); ?>
           <p>Nous accueillons aussi bien les enfants qui découvrent le jeu que les joueurs classés, et nous enseignons les échecs dans les écoles depuis plus de trente ans.</p>
           <p>Plus de 200 membres et dix titres de champion de France jeunes plus tard, notre ambition reste la même : rendre les échecs accessibles à tous.</p>
         </div>
-        <div class="club-histoire-img" aria-hidden="true"><img class="chi-logo" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/logo-cannes-echecs.png" alt="" width="150" height="150" loading="lazy" decoding="async"><span class="chi-cap">Cannes, depuis 1985</span></div>
+        <figure class="club-histoire-img club-histoire-photo"><img src="<?php echo esc_url(ce_photo_club_url()); ?>" alt="Les jeunes de Cannes Échecs au Championnat de France Jeunes à Albi" width="1000" height="750" loading="lazy" decoding="async"><figcaption class="chi-cap">Championnat de France Jeunes, Albi</figcaption></figure>
       </div>
     </div>
   </section>

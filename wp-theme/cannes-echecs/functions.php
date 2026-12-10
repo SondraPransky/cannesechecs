@@ -176,6 +176,13 @@ function ce_opt_date(string $key, string $default): string {
     return str_replace(' ', 'T', ce_opt($key, $default));
 }
 
+// Photo de présentation de la page Club (Réglages CE › Infos club › Équipe, sinon photo d'Albi du thème)
+function ce_photo_club_url(): string {
+    $img = function_exists('get_field') ? get_field('photo_presentation', 'option') : null;
+    if (is_array($img)) return $img['sizes']['large'] ?? $img['url'];
+    return get_template_directory_uri() . '/assets/img/club-presentation.jpg';
+}
+
 // URL de l'image principale d'une actualité (ACF, sinon vignette WP)
 function ce_actu_image_url(int $post_id, string $size = 'large'): string {
     $img = function_exists('get_field') ? get_field('image_principale', $post_id) : null;

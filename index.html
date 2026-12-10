@@ -529,6 +529,10 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 /* motif retiré (moins de damier, 2026-11-17) */ .club-histoire-img::before{display:none}
 .chi-logo{position:relative;width:150px;height:150px;border-radius:var(--r-card);box-shadow:0 0 44px rgba(201,168,76,.35),0 20px 40px rgba(0,0,0,.5)}
 .chi-cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.club-histoire-photo{margin:0;display:block}
+.club-histoire-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.club-histoire-photo::after{content:'';position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(7,10,18,.72),transparent);pointer-events:none}
+.club-histoire-photo .chi-cap{z-index:1;color:rgba(255,255,255,.88)}
 /* Tournois — point focal « Prochain PICO » + calendrier auto-surligné (JS: initPicoNext) */
 .pico-next{background:linear-gradient(135deg,#fff,var(--gold-pale));border:1.5px solid rgba(201,168,76,.45);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 10px 30px rgba(201,168,76,.14)}
 .pn-cal{flex-shrink:0;width:58px;text-align:center;background:var(--bleu);border-radius:10px;padding:8px 0;box-shadow:0 6px 16px rgba(30,58,95,.3)}
@@ -1111,7 +1115,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   #page-partenaires .partner-card p{font-size:12.5px !important;line-height:1.45 !important}
   /* ── Passe mobile n° 2 ── */
   /* Club — grande carte qui ne montre que le logo (déjà dans la barre du haut) */
-  .club-histoire-img{display:none !important}
+  .club-histoire-img:not(.club-histoire-photo){display:none !important}
   /* Accueil — bouton « Découvrir le FIJ 2027 » déjà dans la section FIJ un écran plus bas */
   #hero-widget > button[onclick="goTo('fij')"]{display:none}
   #hero-widget > .cd{margin-bottom:4px !important}
@@ -1473,7 +1477,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
           <p>Nous accueillons aussi bien les enfants qui découvrent le jeu que les joueurs classés, et nous enseignons les échecs dans les écoles depuis plus de trente ans.</p>
           <p>Plus de 200 membres et dix titres de champion de France jeunes plus tard, notre ambition reste la même : rendre les échecs accessibles à tous.</p>
         </div>
-        <div class="club-histoire-img" aria-hidden="true"><img class="chi-logo" src="logo-cannes-echecs.png" alt="" width="150" height="150" loading="lazy" decoding="async"><span class="chi-cap">Cannes, depuis 1985</span></div>
+        <figure class="club-histoire-img club-histoire-photo"><img src="photos/francejeunes_albi13.jpg" alt="Les jeunes de Cannes Échecs au Championnat de France Jeunes à Albi" width="1000" height="750" loading="lazy" decoding="async"><figcaption class="chi-cap">Championnat de France Jeunes, Albi</figcaption></figure>
       </div>
     </div>
   </section>
