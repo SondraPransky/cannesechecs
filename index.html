@@ -5061,12 +5061,12 @@ function calTous() {
   calTrier(C.pico).forEach(function (p) {
     tous.push({ d: p.d, fin: null, heure: p.heure || '', cat: 'tournois', type: 'pico', lien: '', inscription: p.lien || '',
       titre: p.nom ? p.nom : 'PICO ' + (/^[aeiouéèêâ]/i.test(CAL_MOIS[p.d.getMonth()]) ? "d'" : 'de ') + CAL_MOIS[p.d.getMonth()] + ' ' + p.d.getFullYear(),
-      desc: '5 rondes, réservé aux jeunes. Gratuit pour les membres, 5 € sinon (premier tournoi offert)', label: 'Tournoi' });
+      desc: 'Tournoi des jeunes en 5 rondes. Gratuit pour les adhérents, 5 € sinon.', label: 'Tournoi' });
   });
   calTrier(C.rapide).forEach(function (r) {
     tous.push({ d: r.d, fin: null, heure: r.heure || '', cat: 'soirees', type: 'rapide', lien: '',
       titre: r.d.getDay() === 5 ? 'Rapide du vendredi' : 'Open rapide',
-      desc: '5 rondes de 10 min + 3 s, homologué FIDE, 5 €, 50 € de prix. Pointage à 19h00, sans inscription', label: 'Soirée' });
+      desc: '5 rondes de 10 min + 3 s, homologué FIDE. 5 €, 50 € de prix, sans inscription.', label: 'Soirée' });
   });
   calTrier(C.evenements).forEach(function (e) {
     var cats = { tournois: 'Tournoi', formation: 'Cours & Formation', stages: 'Stage', soirees: 'Soirée', competitions: 'Compétition FFE' };
@@ -5905,10 +5905,9 @@ const HERO_WIDGETS = {
     window.__heroLien = ev.inscription;
     return `
     <div class="fij-hero-card-label">${calEsc(ev.label)}</div>
-    <h2 style="font-size:22px">${calEsc(ev.titre)}</h2>
-    <div class="cd-title" style="margin-bottom:10px">Date</div>
-    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px">${calEsc(date)}${ev.heure ? ' · ' + calEsc(ev.heure) : ''}</div>
-    <div style="font-size:12px;color:rgba(255,255,255,.6);margin-bottom:18px;line-height:1.7">${calEsc(ev.desc || '')}${ev.lieu ? '<br>' + calEsc(ev.lieu) : ''}</div>
+    <h2 style="font-size:24px;margin-bottom:6px">${calEsc(ev.titre)}</h2>
+    <div style="font-size:15px;font-weight:600;color:var(--gold-pale);margin-bottom:14px">${calEsc(date)}${ev.heure ? ' · ' + calEsc(ev.heure) : ''}</div>
+    <p style="font-size:14px;color:rgba(255,255,255,.75);margin:0 0 20px;line-height:1.6;text-wrap:pretty">${calEsc(ev.desc || '')}${ev.lieu ? '<br>' + calEsc(ev.lieu) : ''}</p>
     ${ev.type === 'rapide' ? '' : ok ? '<button class="btn btn-gold btn-full btn-sm" onclick="calOuvrir(window.__heroLien)">S\'inscrire</button>' : '<button class="btn btn-gold btn-full btn-sm" disabled style="opacity:.6;cursor:default">Inscriptions à venir</button>'}
     <button class="btn btn-full btn-sm" style="margin-top:8px;background:none;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2)" onclick="goTo('agenda')">Voir l'agenda</button>`;
   },
