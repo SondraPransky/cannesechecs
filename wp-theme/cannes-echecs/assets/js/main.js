@@ -147,6 +147,12 @@ function renderFijSbInscrits() {
           + '</div>';
       }).join('') + '</div>';
 }
+// Accueil, bloc FIJ : nombre d'inscrits au bout de chaque Open (liste FFE, Réglages CE › FIJ › Inscrits) ; caché tant qu'il n'y en a pas
+document.querySelectorAll('.fij-opens-n[data-open]').forEach(function (el) {
+  var d = typeof FIJ_INSCRITS !== 'undefined' && FIJ_INSCRITS[el.dataset.open];
+  var n = d ? +d.count || 0 : 0;
+  if (n > 0) { el.innerHTML = '<b>' + n + '</b>' + (n > 1 ? 'inscrits' : 'inscrit'); el.hidden = false; }
+});
 function fijTalonAction() {
   var t = document.getElementById('fij-talon');
   if (t && t.dataset.etat === 'avant') haOpen(HELLOASSO.fij, '_blank', 'noopener,noreferrer'); else goTo('fij');

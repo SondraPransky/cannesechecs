@@ -354,6 +354,8 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .fij-opens div{display:flex;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 .fij-opens dt{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold-pale);min-width:84px}
 .fij-opens dd{margin:0;font-size:14.5px;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+.fij-opens-n{margin-left:auto;font-size:13px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fij-opens-n b{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-right:5px}
 .fij-opens-note{font-size:13px;color:rgba(255,255,255,.55);margin:0 0 26px}
 .fij-lien{color:var(--gold);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(201,168,76,.45)}
 .fij-lien:hover{text-decoration-color:var(--gold)}

@@ -99,9 +99,9 @@ get_header(); ?>
           <div class="gold-bar"></div>
           <p class="desc"><?php echo esc_html(ce_opt('fij_accueil_texte', 'Chaque février au Palais des Festivals, Cannes Échecs organise les tournois d\'échecs du plus grand festival de jeux du monde.')); ?></p>
           <dl class="fij-opens">
-            <div><dt>Open A</dt><dd><?php echo esc_html(ce_opt('fij_open_a', '2 100 Elo et plus')); ?></dd></div>
-            <div><dt>Open B</dt><dd><?php echo esc_html(ce_opt('fij_open_b', 'de 1 600 à 2 200')); ?></dd></div>
-            <div><dt>Open C</dt><dd><?php echo esc_html(ce_opt('fij_open_c', 'moins de 1 700')); ?></dd></div>
+            <div><dt>Open A</dt><dd><?php echo esc_html(ce_opt('fij_open_a', '2 100 Elo et plus')); ?></dd><span class="fij-opens-n" data-open="openA" hidden></span></div>
+            <div><dt>Open B</dt><dd><?php echo esc_html(ce_opt('fij_open_b', 'de 1 600 à 2 200')); ?></dd><span class="fij-opens-n" data-open="openB" hidden></span></div>
+            <div><dt>Open C</dt><dd><?php echo esc_html(ce_opt('fij_open_c', 'moins de 1 700')); ?></dd><span class="fij-opens-n" data-open="openC" hidden></span></div>
           </dl>
           <p class="fij-opens-note"><?php echo esc_html(ce_opt('fij_accueil_note', 'Neuf rondes homologuées FIDE, normes de MI et de GMI possibles.')); ?></p>
           <a class="fij-lien" href="<?php echo esc_url(home_url('/fij/')); ?>">Programme, tarifs et inscrits sur la page du FIJ</a>

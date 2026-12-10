@@ -431,6 +431,8 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .fij-opens div{display:flex;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 .fij-opens dt{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold-pale);min-width:84px}
 .fij-opens dd{margin:0;font-size:14.5px;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+.fij-opens-n{margin-left:auto;font-size:13px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fij-opens-n b{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-right:5px}
 .fij-opens-note{font-size:13px;color:rgba(255,255,255,.55);margin:0 0 26px}
 .fij-lien{color:var(--gold);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(201,168,76,.45)}
 .fij-lien:hover{text-decoration-color:var(--gold)}
@@ -1439,9 +1441,9 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
           <div class="gold-bar"></div>
           <p class="desc">Chaque février au Palais des Festivals, Cannes Échecs organise les tournois d'échecs du plus grand festival de jeux du monde.</p>
           <dl class="fij-opens">
-            <div><dt>Open A</dt><dd>2 100 Elo et plus</dd></div>
-            <div><dt>Open B</dt><dd>de 1 600 à 2 200</dd></div>
-            <div><dt>Open C</dt><dd>moins de 1 700</dd></div>
+            <div><dt>Open A</dt><dd>2 100 Elo et plus</dd><span class="fij-opens-n" data-open="openA" hidden></span></div>
+            <div><dt>Open B</dt><dd>de 1 600 à 2 200</dd><span class="fij-opens-n" data-open="openB" hidden></span></div>
+            <div><dt>Open C</dt><dd>moins de 1 700</dd><span class="fij-opens-n" data-open="openC" hidden></span></div>
           </dl>
           <p class="fij-opens-note">Neuf rondes homologuées FIDE, normes de MI et de GMI possibles.</p>
           <a class="fij-lien" onclick="goTo('fij')">Programme, tarifs et inscrits sur la page du FIJ</a>
@@ -3137,6 +3139,12 @@ function renderFijSbInscrits() {
           + '</div>';
       }).join('') + '</div>';
 }
+// Accueil, bloc FIJ : nombre d'inscrits au bout de chaque Open (liste FFE, Réglages CE › FIJ › Inscrits) ; caché tant qu'il n'y en a pas
+document.querySelectorAll('.fij-opens-n[data-open]').forEach(function (el) {
+  var d = typeof FIJ_INSCRITS !== 'undefined' && FIJ_INSCRITS[el.dataset.open];
+  var n = d ? +d.count || 0 : 0;
+  if (n > 0) { el.innerHTML = '<b>' + n + '</b>' + (n > 1 ? 'inscrits' : 'inscrit'); el.hidden = false; }
+});
 function fijTalonAction() {
   var t = document.getElementById('fij-talon');
   if (t && t.dataset.etat === 'avant') haOpen(HELLOASSO.fij, '_blank', 'noopener,noreferrer'); else goTo('fij');
