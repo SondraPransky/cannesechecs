@@ -655,6 +655,10 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .tab-bar-inner{display:flex;align-items:center;gap:0;padding:0 40px;max-width:1200px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .tab-bar-inner::-webkit-scrollbar{display:none}
 .tab-wp-only,.nav-wp-only{display:none}
+.direct-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.direct-outils{flex:0 1 340px;min-width:260px}
+.direct-outils:empty{display:none}
+@media(max-width:720px){.direct-outils{flex-basis:100%}}
 .lib-court{display:none}  /* onglet servi par WordPress seulement (build-wp-theme.js retire la classe) */
 .tab-btn{background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:16px 22px;white-space:nowrap;transition:color .2s,border-color .2s}
 .tab-btn:hover{color:var(--bleu)}
@@ -1630,8 +1634,13 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
   <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>En direct</span></div>
-      <h1>Nos joueurs en tournoi</h1>
-      <p class="hero-desc">Les résultats des joueurs du club, ronde par ronde, mis à jour automatiquement.</p>
+      <div class="direct-tete">
+        <div>
+          <h1>Les Cannois en tournoi</h1>
+          <p class="hero-desc">Les résultats des joueurs du club, ronde par ronde, mis à jour automatiquement.</p>
+        </div>
+        <div class="suivi-direct direct-outils" data-suivi-barre></div>
+      </div>
     </div>
   </section>
   <section style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire)">

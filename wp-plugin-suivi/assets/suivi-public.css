@@ -239,3 +239,13 @@
 @media (prefers-reduced-motion: reduce) { .sd-carte-r, .sd-jl-chev { transition: none; } }
 .sd-c-l .sd-m-adv, .sd-m-adv.sd-m-muet { white-space: normal; overflow: visible; }
 @media (max-width: 720px) { .sd-mini, .sd-c-l { grid-template-columns: 34px 12px minmax(0, 1fr) 38px 24px; gap: 6px; } }
+
+/* Barre (recherche + mise à jour) remontée dans l'en-tête de la page */
+.sd-barre-deplacee .sd-barre { flex-direction: column; align-items: stretch; gap: 8px; margin: 0; }
+.sd-barre-deplacee .sd-barre .sd-maj { order: 1; font-size: 13px; color: var(--sd-muted); text-align: right; }
+.sd-barre-deplacee .sd-cherche { flex: 1 1 auto; }
+@media (max-width: 720px) { .sd-barre-deplacee .sd-barre .sd-maj { text-align: left; } }
+/* Plus d'air entre les titres de section et leur encart */
+.sd-titre { margin-bottom: 22px; }
+.sd-bloc + .sd-bloc { margin-top: 48px; }
+.sd-barre-ailleurs .sd-corps > .sd-bloc:first-child { margin-top: 4px; }

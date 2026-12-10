@@ -10,8 +10,13 @@ get_header(); ?>
   <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>En direct</span></div>
-      <h1>Nos joueurs en tournoi</h1>
-      <p class="hero-desc">Les résultats des joueurs du club, ronde par ronde, mis à jour automatiquement.</p>
+      <div class="direct-tete">
+        <div>
+          <h1>Les Cannois en tournoi</h1>
+          <p class="hero-desc">Les résultats des joueurs du club, ronde par ronde, mis à jour automatiquement.</p>
+        </div>
+        <div class="suivi-direct direct-outils" data-suivi-barre></div>
+      </div>
     </div>
   </section>
   <section style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire)">
