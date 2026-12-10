@@ -1,0 +1,362 @@
+{
+ "pico-rentree": {
+  "resume": "50 enfants pour le Pico de rentrée. Petro Kalinin, Ivan Samoilenko, Logan Spartoli Feber et Emre Balzarotti grands vainqueurs.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "chess-planet": {
+  "resume": "Émilie Nègre, Marlies et Irina représentent la France, les Pays-Bas et la Roumanie au Championnat d'Europe et aux Mondiaux Jeunes.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "pico-oct": {
+  "resume": "80 enfants réunis pour l'édition d'octobre. Emre Balzarotti (CP/CE), Aurel Sudre (CM) et Julia De Labaca (Collèges) vainqueurs.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "dept-jeunes-2025": {
+  "resume": "23 qualifiés sur 39 engagés pour la finale régionale à Aubagne. Podiums en U8, U10, U14, U16 et U18.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "pico-noel": {
+  "resume": "Près de 100 enfants et le Père Noël comme invité surprise ! Palmarès complet en CP, CE, CM et Collèges.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "open-hiver-nice": {
+  "resume": "Nos joueurs clôturent la saison 2025 au 40ᵉ Open d'Hiver de Nice organisé par l'Échiquier Niçois.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "top-jeunes-vincennes": {
+  "resume": "Victoire 8-4 face à Vincennes en dernière ronde. 100% de victoires ce week-end. Cannes qualifié pour la Poule Haute !",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "pico-rois": {
+  "resume": "80 enfants, galette des rois pour le goûter. Romeo Despinose, Rafael Ostapiuk, Arthur Cognet et Mete Balzarotti s'imposent.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "stan-dept-ecoles": {
+  "resume": "12 écoles des AM réunies au club. Stanislas 🥇, Jeanne de France 🥈, Sainte-Marie 🥉. Finale académique le 18 mars à Cannes.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "stan-dept-colleges": {
+  "resume": "Le club accueillait la finale 06. Stanislas I champion, 5 équipes qualifiées pour l'académique dont Stanislas II.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "shn-2026": {
+  "resume": "Rajat Makkar, Émilie Nègre, Émilie Alfano et Cyrielle Duchatel sur les listes ministérielles des Sportifs de Haut Niveau 2026.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "pico-stvalentin": {
+  "resume": "70 enfants pour le Pico des vacances. Hansil et Kévin Sorendre, Liel Perrin et Julia De Labaca s'imposent dans leur catégorie.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "paca-jeunes": {
+  "resume": "19 jeunes à Aubagne, 10 qualifications décrochées. Chloé Tang et Marie-Isabelle Dobre Championnes PACA, Vihaan Mohanty bronze.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "fij-open-a": {
+  "resume": "Beau plateau pour l'Open A du 39ᵉ FIJ Cannes. Bogdanov s'impose devant Droin et Harshavardhan. Classement complet des 14 premiers.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "cannes2-n1": {
+  "resume": "Victoire 9-7 contre Sainte-Foy Échecs en dernière ronde. Cannes II 1ʳᵉ du groupe Sud de Nationale 1 !",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "pico-mars": {
+  "resume": "Record de participation avec 91 enfants malgré la météo. Palmarès complet en CP, CE, CM et Collèges. Prochain Pico le 11 avril.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "sainte-marie-academie": {
+  "resume": "Sainte-Marie remporte la finale académique scolaire — 10 écoles des AM/Var. Qualifiée pour la finale nationale dans le Gers.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "stan-academique": {
+  "resume": "Stan remporte la finale académique des collèges à Draguignan (5/5). Qualifié pour la finale nationale à Bischeim.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "open-paques": {
+  "resume": "Beau tournoi de Pâques à Cannes. George Marwan Vayanos s'impose dans une atmosphère conviviale et compétitive.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "pico-paques": {
+  "resume": "70 enfants pour le Pico de Pâques. Chocolats, bonne humeur et palmarès complet en 4 catégories.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "albi": {
+  "resume": "Rajat Makkar Champion de France U20, 3 médailles de bronze (Dobre, Duchatel, Lyubimov). Cannes 3ᵉ au classement des clubs.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "quartier": {
+  "resume": "Stand animé par Nicolas et Joffrey à la Place du Marché (La Bocca). Prochain RDV le 5 juin place Taras Chevtchenko.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "top12f": {
+  "resume": "Reversées dans la Poule de la Mort, nos joueuses n'ont pu éviter la descente en N1F malgré de beaux combats. Tout le cœur de l'équipe.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "mulhouse": {
+  "resume": "Cannes Échecs termine 3ᵉ en Poule Haute du Top Jeunes à Mulhouse. Mention pour Louis Auribault et Émilie Nègre à leur dernier Top Jeunes.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "scolaire-cannes-2026": {
+  "resume": "130 enfants réunis à l'école Eugène Vial. Palmarès complet en 5 catégories : Maternelles, CP, CE, CM et Collèges.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "selection-france-2026": {
+  "resume": "9 Cannois sélectionnés par la FFE : Haute Performance, Programme de Performance, Championnats d'Europe et du Monde U20.",
+  "cadrage": "center",
+  "entiere": 1
+ },
+ "solidarite-croisette": {
+  "resume": "Nos jeunes sur la Croisette pour une action solidaire avec le Secours Populaire. 106 € collectés grâce à leur énergie et à la générosité des passants.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "quartier-maria-2026": {
+  "resume": "Stand animé par Joffrey place Commandant Maria. Un après-midi convivial pour les enfants du quartier.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "stan-champion-france-2026": {
+  "resume": "Les élèves du collège Stanislas — membres de Cannes Échecs — Champions de France des collèges à Bischheim ! Bravo à Andy, Nikita, Valentin, Julia et toute l'équipe !",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "stemarie-france-2026": {
+  "resume": "8ème place nationale parmi 28 écoles pour Sainte-Marie de Cannes. Une belle aventure pour Paul, Victor, Maxime, Edan, Pauline, Gabriel, Rafael et Charlotte !",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "top16-2026": {
+  "resume": "6ème place nationale au Top 16 et 1ère norme de GMI pour Gary ! Médailles individuelles pour Pranesh et Gary. Bravo à toute l'équipe !",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "monde-jeunes-2026": {
+  "resume": "Émilie Nègre et Émilie Alfano défendent les couleurs cannoises et françaises au Championnat du Monde U18 à Montesilvano (Italie). Allez les filles !",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "cyrielle-roza-u14": {
+  "resume": "Notre benjamine Cyrielle remporte le titre U14 au Trophée Roza Lallemand à Agde ! Une belle confirmation de sa forme actuelle.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "pico-fin-annee-2026": {
+  "resume": "Une soixantaine d'enfants pour le Pico de fin d'année. Emre Balzarotti, Eden Necheb, Léo Vo et Artem Maltsev s'imposent dans leur catégorie.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "jeux-sophia-karim": {
+  "resume": "Karim remporte les Jeux de Sophia avec 5 sur 6 et un meilleur départage, devant plusieurs forts joueurs locaux. Le club est fier !",
+  "cadrage": "center 20%",
+  "entiere": 0
+ },
+ "stage-ete-1-2026": {
+  "resume": "Le premier stage d'été, du 1er au 3 juillet, en images.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "stage-ete-2-2026": {
+  "resume": "Le deuxième stage d'été, du 6 au 10 juillet, en images.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "norme-mif-emilie": {
+  "resume": "Émilie Nègre réalise une norme de Maître international féminin au tournoi de La Plagne.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "stage-ete-3-2026": {
+  "resume": "Le troisième stage d'été, du 13 au 17 juillet, en images.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "france-jeunes-qualifies-2026": {
+  "resume": "Benjamin et Émilie qualifiés pour le National 2027. Cannes 4e club le plus représenté à Vichy.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "club-peau-neuve": {
+  "resume": "Un coup de peinture pour le club avant la rentrée, grâce aux bénévoles.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "college-capron": {
+  "resume": "Quatre jours d'atelier échecs avec Joffrey aux portes ouvertes du collège Capron.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "equipe-france-jeunes-stage": {
+  "resume": "Marie-Isabelle, Julia, Ian, Cyrielle et Andy au stage de l'Équipe de France jeunes avec Coach Romu.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "rentree-ag-2026": {
+  "resume": "Portes ouvertes et Assemblée générale en présence de Thomas de Pariente, adjoint aux Sports.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "cyrielle-ambassadrice": {
+  "resume": "Championne de France de rapide jeunes, Cyrielle reçoit le titre d'Ambassadrice du sport des Alpes-Maritimes.",
+  "cadrage": "center 20%",
+  "entiere": 0
+ },
+ "viva-associations-2026": {
+  "resume": "Un stand plein toute la journée et nos jeunes champions récompensés par la Ville de Cannes.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "quartier-ranguin-2026": {
+  "resume": "Échiquiers installés à la Coulée verte de Ranguin pour Notre Quartier en Fête.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "rapide-rentree-2026": {
+  "resume": "50 joueurs pour le rapide de rentrée. Jens gagne, Maximilian et Mateusz Dutka remportent le classement duo famille.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "cannes-champetre-2026": {
+  "resume": "Notre stand à Cannes Champêtre, animé par Joffrey et Delphine, a attiré petits et grands.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "internationaux-cyrielle": {
+  "resume": "Cyrielle Duchatel 3e en U14 féminine du blitz aux Internationaux de France à Châlons-en-Champagne.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "fij-2027-inscriptions": {
+  "resume": "40e Festival International des Jeux du 22 au 28 février 2027 au Palais des Festivals. Inscriptions ouvertes, 456 places.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "open-grasse-2026": {
+  "resume": "Ian Lyubimov 2e de l'open Didier Pera. Alexandre Herbin, Julia De Labaca et Ethan Rambour gagnent leur catégorie.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "premier-rapide-vendredi": {
+  "resume": "22 joueurs pour le premier rapide du vendredi de la saison. Raphaël s'impose devant Nikita et Sophie.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "premier-pico-2026": {
+  "resume": "Une cinquantaine de jeunes pour le premier Pico. Marie-Isabelle, David et Lev remportent leur catégorie.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "pico-elo-retour": {
+  "resume": "Le classement Pico Elo revient : chaque jeune joueur des tournois Pico a son classement, mis à jour chaque mois.",
+  "cadrage": "center top",
+  "entiere": 0
+ },
+ "interclubs-reprise-2026": {
+  "resume": "Reprise des interclubs à domicile : deux victoires en N5 et en Départementales, deux défaites en N2 et N4.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "mediatheque-noailles": {
+  "resume": "Delphine et Joffrey ont animé un atelier échecs à la médiathèque Noailles.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "open-menton-2026": {
+  "resume": "26 Cannois à l'open de Menton. Julia 4e, Jens 5e et Alix 7e du tournoi B, Andy 8e du tournoi A.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "stage-toussaint-2026": {
+  "resume": "Cinq jours d'échecs et d'activités sportives pendant les vacances de la Toussaint, en images.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "cap-agde-2026": {
+  "resume": "Adrien 7e invaincu du tournoi du Cavalier, Cyrielle 3e prix féminin au Cap d'Agde.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "europe-jeunes-emilie": {
+  "resume": "Émilie et Coach Romu s'envolent pour le Championnat d'Europe jeunes à Hersonissos.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "interclubs-presque-parfait": {
+  "resume": "4 victoires en 5 rencontres pour nos équipes, dont un 7-0 en N4 face au Riviera Chess Club.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "loubatiere-2026": {
+  "resume": "12 équipes en Coupe Loubatière, Cannes 2 qualifié. 20 équipes en Coupe 1600, remportée par Grasse 1.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "caissa-cyrielle": {
+  "resume": "Sans-faute de Cyrielle au Trophée Caïssa de Saint-Tropez avec 7 sur 7. Émilie termine 4e.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "championnat-06-jeunes-2026": {
+  "resume": "44 Cannois au départ à Grasse, 25 qualifiés pour le Championnat PACA de mars. La liste complète des qualifiés.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "cours-adultes-2026": {
+  "resume": "Cours pour adultes le mercredi de 10h à 12h avec Cannes Université. Deux groupes de niveau, il reste 10 séances.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "interclubs-jeunes-2026": {
+  "resume": "Deux victoires pour le Top Jeunes à domicile, de bons débuts pour Cannes II et nos équipes de N3.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "rapide-vendredi-novembre": {
+  "resume": "36 joueurs au rapide du vendredi. Vihaan Mohanty gagne ses 5 parties, devant Yi Xuan et Marc Harrison.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "pico-novembre-2026": {
+  "resume": "Complet avec 122 enfants. Maxence Lapeyre, Hugo Barclais, Gaspard Oliveira et Nikita Maltsev s'imposent dans leur catégorie.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "interclubs-carton-plein": {
+  "resume": "Sans-faute pour nos quatre équipes en N2, N4, N5 et Départementales : 4 rencontres, 4 victoires.",
+  "cadrage": "center",
+  "entiere": 0
+ },
+ "pico-elo-novembre-2026": {
+  "resume": "Le classement Pico Elo mis à jour après le tournoi du 28 novembre : 149 jeunes classés, top 12 et classements par catégorie.",
+  "cadrage": "center top",
+  "entiere": 0
+ },
+ "zonal-scolaire-2026": {
+  "resume": "111 enfants pour la première étape du Championnat de France des écoles. Jacqueline de Romilly, Saint-Joseph, Stanislas et Lochabair qualifiées.",
+  "cadrage": "center",
+  "entiere": 0
+ }
+}

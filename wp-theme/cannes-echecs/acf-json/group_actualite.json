@@ -2,15 +2,126 @@
   "key": "group_actualite",
   "title": "Actualité — Champs",
   "fields": [
-    { "key": "field_actu_categorie",  "label": "Catégorie",        "name": "categorie",  "type": "select",  "required": 1, "choices": { "resultats": "Résultats", "formation": "Formation", "tournois": "Tournois", "scolaire": "Scolaire", "club": "Vie du club", "animation": "Animation" }, "default_value": "club", "instructions": "Catégorie de l'article (utilisée pour les filtres)" },
-    { "key": "field_actu_badge",      "label": "Badge",            "name": "badge",      "type": "text",    "instructions": "Texte court affiché en badge doré (ex : Résultat, Tournoi, À la une)", "default_value": "Actualité" },
-    { "key": "field_actu_emoji",      "label": "Emoji",            "name": "emoji",      "type": "text",    "instructions": "Emoji affiché quand il n'y a pas d'image (ex : 🏆)", "default_value": "♟" },
-    { "key": "field_actu_bg_gradient","label": "Couleur de fond",  "name": "bg_gradient","type": "select",  "instructions": "Dégradé de fond quand pas d'image", "choices": { "linear-gradient(135deg,var(--bleu) 0%,#0A1F38 100%)": "Bleu (défaut)", "linear-gradient(135deg,#1a3a5c 0%,#102436 100%)": "Bleu foncé", "linear-gradient(135deg,var(--gold) 0%,var(--gold-h) 100%)": "Or", "linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%)": "Violet", "linear-gradient(135deg,#059669 0%,#065f46 100%)": "Vert" }, "default_value": "linear-gradient(135deg,var(--bleu) 0%,#0A1F38 100%)" },
-    { "key": "field_actu_image_principale", "label": "Image principale", "name": "image_principale", "type": "image",   "instructions": "Image à la une de l'article. Format recommandé : 1200×630px", "return_format": "array", "preview_size": "medium" },
-    { "key": "field_actu_gallery",    "label": "Galerie photos",   "name": "gallery",    "type": "gallery", "instructions": "Photos supplémentaires affichées sous le texte de l'article", "return_format": "array", "preview_size": "medium", "insert": "append" }
+    {
+      "key": "field_actu_categorie",
+      "label": "Catégorie",
+      "name": "categorie",
+      "type": "select",
+      "required": 1,
+      "choices": {
+        "Compétition · Jeunes": "Compétition · Jeunes",
+        "Compétition · Scolaire": "Compétition · Scolaire",
+        "Compétition · Interclubs": "Compétition · Interclubs",
+        "Compétition · Open": "Compétition · Open",
+        "Compétition · Féminin": "Compétition · Féminin",
+        "Compétition · International": "Compétition · International",
+        "Compétition · National": "Compétition · National",
+        "Compétition · Coupe": "Compétition · Coupe",
+        "Tournoi · Jeunes": "Tournoi · Jeunes",
+        "Tournoi · Rapide": "Tournoi · Rapide",
+        "Vie du club · Événement": "Vie du club · Événement",
+        "Vie du club · Stage": "Vie du club · Stage",
+        "Vie du club · Cours": "Vie du club · Cours",
+        "Vie du club · Distinctions": "Vie du club · Distinctions",
+        "Animation · Vie du club": "Animation · Vie du club",
+        "FIJ Cannes · 2027": "FIJ Cannes · 2027",
+        "FIJ Cannes · Open A": "FIJ Cannes · Open A"
+      },
+      "default_value": "Vie du club · Événement",
+      "instructions": "Petit texte doré au-dessus du titre ; sert aussi aux filtres de la page Actualités (Compétition → Résultats, Tournoi → Tournois, Scolaire → Scolaire, Vie du club / Animation → Club)."
+    },
+    {
+      "key": "field_actu_extrait",
+      "label": "Résumé (cartes)",
+      "name": "resume",
+      "type": "textarea",
+      "rows": 2,
+      "maxlength": 180,
+      "instructions": "1 à 2 phrases affichées sur la carte de l'article (page Actualités). Laisser vide : le début du texte est utilisé.",
+      "new_lines": ""
+    },
+    {
+      "key": "field_actu_badge",
+      "label": "Badge",
+      "name": "badge",
+      "type": "text",
+      "instructions": "Texte court affiché en badge doré (ex : Résultat, Tournoi, À la une)",
+      "default_value": "Actualité"
+    },
+    {
+      "key": "field_actu_emoji",
+      "label": "Emoji",
+      "name": "emoji",
+      "type": "text",
+      "instructions": "Emoji affiché quand il n'y a pas d'image (ex : 🏆)",
+      "default_value": "♟"
+    },
+    {
+      "key": "field_actu_bg_gradient",
+      "label": "Couleur de fond",
+      "name": "bg_gradient",
+      "type": "select",
+      "instructions": "Dégradé de fond quand pas d'image",
+      "choices": {
+        "linear-gradient(135deg,var(--bleu) 0%,#0A1F38 100%)": "Bleu (défaut)",
+        "linear-gradient(135deg,#1a3a5c 0%,#102436 100%)": "Bleu foncé",
+        "linear-gradient(135deg,var(--gold) 0%,var(--gold-h) 100%)": "Or",
+        "linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%)": "Violet",
+        "linear-gradient(135deg,#059669 0%,#065f46 100%)": "Vert"
+      },
+      "default_value": "linear-gradient(135deg,var(--bleu) 0%,#0A1F38 100%)"
+    },
+    {
+      "key": "field_actu_image_principale",
+      "label": "Image principale",
+      "name": "image_principale",
+      "type": "image",
+      "instructions": "Image à la une de l'article. Format recommandé : 1200×630px",
+      "return_format": "array",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_actu_cadrage",
+      "label": "Cadrage de la photo",
+      "name": "cadrage_photo",
+      "type": "select",
+      "choices": {
+        "center": "Centre (défaut)",
+        "center 20%": "Un peu vers le haut (visages)",
+        "center top": "Haut de la photo",
+        "center bottom": "Bas de la photo"
+      },
+      "default_value": "center",
+      "instructions": "Quelle partie de la photo garder quand elle est recadrée dans la vignette (ex. « Haut » si les têtes sont coupées)."
+    },
+    {
+      "key": "field_actu_photo_entiere",
+      "label": "Montrer la photo entière",
+      "name": "photo_entiere",
+      "type": "true_false",
+      "ui": 1,
+      "default_value": 0,
+      "instructions": "À cocher pour une affiche ou un logo : la photo n'est pas recadrée (bandes blanches autour)."
+    },
+    {
+      "key": "field_actu_gallery",
+      "label": "Galerie photos",
+      "name": "gallery",
+      "type": "gallery",
+      "instructions": "Photos supplémentaires affichées sous le texte de l'article",
+      "return_format": "array",
+      "preview_size": "medium",
+      "insert": "append"
+    }
   ],
   "location": [
-    [{ "param": "post_type", "operator": "==", "value": "actualite" }]
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "actualite"
+      }
+    ]
   ],
   "menu_order": 0,
   "position": "normal",

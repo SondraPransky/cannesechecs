@@ -389,6 +389,12 @@ if (fs.existsSync(LOGOS_SRC)) {
   for (const f of fs.readdirSync(LOGOS_SRC)) fs.copyFileSync(path.join(LOGOS_SRC, f), path.join(THEME, 'assets', 'logos', f));
 }
 
+// Photos de l'équipe (page Club) : valeurs par défaut tant que Réglages CE › Infos club › Équipe est vide
+fs.mkdirSync(path.join(THEME, 'assets', 'img', 'equipe'), { recursive: true });
+for (const f of ['joffrey.jpg', 'delphine.jpg', 'romuald_photostaff.jpg', 'marlies.jpg']) {
+  fs.copyFileSync(path.join(__dirname, 'photos', f), path.join(THEME, 'assets', 'img', 'equipe', f));
+}
+
 // Classement Pico Elo publié (classement.html, autonome) copié dans le thème
 if (fs.existsSync(path.join(__dirname, 'classement.html'))) {
   fs.copyFileSync(path.join(__dirname, 'classement.html'), path.join(THEME, 'assets', 'classement.html'));

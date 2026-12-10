@@ -5806,7 +5806,7 @@ function renderEquipe() {
   if (sec) sec.style.display = EQUIPE.length ? '' : 'none';   // aucune fiche : on masque la section
   grid.innerHTML = EQUIPE.map(function(m) {
     var ini = initiales(m.nom);
-    var av = (m.avatar && m.avatar.indexOf('photos/') === 0)
+    var av = (m.avatar && /^(photos\/|https?:\/\/|\/)/.test(m.avatar))
       ? '<img src="' + m.avatar + '" class="team-photo" loading="lazy" decoding="async" alt="' + m.nom + '" data-ini="' + ini + '" onerror="photoAbsente(this)">'
       : '<div class="team-avatar" aria-hidden="true">' + ini + '</div>';
     return '<div class="team-card">' + av

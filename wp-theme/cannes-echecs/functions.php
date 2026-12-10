@@ -121,6 +121,7 @@ add_action('admin_notices', function() {
 });
 
 require_once get_template_directory() . '/inc/helloasso.php';
+require_once get_template_directory() . '/inc/actus-complement.php';
 
 function ce_register_options_pages() {
     if (!function_exists('acf_add_options_page')) return;
@@ -185,26 +186,45 @@ function ce_cat_to_filter(string $cat): string {
 // CARTE ACTUALITÉ — même markup que le site statique (buildCard)
 // mais en vrai lien <a> crawlable.
 // ══════════════════════════════════════════════════════════
+// Cadrage de la photo d'une actualité (champs « Cadrage » et « Montrer la photo entière »)
+// → même rendu que coverFond()/buildCard() du site statique.
+function ce_actu_cadrage(int $post_id): array {
+    $f   = function_exists('get_field');
+    $pos = ($f ? get_field('cadrage_photo', $post_id) : '') ?: 'center';
+    $ent = $f ? (bool) get_field('photo_entiere', $post_id) : false;
+    $bg  = ($f ? get_field('bg_gradient', $post_id) : '') ?: 'linear-gradient(135deg,#1e3a5f,#0a1f38)';
+    return [
+        'pos'  => preg_match('/^[a-z0-9% ]+$/i', $pos) ? $pos : 'center',
+        'fit'  => $ent ? 'contain' : 'cover',
+        'fond' => $ent ? '#ffffff' : $bg,
+    ];
+}
+
+// Résumé de carte : champ « Résumé », sinon extrait WP, sinon début du texte
+function ce_actu_resume(WP_Post $post, int $mots = 22): string {
+    $r = function_exists('get_field') ? (string) get_field('resume', $post->ID) : '';
+    if ($r === '') $r = (string) $post->post_excerpt;
+    if ($r === '') $r = wp_trim_words(wp_strip_all_tags($post->post_content), $mots, '…');
+    return trim($r);
+}
+
 function ce_actu_card(WP_Post $post, bool $show_extrait = false): string {
     $cat     = (function_exists('get_field') ? get_field('categorie', $post->ID) : '') ?: 'Actualité';
-    $bg      = (function_exists('get_field') ? get_field('bg_gradient', $post->ID) : '') ?: 'linear-gradient(135deg,#1e3a5f,#0a1f38)';
     $emoji   = (function_exists('get_field') ? get_field('emoji', $post->ID) : '') ?: '♟';
     $badge   = (function_exists('get_field') ? get_field('badge', $post->ID) : '') ?: 'Actualité';
     $img_url = ce_actu_image_url($post->ID);
+    $c       = ce_actu_cadrage($post->ID);
 
     $img_html = $img_url
-        ? '<div class="actu-img" style="background:#111;background-image:url(\'' . esc_url($img_url) . '\');background-size:cover;background-position:center"></div>'
-        : '<div class="actu-img" style="background:' . esc_attr($bg) . '" role="img" aria-label="' . esc_attr($badge) . '"><span aria-hidden="true">' . esc_html($emoji) . '</span></div>';
+        ? '<div class="actu-img" style="background:' . esc_attr($c['fond']) . '"><img class="actu-photo" src="' . esc_url($img_url) . '" alt="" loading="lazy" decoding="async" width="640" height="360" style="object-fit:' . esc_attr($c['fit']) . ';object-position:' . esc_attr($c['pos']) . '" onerror="this.remove()"></div>'
+        : '<div class="actu-img" style="background:' . esc_attr($c['fond']) . '" role="img" aria-label="' . esc_attr($badge) . '"><span aria-hidden="true">' . esc_html($emoji) . '</span></div>';
 
-    $extrait_html = '';
-    if ($show_extrait) {
-        $extrait      = wp_trim_words(wp_strip_all_tags($post->post_content), 22, '…');
-        $extrait_html = '<p class="actu-extrait">' . esc_html($extrait) . '</p>';
-    }
+    $resume       = ce_actu_resume($post);
+    $extrait_html = $show_extrait ? '<p class="actu-extrait">' . esc_html($resume) . '</p>' : '';
 
     // Index de recherche plein texte (même logique que le site statique :
     // minuscules sans accents), lu par applyArchiveFilters() dans main.js.
-    $search = remove_accents(mb_strtolower($post->post_title . ' ' . $cat . ' ' . wp_strip_all_tags($post->post_content)));
+    $search = remove_accents(mb_strtolower($post->post_title . ' ' . $cat . ' ' . $resume . ' ' . wp_strip_all_tags($post->post_content)));
     $search = mb_substr(preg_replace('/\s+/', ' ', $search), 0, 2000);
 
     return '<a class="actu-card" data-cat="' . esc_attr(ce_cat_to_filter($cat)) . '" data-search="' . esc_attr($search) . '" href="' . esc_url(get_permalink($post)) . '">'
@@ -340,11 +360,12 @@ function ce_site_data_js(): string {
         }
     }
     if (!$equipe) {
+        $eq = get_template_directory_uri() . '/assets/img/equipe/';
         $equipe = [
-            ['nom' => 'Joffrey', 'role' => 'Animateur',         'avatar' => '👤'],
-            ['nom' => 'Delphine', 'role' => 'Animatrice',       'avatar' => '👤'],
-            ['nom' => 'Romu',    'role' => 'Directeur sportif', 'avatar' => '👤'],
-            ['nom' => 'Marlies', 'role' => 'Coordinatrice',     'avatar' => '👤'],
+            ['nom' => 'Joffrey', 'role' => 'Animateur',         'avatar' => $eq . 'joffrey.jpg'],
+            ['nom' => 'Delphine', 'role' => 'Animatrice',       'avatar' => $eq . 'delphine.jpg'],
+            ['nom' => 'Romu',    'role' => 'Directeur sportif', 'avatar' => $eq . 'romuald_photostaff.jpg'],
+            ['nom' => 'Marlies', 'role' => 'Coordinatrice',     'avatar' => $eq . 'marlies.jpg'],
         ];
     }
 

@@ -24,6 +24,9 @@ const articlesSrc = extractConst('ARTICLES', '};');
 const orderSrc = extractConst('ARCHIVE_ORDER', '];');
 const ARTICLES = new Function(articlesSrc + '; return ARTICLES;')();
 const ARCHIVE_ORDER = new Function(orderSrc + '; return ARCHIVE_ORDER;')();
+const EXTRAITS = new Function(extractConst('EXTRAITS', '};') + '; return EXTRAITS;')();
+// Cadrage du site statique → choix du champ « Cadrage de la photo »
+const cadrage = p => !p ? 'center' : (/top/.test(p) ? 'center top' : /bottom/.test(p) ? 'center bottom' : /\d+%/.test(p) ? 'center 20%' : 'center');
 
 // Date française → ISO (ex : "1er mars 2026" → "2026-03-01")
 const MOIS = { janvier: 1, février: 2, fevrier: 2, mars: 3, avril: 4, mai: 5, juin: 6,
@@ -52,8 +55,16 @@ const payload = [...ARCHIVE_ORDER].reverse()
       gallery: a.gallery || [],
       body: a.body.trim(),
       order: i,
+      resume: EXTRAITS[k] || '',
+      cadrage: cadrage(a.imgPos),
+      entiere: a.imgFit === 'contain' ? 1 : 0,
     };
   });
+
+// Complément pour les articles déjà importés (résumé + cadrage), appliqué une fois par le thème
+fs.writeFileSync(path.join(__dirname, 'wp-theme', 'cannes-echecs', 'inc', 'actus-complement.json'),
+  JSON.stringify(Object.fromEntries(payload.map(a => [a.slug, { resume: a.resume, cadrage: a.cadrage, entiere: a.entiere }])), null, 1) + '\n');
+console.log('✓ inc/actus-complement.json');
 
 const json = JSON.stringify(payload, null, 0);
 if (json.includes('CEJSON')) throw new Error('Le contenu contient le délimiteur heredoc CEJSON');
@@ -134,6 +145,9 @@ foreach ($articles as $a) {
     update_field('badge',       $a['badge'], $post_id);
     update_field('emoji',       $a['emoji'], $post_id);
     update_field('bg_gradient', $a['bg'],    $post_id);
+    update_field('resume',        $a['resume'] ?? '', $post_id);
+    update_field('cadrage_photo', $a['cadrage'] ?? 'center', $post_id);
+    update_field('photo_entiere', $a['entiere'] ?? 0, $post_id);
 
     if (!empty($a['img'])) {
         $att = ce_import_image($a['img'], $post_id);
