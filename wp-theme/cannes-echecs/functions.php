@@ -309,6 +309,10 @@ add_filter('acf/load_field/name=hero_evenement', function ($field) {
         $nom = !empty($p['nom']) ? $p['nom'] : 'PICO ' . (preg_match('/^[aeiouéèêâ]/u', $m) ? "d'" : 'de ') . $m;
         $lignes['p|' . $p['date']] = [$p['date'], $fmt($p['date']) . ' — ' . $nom . (empty($p['lien']) ? ' (sans lien d\'inscription)' : '')];
     }
+    foreach ($cal['rapide'] ?? [] as $r) {
+        if (empty($r['date']) || $r['date'] < $auj) continue;
+        $lignes['r|' . $r['date']] = [$r['date'], $fmt($r['date']) . ' — ' . ((int) date('w', strtotime($r['date'])) === 5 ? 'Rapide du vendredi' : 'Open rapide') . ' (sans inscription)'];
+    }
     foreach ($cal['evenements'] ?? [] as $e) {
         $fin = !empty($e['fin']) ? $e['fin'] : ($e['date'] ?? '');
         if (empty($e['date']) || $fin < $auj || !empty($e['masquer'])) continue;

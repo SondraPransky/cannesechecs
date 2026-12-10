@@ -5772,13 +5772,13 @@ const HERO_WIDGETS = {
       <div class="fij-hs"><div class="n">Top 16</div><div class="l">Top 12 Féminin</div></div>
     </div>`,
   evenement: (d = {}) => {
-    // Événement du calendrier (PICO, scolaire, stage…) — jamais le Rapide du vendredi
+    // Événement du calendrier (PICO, Rapide, scolaire, stage…)
     var auj = calAujourdhui(), cle = d.cle || '';
-    var liste = calTous().filter(function (e) { return e.type !== 'rapide' && !calFini(e, auj); });
+    var liste = calTous().filter(function (e) { return !calFini(e, auj); });
     var ev = null;
     if (cle) ev = liste.filter(function (e) {
       var iso = e.d.getFullYear() + '-' + ('0' + (e.d.getMonth() + 1)).slice(-2) + '-' + ('0' + e.d.getDate()).slice(-2);
-      return cle.indexOf('p|') === 0 ? (e.type === 'pico' && 'p|' + iso === cle) : (e.type === 'evenement' && 'e|' + iso + '|' + e.titre === cle);
+      return cle.indexOf('p|') === 0 ? (e.type === 'pico' && 'p|' + iso === cle) : cle.indexOf('r|') === 0 ? (e.type === 'rapide' && 'r|' + iso === cle) : (e.type === 'evenement' && 'e|' + iso + '|' + e.titre === cle);
     })[0] || null;
     if (!ev) ev = liste.filter(function (e) { return calLienOk(e.inscription); })[0] || liste[0];
     if (!ev) return HERO_WIDGETS.pico();
@@ -5794,7 +5794,7 @@ const HERO_WIDGETS = {
     <div class="cd-title" style="margin-bottom:10px">Date</div>
     <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px">${calEsc(date)}${ev.heure ? ' · ' + calEsc(ev.heure) : ''}</div>
     <div style="font-size:12px;color:rgba(255,255,255,.6);margin-bottom:18px;line-height:1.7">${calEsc(ev.desc || '')}${ev.lieu ? '<br>' + calEsc(ev.lieu) : ''}</div>
-    ${ok ? '<button class="btn btn-gold btn-full btn-sm" onclick="calOuvrir(window.__heroLien)">S\'inscrire</button>' : '<button class="btn btn-gold btn-full btn-sm" disabled style="opacity:.6;cursor:default">Inscriptions à venir</button>'}
+    ${ev.type === 'rapide' ? '' : ok ? '<button class="btn btn-gold btn-full btn-sm" onclick="calOuvrir(window.__heroLien)">S\'inscrire</button>' : '<button class="btn btn-gold btn-full btn-sm" disabled style="opacity:.6;cursor:default">Inscriptions à venir</button>'}
     <button class="btn btn-full btn-sm" style="margin-top:8px;background:none;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2)" onclick="goTo('agenda')">Voir l'agenda</button>`;
   },
   actu: (d = {}) => `
