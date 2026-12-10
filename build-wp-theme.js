@@ -92,6 +92,14 @@ function transformLinks(frag) {
   frag = frag.replace(/(<div class="tarifs-chiffres"[^>]*>)[\s\S]*?(<\/div>\n\s*<button class="btn btn-gold" style="flex-shrink:0")/, '$1<?php echo ce_html_tarifs_reperes(); ?>$2')
              .replace(/>6 formules d'adhésion</, '><?php echo count(ce_formules()); ?> formules d\'adhésion<')
              .replace('>Voir les 6 formules<', '>Voir les <?php echo count(ce_formules()); ?> formules<');
+  // Bloc FIJ de l'accueil (Réglages CE › FIJ › Accueil)
+  frag = frag.replace("<p class=\"desc\">Chaque février au Palais des Festivals, Cannes Échecs organise les tournois d'échecs du plus grand festival de jeux du monde.</p>", "<p class=\"desc\"><?php echo esc_html(ce_opt('fij_accueil_texte', 'Chaque février au Palais des Festivals, Cannes Échecs organise les tournois d\\'échecs du plus grand festival de jeux du monde.')); ?></p>")
+             .replace('<dd>2 100 Elo et plus</dd>', "<dd><?php echo esc_html(ce_opt('fij_open_a', '2 100 Elo et plus')); ?></dd>")
+             .replace('<dd>de 1 600 à 2 200</dd>', "<dd><?php echo esc_html(ce_opt('fij_open_b', 'de 1 600 à 2 200')); ?></dd>")
+             .replace('<dd>moins de 1 700</dd>', "<dd><?php echo esc_html(ce_opt('fij_open_c', 'moins de 1 700')); ?></dd>")
+             .replace('<p class="fij-opens-note">Neuf rondes homologuées FIDE, normes de MI et de GMI possibles.</p>', "<p class=\"fij-opens-note\"><?php echo esc_html(ce_opt('fij_accueil_note', 'Neuf rondes homologuées FIDE, normes de MI et de GMI possibles.')); ?></p>")
+             .replace('<div class="fij-talon-d">22 – 28 février 2027<br><span>Palais des Festivals</span></div>', "<div class=\"fij-talon-d\"><?php echo esc_html(ce_fij_dates_court()); ?><br><span><?php echo esc_html(ce_opt('fij_lieu_court', 'Palais des Festivals')); ?></span></div>")
+             .replace('alt="Affiche du Festival International des Jeux de Cannes 2027"', 'alt="Affiche du Festival International des Jeux de Cannes <?php echo ce_fij_annee(); ?>"');
   // Open de Pâques
   frag = frag.replace('Samedi 27 au lundi 29 mars 2027', '<?php echo esc_html(ce_paques_dates_txt()); ?>')
              .replace('<button class="btn btn-gold" onclick="haOpen(HELLOASSO.paques,\'_blank\',\'noopener,noreferrer\')">S\'inscrire via HelloAsso</button>', '<?php echo ce_html_paques_bouton(); ?>');

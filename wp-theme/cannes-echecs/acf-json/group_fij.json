@@ -355,6 +355,75 @@
       "default_value": "Trophée"
     },
     {
+      "key": "field_fij_tab_accueil",
+      "label": "🏠 Accueil",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_fij_accueil_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "<p>Le bloc FIJ de la page d'accueil (texte à gauche, affiche en billet à droite). Les dates et le compte à rebours du billet suivent tout seuls l'onglet Dates.</p>",
+      "new_lines": "",
+      "esc_html": 0
+    },
+    {
+      "key": "field_fij_accueil_texte",
+      "label": "Phrase de présentation",
+      "name": "fij_accueil_texte",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "placeholder": "Chaque février au Palais des Festivals, Cannes Échecs organise les tournois d'échecs du plus grand festival de jeux du monde."
+    },
+    {
+      "key": "field_fij_open_a",
+      "label": "Open A — niveau",
+      "name": "fij_open_a",
+      "type": "text",
+      "placeholder": "2 100 Elo et plus",
+      "wrapper": {
+        "width": "33"
+      }
+    },
+    {
+      "key": "field_fij_open_b",
+      "label": "Open B — niveau",
+      "name": "fij_open_b",
+      "type": "text",
+      "placeholder": "de 1 600 à 2 200",
+      "wrapper": {
+        "width": "33"
+      }
+    },
+    {
+      "key": "field_fij_open_c",
+      "label": "Open C — niveau",
+      "name": "fij_open_c",
+      "type": "text",
+      "placeholder": "moins de 1 700",
+      "wrapper": {
+        "width": "34"
+      }
+    },
+    {
+      "key": "field_fij_accueil_note",
+      "label": "Phrase sous les Opens",
+      "name": "fij_accueil_note",
+      "type": "text",
+      "placeholder": "Neuf rondes homologuées FIDE, normes de MI et de GMI possibles."
+    },
+    {
+      "key": "field_fij_lieu_court",
+      "label": "Lieu (sur le billet)",
+      "name": "fij_lieu_court",
+      "type": "text",
+      "placeholder": "Palais des Festivals"
+    },
+    {
       "key": "field_fij_tab_tarifs",
       "label": "💶 Tarifs",
       "name": "",

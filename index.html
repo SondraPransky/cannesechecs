@@ -426,6 +426,28 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .fij-ms .n{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold-pale);font-weight:700;line-height:1}
 .fij-ms .l{font-size:12px;color:rgba(255,255,255,.62);margin-top:3px}
 .fij-cd-box{background:rgba(255,255,255,.05);border:1px solid var(--gold-tint);border-radius:16px;padding:32px;text-align:center}
+.fij-text .desc{max-width:440px;font-size:16px;margin-bottom:28px}
+.fij-opens{margin:0 0 14px;border-top:1px solid rgba(255,255,255,.1)}
+.fij-opens div{display:flex;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.fij-opens dt{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold-pale);min-width:84px}
+.fij-opens dd{margin:0;font-size:14.5px;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+.fij-opens-note{font-size:13px;color:rgba(255,255,255,.55);margin:0 0 26px}
+.fij-lien{color:var(--gold);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(201,168,76,.45)}
+.fij-lien:hover{text-decoration-color:var(--gold)}
+.fij-billet{border-radius:18px;overflow:hidden;background:#13233a;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transform:rotate(-1.2deg)}
+.fij-billet-img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.fij-talon{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:20px 24px;background:#f6efe0;color:var(--bleu)}
+.fij-talon::before{content:'';position:absolute;top:-1px;left:16px;right:16px;border-top:2px dashed rgba(30,58,95,.35)}
+.fij-talon-j{display:flex;align-items:center;gap:10px;padding-right:22px;border-right:1px solid rgba(30,58,95,.15)}
+.fij-talon-j .n{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;line-height:.9;color:var(--bleu);font-variant-numeric:tabular-nums}
+.fij-talon-j .t{font-size:12px;line-height:1.3;color:#5b5968}
+.fij-talon.sans-n .fij-talon-j .n{display:none}
+.fij-talon.sans-n .fij-talon-j .t{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--bleu)}
+.fij-talon-d{white-space:nowrap;font-size:15px;font-weight:600;line-height:1.45}.fij-talon-d span{font-weight:400;font-size:13px;color:#5b5968}
+.fij-talon-btn{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.fij-billet{transform:none}}
+@media (max-width:1024px){.fij-billet{transform:none;max-width:560px}}
+@media (max-width:560px){.fij-talon{grid-template-columns:auto 1fr;gap:14px 18px;padding:16px 18px}.fij-talon-btn{grid-column:1/-1;width:100%;justify-content:center}.fij-talon-j{padding-right:16px}.fij-talon-j .n{font-size:42px}}
 .fij-tarif-encart{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:10px;padding:16px;margin-top:16px;text-align:center}
 .fij-tarif-encart .tarif-label{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .fij-tarif-encart .tarif-prix{font-family:'Cormorant Garamond',serif;font-size:44px;color:#fff;font-weight:700;line-height:1}
@@ -705,7 +727,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   /* Grilles CSS classes */
   .home-hero-grid{grid-template-columns:1fr;gap:40px}
   .fij-grid{grid-template-columns:1fr;gap:40px}
-  .fij-cd-col{display:none}
+  .fij-cd-col{display:block}
   .club-histoire-grid{grid-template-columns:1fr;gap:40px}
   .forces-grid{grid-template-columns:repeat(2,1fr)}
   .equipe-grid{grid-template-columns:repeat(2,1fr)}
@@ -1391,43 +1413,30 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
     </div>
   </section>
 
-  <!-- Section FIJ -->
+  <!-- Section FIJ : l'affiche en billet de festival, le talon porte le compte à rebours et l'inscription (choix de Mathilde, 2026-12-10) -->
   <section class="section-fij">
     <div class="container">
       <div class="fij-grid">
         <div class="fij-text">
           <h2>Festival International <br>des <em>Jeux</em></h2>
           <div class="gold-bar"></div>
-          <p class="desc">Le FIJ est le plus grand festival de jeux de société du monde, organisé chaque année au Palais des Festivals de Cannes. Cannes Échecs y organise les tournois d'échecs officiels, homologués FIDE.</p>
-          <ul class="fij-list">
-            <li>Tournois A (2 100 Elo et +), B (1 600 à 2 200) et C (moins de 1 700), pour tous les niveaux</li>
-            <li>9 rondes, 1h30/40 coups + 30 min + 30 s/coup, normes MI et GMI possibles</li>
-            <li>Palais des Festivals (Salon des Ambassadeurs), chaque année en février</li>
-          </ul>
-          <div class="fij-btns">
-            <button class="btn btn-gold" onclick="goTo('fij')">Découvrir le FIJ 2027</button>
-            <button class="btn btn-outline-white" onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</button>
-          </div>
-          <div class="fij-mini-stats">
-            <div class="fij-ms"><div class="n">100&nbsp;000+</div><div class="l">visiteurs du festival</div></div>
-            <div class="fij-ms"><div class="n">3</div><div class="l">tournois A / B / C</div></div>
-            <div class="fij-ms"><div class="n">9</div><div class="l">rondes</div></div>
-          </div>
+          <p class="desc">Chaque février au Palais des Festivals, Cannes Échecs organise les tournois d'échecs du plus grand festival de jeux du monde.</p>
+          <dl class="fij-opens">
+            <div><dt>Open A</dt><dd>2 100 Elo et plus</dd></div>
+            <div><dt>Open B</dt><dd>de 1 600 à 2 200</dd></div>
+            <div><dt>Open C</dt><dd>moins de 1 700</dd></div>
+          </dl>
+          <p class="fij-opens-note">Neuf rondes homologuées FIDE, normes de MI et de GMI possibles.</p>
+          <a class="fij-lien" onclick="goTo('fij')">Programme, tarifs et inscrits sur la page du FIJ</a>
         </div>
         <div class="fij-cd-col">
-          <div class="fij-cd-box">
-            <div class="cd-title">FIJ 2027 : coup d'envoi dans</div>
-            <div class="cd cd-lg" style="margin:16px 0">
-              <div class="u"><span class="n" id="f-cd-j">--</span><span class="l">Jours</span></div>
-              <span class="sep">:</span>
-              <div class="u"><span class="n" id="f-cd-h">--</span><span class="l">Heures</span></div>
-              <span class="sep">:</span>
-              <div class="u"><span class="n" id="f-cd-m">--</span><span class="l">Min</span></div>
-              <span class="sep">:</span>
-              <div class="u"><span class="n" id="f-cd-s">--</span><span class="l">Sec</span></div>
+          <div class="fij-billet">
+            <img class="fij-billet-img" src="photos/FIJ2027.jpg" alt="Affiche du Festival International des Jeux de Cannes 2027" width="738" height="369" loading="lazy" decoding="async">
+            <div class="fij-talon" id="fij-talon">
+              <div class="fij-talon-j"><span class="n" id="fij-talon-n">--</span><span class="t" id="fij-talon-t">jours avant<br>la ronde 1</span></div>
+              <div class="fij-talon-d">22 – 28 février 2027<br><span>Palais des Festivals</span></div>
+              <button class="btn btn-gold fij-talon-btn" id="fij-talon-btn" onclick="fijTalonAction()">S'inscrire</button>
             </div>
-            <button class="btn btn-gold btn-full" style="margin-bottom:12px" onclick="goTo('fij')">Voir les tarifs & s'inscrire</button>
-            <p style="font-size:12px;color:rgba(255,255,255,.6);text-align:center;margin-top:12px;font-style:italic">Inscription sur HelloAsso. Participation gratuite pour les MI et GMI.</p>
           </div>
         </div>
       </div>
@@ -3058,6 +3067,10 @@ function renderFijSbInscrits() {
           + '</div>';
       }).join('') + '</div>';
 }
+function fijTalonAction() {
+  var t = document.getElementById('fij-talon');
+  if (t && t.dataset.etat === 'avant') haOpen(HELLOASSO.fij, '_blank', 'noopener,noreferrer'); else goTo('fij');
+}
 function updateCountdowns() {
   var now = new Date();
   // ── Home widget (vers ouverture inscriptions) ──
@@ -3080,6 +3093,23 @@ function updateCountdowns() {
   if (diff2 > 0) {
     var d2=Math.floor(diff2/86400000),h2=Math.floor((diff2%86400000)/3600000),m2=Math.floor((diff2%3600000)/60000),s2=Math.floor((diff2%60000)/1000);
     ['f-cd-j','f-cd-h','f-cd-m','f-cd-s'].forEach(function(id,i){var el=document.getElementById(id);if(el)el.textContent=pad([d2,h2,m2,s2][i]);});
+  }
+  // ── Talon du billet FIJ (accueil) : jours avant la ronde 1, puis « En cours », puis « Terminé » ──
+  var talon = document.getElementById('fij-talon');
+  if (talon) {
+    var tn = document.getElementById('fij-talon-n'), tt = document.getElementById('fij-talon-t'), tb = document.getElementById('fij-talon-btn');
+    var etat = diff2 > 0 ? 'avant' : now < FIJ_FIN ? 'encours' : 'fini';
+    talon.dataset.etat = etat;
+    talon.classList.toggle('sans-n', etat !== 'avant');
+    if (etat === 'avant') {
+      var jr = Math.floor(diff2 / 86400000), hr2 = Math.floor(diff2 / 3600000);
+      tn.textContent = jr >= 1 ? jr : hr2;
+      tt.innerHTML = (jr >= 1 ? (jr > 1 ? 'jours' : 'jour') : (hr2 > 1 ? 'heures' : 'heure')) + ' avant<br>la ronde 1';
+      tb.textContent = 'S\u2019inscrire';
+    } else {
+      tt.textContent = etat === 'encours' ? 'En cours' : 'Terminé';
+      tb.textContent = etat === 'encours' ? 'Suivre le tournoi' : 'Voir le bilan';
+    }
   }
   // ── Tarif FIJ en cours : badge sur la bonne colonne, mention « tarif réduit » tant qu'il court ──
   var actif = null;

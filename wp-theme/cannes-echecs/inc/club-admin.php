@@ -52,6 +52,12 @@ function ce_fij_dates_txt(): string {
     $debut = (int) date('j', $d) . (date('n', $d) !== date('n', $f) ? ' ' . $m[(int) date('n', $d) - 1] : '');
     return 'du ' . $debut . ' au ' . (int) date('j', $f) . ' ' . $m[(int) date('n', $f) - 1] . ' ' . date('Y', $f);
 }
+/** « 22 – 28 février 2027 » (billet de l'accueil) */
+function ce_fij_dates_court(): string {
+    $d = ce_fij_debut_ts(); $f = ce_fij_fin_ts();
+    $m = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    return (int) date('j', $d) . (date('n', $d) !== date('n', $f) ? ' ' . $m[(int) date('n', $d) - 1] : '') . ' – ' . (int) date('j', $f) . ' ' . $m[(int) date('n', $f) - 1] . ' ' . date('Y', $f);
+}
 /** Limites des 3 tarifs FIJ : 1er janvier, 1er jour du tournoi, lendemain de la fin. */
 function ce_fij_tarif_date(int $n): string {
     if ($n === 1) return ce_fij_annee() . '-01-01T00:00:00';

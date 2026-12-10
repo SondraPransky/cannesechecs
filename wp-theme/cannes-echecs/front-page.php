@@ -90,43 +90,30 @@ get_header(); ?>
     </div>
   </section>
 
-  <!-- Section FIJ -->
+  <!-- Section FIJ : l'affiche en billet de festival, le talon porte le compte à rebours et l'inscription (choix de Mathilde, 2026-12-10) -->
   <section class="section-fij">
     <div class="container">
       <div class="fij-grid">
         <div class="fij-text">
           <h2>Festival International <br>des <em>Jeux</em></h2>
           <div class="gold-bar"></div>
-          <p class="desc">Le FIJ est le plus grand festival de jeux de société du monde, organisé chaque année au Palais des Festivals de Cannes. Cannes Échecs y organise les tournois d'échecs officiels, homologués FIDE.</p>
-          <ul class="fij-list">
-            <li>Tournois A (2 100 Elo et +), B (1 600 à 2 200) et C (moins de 1 700), pour tous les niveaux</li>
-            <li>9 rondes, 1h30/40 coups + 30 min + 30 s/coup, normes MI et GMI possibles</li>
-            <li>Palais des Festivals (Salon des Ambassadeurs), chaque année en février</li>
-          </ul>
-          <div class="fij-btns">
-            <button class="btn btn-gold" onclick="goTo('fij')">Découvrir le FIJ <?php echo ce_fij_annee(); ?></button>
-            <button class="btn btn-outline-white" onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</button>
-          </div>
-          <div class="fij-mini-stats">
-            <div class="fij-ms"><div class="n">100&nbsp;000+</div><div class="l">visiteurs du festival</div></div>
-            <div class="fij-ms"><div class="n">3</div><div class="l">tournois A / B / C</div></div>
-            <div class="fij-ms"><div class="n">9</div><div class="l">rondes</div></div>
-          </div>
+          <p class="desc"><?php echo esc_html(ce_opt('fij_accueil_texte', 'Chaque février au Palais des Festivals, Cannes Échecs organise les tournois d\'échecs du plus grand festival de jeux du monde.')); ?></p>
+          <dl class="fij-opens">
+            <div><dt>Open A</dt><dd><?php echo esc_html(ce_opt('fij_open_a', '2 100 Elo et plus')); ?></dd></div>
+            <div><dt>Open B</dt><dd><?php echo esc_html(ce_opt('fij_open_b', 'de 1 600 à 2 200')); ?></dd></div>
+            <div><dt>Open C</dt><dd><?php echo esc_html(ce_opt('fij_open_c', 'moins de 1 700')); ?></dd></div>
+          </dl>
+          <p class="fij-opens-note"><?php echo esc_html(ce_opt('fij_accueil_note', 'Neuf rondes homologuées FIDE, normes de MI et de GMI possibles.')); ?></p>
+          <a class="fij-lien" href="<?php echo esc_url(home_url('/fij/')); ?>">Programme, tarifs et inscrits sur la page du FIJ</a>
         </div>
         <div class="fij-cd-col">
-          <div class="fij-cd-box">
-            <div class="cd-title">FIJ <?php echo ce_fij_annee(); ?> : coup d'envoi dans</div>
-            <div class="cd cd-lg" style="margin:16px 0">
-              <div class="u"><span class="n" id="f-cd-j">--</span><span class="l">Jours</span></div>
-              <span class="sep">:</span>
-              <div class="u"><span class="n" id="f-cd-h">--</span><span class="l">Heures</span></div>
-              <span class="sep">:</span>
-              <div class="u"><span class="n" id="f-cd-m">--</span><span class="l">Min</span></div>
-              <span class="sep">:</span>
-              <div class="u"><span class="n" id="f-cd-s">--</span><span class="l">Sec</span></div>
+          <div class="fij-billet">
+            <img class="fij-billet-img" src="<?php echo esc_url(ce_fij_affiche_url()); ?>" alt="Affiche du Festival International des Jeux de Cannes <?php echo ce_fij_annee(); ?>" width="738" height="369" loading="lazy" decoding="async">
+            <div class="fij-talon" id="fij-talon">
+              <div class="fij-talon-j"><span class="n" id="fij-talon-n">--</span><span class="t" id="fij-talon-t">jours avant<br>la ronde 1</span></div>
+              <div class="fij-talon-d"><?php echo esc_html(ce_fij_dates_court()); ?><br><span><?php echo esc_html(ce_opt('fij_lieu_court', 'Palais des Festivals')); ?></span></div>
+              <button class="btn btn-gold fij-talon-btn" id="fij-talon-btn" onclick="fijTalonAction()">S'inscrire</button>
             </div>
-            <button class="btn btn-gold btn-full" style="margin-bottom:12px" onclick="goTo('fij')">Voir les tarifs & s'inscrire</button>
-            <p style="font-size:12px;color:rgba(255,255,255,.6);text-align:center;margin-top:12px;font-style:italic">Inscription sur HelloAsso. Participation gratuite pour les MI et GMI.</p>
           </div>
         </div>
       </div>

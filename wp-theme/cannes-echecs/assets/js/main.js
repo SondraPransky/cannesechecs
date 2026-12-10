@@ -105,6 +105,10 @@ function renderFijSbInscrits() {
           + '</div>';
       }).join('') + '</div>';
 }
+function fijTalonAction() {
+  var t = document.getElementById('fij-talon');
+  if (t && t.dataset.etat === 'avant') haOpen(HELLOASSO.fij, '_blank', 'noopener,noreferrer'); else goTo('fij');
+}
 function updateCountdowns() {
   var now = new Date();
   // ── Home widget (vers ouverture inscriptions) ──
@@ -127,6 +131,23 @@ function updateCountdowns() {
   if (diff2 > 0) {
     var d2=Math.floor(diff2/86400000),h2=Math.floor((diff2%86400000)/3600000),m2=Math.floor((diff2%3600000)/60000),s2=Math.floor((diff2%60000)/1000);
     ['f-cd-j','f-cd-h','f-cd-m','f-cd-s'].forEach(function(id,i){var el=document.getElementById(id);if(el)el.textContent=pad([d2,h2,m2,s2][i]);});
+  }
+  // ── Talon du billet FIJ (accueil) : jours avant la ronde 1, puis « En cours », puis « Terminé » ──
+  var talon = document.getElementById('fij-talon');
+  if (talon) {
+    var tn = document.getElementById('fij-talon-n'), tt = document.getElementById('fij-talon-t'), tb = document.getElementById('fij-talon-btn');
+    var etat = diff2 > 0 ? 'avant' : now < FIJ_FIN ? 'encours' : 'fini';
+    talon.dataset.etat = etat;
+    talon.classList.toggle('sans-n', etat !== 'avant');
+    if (etat === 'avant') {
+      var jr = Math.floor(diff2 / 86400000), hr2 = Math.floor(diff2 / 3600000);
+      tn.textContent = jr >= 1 ? jr : hr2;
+      tt.innerHTML = (jr >= 1 ? (jr > 1 ? 'jours' : 'jour') : (hr2 > 1 ? 'heures' : 'heure')) + ' avant<br>la ronde 1';
+      tb.textContent = 'S\u2019inscrire';
+    } else {
+      tt.textContent = etat === 'encours' ? 'En cours' : 'Terminé';
+      tb.textContent = etat === 'encours' ? 'Suivre le tournoi' : 'Voir le bilan';
+    }
   }
   // ── Tarif FIJ en cours : badge sur la bonne colonne, mention « tarif réduit » tant qu'il court ──
   var actif = null;
