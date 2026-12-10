@@ -165,15 +165,14 @@ function ce_scol(string $k): string {
 function ce_html_scolaire_bilan(): string {
     $lignes = ce_rep('scolaire_bilan', [
         ['texte' => 'Stanislas : champion de France des collèges', 'icone' => 'trophy'],
-        ['texte' => 'Ville de Cannes : 130 enfants, 5 catégories', 'icone' => 'trophy'],
         ['texte' => "Sainte-Marie : championne d'académie, qualifiée pour la finale nationale", 'icone' => 'medal'],
         ['texte' => 'Stanislas : champion académique collèges', 'icone' => 'medal'],
         ['texte' => 'Stanislas : champion départemental écoles et collèges', 'icone' => 'medal'],
     ]);
     $h = '';
     foreach (array_values($lignes) as $i => $l) {
-        $fond = $i === 0 ? 'rgba(201,168,76,.18)' : ($i === 1 ? 'rgba(201,168,76,.12)' : 'rgba(255,255,255,.07)');
-        $coul = $i < 2 ? 'var(--gold-pale)' : '#fff';
+        $fond = $i === 0 ? 'rgba(201,168,76,.18)' : 'rgba(255,255,255,.07)';
+        $coul = $i === 0 ? 'var(--gold-pale)' : '#fff';
         $ic = ($l['icone'] ?? 'medal') === 'trophy' ? 'trophy' : 'medal';
         $h .= "\n            <div style=\"background:$fond;border-radius:8px;padding:12px 16px\"><div style=\"font-size:13px;font-weight:600;color:$coul\"><svg class=\"ic\" style=\"color:var(--gold-pale)\" viewBox=\"0 0 24 24\"><use href=\"#ic-$ic\"/></svg> " . esc_html($l['texte'] ?? '') . '</div></div>';
     }

@@ -185,6 +185,12 @@ function ce_fij_affiche_url(): string {
     if (is_array($img)) return $img['sizes']['large'] ?? $img['url'];
     return get_template_directory_uri() . '/assets/img/fij-affiche.jpg';
 }
+/** Photo d'une carte « Apprendre, jouer, progresser » (cours, ecole, competition, fij) : Réglages CE › Encart sous la vidéo, sinon photo du thème. */
+function ce_photo_accueil(string $k): string {
+    $img = function_exists('get_field') ? get_field('accueil_photo_' . $k, 'option') : null;
+    if (is_array($img)) return $img['sizes']['large'] ?? $img['url'];
+    return get_template_directory_uri() . '/assets/img/accueil/accueil-' . $k . '.jpg';
+}
 function ce_photo_club_url(): string {
     $img = function_exists('get_field') ? get_field('photo_presentation', 'option') : null;
     if (is_array($img)) return $img['sizes']['large'] ?? $img['url'];
@@ -415,12 +421,7 @@ function ce_site_data_js(): string {
     }
     if (!$equipe) {
         $eq = get_template_directory_uri() . '/assets/img/equipe/';
-        $equipe = [
-            ['nom' => 'Joffrey', 'role' => 'Animateur',         'avatar' => $eq . 'joffrey.jpg'],
-            ['nom' => 'Delphine', 'role' => 'Animatrice',       'avatar' => $eq . 'delphine.jpg'],
-            ['nom' => 'Romu',    'role' => 'Directeur sportif', 'avatar' => $eq . 'romuald_photostaff.jpg'],
-            ['nom' => 'Marlies', 'role' => 'Coordinatrice',     'avatar' => $eq . 'marlies.jpg'],
-        ];
+        $equipe = array_map(function ($m) use ($eq) { return ['nom' => $m['nom'], 'role' => $m['role'], 'avatar' => $eq . $m['fichier']]; }, ce_equipe_defaut());
     }
 
     // Widget héro — choisi dans WP admin (vide = auto selon la saison)
@@ -566,6 +567,40 @@ foreach (['cal_pico' => 'pico', 'cal_rapide' => 'rapide', 'cal_evenements' => 'e
     }, 10, 3);
 }
 
+/** Équipe affichée quand Réglages CE › Infos club › Équipe est vide. */
+function ce_equipe_defaut(): array {
+    return [
+        ['nom' => 'Joffrey',  'role' => 'Animateur',         'fichier' => 'joffrey.jpg'],
+        ['nom' => 'Delphine', 'role' => 'Animatrice',        'fichier' => 'delphine.jpg'],
+        ['nom' => 'Romuald',  'role' => 'Directeur sportif', 'fichier' => 'romuald_photostaff.jpg'],
+        ['nom' => 'Marlies',  'role' => 'Coordinatrice',     'fichier' => 'marlies.jpg'],
+    ];
+}
+/**
+ * Met une image du thème dans la médiathèque (une seule fois) et renvoie son id :
+ * ainsi les champs photo de l'admin peuvent l'afficher, et elle reste si l'on enregistre la page.
+ */
+function ce_media_du_theme(string $relatif): int {
+    $fichier = basename($relatif);
+    $id = ce_media_par_nom($fichier);
+    if ($id) return $id;
+    $src = get_template_directory() . '/' . $relatif;
+    if (!is_readable($src)) return 0;
+    $up = wp_upload_bits($fichier, null, (string) file_get_contents($src));
+    if (!empty($up['error'])) return 0;
+    $type = wp_check_filetype($up['file']);
+    $id = wp_insert_attachment(['post_mime_type' => $type['type'], 'post_title' => pathinfo($fichier, PATHINFO_FILENAME), 'post_status' => 'inherit'], $up['file']);
+    if (!$id || is_wp_error($id)) return 0;
+    require_once ABSPATH . 'wp-admin/includes/image.php';
+    wp_update_attachment_metadata($id, wp_generate_attachment_metadata($id, $up['file']));
+    return (int) $id;
+}
+/** Id de la médiathèque d'une image déjà téléversée, retrouvée par son nom de fichier (0 si absente). */
+function ce_media_par_nom(string $fichier): int {
+    global $wpdb;
+    return (int) $wpdb->get_var($wpdb->prepare("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND (meta_value = %s OR meta_value LIKE %s) ORDER BY post_id DESC LIMIT 1", $fichier, '%/' . $wpdb->esc_like($fichier)));
+}
+
 /** Horaires d'ouverture affichés quand Réglages CE › Infos club est vide. */
 function ce_horaires_defaut(): array {
     return [
@@ -593,10 +628,20 @@ add_action('init', function () {
             }, ce_rep_defaut('ce_creneaux'));
         },
         'scolaire_bilan' => function () { return ce_rep_defaut('ce_html_scolaire_bilan'); },
+        'equipe'         => function () {
+            return array_map(function ($m) { $m['photo'] = ce_media_du_theme('assets/img/equipe/' . $m['fichier']) ?: ''; return $m; }, ce_equipe_defaut());
+        },
         'horaires'       => function () {
             return array_map(function ($h) { $h['horaires'] = $h['h']; return $h; }, ce_horaires_defaut());
         },
     ];
+    // Photos des cartes de l'accueil : l'admin montre la photo actuelle (mise dans la médiathèque au besoin)
+    foreach (['cours', 'ecole', 'competition', 'fij'] as $k) {
+        add_filter('acf/load_value/name=accueil_photo_' . $k, function ($value, $post_id) use ($k) {
+            if (!empty($value) || $post_id !== 'options' || !is_admin() || get_option('options_accueil_photo_' . $k) !== false) return $value;
+            return ce_media_du_theme('assets/img/accueil/accueil-' . $k . '.jpg') ?: $value;
+        }, 10, 2);
+    }
     foreach ($sources as $nom => $source) {
         add_filter('acf/load_value/name=' . $nom, function ($value, $post_id, $field) use ($nom, $source) {
             if (!empty($value) || $post_id !== 'options' || !is_admin() || get_option('options_' . $nom) !== false) return $value;

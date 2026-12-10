@@ -455,7 +455,8 @@ const homeGrid = '<div class="actu-grid" id="home-actus-grid"></div>';
 if (!pageFragments.home.includes(homeGrid)) throw new Error("Grille des actus de l'accueil introuvable dans index.html");
 const homeFrag = pageFragments.home
   .replace(homeGrid, ACTUS_LOOP)
-  .replace(/(src|poster)="video\//g, '$1="<?php echo esc_url(get_template_directory_uri()); ?>/assets/video/');
+  .replace(/(src|poster)="video\//g, '$1="<?php echo esc_url(get_template_directory_uri()); ?>/assets/video/')
+  .replace(/src="accueil\/accueil-(\w+)\.jpg"/g, 'src="<?php echo esc_url(ce_photo_accueil(\'$1\')); ?>"');
 fs.writeFileSync(path.join(THEME, 'front-page.php'), `<?php
 /**
  * front-page.php — Accueil Cannes Échecs.
@@ -501,6 +502,10 @@ fs.copyFileSync(path.join(__dirname, 'photos', 'FIJ2027.jpg'), path.join(THEME, 
 for (const f of ['joffrey.jpg', 'delphine.jpg', 'romuald_photostaff.jpg', 'marlies.jpg']) {
   fs.copyFileSync(path.join(__dirname, 'photos', f), path.join(THEME, 'assets', 'img', 'equipe', f));
 }
+
+// Photos des 4 cartes « Apprendre, jouer, progresser » (accueil) : valeurs par défaut de Réglages CE › Encart › Cartes
+fs.mkdirSync(path.join(THEME, 'assets', 'img', 'accueil'), { recursive: true });
+for (const f of fs.readdirSync(path.join(__dirname, 'accueil'))) fs.copyFileSync(path.join(__dirname, 'accueil', f), path.join(THEME, 'assets', 'img', 'accueil', f));
 
 // Classement Pico Elo publié (classement.html, autonome) copié dans le thème
 if (fs.existsSync(path.join(__dirname, 'classement.html'))) {

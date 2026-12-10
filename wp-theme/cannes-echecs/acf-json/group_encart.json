@@ -3,6 +3,13 @@
   "title": "Encart sous la vidéo (page d'accueil)",
   "fields": [
     {
+      "key": "field_encart_tab_encart",
+      "label": "📺 Encart sous la vidéo",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
       "key": "field_encart_aide",
       "label": "Comment ça marche",
       "name": "",
@@ -131,6 +138,68 @@
           }
         ]
       ]
+    },
+    {
+      "key": "field_encart_tab_cartes",
+      "label": "🖼️ Cartes « Apprendre, jouer, progresser »",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_accueil_photos_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "Les 4 photos des cartes de l'accueil. Photos en largeur (paysage) : elles sont recadrées en 4/3. Pour changer : cliquer sur la photo › « Modifier » ou la croix, puis choisir une autre image."
+    },
+    {
+      "key": "field_accueil_photo_cours",
+      "label": "Photo « Des cours pour tous »",
+      "name": "accueil_photo_cours",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium",
+      "library": "all",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_accueil_photo_ecole",
+      "label": "Photo « Les échecs à l'école »",
+      "name": "accueil_photo_ecole",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium",
+      "library": "all",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_accueil_photo_competition",
+      "label": "Photo « La compétition »",
+      "name": "accueil_photo_competition",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium",
+      "library": "all",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_accueil_photo_fij",
+      "label": "Photo « Le Festival International des Jeux »",
+      "name": "accueil_photo_fij",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium",
+      "library": "all",
+      "wrapper": {
+        "width": "50"
+      }
     }
   ],
   "location": [
@@ -147,5 +216,6 @@
   "style": "default",
   "label_placement": "top",
   "instruction_placement": "label",
-  "active": true
+  "active": true,
+  "modified": 1
 }
