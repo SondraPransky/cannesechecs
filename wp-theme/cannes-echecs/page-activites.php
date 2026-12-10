@@ -7,13 +7,8 @@
 get_header(); ?>
 
 <div id="page-activites" class="page active">
-  <section class="hero-shared">
-    <div class="container">
-      <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>Activités</span></div>
-      <h1>Nos <em>activités</em></h1>
-      <p class="hero-desc">Du cours débutant aux séances de compétition : trouvez votre niveau.</p>
-    </div>
-  </section>
+  <h1 class="sr-only">Nos activités</h1>
+  <!-- Bandeau « Nos activités » retiré (Mathilde, 2026-12-10) : les onglets suffisent ; titre gardé pour les lecteurs d'écran et Google -->
 
   <!-- Onglets — composant partagé .tab-bar (mêmes que la page Tournois) -->
   <div class="tab-bar">
