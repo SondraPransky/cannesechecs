@@ -265,7 +265,7 @@
     // La page peut prévoir un emplacement en haut (à côté du titre) pour la recherche
     // et l'heure de mise à jour : on y déplace la barre pour gagner de la place.
     var haut = document.querySelector('[data-suivi-barre]');
-    if (haut && !haut.firstChild) { haut.appendChild(racine.querySelector('.sd-barre')); haut.classList.add('sd-barre-deplacee'); racine.classList.add('sd-barre-ailleurs'); }
+    if (haut && !haut.querySelector('.sd-barre') && document.querySelectorAll('[data-suivi]').length === 1) { haut.appendChild(racine.querySelector('.sd-barre')); haut.classList.add('sd-barre-deplacee'); racine.classList.add('sd-barre-ailleurs'); }
 
     this.champ.addEventListener('input', function () { self.q = self.champ.value; self.effacer.hidden = !self.q; self.rendre(); });
     this.effacer.addEventListener('click', function () { self.champ.value = ''; self.q = ''; self.effacer.hidden = true; self.champ.focus(); self.rendre(); });
