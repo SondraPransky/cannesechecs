@@ -39,13 +39,13 @@ function ce_formules(): array {
     ]);
 }
 /** Prix le plus bas des formules (« Dès 60€/an »). */
+/** Prix mis en avant (« Dès 60€/an ») : Réglages CE › Tarifs et cours, 60 par défaut (la Licence B à 10 € n'est pas un prix d'appel) */
+function ce_prix_appel(): float {
+    $v = (float) str_replace([',', ' ', '€'], ['.', '', ''], (string) ce_opt('prix_appel', '60'));
+    return $v > 0 ? $v : 60.0;
+}
 function ce_prix_min(): string {
-    $min = null;
-    foreach (ce_formules() as $f) {
-        $n = (float) str_replace([',', ' ', '€'], ['.', '', ''], (string) ($f['prix'] ?? ''));
-        if ($n > 0 && ($min === null || $n < $min)) $min = $n;
-    }
-    return $min === null ? '60€' : rtrim(rtrim(number_format($min, 2, ',', ''), '0'), ',') . '€';
+    return rtrim(rtrim(number_format(ce_prix_appel(), 2, ',', ''), '0'), ',') . '€';
 }
 /** « **750€** » → <strong>750€</strong> (seule mise en forme autorisée) */
 function ce_gras(string $t): string {
@@ -278,6 +278,7 @@ function ce_html_tarifs_reperes(): string {
     $f = ce_formules();
     $prix = fn($x) => (float) str_replace([',', ' ', '€'], ['.', '', ''], (string) ($x['prix'] ?? ''));
     $iMin = 0; foreach ($f as $i => $x) if ($prix($x) > 0 && $prix($x) < $prix($f[$iMin])) $iMin = $i;
+    foreach ($f as $i => $x) if ($prix($x) == ce_prix_appel()) { $iMin = $i; break; }   // la formule du prix mis en avant
     $autres = array_values(array_filter($f, fn($x, $i) => $i !== $iMin, ARRAY_FILTER_USE_BOTH));
     $choix = array_filter([$f[$iMin] ?? null, $autres[0] ?? null, $autres[2] ?? ($autres[1] ?? null)]);
     $lib = fn($x) => (($x['public'] ?? '') === 'Accès libre') ? 'Accès libre' : ($x['nom'] ?? '');

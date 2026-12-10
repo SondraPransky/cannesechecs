@@ -90,6 +90,17 @@
       ]
     },
     {
+      "key": "field_prix_appel",
+      "label": "Prix mis en avant (« Dès … € / an »)",
+      "name": "prix_appel",
+      "type": "text",
+      "instructions": "Le prix annoncé sur l'accueil et la page Horaires. Ex : 60 (Licence A).",
+      "placeholder": "60",
+      "wrapper": {
+        "width": "40"
+      }
+    },
+    {
       "key": "field_tarifs_tab_part",
       "label": "👤 Cours particuliers",
       "name": "",
