@@ -31,11 +31,11 @@ get_header(); ?>
         <div>
           <div class="badge badge-gold" style="margin-bottom:14px">Un samedi par mois</div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Tournois PICO</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Le tournoi mensuel du club : cinq rondes rapides dans une ambiance conviviale, ouvert à tous, toutes catégories.</p>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Le tournoi mensuel des jeunes du club : cinq rondes rapides dans une ambiance conviviale, toutes catégories d'âge.</p>
           <div class="t-infos" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">15 min + 10 s/coup</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">5 rondes l'après-midi</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Accès</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Ouvert à tous</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Accès</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Réservé aux jeunes</div></div>
             <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Tarif</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Gratuit pour les membres, 5 € sinon (1er tournoi offert)</div></div>
           </div>
           <div class="pico-next" id="pico-focal">

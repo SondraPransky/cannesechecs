@@ -274,7 +274,7 @@ function calTous() {
   calTrier(C.pico).forEach(function (p) {
     tous.push({ d: p.d, fin: null, heure: p.heure || '', cat: 'tournois', type: 'pico', lien: '', inscription: p.lien || '',
       titre: p.nom ? p.nom : 'PICO ' + (/^[aeiouéèêâ]/i.test(CAL_MOIS[p.d.getMonth()]) ? "d'" : 'de ') + CAL_MOIS[p.d.getMonth()] + ' ' + p.d.getFullYear(),
-      desc: '5 rondes, ouvert à tous. Gratuit pour les membres, 5 € sinon (premier tournoi offert)', label: 'Tournoi' });
+      desc: '5 rondes, réservé aux jeunes. Gratuit pour les membres, 5 € sinon (premier tournoi offert)', label: 'Tournoi' });
   });
   calTrier(C.rapide).forEach(function (r) {
     tous.push({ d: r.d, fin: null, heure: r.heure || '', cat: 'soirees', type: 'rapide', lien: '',
@@ -1071,7 +1071,7 @@ const HERO_WIDGETS = {
     <h2 style="font-size:22px">Prochain PICO<br>Cannes Échecs</h2>
     <div class="cd-title" style="margin-bottom:10px">Prochaine date</div>
     <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('tournois')">${(function(){ var p = calTrier(calData().pico).filter(function(x){ return x.d >= calAujourdhui(); })[0]; return p ? calEsc(calLong(p.d) + (p.heure ? ' · ' + p.heure : '')) : 'Voir le calendrier'; })()}</div>
-    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Ouvert à tous les niveaux<br>Gratuit pour les membres, 5 € sinon (premier tournoi offert)</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Réservé aux jeunes, tous niveaux<br>Gratuit pour les membres, 5 € sinon (premier tournoi offert)</div>
     <button class="btn btn-gold btn-full btn-sm" onclick="goTo('tournois')">Voir les PICO</button>
     <div class="fij-hero-stats">
       <div class="fij-hs"><div class="n">${calTrier(calData().pico).length}</div><div class="l">dates / saison</div></div>
