@@ -113,6 +113,8 @@ function goToPalmares() {
       while (el.parentElement && getComputedStyle(el).display === 'inline') el = el.parentElement;   // le retour à la ligne se règle sur le bloc
       el.classList.remove('eq');
       if (el.scrollHeight > el.clientHeight + 2) return;   // texte coupé (… en fin de ligne) : on n'y touche pas
+      if (!/^H[1-6]$/.test(el.tagName) && el.clientWidth > 520) return;   // paragraphe large : pas d'équilibrage (il le rétrécirait)
+      if (/^(P|BLOCKQUOTE)$/.test(el.tagName) && lignes(el).length > 3) return;   // long paragraphe : text-wrap:pretty suffit
       var W = lignes(el);
       var mx = Math.max.apply(null, W), der = W[W.length - 1];
       if ((W.length >= 2 && W.length <= 3 && der < mx * 0.55) || (W.length >= 4 && W.length <= 6 && der < mx * 0.35)) el.classList.add('eq');

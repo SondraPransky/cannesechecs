@@ -1011,8 +1011,8 @@ dd,dt,th,td,button,.btn,.badge,figcaption,.t-infos>div>div,.eq,[class*="titre"],
 .fij-cd-n .l{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-top:6px}
 .fij-cd-n .sep{font-family:'Cormorant Garamond',serif;font-size:42px;color:rgba(201,168,76,.45);line-height:1;margin-top:6px}
 .fij-cd-info{margin-top:14px;font-size:13px;color:rgba(255,255,255,.72)}
-.fij-presentation > div{max-width:860px}
-.fij-affiche{margin:4px 0 32px;max-width:738px}
+.fij-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;margin:8px 0 56px}.fij-intro .fij-affiche{margin:0}.fij-intro p:last-of-type{margin-bottom:24px!important}@media(max-width:900px){.fij-intro{grid-template-columns:1fr;gap:28px}.fij-intro .fij-affiche{order:-1}}
+.fij-affiche{margin:4px 0 32px}
 .fij-affiche img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:14px;box-shadow:0 2px 6px rgba(43,18,84,.10),0 14px 34px rgba(43,18,84,.16);outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
 @media(max-width:480px){.fij-affiche{margin:0 0 24px}.fij-affiche img{border-radius:10px}}
 .fij-open{display:flex;flex-direction:column}
