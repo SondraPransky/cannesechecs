@@ -19,9 +19,7 @@ git push origin master:main
 ```
 → GitHub Pages (`SondraPransky/cannesechecs`).
 
-⚠️ **Le domaine `cannes-echecs.fr` n'est PAS (encore) branché sur ce dépôt.** `cannes-echecs.fr`/`www` sert encore l'ANCIEN site (serveur nginx, sans rapport). Le nouveau site (ce dépôt) est en ligne à :
-**`https://sondrapransky.github.io/cannesechecs/`**
-C'est cette URL qui reflète les `git push`. Le jour où le club a un domaine, il faudra le pointer sur ce GitHub Pages (ajouter un `CNAME`).
+✅ **Depuis le 2026-12-10, `cannes-echecs.fr` sert le site WordPress chez o2switch** (le WordPress de `nouveau.cannes-echecs.fr`, qui redirige désormais vers `cannes-echecs.fr`). C'est là qu'on vérifie. GitHub Pages (`https://sondrapransky.github.io/cannesechecs/`) n'est plus que la copie statique de travail.
 
 ## Prévisualisation locale
 ```
