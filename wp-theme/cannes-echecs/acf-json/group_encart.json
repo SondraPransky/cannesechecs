@@ -18,7 +18,7 @@
       "type": "select",
       "instructions": "Laisser sur « Auto » : l'encart change tout seul selon la période. Choisir un autre encart pour l'imposer jusqu'à ce que vous remettiez « Auto ».",
       "choices": {
-        "": "🔄 Auto (selon la saison)",
+        "auto": "🔄 Auto (selon la période)",
         "fij": "★ FIJ",
         "rentree": "🍂 Rentrée",
         "pico": "♟ PICO mensuel",
@@ -27,8 +27,9 @@
         "qualification": "🏅 Qualifications",
         "actu": "📰 Actualité à la une"
       },
-      "default_value": "",
-      "allow_null": 1
+      "default_value": "auto",
+      "allow_null": 0,
+      "ui": 0
     },
     {
       "key": "field_encart_evenement",

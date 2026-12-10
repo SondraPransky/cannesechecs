@@ -433,6 +433,7 @@ function ce_site_data_js(): string {
 
     // Widget héro — choisi dans WP admin (vide = auto selon la saison)
     $hero_mode = (string) ce_opt('hero_widget', '');
+    if ($hero_mode === 'auto') $hero_mode = '';
     $hero_data = null;
     if ($hero_mode === 'evenement') {
         $hero_data = ['cle' => (string) ce_opt('hero_evenement', '')];
