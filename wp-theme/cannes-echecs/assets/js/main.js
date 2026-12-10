@@ -289,40 +289,32 @@ function renderFijInscrits() {
   try { off = localStorage.getItem('ace_fij_inscrits') === 'off'; } catch(e) {}
   if (off) { sec.style.display = 'none'; return; }
   var OPENS = [
-    { key:'openA', label:'Open A', border:'var(--gold)' },
-    { key:'openB', label:'Open B', border:'var(--bleu)' },
-    { key:'openC', label:'Open C', border:'var(--muted)' },
+    { key:'openA', label:'Open A', coul:'#8a5a12' },
+    { key:'openB', label:'Open B', coul:'var(--bleu)' },
+    { key:'openC', label:'Open C', coul:'#2a2a44' },
   ];
+  var fijStarted = new Date() >= FIJ_RONDES[0].date;
   var rows = OPENS.filter(function(o) {
     var d = FIJ_INSCRITS[o.key];
     return d.url || d.pairings || d.count > 0;
   }).map(function(o) {
     var d = FIJ_INSCRITS[o.key];
-    var letter = o.label.slice(-1);
-    var fijStarted = new Date() >= FIJ_RONDES[0].date;
-    var linkHtml;
-    if (fijStarted) {
-      linkHtml = d.pairings
-        ? '<a href="' + d.pairings + '" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--gold)">Appariements</a>'
-        : '<span style="font-size:12px;color:var(--muted);font-style:italic">Appariements à venir</span>';
-    } else {
-      linkHtml = d.url
-        ? '<a href="' + d.url + '" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--gold)">Liste des inscrits</a>'
-        : '<span style="font-size:12px;color:var(--muted);font-style:italic">Inscriptions à venir</span>';
-    }
-    var countHtml = d.count > 0
-      ? '<div style="text-align:center;min-width:48px"><div style="font-family:\'Cormorant Garamond\',serif;font-size:30px;font-weight:700;color:var(--bleu);line-height:1">' + d.count + '</div><div style="font-size:12px;color:var(--muted)">' + (d.count > 1 ? 'inscrits' : 'inscrit') + '</div></div>'
-      : '';
-    return '<div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--ivoire);border-radius:10px;border:1px solid ' + o.border + '">'
-      + '<div style="font-family:\'Cormorant Garamond\',serif;font-size:28px;font-weight:700;color:var(--bleu);min-width:24px;text-align:center">' + letter + '</div>'
-      + '<div style="flex:1"><div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--bleu);margin-bottom:3px">' + o.label + '</div>' + linkHtml + '</div>'
-      + countHtml
-      + '</div>';
+    var lien = fijStarted ? d.pairings : d.url;
+    var libelle = fijStarted ? (d.pairings ? 'Appariements' : 'Appariements à venir') : (d.url ? 'Liste des inscrits' : 'Inscriptions à venir');
+    var n = d.count > 0
+      ? '<span class="fij-insc-n">' + d.count + '</span><span class="fij-insc-u">' + (d.count > 1 ? 'inscrits' : 'inscrit') + '</span>'
+      : '<span class="fij-insc-u">' + (fijStarted ? '' : 'Pas encore d’inscrits') + '</span>';
+    var dedans = '<span class="fij-insc-l" style="color:' + o.coul + '">' + o.label.slice(-1) + '</span>'
+      + '<span class="fij-insc-c"><span class="fij-insc-t">' + o.label + '</span><span class="fij-insc-chiffre">' + n + '</span></span>'
+      + '<span class="fij-insc-lien">' + libelle + (lien ? ' <span aria-hidden="true">›</span>' : '') + '</span>';
+    return lien
+      ? '<a class="fij-insc" href="' + lien + '" target="_blank" rel="noopener noreferrer">' + dedans + '</a>'
+      : '<div class="fij-insc fij-insc-off">' + dedans + '</div>';
   });
   if (rows.length === 0) { sec.style.display = 'none'; return; }
   sec.style.display = '';
-  sec.innerHTML = '<h3 style="font-family:\'Cormorant Garamond\',serif;font-size:22px;color:var(--bleu);margin-bottom:14px;margin-top:28px">Inscrits FIJ ' + FIJ_ANNEE + '</h3>'
-    + '<div style="display:flex;flex-direction:column;gap:10px">' + rows.join('') + '</div>';
+  sec.innerHTML = '<h3 style="font-family:\'Cormorant Garamond\',serif;font-size:26px;color:var(--bleu);margin:36px 0 16px">Inscrits FIJ ' + FIJ_ANNEE + '</h3>'
+    + '<div class="fij-insc-grille">' + rows.join('') + '</div>';
 }
 
 // ── PAGE ARTICLE DYNAMIQUE ────────────────────────────
@@ -1387,6 +1379,7 @@ document.querySelectorAll('a[onclick]:not([href])').forEach(function(a) {
       .replace(/(\S) (:)(?=\s|$)/g, '$1' + NB + '$2')
       .replace(/« ?/g, '«' + NB).replace(/ ?»/g, NB + '»')
       .replace(/(\d) ?(€|%)/g, '$1' + NB + '$2')
+      .replace(/\b(Dès|dès|à partir de|jusqu’au|jusqu'au|Jusqu’au|Jusqu'au|du|au|le|Le) (\d)/g, '$1' + NB + '$2')
       .replace(/([A-Za-zÀ-ÿœŒ])'(?=[A-Za-zÀ-ÿœŒ])/g, '$1’');
   }
   function textes(racine, f) {
