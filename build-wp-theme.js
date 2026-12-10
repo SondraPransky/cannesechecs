@@ -65,6 +65,7 @@ function transformLinks(frag) {
   frag = frag.replace(/src="photos\/francejeunes_albi13\.jpg"/g, 'src="<?php echo esc_url(ce_photo_club_url()); ?>"');
   frag = frag.replace(/src="photos\/FIJ2027\.jpg"/g, 'src="<?php echo esc_url(ce_fij_affiche_url()); ?>"');
   // ── Contenus modifiables (inc/contenus.php) : remplacés AVANT les années ci-dessous ──
+  frag = frag.replace('<strong style="color:var(--bleu)">Pour tous les membres :</strong> accès libre au club et à la bibliothèque, participation gratuite aux tournois PICO, licence FFE incluse.</p>', '<strong style="color:var(--bleu)">Pour tous les membres :</strong> <?php echo esc_html(ce_opt(\'tous_membres\', \'accès libre au club et à la bibliothèque, participation gratuite aux tournois PICO, licence FFE incluse.\')); ?></p>');
   frag = frag.replace(/<!-- Pitchounets -->[\s\S]*?(\n      <\/div>\n      <!-- Cours particuliers -->)/, '<?php echo ce_html_formules(); ?>$1');
   frag = frag.replace(/>40€<\/div>(<div style="font-size:12px;color:var\(--muted\)">\/ heure \(adhérents\))/, '><?php echo esc_html(ce_cours_part(\'adh\')); ?></div>$1');
   frag = frag.replace(/>50€<\/div>(<div style="font-size:12px;color:var\(--muted\)">\/ heure \(non-adhérents\))/, '><?php echo esc_html(ce_cours_part(\'ext\')); ?></div>$1');

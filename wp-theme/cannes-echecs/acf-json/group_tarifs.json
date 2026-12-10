@@ -101,6 +101,16 @@
       }
     },
     {
+      "key": "field_tous_membres",
+      "label": "Pour tous les membres",
+      "name": "tous_membres",
+      "type": "textarea",
+      "instructions": "Phrase sous les formules (page Adhésion). Vide = phrase d'origine.",
+      "rows": 2,
+      "new_lines": "",
+      "placeholder": "accès libre au club et à la bibliothèque, participation gratuite aux tournois PICO, licence FFE incluse."
+    },
+    {
       "key": "field_tarifs_tab_part",
       "label": "👤 Cours particuliers",
       "name": "",
@@ -202,5 +212,6 @@
   "style": "default",
   "label_placement": "top",
   "instruction_placement": "label",
-  "active": true
+  "active": true,
+  "modified": 1
 }

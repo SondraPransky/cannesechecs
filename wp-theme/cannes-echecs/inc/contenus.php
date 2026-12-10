@@ -12,6 +12,7 @@ if (!defined('ABSPATH')) exit;
 
 /** Répéteur SCF/ACF des options (tableau de lignes), ou $defaut s'il est vide. */
 function ce_rep(string $cle, array $defaut): array {
+    if (!empty($GLOBALS['ce_capture_defaut'])) { $GLOBALS['ce_capture_defaut'] = $defaut; throw new RuntimeException('ce_capture'); }
     $v = function_exists('get_field') ? get_field($cle, 'option') : null;
     return (is_array($v) && $v) ? $v : $defaut;
 }
@@ -288,4 +289,13 @@ function ce_html_tarifs_reperes(): string {
         $h .= "\n          <div style=\"text-align:center\"><div style=\"font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums\">" . esc_html(ce_euros((string) $x['prix'])) . '</div><div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px">' . esc_html($lib($x)) . '</div></div>';
     }
     return $h . "\n        ";
+}
+
+/** Valeurs par défaut d'une liste (formules, créneaux…) telles que le site les affiche quand l'admin est vide. */
+function ce_rep_defaut(callable $fonction): array {
+    $GLOBALS['ce_capture_defaut'] = true;
+    try { $fonction(); } catch (RuntimeException $e) {}
+    $d = is_array($GLOBALS['ce_capture_defaut']) ? $GLOBALS['ce_capture_defaut'] : [];
+    unset($GLOBALS['ce_capture_defaut']);
+    return $d;
 }

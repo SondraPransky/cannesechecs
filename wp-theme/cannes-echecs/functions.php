@@ -398,17 +398,7 @@ function ce_site_data_js(): string {
             ];
         }
     }
-    if (!$horaires) {
-        $horaires = [
-            ['jour' => 'Lundi',    'h' => '13h30–18h30', 'detail' => 'Parties libres, accès au club', 'ferme' => false, 'highlight' => false],
-            ['jour' => 'Mardi',    'h' => '17h00–19h00', 'detail' => 'Cours jeunes uniquement', 'ferme' => false, 'highlight' => true],
-            ['jour' => 'Mercredi', 'h' => '13h30–20h00', 'detail' => 'Pitchounets 13h30–14h30, jeunes 13h30–17h30, adultes débutants et parties libres 17h30–18h30, adultes confirmés 18h30–20h00', 'ferme' => false, 'highlight' => false],
-            ['jour' => 'Jeudi',    'h' => '13h30–18h30', 'detail' => 'Parties libres, accès au club', 'ferme' => false, 'highlight' => false],
-            ['jour' => 'Vendredi', 'h' => '13h30–18h30', 'detail' => 'Parties libres, Rapide du vendredi le soir', 'ferme' => false, 'highlight' => false],
-            ['jour' => 'Samedi',   'h' => '', 'detail' => 'Fermé (sauf tournois PICO)', 'ferme' => true, 'highlight' => false],
-            ['jour' => 'Dimanche', 'h' => '', 'detail' => 'Fermé (sauf tournois)', 'ferme' => true, 'highlight' => false],
-        ];
-    }
+    if (!$horaires) $horaires = ce_horaires_defaut();
 
     // Équipe — repeater ACF (photo → URL), sinon valeurs par défaut
     $equipe = [];
@@ -575,3 +565,52 @@ foreach (['cal_pico' => 'pico', 'cal_rapide' => 'rapide', 'cal_evenements' => 'e
         return $rows ?: $value;
     }, 10, 3);
 }
+
+/** Horaires d'ouverture affichés quand Réglages CE › Infos club est vide. */
+function ce_horaires_defaut(): array {
+    return [
+            ['jour' => 'Lundi',    'h' => '13h30–18h30', 'detail' => 'Parties libres, accès au club', 'ferme' => false, 'highlight' => false],
+            ['jour' => 'Mardi',    'h' => '17h00–19h00', 'detail' => 'Cours jeunes uniquement', 'ferme' => false, 'highlight' => true],
+            ['jour' => 'Mercredi', 'h' => '13h30–20h00', 'detail' => 'Pitchounets 13h30–14h30, jeunes 13h30–17h30, adultes débutants et parties libres 17h30–18h30, adultes confirmés 18h30–20h00', 'ferme' => false, 'highlight' => false],
+            ['jour' => 'Jeudi',    'h' => '13h30–18h30', 'detail' => 'Parties libres, accès au club', 'ferme' => false, 'highlight' => false],
+            ['jour' => 'Vendredi', 'h' => '13h30–18h30', 'detail' => 'Parties libres, Rapide du vendredi le soir', 'ferme' => false, 'highlight' => false],
+            ['jour' => 'Samedi',   'h' => '', 'detail' => 'Fermé (sauf tournois PICO)', 'ferme' => true, 'highlight' => false],
+            ['jour' => 'Dimanche', 'h' => '', 'detail' => 'Fermé (sauf tournois)', 'ferme' => true, 'highlight' => false],
+    ];
+}
+
+// Listes de Réglages CE (formules, créneaux, horaires, bilan scolaire) : tant qu'elles n'ont jamais
+// été enregistrées, l'admin affiche ce que le site montre déjà, au lieu de listes vides.
+add_action('init', function () {
+    $sources = [
+        'formules'       => function () { return ce_rep_defaut('ce_formules'); },
+        'creneaux'       => function () {
+            return array_map(function ($c) {
+                foreach (['horaire', 'precision'] as $k) {
+                    $c[$k] = str_replace(['{cours_particuliers}', '{cours_particuliers_ext}'], [ce_cours_part('adh') . ' / h', ce_cours_part('ext')], (string) ($c[$k] ?? ''));
+                }
+                return $c;
+            }, ce_rep_defaut('ce_creneaux'));
+        },
+        'scolaire_bilan' => function () { return ce_rep_defaut('ce_html_scolaire_bilan'); },
+        'horaires'       => function () {
+            return array_map(function ($h) { $h['horaires'] = $h['h']; return $h; }, ce_horaires_defaut());
+        },
+    ];
+    foreach ($sources as $nom => $source) {
+        add_filter('acf/load_value/name=' . $nom, function ($value, $post_id, $field) use ($nom, $source) {
+            if (!empty($value) || $post_id !== 'options' || !is_admin() || get_option('options_' . $nom) !== false) return $value;
+            $rows = [];
+            foreach ($source() as $ligne) {
+                $row = [];
+                foreach ($field['sub_fields'] ?? [] as $sf) {
+                    $v = $ligne[$sf['name']] ?? '';
+                    if ($sf['type'] === 'true_false') $v = !empty($v) ? 1 : 0;
+                    $row[$sf['key']] = $v;
+                }
+                $rows[] = $row;
+            }
+            return $rows ?: $value;
+        }, 10, 3);
+    }
+});

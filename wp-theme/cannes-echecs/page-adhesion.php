@@ -123,7 +123,7 @@ get_header(); ?>
         </div>
 
       </div>
-      <p class="tous-membres" style="max-width:1100px;margin:24px auto 0;text-align:center;font-size:15px;color:var(--text)"><strong style="color:var(--bleu)">Pour tous les membres :</strong> accès libre au club et à la bibliothèque, participation gratuite aux tournois PICO, licence FFE incluse.</p>
+      <p class="tous-membres" style="max-width:1100px;margin:24px auto 0;text-align:center;font-size:15px;color:var(--text)"><strong style="color:var(--bleu)">Pour tous les membres :</strong> <?php echo esc_html(ce_opt('tous_membres', 'accès libre au club et à la bibliothèque, participation gratuite aux tournois PICO, licence FFE incluse.')); ?></p>
       <!-- Cours particuliers -->
       <div style="max-width:1100px;margin:24px auto 0;background:var(--ivoire);border-radius:14px;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border)">
         <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px">Cours particuliers</div><div style="font-size:14px;color:var(--muted)">Sur rendez-vous avec l'un de nos entraîneurs</div></div>
