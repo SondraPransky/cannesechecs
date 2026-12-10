@@ -29,6 +29,9 @@
   }
   function ptsMot(p) { return pts(p) + (p != null && p > 1 ? ' points' : ' point'); }
   function rang(p) { p = Math.round(p); return p + (p === 1 ? 'er' : 'e'); }
+  // Pas d'adversaire réel : exempt (bye) ou « not paired » / « spielfrei » de chess-results.
+  function sansAdversaire(a) { return !a || !a.nom || /^(not paired|bye|spielfrei|exempt|nicht gepaart|-+)$/i.test(String(a.nom).trim()); }
+  function motSansAdv(r) { return r && r.resultat === 'perdu' ? 'non apparié (absent)' : 'exempt'; }
   function cap(m) { return m.charAt(0).toUpperCase() + m.slice(1); }
 
   // ---------- Dates ----------
@@ -101,6 +104,11 @@
   function joliNom(n) {
     if (!n) return '';
     var s = String(n).trim();
+    // Codes d'homologation (« AICF code 485283/UP/2026 ») et dates en anglais
+    // (« – 29th Nov to 9th Dec 2026 », « 3-10 May 2026 ») ajoutés par les organisateurs.
+    s = s.replace(/\s+(?:[A-Z]{2,6}\s+)?code\s*:?\s*(?=[\w\/.-]*\d)[\w\/.-]+/i, '');
+    s = s.replace(/\s*[-–,(]?\s*\d{1,2}(?:st|nd|rd|th)?\s*(?:[A-Za-z]{3,9}\.?\s*)?(?:to|-|–)\s*\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\.?,?\s+\d{4}\)?\s*$/, '');
+    s = s.replace(/\s*[-–]\s*$/, '');
     s = s.replace(/\s+\S*_\S*.*$/, '');
     s = s.replace(new RegExp('\\s+\\d{1,2}\\s+(' + MOIS_FR + ')\\s+\\d{2,4}\\b', 'i'), '');
     s = s.replace(/\s+([A-F])$/, ' – Tournoi $1');
@@ -119,68 +127,86 @@
   function couleurMot(c) { return c === 'blancs' ? 'avec les Blancs' : c === 'noirs' ? 'avec les Noirs' : ''; }
 
   // ---------- Morceaux d'affichage ----------
-  // Une case par ronde : 1 / ½ / 0, la ronde en cours en pointillé, les suivantes vides.
-  function cases(e) {
-    var rondes = (e.rondes || []).slice().sort(function (a, b) { return a.numero - b.numero; });
-    var nb = Math.max(e.nbRondes || 0, rondes.length, e.partie ? e.partie.ronde : 0);
-    if (!nb) return '';
-    var par = {};
-    rondes.forEach(function (r) { par[r.numero] = r; });
-    var h = '<ol class="sd-cases" aria-label="Rondes">';
-    for (var i = 1; i <= nb; i++) {
-      var r = par[i];
-      if (r) {
-        var bye = !r.adversaire || !r.adversaire.nom;
-        var titre = 'Ronde ' + i + ' : ' + (RES_LONG[r.resultat] || 'résultat inconnu') + (bye ? ' (exempt)' : ' contre ' + prenomNomTexte(r.adversaire.nom));
-        h += '<li class="sd-case sd-r-' + esc(r.resultat || 'x') + '" title="' + esc(titre) + '"><span class="sd-vh">' + esc(titre) + '</span><span aria-hidden="true">' + (RES[r.resultat] || '?') + '</span></li>';
-      } else if (e.partie && e.partie.ronde === i && !e.partie.resultat) {
-        h += '<li class="sd-case sd-r-encours" title="Ronde ' + i + ' : en cours"><span class="sd-vh">Ronde ' + i + ' : ' + (e.partie.enCours ? 'en cours' : 'à jouer') + '</span></li>';
-      } else {
-        h += '<li class="sd-case sd-r-avenir" aria-hidden="true"></li>';
-      }
+  // Une ligne par joueur : nom | score | la ronde du moment en « mini-tableau »
+  // (ronde, couleur, adversaire, Elo, résultat). Le détail ronde par ronde
+  // s'ouvre dans une carte au survol (ordinateur) ou à la touche (téléphone).
+  var COULEUR = { blancs: 'Blancs', noirs: 'Noirs' };
+  function pion(c) {
+    return COULEUR[c] ? '<span class="sd-pion sd-pion-' + c + '" title="' + COULEUR[c] + '"><span class="sd-vh">' + COULEUR[c] + '</span></span>' : '<span></span>';
+  }
+  function caseRes(res) {
+    if (res === 'encours') return '<span class="sd-case sd-r-encours"><span class="sd-vh">en cours</span></span>';
+    if (res === 'avenir') return '<span class="sd-case sd-r-avenir"><span class="sd-vh">à jouer</span></span>';
+    if (res === 'absent') return '<span class="sd-case sd-r-absent" aria-hidden="true">–</span>';
+    return '<span class="sd-case sd-r-' + esc(res || 'x') + '"><span class="sd-vh">' + (RES_LONG[res] || '') + '</span><span aria-hidden="true">' + (RES[res] || '?') + '</span></span>';
+  }
+  function eloTxt(a) { return a && a.elo ? String(Math.round(a.elo)) : ''; }
+  // Une ligne « R10 · pion · adversaire · Elo · case », pour la ligne joueur comme pour la carte.
+  function cellules(num, couleur, adv, res) {
+    var bye = sansAdversaire(adv);
+    var absent = bye && (res === 'perdu' || res === 'absent');
+    return '<span class="sd-m-r">R' + esc(num) + '</span>'
+      + (bye ? '<span></span>' : pion(couleur))
+      + '<span class="sd-m-adv">' + (absent ? 'non apparié' : bye ? 'exempt' : prenomNom(adv.nom)) + '</span>'
+      + '<span class="sd-m-elo">' + (bye ? '' : esc(eloTxt(adv))) + '</span>'
+      + caseRes(absent ? 'absent' : res);
+  }
+  function rondesTriees(e) { return (e.rondes || []).slice().sort(function (a, b) { return a.numero - b.numero; }); }
+
+  function rondeDuMoment(e) {
+    var p = e.partie, rondes = rondesTriees(e);
+    if (e.statut !== 'en_cours') return '';
+    if (p && !p.resultat && p.ronde) {
+      var live = p.enCours && !p.pasEncoreCommencee;
+      return '<span class="sd-mini' + (live ? ' sd-mini-live' : '') + '" title="Ronde ' + esc(p.ronde) + (live ? ' en cours' : ' : à jouer') + '">'
+        + cellules(p.ronde, p.couleur, p.adversaire, live ? 'encours' : 'avenir') + '</span>';
     }
-    return h + '</ol>';
+    var r = rondes[rondes.length - 1];
+    if (!r) return '<span class="sd-mini"><span class="sd-m-r">R1</span><span></span><span class="sd-m-adv sd-m-muet">appariement à venir</span><span></span>' + caseRes('avenir') + '</span>';
+    // Absent sur les dernières rondes : une seule ligne « R5+ non apparié »
+    if (sansAdversaire(r.adversaire) && r.resultat === 'perdu') {
+      var i = rondes.length - 1;
+      while (i > 0 && sansAdversaire(rondes[i - 1].adversaire) && rondes[i - 1].resultat === 'perdu') i--;
+      return '<span class="sd-mini" title="Non apparié depuis la ronde ' + rondes[i].numero + '">'
+        + cellules(rondes[i].numero + (i < rondes.length - 1 ? '+' : ''), null, null, 'absent') + '</span>';
+    }
+    var suite = e.nbRondes && r.numero < e.nbRondes ? '<span class="sd-m-suite">R' + (r.numero + 1) + ' à venir</span>' : '';
+    return '<span class="sd-mini">' + cellules(r.numero, r.couleur, r.adversaire, r.resultat) + '</span>' + suite;
   }
 
   function scoreBloc(e) {
     var joue = e.rondeJouee || (e.rondes || []).length;
-    if (e.points == null) return '';
+    if (e.points == null || !joue) return '<span></span>';   // rien de joué : pas de « 0 / 0 »
     return '<p class="sd-score" aria-label="' + esc(ptsMot(e.points) + ' sur ' + joue) + '"><b>' + pts(e.points) + '</b><span> / ' + joue + '</span></p>';
   }
   function placeTexte(e) {
-    if (e.place == null) return '';
+    if (!e.place) return '';   // pas encore de classement (« 0e » sinon)
     return rang(e.place) + (e.nbJoueurs ? ' sur ' + e.nbJoueurs : '');
   }
 
-  function partieEnCours(e) {
-    var p = e.partie;
-    if (!p || p.resultat) return '';
-    var etat = p.enCours && !p.pasEncoreCommencee
-      ? '<span class="sd-etat sd-etat-live">En cours</span>'
-      : '<span class="sd-etat">À jouer</span>';
-    if (!p.adversaire || !p.adversaire.nom) return '<p class="sd-partie">' + etat + ' <span>Ronde ' + esc(p.ronde) + ' : exempt</span></p>';
-    return '<p class="sd-partie">' + etat + ' <span>Ronde ' + esc(p.ronde) + (p.echiquier ? ', table ' + esc(p.echiquier) : '')
-      + ' : ' + couleurMot(p.couleur) + ' contre ' + adversaire(p.adversaire) + '</span></p>';
-  }
-
-  var RES_PASSE = { gagne: 'a gagné', nulle: 'a fait nulle', perdu: 'a perdu' };
-  function dernierePartie(e) {
-    if (e.statut !== 'en_cours' || (e.partie && !e.partie.resultat)) return '';
-    var r = (e.rondes || []).slice().sort(function (a, b) { return b.numero - a.numero; })[0];
-    if (!r) return '';
-    var bye = !r.adversaire || !r.adversaire.nom;
-    return '<p class="sd-partie"><span class="sd-etat">Ronde ' + esc(r.numero) + '</span> <span>'
-      + (bye ? 'Exempt' : cap(RES_PASSE[r.resultat] || 'a joué') + ' ' + couleurMot(r.couleur) + ' contre ' + adversaire(r.adversaire))
-      + '. Prochaine ronde pas encore appariée.</span></p>';
+  function carteResultats(e, id) {
+    var rondes = rondesTriees(e), p = e.partie, h = '';
+    rondes.forEach(function (r) { h += '<li class="sd-c-l">' + cellules(r.numero, r.couleur, r.adversaire, r.resultat) + '</li>'; });
+    if (p && !p.resultat && p.ronde && !rondes.some(function (r) { return r.numero === p.ronde; })) {
+      var live = p.enCours && !p.pasEncoreCommencee;
+      h += '<li class="sd-c-l' + (live ? ' sd-c-live' : '') + '">' + cellules(p.ronde, p.couleur, p.adversaire, live ? 'encours' : 'avenir') + '</li>';
+    }
+    if (!h) h = '<li class="sd-c-vide">Aucune ronde jouée pour l’instant.</li>';
+    var pied = [placeTexte(e) ? '<span><b>' + esc(placeTexte(e)) + '</b></span>' : '', e.perf ? '<span>Performance <b>' + Math.round(e.perf) + '</b></span>' : ''].join('');
+    return '<div class="sd-carte-r" id="' + id + '"><p class="sd-c-titre">Ronde par ronde</p><ol class="sd-c-liste">' + h + '</ol>'
+      + (pied ? '<p class="sd-c-pied">' + pied + '</p>' : '') + '</div>';
   }
 
   function ligneJoueur(e) {
-    var det = [placeTexte(e), e.perf ? 'perf. ' + Math.round(e.perf) : ''].filter(Boolean).join(' · ');
-    return '<li class="sd-joueur">'
-      + '<div class="sd-j-id"><p class="sd-j-nom">' + prenomNom(e.joueur) + '</p>' + (det ? '<p class="sd-j-det">' + esc(det) + '</p>' : '') + '</div>'
+    var cle = String(e.tournoi && e.tournoi.ref || '') + '|' + e.joueur;
+    var id = 'sd-c-' + cle.replace(/[^a-z0-9]/gi, '');
+    var ronde = e.statut === 'en_cours' ? rondeDuMoment(e) : '<span class="sd-m-muet">' + (e.statut === 'termine' ? 'Tournoi terminé' : '') + '</span>';
+    return '<li class="sd-jl" tabindex="0" role="button" aria-expanded="false" aria-controls="' + id + '" data-cle="' + esc(cle) + '">'
+      + '<div class="sd-j-id"><p class="sd-j-nom">' + prenomNom(e.joueur) + '</p>' + (placeTexte(e) ? '<p class="sd-j-det">' + esc(placeTexte(e)) + '</p>' : '') + '</div>'
       + scoreBloc(e)
-      + '<div class="sd-j-cases">' + cases(e) + '</div>'
-      + partieEnCours(e) + dernierePartie(e)
+      + '<div class="sd-jl-ronde">' + ronde + '</div>'
+      + '<svg class="sd-jl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+      + carteResultats(e, id)
       + '</li>';
   }
 
@@ -247,6 +273,36 @@
       self.rendre();
       if (b.dataset.ouvrir) { var n = self.corps.querySelector('[data-ouvrir="' + b.dataset.ouvrir + '"]'); if (n) n.focus(); }
     });
+    // Carte « ronde par ronde » : survol (souris), clic ou Entrée pour la garder ouverte, Échap pour fermer.
+    this.figee = null;
+    var souris = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function poser(li, on) { if (!li) return; li.classList.toggle('sd-ouvert', on); li.setAttribute('aria-expanded', on); }
+    function basculer(li) {
+      var on = !(li.classList.contains('sd-ouvert') && self.figee === li.dataset.cle);
+      self.corps.querySelectorAll('.sd-jl.sd-ouvert').forEach(function (x) { if (x !== li) poser(x, false); });
+      self.figee = on ? li.dataset.cle : null;
+      poser(li, on);
+    }
+    if (souris) {
+      racine.addEventListener('mouseover', function (ev) {
+        var li = ev.target.closest('.sd-jl');
+        if (li && !li.classList.contains('sd-ouvert') && !self.figee) poser(li, true);
+      });
+      racine.addEventListener('mouseout', function (ev) {
+        var li = ev.target.closest('.sd-jl');
+        if (li && !li.contains(ev.relatedTarget) && self.figee !== li.dataset.cle) poser(li, false);
+      });
+    }
+    racine.addEventListener('click', function (ev) {
+      var li = ev.target.closest('.sd-jl');
+      if (li && !ev.target.closest('a, .sd-carte-r')) basculer(li);
+    });
+    racine.addEventListener('keydown', function (ev) {
+      var li = ev.target.closest('.sd-jl');
+      if (!li || ev.target !== li) return;
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); basculer(li); }
+      if (ev.key === 'Escape' && li.classList.contains('sd-ouvert')) { self.figee = null; poser(li, false); }
+    });
     this.rendre();
     setInterval(function () { self.recharger(); }, 120000);
   }
@@ -295,11 +351,10 @@
       var dd = dateDe(iso);
       return '<span class="sd-date"><b>' + dd.getDate() + '</b>' + esc(dd.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '')) + '</span>';
     };
-    // « A, B et C » ; au-delà de 4 joueurs : « A, B, C et 5 autres »
+    // Tous les joueurs du club inscrits : « A, B et C » (jamais « et 3 autres »)
     var noms = function (eng) {
       var n = eng.map(function (e) { return prenomNom(e.joueur); }), txt;
-      if (n.length > 4) txt = n.slice(0, 3).join(', ') + ' et ' + (n.length - 3) + ' autres';
-      else txt = n.length > 1 ? n.slice(0, -1).join(', ') + ' et ' + n[n.length - 1] : n[0];
+      txt = n.length > 1 ? n.slice(0, -1).join(', ') + ' et ' + n[n.length - 1] : n[0];
       return '<span class="sd-l-qui">' + txt + '</span>';
     };
 
@@ -360,6 +415,7 @@
 
     if (!ordre.length) h += '<div class="sd-vide"><p>Aucun joueur du club n’est en tournoi pour le moment.</p><p>Les tournois apparaissent ici dès qu’un Cannois s’y inscrit.</p></div>';
     this.corps.innerHTML = h;
+    if (this.figee) { var fl = [].filter.call(this.corps.querySelectorAll(".sd-jl"), function (x) { return x.dataset.cle === self.figee; })[0]; if (fl) { fl.classList.add("sd-ouvert"); fl.setAttribute("aria-expanded", "true"); } else this.figee = null; }
   };
 
   function demarrer() {

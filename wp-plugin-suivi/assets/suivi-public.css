@@ -78,6 +78,7 @@
 .sd-r-gagne { background: var(--sd-or); color: #0E1D33; }
 .sd-r-nulle { background: #E3E8EF; color: var(--sd-bleu); }
 .sd-r-perdu { background: var(--sd-ivoire2); color: var(--sd-muted); }
+.sd-r-absent { background: transparent; border: 1px dashed var(--sd-bord); color: var(--sd-muted); }
 .sd-r-x { background: var(--sd-ivoire2); color: var(--sd-muted); }
 .sd-r-encours { border: 1.5px dashed var(--sd-or); background: #fff; }
 .sd-r-avenir { border: 1px solid var(--sd-bord); background: #fff; }
@@ -182,3 +183,59 @@
   .sd-joueur { grid-template-columns: minmax(180px, 250px) auto auto 1fr; grid-template-areas: "id cases score ." "partie partie partie partie"; column-gap: 24px; }
   .sd-score { justify-self: start; min-width: 64px; }
 }
+
+/* ── Une ligne par joueur : nom | score | ronde du moment ; carte « ronde par ronde » au survol ── */
+.sd-jl { position: relative; display: grid; grid-template-columns: minmax(170px, 240px) 76px minmax(0, 1fr) 18px; align-items: center; gap: 4px 20px;
+  padding: 10px 12px; margin: 0 -12px; border-top: 1px solid var(--sd-bord); border-radius: 8px; cursor: pointer; }
+.sd-joueurs > .sd-jl:first-child { border-top-color: transparent; }
+.sd-jl.sd-ouvert { background: var(--sd-ivoire2); }
+@media (hover: hover) and (pointer: fine) { .sd-jl:hover { background: var(--sd-ivoire2); } }
+.sd-jl > .sd-j-id, .sd-jl > .sd-score { grid-area: auto; }
+.sd-jl .sd-score { justify-self: start; font-size: 26px; }
+.sd-jl-ronde { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.sd-jl-chev { width: 18px; height: 18px; fill: none; stroke: var(--sd-muted); stroke-width: 2; transition: transform .2s cubic-bezier(.23, 1, .32, 1); }
+.sd-jl.sd-ouvert .sd-jl-chev { transform: rotate(180deg); }
+.sd-m-muet { color: var(--sd-muted); font-size: 14px; }
+
+/* Mini-tableau : ronde · couleur · adversaire · Elo · résultat (même grille que la carte) */
+.sd-mini, .sd-c-l { display: grid; grid-template-columns: 40px 14px minmax(0, 1fr) 44px 24px; align-items: center; gap: 8px; }
+.sd-mini { width: min(100%, 340px); padding: 4px 8px; background: #fff; border: 1px solid var(--sd-bord); border-radius: 8px; font-size: 14px; }
+.sd-mini-live { border-color: color-mix(in srgb, var(--sd-vert) 50%, transparent); }
+.sd-mini-live .sd-m-r { color: var(--sd-vert); }
+.sd-m-r { font: 700 13px/1 var(--sd-label); color: var(--sd-bleu); font-variant-numeric: tabular-nums; }
+.sd-m-adv { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--sd-bleu); }
+.sd-m-elo { text-align: right; font-size: 13px; color: var(--sd-muted); font-variant-numeric: tabular-nums; }
+.sd-mini .sd-case, .sd-c-l .sd-case { width: 24px; height: 24px; font-size: 12px; }
+.sd-m-suite { font-size: 13px; color: var(--sd-muted); white-space: nowrap; }
+.sd-pion { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--sd-bleu); }
+.sd-pion-noirs { background: var(--sd-bleu); }
+.sd-pion-blancs { background: #fff; }
+
+/* Carte « ronde par ronde » : flottante sur ordinateur, dépliée sous la ligne sur téléphone */
+.sd-carte-r { position: absolute; z-index: 20; top: calc(100% - 2px); left: 368px; width: min(400px, calc(100% - 368px)); padding: 12px 14px 10px; background: #fff; border: 1px solid var(--sd-bord); border-radius: 12px;
+  box-shadow: 0 14px 32px -10px color-mix(in srgb, var(--sd-bleu) 35%, transparent); cursor: default;
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s ease-out, transform .15s ease-out, visibility 0s .15s; }
+.sd-jl.sd-ouvert .sd-carte-r { opacity: 1; visibility: visible; transform: none; transition: opacity .15s ease-out, transform .15s ease-out; }
+.sd-c-titre { font: 600 12px/1.4 var(--sd-label); color: var(--sd-muted); margin-bottom: 4px !important; }
+.sd-c-l { padding: 5px 4px; border-top: 1px solid var(--sd-bord); font-size: 14px; }
+.sd-c-liste > .sd-c-l:first-child { border-top: 0; }
+.sd-c-live { background: color-mix(in srgb, var(--sd-vert) 7%, transparent); border-radius: 6px; }
+.sd-c-live .sd-m-r { color: var(--sd-vert); }
+.sd-c-vide { color: var(--sd-muted); font-size: 14px; padding: 4px; }
+.sd-c-pied { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px !important; padding-top: 8px; border-top: 1px solid var(--sd-bord); font-size: 13px; color: var(--sd-muted); }
+.sd-c-pied b { color: var(--sd-bleu); }
+/* Dans la liste des tournois terminés (cadre qui coupe ce qui dépasse) : carte dépliée sous la ligne */
+.sd-detail .sd-carte-r { position: static; width: auto; max-width: 520px; grid-column: 1 / -1; margin-top: 8px; box-shadow: none; display: none; opacity: 1; visibility: visible; transform: none; transition: none; }
+.sd-detail .sd-jl.sd-ouvert .sd-carte-r { display: block; }
+
+@media (max-width: 720px) {
+  .sd-jl { grid-template-columns: minmax(0, 1fr) auto 18px; gap: 6px 12px; padding: 10px 8px; margin: 0 -8px; }
+  .sd-jl-ronde { grid-column: 1 / -1; grid-row: 2; }
+  .sd-jl-chev { grid-column: 3; grid-row: 1; }
+  .sd-mini { width: 100%; }
+  .sd-carte-r { position: static; width: auto; grid-column: 1 / -1; margin-top: 4px; box-shadow: none; display: none; opacity: 1; visibility: visible; transform: none; transition: none; }
+  .sd-jl.sd-ouvert .sd-carte-r { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .sd-carte-r, .sd-jl-chev { transition: none; } }
+.sd-c-l .sd-m-adv, .sd-m-adv.sd-m-muet { white-space: normal; overflow: visible; }
+@media (max-width: 720px) { .sd-mini, .sd-c-l { grid-template-columns: 34px 12px minmax(0, 1fr) 38px 24px; gap: 6px; } }
