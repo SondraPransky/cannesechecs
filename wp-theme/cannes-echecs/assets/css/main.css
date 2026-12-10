@@ -590,6 +590,11 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .direct-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
 .direct-outils{flex:0 1 340px;min-width:260px}
 .direct-outils:empty{display:none}
+.direct-hero{padding:28px 0 16px}
+.direct-hero h1{margin-bottom:0}
+.direct-hero .direct-tete{align-items:center}
+.direct-corps{padding:28px 0 var(--sp-8)}
+@media(max-width:720px){.direct-hero{padding:20px 0 14px}.direct-corps{padding-top:20px}}
 @media(max-width:720px){.direct-outils{flex-basis:100%}}
 .lib-court{display:none}  /* onglet servi par WordPress seulement (build-wp-theme.js retire la classe) */
 .tab-btn{background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:16px 22px;white-space:nowrap;transition:color .2s,border-color .2s}
