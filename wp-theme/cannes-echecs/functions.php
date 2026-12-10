@@ -66,10 +66,10 @@ function ce_register_cpts() {
 }
 add_action('init', 'ce_register_cpts');
 
-// Archive actualités : 12 articles par page
+// Archive actualités : tous les articles dans la page (le JS en montre 12, puis « Voir plus »)
 function ce_actualite_archive_query($q) {
     if (!is_admin() && $q->is_main_query() && $q->is_post_type_archive('actualite')) {
-        $q->set('posts_per_page', 12);
+        $q->set('posts_per_page', -1);
     }
 }
 add_action('pre_get_posts', 'ce_actualite_archive_query');
@@ -88,6 +88,7 @@ function ce_after_switch_theme() {
         'fij'          => 'FIJ',
         'partenaires'  => 'Partenaires',
         'agenda'       => 'Agenda',
+        'direct'       => 'En direct',
     ];
     foreach ($pages as $slug => $title) {
         if (!get_page_by_path($slug)) {
@@ -108,6 +109,15 @@ function ce_after_switch_theme() {
     flush_rewrite_rules();
 }
 add_action('after_switch_theme', 'ce_after_switch_theme');
+
+// Thème remplacé par téléversement (pas de réactivation) : crée la page « En direct » si elle manque
+add_action('admin_init', function () {
+    if (get_option('ce_page_direct_v1')) return;
+    if (!get_page_by_path('direct')) {
+        wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'direct', 'post_title' => 'En direct', 'post_content' => '']);
+    }
+    update_option('ce_page_direct_v1', 1, false);
+});
 
 // ══════════════════════════════════════════════════════════
 // ACF OPTIONS PAGES (nécessite Secure Custom Fields — gratuit — ou ACF Pro)
@@ -245,7 +255,7 @@ function ce_site_data_js(): string {
 
     // URLs des pages (utilisées par le shim de navigation)
     $urls = ['home' => home_url('/'), 'actualites' => home_url('/actualites/'), 'article' => home_url('/actualites/')];
-    foreach (['club','activites','horaires','adhesion','contact','tournois','fij','partenaires','agenda'] as $s) {
+    foreach (['club','activites','horaires','adhesion','contact','tournois','fij','partenaires','agenda','direct'] as $s) {
         $urls[$s] = home_url('/' . $s . '/');
     }
 

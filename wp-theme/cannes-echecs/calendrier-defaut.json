@@ -151,6 +151,18 @@
       "inscription": "https://www.helloasso.com/associations/association-cannes-echecs/evenements/40eme-festival-international-des-jeux-de-la-ville-de-cannes-d-echecs-2027",
       "lieu": "Palais des Festivals, Cannes",
       "vedette": true
+    },
+    {
+      "date": "2027-03-27",
+      "fin": "2027-03-29",
+      "heure": "",
+      "titre": "Open de Pâques",
+      "desc": "6 rondes en 3 jours, 45 min + 15 s/coup, homologué Elo FIDE, ouvert à tous les licenciés FFE",
+      "cat": "tournois",
+      "lien": "tournois/t-paques",
+      "inscription": "",
+      "lieu": "Au club, 3 av. du Petit Juas, Cannes",
+      "vedette": false
     }
   ]
 }

@@ -293,6 +293,7 @@ function calFini(e, auj) { return (e.fin || e.d) < (auj || calAujourdhui()); }
 function calOuvrir(lien) {
   if (!lien) return;
   if (/^https?:/.test(lien)) window.open(lien, '_blank', 'noopener');
+  else if (lien.indexOf('/') > 0) goToTab(lien.split('/')[0], lien.split('/')[1]);   // ex. 'tournois/t-paques' : page + onglet
   else goTo(lien);
 }
 
@@ -1271,7 +1272,7 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
   var path = location.pathname;
   var map = { club:'nav-club', actualites:'nav-club', horaires:'nav-club',
               adhesion:'nav-club', contact:'nav-club', activites:'nav-activites', tournois:'nav-tournois',
-              fij:'nav-fij', partenaires:'nav-partenaires', agenda:'nav-agenda' };
+              fij:'nav-fij', partenaires:'nav-club', agenda:'nav-agenda', direct:'nav-direct' };
   Object.keys(map).forEach(function(slug) {
     if (path.indexOf('/' + slug) === 0) {
       var el = document.getElementById(map[slug]);

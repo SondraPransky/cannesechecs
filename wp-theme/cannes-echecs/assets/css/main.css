@@ -577,7 +577,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .tab-bar{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:64px;z-index:100}
 .tab-bar-inner{display:flex;align-items:center;gap:0;padding:0 40px;max-width:1200px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .tab-bar-inner::-webkit-scrollbar{display:none}
-.tab-wp-only{display:none}
+.tab-wp-only,.nav-wp-only{display:none}
 .lib-court{display:none}  /* onglet servi par WordPress seulement (build-wp-theme.js retire la classe) */
 .tab-btn{background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:16px 22px;white-space:nowrap;transition:color .2s,border-color .2s}
 .tab-btn:hover{color:var(--bleu)}
@@ -660,6 +660,14 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   .nav-mobile-link:hover,.nav-mobile-link.active{background:rgba(255,255,255,.1);color:#fff}
   .nav-mobile-link.gold{color:var(--gold)}
   .nav-mobile-sep{height:1px;background:rgba(255,255,255,.08);margin:8px 0}
+  /* Rubriques dépliables (Club, Activités) */
+  .nav-mobile-groupe > summary{list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .nav-mobile-groupe > summary::-webkit-details-marker{display:none}
+  .nav-mobile-groupe > summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px;opacity:.6;transition:transform .2s var(--ease-out)}
+  .nav-mobile-groupe[open] > summary::after{transform:rotate(45deg)}
+  .nav-mobile-sous{display:flex;flex-direction:column;gap:2px;padding:2px 0 8px 14px;border-left:1px solid rgba(255,255,255,.12);margin-left:16px}
+  .nav-mobile-sous .nav-mobile-link{padding:11px 14px;font-size:15px}
+  @media (prefers-reduced-motion:reduce){.nav-mobile-groupe > summary::after{transition:none}}
   .nav-mobile-cta{margin-top:16px;background:var(--gold);color:var(--noir);font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:14px;border-radius:8px;border:none;cursor:pointer;width:100%;text-align:center;transition:var(--press-tap)}
   .nav-mobile-cta:active{scale:var(--press-scale)}
 }
@@ -1078,6 +1086,17 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
   /* iOS zoome la page dans tout champ < 16 px et ne dézoome pas */
   input,textarea,select{font-size:16px !important}
 }
+/* FIJ : liste complète des prix, dépliable dans chaque carte de tournoi */
+.fij-prix-tous{margin-top:10px;font-size:12px}
+.fij-prix-tous summary{cursor:pointer;color:var(--gold-text);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
+.fij-prix-tous summary::-webkit-details-marker{display:none}
+.fij-prix-tous summary::before{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s var(--ease-out)}
+.fij-prix-tous[open] summary::before{transform:rotate(45deg)}
+.fij-prix-l{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+.fij-prix-l span:first-child{color:var(--muted)}
+.fij-prix-l span:last-child{font-weight:600;color:var(--bleu);text-align:right;white-space:nowrap}
+.fij-prix-note{margin-top:8px;color:var(--muted);font-style:italic}
+@media (prefers-reduced-motion:reduce){.fij-prix-tous summary::before{transition:none}}
 
 /* =====================================================
    ADDITIONS WORDPRESS (multi-pages)

@@ -34,8 +34,8 @@ function extractBetween(startMarker, endMarker, from = 0) {
   return html.slice(s, e + endMarker.length);
 }
 
-const PAGES = ['home','club','actualites','article','activites','horaires','adhesion','contact','tournois','fij','partenaires','agenda'];
-const STATIC_PAGES = ['club','activites','horaires','adhesion','contact','tournois','fij','partenaires','agenda'];
+const PAGES = ['home','club','actualites','article','activites','horaires','adhesion','contact','tournois','fij','partenaires','agenda','direct'];
+const STATIC_PAGES = ['club','activites','horaires','adhesion','contact','tournois','fij','partenaires','agenda','direct'];
 
 function phpUrl(slug) {
   return slug === 'home'
@@ -179,7 +179,7 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
   var path = location.pathname;
   var map = { club:'nav-club', actualites:'nav-club', horaires:'nav-club',
               adhesion:'nav-club', contact:'nav-club', activites:'nav-activites', tournois:'nav-tournois',
-              fij:'nav-fij', partenaires:'nav-partenaires', agenda:'nav-agenda' };
+              fij:'nav-fij', partenaires:'nav-club', agenda:'nav-agenda', direct:'nav-direct' };
   Object.keys(map).forEach(function(slug) {
     if (path.indexOf('/' + slug) === 0) {
       var el = document.getElementById(map[slug]);
@@ -235,7 +235,7 @@ js = js.replace("m.avatar.indexOf('photos/') === 0", "/^(https?:|photos\\/)/.tes
 // ─────────────────────────────────────────────────────────────
 const spriteStart = html.indexOf('<svg width="0" height="0"');
 const sprite = spriteStart === -1 ? '' : html.slice(spriteStart, html.indexOf('</svg>', spriteStart) + '</svg>'.length);
-const navbar = transformLinks(extractBetween('<nav class="navbar">', '</nav>'));
+const navbar = transformLinks(extractBetween('<nav class="navbar">', '</nav>')).replace(/ nav-wp-only/g, '');
 const footer = transformLinks(extractBetween('<footer class="footer">', '</footer>'));
 const lightbox = extractBetween('<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">', 'lb-counter"></div>\n</div>');
 
@@ -316,7 +316,7 @@ fs.writeFileSync(path.join(THEME, 'footer.php'), footerPhp);
 const PAGE_TITLES = {
   club: 'Le Club', activites: 'Nos Activités', horaires: 'Horaires & Tarifs',
   adhesion: 'Adhésion', contact: 'Contact', tournois: 'Tournois', fij: 'FIJ',
-  partenaires: 'Partenaires', agenda: 'Agenda',
+  partenaires: 'Partenaires', agenda: 'Agenda', direct: 'En direct',
 };
 
 for (const slug of STATIC_PAGES) {
@@ -336,7 +336,7 @@ ${pageFragments[slug].replace(/src="logos\//g, 'src="<?php echo esc_url(get_temp
 }
 
 // Accueil : front-page.php généré depuis index.html (plus d'édition à la main).
-const ACTUS_LOOP = `<div class="actu-grid">
+const ACTUS_LOOP = `<div class="actu-grid" id="home-actus-grid">
         <?php
         $latest = get_posts(['post_type' => 'actualite', 'numberposts' => 4, 'post_status' => 'publish']);
         if ($latest) {

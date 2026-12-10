@@ -96,6 +96,7 @@ get_header(); ?>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">1 800 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">1 200 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3e</span><span style="font-weight:600;color:var(--bleu)">700 €</span></div>
+                <details class="fij-prix-tous"><summary>Voir tous les prix</summary><div class="fij-prix-l"><span>4e</span><span>550 €</span></div><div class="fij-prix-l"><span>5e</span><span>400 €</span></div><div class="fij-prix-l"><span>6e</span><span>300 €</span></div><div class="fij-prix-l"><span>7e</span><span>250 €</span></div><div class="fij-prix-l"><span>8e</span><span>150 €</span></div><div class="fij-prix-l"><span>Prix féminin</span><span>100 €</span></div><div class="fij-prix-l"><span>Catégories, performance, cannois</span><span>350 € au total</span></div><p class="fij-prix-note">Trophée pour le 1er, coupe pour les 2e et 3e.</p></details>
                 <div style="border-top:1px solid var(--border);margin:12px 0 10px"></div>
                 <div style="font-size:12px;color:#8B6914;font-weight:600">Normes MI / GMI possibles</div>
               </div>
@@ -114,6 +115,7 @@ get_header(); ?>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">600 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">500 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3e</span><span style="font-weight:600;color:var(--bleu)">400 €</span></div>
+                <details class="fij-prix-tous"><summary>Voir tous les prix</summary><div class="fij-prix-l"><span>4e</span><span>300 €</span></div><div class="fij-prix-l"><span>5e</span><span>200 €</span></div><div class="fij-prix-l"><span>6e</span><span>100 €</span></div><div class="fij-prix-l"><span>Prix féminin</span><span>80 €</span></div><div class="fij-prix-l"><span>Catégories, performance, cannois</span><span>300 € au total</span></div><p class="fij-prix-note">Trophée pour le 1er, coupe pour les 2e et 3e.</p></details>
               </div>
             </div>
 
@@ -130,6 +132,7 @@ get_header(); ?>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">300 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">200 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3e</span><span style="font-weight:600;color:var(--bleu)">100 €</span></div>
+                <details class="fij-prix-tous"><summary>Voir tous les prix</summary><div class="fij-prix-l"><span>4e</span><span>80 €</span></div><div class="fij-prix-l"><span>5e</span><span>60 €</span></div><div class="fij-prix-l"><span>6e</span><span>50 €</span></div><div class="fij-prix-l"><span>Prix féminin</span><span>50 €</span></div><div class="fij-prix-l"><span>Catégories, performance, cannois</span><span>280 € au total</span></div><p class="fij-prix-note">Trophée pour le 1er, coupe pour les 2e et 3e.</p></details>
                 <div style="border-top:1px solid var(--border);margin:12px 0 10px"></div>
                 <div style="font-size:12px;color:var(--muted)">Idéal pour progresser en compétition</div>
               </div>
@@ -205,6 +208,7 @@ get_header(); ?>
           <div style="font-size:14px;color:var(--muted)">Ronde 9 à 10h00, remise des prix et trophées à 16h30</div>
         </div>
       </div>
+      <p class="fij-rappel-bye" style="max-width:640px;margin:40px auto 0;padding:16px 20px;background:rgba(201,168,76,.08);border:1px solid var(--gold-tint-border);border-radius:8px;font-size:15px;line-height:1.6;color:var(--text)"><strong style="color:var(--bleu)">Rappel :</strong> les joueurs ont la possibilité de prendre au maximum 2 « byes » dans les 6 premières rondes, à savoir sortir du tournoi pendant une ronde en marquant un demi-point.</p>
     </div>
   </section>
 

@@ -654,7 +654,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .tab-bar{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:64px;z-index:100}
 .tab-bar-inner{display:flex;align-items:center;gap:0;padding:0 40px;max-width:1200px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .tab-bar-inner::-webkit-scrollbar{display:none}
-.tab-wp-only{display:none}
+.tab-wp-only,.nav-wp-only{display:none}
 .lib-court{display:none}  /* onglet servi par WordPress seulement (build-wp-theme.js retire la classe) */
 .tab-btn{background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:16px 22px;white-space:nowrap;transition:color .2s,border-color .2s}
 .tab-btn:hover{color:var(--bleu)}
@@ -737,6 +737,14 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
   .nav-mobile-link:hover,.nav-mobile-link.active{background:rgba(255,255,255,.1);color:#fff}
   .nav-mobile-link.gold{color:var(--gold)}
   .nav-mobile-sep{height:1px;background:rgba(255,255,255,.08);margin:8px 0}
+  /* Rubriques dépliables (Club, Activités) */
+  .nav-mobile-groupe > summary{list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .nav-mobile-groupe > summary::-webkit-details-marker{display:none}
+  .nav-mobile-groupe > summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px;opacity:.6;transition:transform .2s var(--ease-out)}
+  .nav-mobile-groupe[open] > summary::after{transform:rotate(45deg)}
+  .nav-mobile-sous{display:flex;flex-direction:column;gap:2px;padding:2px 0 8px 14px;border-left:1px solid rgba(255,255,255,.12);margin-left:16px}
+  .nav-mobile-sous .nav-mobile-link{padding:11px 14px;font-size:15px}
+  @media (prefers-reduced-motion:reduce){.nav-mobile-groupe > summary::after{transition:none}}
   .nav-mobile-cta{margin-top:16px;background:var(--gold);color:var(--noir);font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:14px;border-radius:8px;border:none;cursor:pointer;width:100%;text-align:center;transition:var(--press-tap)}
   .nav-mobile-cta:active{scale:var(--press-scale)}
 }
@@ -1155,6 +1163,17 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
   /* iOS zoome la page dans tout champ < 16 px et ne dézoome pas */
   input,textarea,select{font-size:16px !important}
 }
+/* FIJ : liste complète des prix, dépliable dans chaque carte de tournoi */
+.fij-prix-tous{margin-top:10px;font-size:12px}
+.fij-prix-tous summary{cursor:pointer;color:var(--gold-text);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
+.fij-prix-tous summary::-webkit-details-marker{display:none}
+.fij-prix-tous summary::before{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s var(--ease-out)}
+.fij-prix-tous[open] summary::before{transform:rotate(45deg)}
+.fij-prix-l{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+.fij-prix-l span:first-child{color:var(--muted)}
+.fij-prix-l span:last-child{font-weight:600;color:var(--bleu);text-align:right;white-space:nowrap}
+.fij-prix-note{margin-top:8px;color:var(--muted);font-style:italic}
+@media (prefers-reduced-motion:reduce){.fij-prix-tous summary::before{transition:none}}
 </style>
 </head>
 <body>
@@ -1207,6 +1226,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
           <a onclick="goTo('club')">Présentation</a>
           <a onclick="goTo('horaires')">Horaires & Tarifs</a>
           <a onclick="goTo('adhesion')">Formules d'adhésion</a>
+          <a onclick="goTo('partenaires')">Partenaires</a>
           <a onclick="goTo('contact')">Contact</a>
         </div>
       </div>
@@ -1225,10 +1245,11 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
         </div>
       </div>
       <div class="nav-item">
-        <button class="nav-link" id="nav-partenaires" onclick="goTo('partenaires')">Partenaires</button>
-      </div>
-      <div class="nav-item">
         <button class="nav-link" id="nav-agenda" onclick="goTo('agenda')">Agenda</button>
+      </div>
+      <!-- « En direct » : réservé à WordPress (données du plugin Suivi tournoi), masqué sur le site statique -->
+      <div class="nav-item nav-wp-only">
+        <button class="nav-link" id="nav-direct" onclick="goTo('direct')">En direct</button>
       </div>
     </div>
     <button class="nav-cta" onclick="goTo('adhesion')">S'inscrire</button>
@@ -1239,21 +1260,30 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
   </div>
   <!-- Menu mobile overlay -->
   <div class="nav-mobile" id="nav-mobile">
-    <button class="nav-mobile-link" onclick="mobileGoTo('actualites')">Actualités</button>
-    <button class="nav-mobile-link" onclick="mobileGoTo('club')">Le Club</button>
-    <button class="nav-mobile-link" onclick="mobileGoTo('horaires')">Horaires & Tarifs</button>
-    <button class="nav-mobile-link" onclick="mobileGoTo('adhesion')">Adhésion</button>
-    <div class="nav-mobile-sep"></div>
-    <button class="nav-mobile-link" onclick="mobileGoTo('activites','cours')">Cours & Formation</button>
-    <button class="nav-mobile-link" onclick="mobileGoTo('activites','stages')">Stages</button>
-    <button class="nav-mobile-link" onclick="mobileGoTo('activites','scolaire')">Interventions scolaires</button>
+    <!-- Même découpage que le menu ordinateur : Club et Activités se déplient -->
+    <details class="nav-mobile-groupe">
+      <summary class="nav-mobile-link">Club</summary>
+      <div class="nav-mobile-sous">
+        <button class="nav-mobile-link" onclick="mobileGoTo('actualites')">Actualités</button>
+        <button class="nav-mobile-link" onclick="mobileGoTo('club')">Présentation</button>
+        <button class="nav-mobile-link" onclick="mobileGoTo('horaires')">Horaires & Tarifs</button>
+        <button class="nav-mobile-link" onclick="mobileGoTo('adhesion')">Formules d'adhésion</button>
+        <button class="nav-mobile-link" onclick="mobileGoTo('partenaires')">Partenaires</button>
+        <button class="nav-mobile-link" onclick="mobileGoTo('contact')">Contact</button>
+      </div>
+    </details>
     <button class="nav-mobile-link" onclick="mobileGoTo('tournois')">Tournois</button>
-    <div class="nav-mobile-sep"></div>
-    <button class="nav-mobile-link" onclick="mobileGoTo('agenda')">Agenda</button>
-    <button class="nav-mobile-link" onclick="mobileGoTo('partenaires')">Partenaires</button>
-    <button class="nav-mobile-link" onclick="mobileGoTo('contact')">Contact</button>
-    <div class="nav-mobile-sep"></div>
     <button class="nav-mobile-link gold" onclick="mobileGoTo('fij')">FIJ 2027</button>
+    <details class="nav-mobile-groupe">
+      <summary class="nav-mobile-link">Activités</summary>
+      <div class="nav-mobile-sous">
+        <button class="nav-mobile-link" onclick="mobileGoTo('activites','cours')">Cours & Formation</button>
+        <button class="nav-mobile-link" onclick="mobileGoTo('activites','stages')">Stages</button>
+        <button class="nav-mobile-link" onclick="mobileGoTo('activites','scolaire')">Interventions scolaires</button>
+      </div>
+    </details>
+    <button class="nav-mobile-link" onclick="mobileGoTo('agenda')">Agenda</button>
+    <button class="nav-mobile-link nav-wp-only" onclick="mobileGoTo('direct')">En direct</button>
     <button class="nav-mobile-cta" onclick="mobileGoTo('adhesion')">S'inscrire</button>
   </div>
 </nav>
@@ -1591,6 +1621,26 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
     </div>
   </section>
 </div><!-- fin page-article -->
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE EN DIRECT — réservée à WordPress : contenu fourni par le plugin « Suivi tournoi »
+     (shortcode injecté par build-wp-theme.js). Sur le site statique, aucun lien n'y mène.
+     ═══════════════════════════════════════════════════ -->
+<div id="page-direct" class="page">
+  <section class="hero-shared">
+    <div class="container">
+      <div class="breadcrumb"><a onclick="goTo('home')">Accueil</a><span>›</span><span>En direct</span></div>
+      <h1>Nos joueurs en tournoi</h1>
+      <p class="hero-desc">Les résultats des joueurs du club, ronde par ronde, mis à jour automatiquement.</p>
+    </div>
+  </section>
+  <section style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire)">
+    <div class="container">
+      <!--SUIVI_TOURNOI-->
+    </div>
+  </section>
+</div><!-- fin page-direct -->
 
 
 <!-- ═══════════════════════════════════════════════════
@@ -2114,7 +2164,6 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
       <button class="tab-btn tab-active" data-tab="t-pico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-target"/></svg> PICO</button>
       <button class="tab-btn" data-tab="t-rapide"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-bolt"/></svg> Rapide du vendredi</button>
       <button class="tab-btn" data-tab="t-paques"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Open Pâques</button>
-      <button class="tab-btn tab-wp-only" data-tab="t-direct"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg> <span class="lib-long">Nos joueurs en tournoi</span><span class="lib-court">En direct</span></button>
     </div>
   </div>
 
@@ -2270,16 +2319,6 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
   </div>
 
   <!-- Tab Scolaires -->
-  <!-- Tab Nos joueurs en tournoi (t-direct) : suivi des joueurs du club en tournoi. Contenu fourni par le
-       plugin WordPress « Suivi tournoi » (shortcode injecté par build-wp-theme.js) ;
-       onglet masqué sur le site statique, qui n'a pas de serveur pour les données. -->
-  <div class="tab-panel" id="tab-t-direct" style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire);display:none">
-    <div class="container">
-      <div class="badge badge-gold" style="margin-bottom:14px">En direct</div>
-      <h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Nos joueurs en tournoi</h2>
-      <!--SUIVI_TOURNOI-->
-    </div>
-  </div>
 
   <!-- Renvoi scolaire — regroupé dans Activités › Les échecs à l'école -->
   <div class="container" style="padding:8px 0 44px;text-align:center">
@@ -2382,6 +2421,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">1 800 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">1 200 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3e</span><span style="font-weight:600;color:var(--bleu)">700 €</span></div>
+                <details class="fij-prix-tous"><summary>Voir tous les prix</summary><div class="fij-prix-l"><span>4e</span><span>550 €</span></div><div class="fij-prix-l"><span>5e</span><span>400 €</span></div><div class="fij-prix-l"><span>6e</span><span>300 €</span></div><div class="fij-prix-l"><span>7e</span><span>250 €</span></div><div class="fij-prix-l"><span>8e</span><span>150 €</span></div><div class="fij-prix-l"><span>Prix féminin</span><span>100 €</span></div><div class="fij-prix-l"><span>Catégories, performance, cannois</span><span>350 € au total</span></div><p class="fij-prix-note">Trophée pour le 1er, coupe pour les 2e et 3e.</p></details>
                 <div style="border-top:1px solid var(--border);margin:12px 0 10px"></div>
                 <div style="font-size:12px;color:#8B6914;font-weight:600">Normes MI / GMI possibles</div>
               </div>
@@ -2400,6 +2440,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">600 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">500 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3e</span><span style="font-weight:600;color:var(--bleu)">400 €</span></div>
+                <details class="fij-prix-tous"><summary>Voir tous les prix</summary><div class="fij-prix-l"><span>4e</span><span>300 €</span></div><div class="fij-prix-l"><span>5e</span><span>200 €</span></div><div class="fij-prix-l"><span>6e</span><span>100 €</span></div><div class="fij-prix-l"><span>Prix féminin</span><span>80 €</span></div><div class="fij-prix-l"><span>Catégories, performance, cannois</span><span>300 € au total</span></div><p class="fij-prix-note">Trophée pour le 1er, coupe pour les 2e et 3e.</p></details>
               </div>
             </div>
 
@@ -2416,6 +2457,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 1er</span><span style="font-weight:600;color:var(--bleu)">300 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 2e</span><span style="font-weight:600;color:var(--bleu)">200 €</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> 3e</span><span style="font-weight:600;color:var(--bleu)">100 €</span></div>
+                <details class="fij-prix-tous"><summary>Voir tous les prix</summary><div class="fij-prix-l"><span>4e</span><span>80 €</span></div><div class="fij-prix-l"><span>5e</span><span>60 €</span></div><div class="fij-prix-l"><span>6e</span><span>50 €</span></div><div class="fij-prix-l"><span>Prix féminin</span><span>50 €</span></div><div class="fij-prix-l"><span>Catégories, performance, cannois</span><span>280 € au total</span></div><p class="fij-prix-note">Trophée pour le 1er, coupe pour les 2e et 3e.</p></details>
                 <div style="border-top:1px solid var(--border);margin:12px 0 10px"></div>
                 <div style="font-size:12px;color:var(--muted)">Idéal pour progresser en compétition</div>
               </div>
@@ -2491,6 +2533,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
           <div style="font-size:14px;color:var(--muted)">Ronde 9 à 10h00, remise des prix et trophées à 16h30</div>
         </div>
       </div>
+      <p class="fij-rappel-bye" style="max-width:640px;margin:40px auto 0;padding:16px 20px;background:rgba(201,168,76,.08);border:1px solid var(--gold-tint-border);border-radius:8px;font-size:15px;line-height:1.6;color:var(--text)"><strong style="color:var(--bleu)">Rappel :</strong> les joueurs ont la possibilité de prendre au maximum 2 « byes » dans les 6 premières rondes, à savoir sortir du tournoi pendant une ronde en marquant un demi-point.</p>
     </div>
   </section>
 
@@ -2803,6 +2846,7 @@ const CALENDRIER = {
     { date:'2026-12-21', fin:'2026-12-24', heure:'9h00', titre:'Stage échecs & activités sportives', desc:'Enfants de 5 à 12 ans, initiation ou perfectionnement, 9h00–16h30 (garderie possible 8h–9h et 16h30–17h30)', cat:'stages', lien:'', inscription:'https://www.helloasso.com/associations/association-cannes-echecs/evenements/stage-du-21-au-24-decembre-2026', lieu:'', vedette:false },
     { date:'2026-12-21', fin:'2026-12-24', heure:'9h00', titre:'Stage échecs ados', desc:'Collégiens et lycéens, perfectionnement, 9h00–16h30 (garderie possible 8h–9h et 16h30–17h30)', cat:'stages', lien:'', inscription:'https://www.helloasso.com/associations/association-cannes-echecs/evenements/stage-ado-du-21-au-24-decembre-2026', lieu:'', vedette:false },
     { date:'2027-02-22', fin:'2027-02-28', heure:'', titre:'Festival International des Jeux 2027', desc:'Tournois A, B et C, 9 rondes, homologués FIDE, au Palais des Festivals', cat:'tournois', lien:'fij', inscription:'https://www.helloasso.com/associations/association-cannes-echecs/evenements/40eme-festival-international-des-jeux-de-la-ville-de-cannes-d-echecs-2027', lieu:'Palais des Festivals, Cannes', vedette:true },
+    { date:'2027-03-27', fin:'2027-03-29', heure:'', titre:'Open de Pâques', desc:'6 rondes en 3 jours, 45 min + 15 s/coup, homologué Elo FIDE, ouvert à tous les licenciés FFE', cat:'tournois', lien:'tournois/t-paques', inscription:'', lieu:'Au club, 3 av. du Petit Juas, Cannes', vedette:false },
   ]
 };
 
@@ -2870,7 +2914,7 @@ function goToPalmares() {
 }
 
 // ── ROUTER ──────────────────────────────────────────
-const pages = ['home','club','actualites','article','activites','horaires','adhesion','contact','tournois','fij','partenaires','agenda'];
+const pages = ['home','club','actualites','article','activites','horaires','adhesion','contact','tournois','fij','partenaires','agenda','direct'];
 const PAGE_TITLES = {
   home:'Cannes Échecs — Club d\'échecs · Côte d\'Azur',
   club:'Le Club — Cannes Échecs',
@@ -2939,7 +2983,7 @@ function goTo(id, opts) {
 
 function updateNavActive(id) {
   document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-  const map = {club:'nav-club',actualites:'nav-club',article:'nav-club',horaires:'nav-club',adhesion:'nav-club',contact:'nav-club',activites:'nav-activites',tournois:'nav-tournois',fij:'nav-fij',partenaires:'nav-partenaires',agenda:'nav-agenda'};
+  const map = {club:'nav-club',actualites:'nav-club',article:'nav-club',horaires:'nav-club',adhesion:'nav-club',contact:'nav-club',activites:'nav-activites',tournois:'nav-tournois',fij:'nav-fij',partenaires:'nav-club',agenda:'nav-agenda',direct:'nav-direct'};
   document.querySelectorAll('.nav-link[aria-current], .nav-mobile-link').forEach(l => { l.removeAttribute('aria-current'); l.classList.remove('active'); });
   if (map[id]) {
     const el = document.getElementById(map[id]);
@@ -2950,7 +2994,10 @@ function updateNavActive(id) {
   const tab = location.hash.indexOf('#' + pid + '-') === 0 ? location.hash.slice(pid.length + 2) : '';
   const cands = [...document.querySelectorAll('.nav-mobile-link')].filter(b => (b.getAttribute('onclick') || '').indexOf("mobileGoTo('" + pid + "'") > -1);
   const pick = cands.find(b => tab && b.getAttribute('onclick').indexOf("'" + tab + "'") > -1) || (cands.length === 1 ? cands[0] : null);
-  if (pick) { pick.classList.add('active'); pick.setAttribute('aria-current', 'page'); }
+  if (pick) {
+    pick.classList.add('active'); pick.setAttribute('aria-current', 'page');
+    var grp = pick.closest('.nav-mobile-groupe'); if (grp) grp.open = true;   // rubrique de la page en cours dépliée
+  }
 }
 
 // ── COMPTE À REBOURS ────────────────────────────────
@@ -4901,6 +4948,7 @@ function calFini(e, auj) { return (e.fin || e.d) < (auj || calAujourdhui()); }
 function calOuvrir(lien) {
   if (!lien) return;
   if (/^https?:/.test(lien)) window.open(lien, '_blank', 'noopener');
+  else if (lien.indexOf('/') > 0) goToTab(lien.split('/')[0], lien.split('/')[1]);   // ex. 'tournois/t-paques' : page + onglet
   else goTo(lien);
 }
 

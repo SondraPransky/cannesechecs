@@ -60,6 +60,7 @@
           <a href="<?php echo esc_url(home_url('/club/')); ?>">Présentation</a>
           <a href="<?php echo esc_url(home_url('/horaires/')); ?>">Horaires & Tarifs</a>
           <a href="<?php echo esc_url(home_url('/adhesion/')); ?>">Formules d'adhésion</a>
+          <a href="<?php echo esc_url(home_url('/partenaires/')); ?>">Partenaires</a>
           <a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
         </div>
       </div>
@@ -78,10 +79,11 @@
         </div>
       </div>
       <div class="nav-item">
-        <a class="nav-link" id="nav-partenaires" href="<?php echo esc_url(home_url('/partenaires/')); ?>">Partenaires</a>
-      </div>
-      <div class="nav-item">
         <a class="nav-link" id="nav-agenda" href="<?php echo esc_url(home_url('/agenda/')); ?>">Agenda</a>
+      </div>
+      <!-- « En direct » : réservé à WordPress (données du plugin Suivi tournoi), masqué sur le site statique -->
+      <div class="nav-item">
+        <a class="nav-link" id="nav-direct" href="<?php echo esc_url(home_url('/direct/')); ?>">En direct</a>
       </div>
     </div>
     <a class="nav-cta" href="<?php echo esc_url(home_url('/adhesion/')); ?>">S'inscrire</a>
@@ -92,21 +94,30 @@
   </div>
   <!-- Menu mobile overlay -->
   <div class="nav-mobile" id="nav-mobile">
-    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/actualites/')); ?>">Actualités</a>
-    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/club/')); ?>">Le Club</a>
-    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/horaires/')); ?>">Horaires & Tarifs</a>
-    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/adhesion/')); ?>">Adhésion</a>
-    <div class="nav-mobile-sep"></div>
-    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/activites/')); ?>#activites-cours">Cours & Formation</a>
-    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/activites/')); ?>#activites-stages">Stages</a>
-    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/activites/')); ?>#activites-scolaire">Interventions scolaires</a>
+    <!-- Même découpage que le menu ordinateur : Club et Activités se déplient -->
+    <details class="nav-mobile-groupe">
+      <summary class="nav-mobile-link">Club</summary>
+      <div class="nav-mobile-sous">
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/actualites/')); ?>">Actualités</a>
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/club/')); ?>">Présentation</a>
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/horaires/')); ?>">Horaires & Tarifs</a>
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/adhesion/')); ?>">Formules d'adhésion</a>
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/partenaires/')); ?>">Partenaires</a>
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
+      </div>
+    </details>
     <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/tournois/')); ?>">Tournois</a>
-    <div class="nav-mobile-sep"></div>
-    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/agenda/')); ?>">Agenda</a>
-    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/partenaires/')); ?>">Partenaires</a>
-    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
-    <div class="nav-mobile-sep"></div>
     <a class="nav-mobile-link gold" href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ 2027</a>
+    <details class="nav-mobile-groupe">
+      <summary class="nav-mobile-link">Activités</summary>
+      <div class="nav-mobile-sous">
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/activites/')); ?>#activites-cours">Cours & Formation</a>
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/activites/')); ?>#activites-stages">Stages</a>
+        <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/activites/')); ?>#activites-scolaire">Interventions scolaires</a>
+      </div>
+    </details>
+    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/agenda/')); ?>">Agenda</a>
+    <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/direct/')); ?>">En direct</a>
     <a class="nav-mobile-cta" href="<?php echo esc_url(home_url('/adhesion/')); ?>">S'inscrire</a>
   </div>
 </nav>

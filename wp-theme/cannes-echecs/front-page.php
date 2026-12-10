@@ -78,7 +78,7 @@ get_header(); ?>
         <a class="link-all" href="<?php echo esc_url(home_url('/actualites/')); ?>">Toutes les actualités</a>
       </div>
       <!-- Les 4 dernières actus sont générées automatiquement depuis ARTICLES (JS) -->
-      <div class="actu-grid">
+      <div class="actu-grid" id="home-actus-grid">
         <?php
         $latest = get_posts(['post_type' => 'actualite', 'numberposts' => 4, 'post_status' => 'publish']);
         if ($latest) {
