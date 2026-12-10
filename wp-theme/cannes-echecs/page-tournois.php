@@ -48,7 +48,7 @@ get_header(); ?>
           </div>
         </div>
         <div class="pico-cal">
-          <div class="pico-cal-h"><span class="t">Calendrier PICO</span><span class="s" id="pico-saison">2026–2027</span></div>
+          <div class="pico-cal-h"><span class="t">Calendrier PICO</span><span class="s" id="pico-saison"><?php echo esc_html(ce_saison()); ?></span></div>
           <div class="pico-rows" id="pico-rows"></div>
           <div class="pico-cal-foot">Un samedi par mois, inscription en ligne sur HelloAsso</div>
         </div>

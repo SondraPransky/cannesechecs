@@ -3,21 +3,6 @@
   "title": "Infos du Club",
   "fields": [
     {
-      "key": "field_club_tab_general",
-      "label": "🏛 Général",
-      "name": "",
-      "type": "tab",
-      "placement": "top"
-    },
-    {
-      "key": "field_club_saison",
-      "label": "Saison en cours",
-      "name": "saison",
-      "type": "text",
-      "default_value": "2026–2027",
-      "instructions": "Affichée partout sur le site (ex : 2026–2027). Utiliser le tiret long –."
-    },
-    {
       "key": "field_club_tab_horaires",
       "label": "🕐 Horaires",
       "name": "",

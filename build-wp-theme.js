@@ -64,6 +64,23 @@ function transformLinks(frag) {
   // Photo de présentation du club (modifiable dans Réglages CE)
   frag = frag.replace(/src="photos\/francejeunes_albi13\.jpg"/g, 'src="<?php echo esc_url(ce_photo_club_url()); ?>"');
   frag = frag.replace(/src="photos\/FIJ2027\.jpg"/g, 'src="<?php echo esc_url(ce_fij_affiche_url()); ?>"');
+  // ── États du site : années et dates tirées des Réglages CE (inc/club-admin.php) ──
+  frag = frag.replace('Merci à tous les participants.<br>Rendez-vous pour le FIJ 2028 !', '<?php echo ce_fij_bilan_html(); ?>');
+  // Menu FIJ caché entre deux éditions
+  frag = frag.replace(/(<a class="nav-link nav-link-fij"[^]*?<\/a>)/, '<?php if (ce_fij_visible()) : ?>$1<?php endif; ?>');
+  frag = frag.replace(/(<a class="nav-mobile-link gold" href="[^"]*\/fij\/[^"]*">[^<]*<\/a>)/, '<?php if (ce_fij_visible()) : ?>$1<?php endif; ?>');
+  frag = frag.replace(/(<li><a href="[^"]*\/fij\/[^"]*">FIJ 2027<\/a><\/li>)/, '<?php if (ce_fij_visible()) : ?>$1<?php endif; ?>');
+  frag = frag.replace(/du 22 au 28 février 2027/g, '<?php echo esc_html(ce_fij_dates_txt()); ?>');
+  frag = frag.replace(/data-jusqua="2027-01-01T00:00:00"/g, 'data-jusqua="<?php echo ce_fij_tarif_date(1); ?>"')
+             .replace(/data-jusqua="2027-02-22T00:00:00"/g, 'data-jusqua="<?php echo ce_fij_tarif_date(2); ?>"')
+             .replace(/data-jusqua="2027-03-01T00:00:00"/g, 'data-jusqua="<?php echo ce_fij_tarif_date(3); ?>"');
+  frag = frag.replace(/(FIJ|Jeux) 2027/g, '$1 <?php echo ce_fij_annee(); ?>');
+  frag = frag.replace(/2026–2027/g, '<?php echo esc_html(ce_saison()); ?>');
+  frag = frag.replace(/2025–2026/g, '<?php echo esc_html(ce_saison_prec()); ?>');
+  frag = frag.replace(/(Hiver|Pâques|Été) 2027/g, '$1 <?php echo ce_saison_an2(); ?>');
+  frag = frag.replace(/septembre 2026/g, 'septembre <?php echo ce_saison_an1(); ?>');
+  frag = frag.replace(/Mercredi 9 septembre <\?php echo ce_saison_an1\(\); \?>/g, '<?php echo esc_html(ce_reprise_txt()); ?>');
+  frag = frag.replace(/© 2026/g, '© <?php echo date(\'Y\'); ?>');
   // Logo du thème
   frag = frag.replace(/src="logo-cannes-echecs\.png"/g,
     'src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/logo-cannes-echecs.png"');
@@ -233,6 +250,15 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
 `;
 
 let js = jsLines.join('\n').replace(/\n{4,}/g, '\n\n\n') + '\n' + shim;
+// États du site : années tirées des Réglages CE (FIJ_ANNEE, SAISON_AN2, REPRISE_TXT injectés par functions.php)
+js = js.replace("new Date('2027-01-01T00:00:00')", "new Date(FIJ_ANNEE + '-01-01T00:00:00')")
+       .replace("Inscrits FIJ 2027</h3>'", "Inscrits FIJ ' + FIJ_ANNEE + '</h3>'")
+       .replace('<h2>Festival International des Jeux 2027</h2>', '<h2>Festival International des Jeux ${FIJ_ANNEE}</h2>')
+       .replace("Découvrir le FIJ 2027</button>", "Découvrir le FIJ ${FIJ_ANNEE}</button>")
+       .replace('margin-bottom:6px">Mercredi 9 septembre 2026</div>', 'margin-bottom:6px">${REPRISE_TXT}</div>')
+       .replace('Tournoi open de Pâques 2027</div>', 'Tournoi open de Pâques ${SAISON_AN2}</div>')
+       .replace('<div class="l">2027</div></div>', '<div class="l">${SAISON_AN2}</div></div>');
+
 // Équipe : sous WP les photos sont des URLs absolues, pas des chemins photos/
 js = js.replace("m.avatar.indexOf('photos/') === 0", "/^(https?:|photos\\/)/.test(m.avatar)");
 

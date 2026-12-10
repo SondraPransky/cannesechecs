@@ -37,7 +37,7 @@ get_header(); ?>
             </button>
           </div>
           <div class="fij-hero-card" id="hero-widget">
-            <h2>Festival International des Jeux 2027</h2>
+            <h2>Festival International des Jeux <?php echo ce_fij_annee(); ?></h2>
             <div class="cd-title">Ouverture des inscriptions dans</div>
             <div class="cd cd-sm" style="margin-bottom:20px">
               <div class="u"><span class="n" id="h-cd-j">--</span><span class="l">Jours</span></div>
@@ -46,7 +46,7 @@ get_header(); ?>
               <span class="sep">:</span>
               <div class="u"><span class="n" id="h-cd-m">--</span><span class="l">Min</span></div>
             </div>
-            <button class="btn btn-gold btn-full btn-sm" onclick="goTo('fij')">Découvrir le FIJ 2027</button>
+            <button class="btn btn-gold btn-full btn-sm" onclick="goTo('fij')">Découvrir le FIJ <?php echo ce_fij_annee(); ?></button>
             <div class="fij-hero-stats">
               <div class="fij-hs"><div class="n">100&nbsp;000+</div><div class="l">visiteurs FIJ</div></div>
               <div class="fij-hs"><div class="n">A · B · C</div><div class="l">tournois par Elo</div></div>
@@ -104,7 +104,7 @@ get_header(); ?>
             <li>Palais des Festivals (Salon des Ambassadeurs), chaque année en février</li>
           </ul>
           <div class="fij-btns">
-            <button class="btn btn-gold" onclick="goTo('fij')">Découvrir le FIJ 2027</button>
+            <button class="btn btn-gold" onclick="goTo('fij')">Découvrir le FIJ <?php echo ce_fij_annee(); ?></button>
             <button class="btn btn-outline-white" onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</button>
           </div>
           <div class="fij-mini-stats">
@@ -115,7 +115,7 @@ get_header(); ?>
         </div>
         <div class="fij-cd-col">
           <div class="fij-cd-box">
-            <div class="cd-title">FIJ 2027 : coup d'envoi dans</div>
+            <div class="cd-title">FIJ <?php echo ce_fij_annee(); ?> : coup d'envoi dans</div>
             <div class="cd cd-lg" style="margin:16px 0">
               <div class="u"><span class="n" id="f-cd-j">--</span><span class="l">Jours</span></div>
               <span class="sep">:</span>

@@ -1,0 +1,48 @@
+{
+  "key": "group_saison",
+  "title": "Nouvelle saison",
+  "fields": [
+    {
+      "key": "field_saison_aide",
+      "label": "Comment passer à la saison suivante",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<p>À faire <strong>une fois par an, en juillet</strong> :</p><p><button type=\"button\" class=\"button button-primary\" id=\"ce-saison-suivante\">Préparer la saison suivante</button></p><ol style=\"margin-left:18px\"><li>Cliquez sur le bouton ci-dessus, choisissez la <strong>date de reprise des cours</strong> plus bas, puis « Mettre à jour ».</li><li><a href=\"admin.php?page=liens-helloasso\">HelloAsso</a> : collez le lien de la nouvelle <strong>adhésion</strong>.</li><li><a href=\"admin.php?page=calendrier\">Calendrier</a> : ajoutez les dates des <strong>PICO</strong>, du Rapide et des stages de la nouvelle saison.</li><li><a href=\"admin.php?page=infos-club\">Infos club</a> : vérifiez les <strong>horaires</strong> des cours et l'équipe.</li><li><a href=\"admin.php?page=encart-accueil\">Encart d'accueil</a> : laissez sur « Auto », il affiche la rentrée tout l'été.</li></ol>"
+    },
+    {
+      "key": "field_club_saison",
+      "label": "Saison en cours",
+      "name": "saison",
+      "type": "text",
+      "default_value": "2026–2027",
+      "instructions": "Exemple : 2027–2028. Utilisée partout sur le site (pages Activités, Horaires, Club, Agenda, PICO…)."
+    },
+    {
+      "key": "field_saison_reprise",
+      "label": "Reprise des cours",
+      "name": "reprise_cours",
+      "type": "date_picker",
+      "display_format": "d/m/Y",
+      "return_format": "Ymd",
+      "first_day": 1,
+      "instructions": "Affichée dans l'encart « Rentrée » de l'accueil et dans l'Agenda."
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "options_page",
+        "operator": "==",
+        "value": "nouvelle-saison"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true
+}

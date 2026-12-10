@@ -132,6 +132,7 @@ add_action('admin_notices', function() {
 
 require_once get_template_directory() . '/inc/helloasso.php';
 require_once get_template_directory() . '/inc/actus-complement.php';
+require_once get_template_directory() . '/inc/club-admin.php';
 
 function ce_register_options_pages() {
     if (!function_exists('acf_add_options_page')) return;
@@ -145,7 +146,7 @@ function ce_register_options_pages() {
         'redirect'   => true,
     ]);
     acf_add_options_sub_page(['page_title' => 'Encart sous la vidéo', 'menu_title' => '🏠 Encart d\'accueil', 'menu_slug' => 'encart-accueil', 'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
-    acf_add_options_sub_page(['page_title' => 'Réglages FIJ 2027', 'menu_title' => '♟ FIJ 2027',   'menu_slug' => 'reglages-fij',    'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
+    acf_add_options_sub_page(['page_title' => 'Réglages du FIJ', 'menu_title' => '♟ FIJ',   'menu_slug' => 'reglages-fij',    'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
     acf_add_options_sub_page(['page_title' => 'Liens HelloAsso',   'menu_title' => '🔗 HelloAsso',  'menu_slug' => 'liens-helloasso', 'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
     acf_add_options_sub_page(['page_title' => 'Calendrier de la saison', 'menu_title' => '📅 Calendrier', 'menu_slug' => 'calendrier', 'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
     acf_add_options_sub_page(['page_title' => 'Infos du Club',     'menu_title' => '🏛 Infos Club', 'menu_slug' => 'infos-club',      'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
@@ -452,7 +453,10 @@ function ce_site_data_js(): string {
     return 'var CE_URLS = ' . $json($urls) . ';'
         . 'var CE_HERO_MODE = ' . $json($hero_mode ?: null) . ';'
         . 'var CE_HERO_DATA = ' . $json($hero_data) . ';'
-        . 'const SAISON = ' . $json((string) ce_opt('saison', '2026–2027')) . ';'
+        . 'const SAISON = ' . $json(ce_saison()) . ';'
+        . 'var FIJ_ANNEE = ' . ce_fij_annee() . ';'
+        . 'var SAISON_AN2 = ' . ce_saison_an2() . ';'
+        . 'var REPRISE_TXT = ' . $json(ce_reprise_txt()) . ';'
         . 'const HORAIRES = ' . $json($horaires) . ';'
         . 'const EQUIPE = ' . $json($equipe) . ';'
         . 'const HELLOASSO = ' . $json($helloasso) . ';'

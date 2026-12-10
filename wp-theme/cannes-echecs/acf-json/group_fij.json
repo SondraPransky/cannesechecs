@@ -336,6 +336,126 @@
       "name": "fij_dotation_c_3",
       "type": "text",
       "default_value": "Trophée"
+    },
+    {
+      "key": "field_fij_tab_bilan",
+      "label": "🏆 Bilan (après le festival)",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_fij_bilan_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "Une fois le festival terminé, la page FIJ affiche « FIJ terminé » avec ce que vous remplissez ici. Deux semaines après la fin, le FIJ disparaît du menu ; il revient tout seul quand vous saisissez les dates de l'édition suivante (onglet Dates).",
+      "new_lines": "wpautop",
+      "esc_html": 0
+    },
+    {
+      "key": "field_fij_podium_a_1",
+      "label": "Open A — 1er",
+      "name": "fij_podium_a_1",
+      "type": "text",
+      "wrapper": {
+        "width": "33"
+      },
+      "placeholder": "Nom du joueur"
+    },
+    {
+      "key": "field_fij_podium_a_2",
+      "label": "Open A — 2e",
+      "name": "fij_podium_a_2",
+      "type": "text",
+      "wrapper": {
+        "width": "33"
+      },
+      "placeholder": "Nom du joueur"
+    },
+    {
+      "key": "field_fij_podium_a_3",
+      "label": "Open A — 3e",
+      "name": "fij_podium_a_3",
+      "type": "text",
+      "wrapper": {
+        "width": "33"
+      },
+      "placeholder": "Nom du joueur"
+    },
+    {
+      "key": "field_fij_podium_b_1",
+      "label": "Open B — 1er",
+      "name": "fij_podium_b_1",
+      "type": "text",
+      "wrapper": {
+        "width": "33"
+      },
+      "placeholder": "Nom du joueur"
+    },
+    {
+      "key": "field_fij_podium_b_2",
+      "label": "Open B — 2e",
+      "name": "fij_podium_b_2",
+      "type": "text",
+      "wrapper": {
+        "width": "33"
+      },
+      "placeholder": "Nom du joueur"
+    },
+    {
+      "key": "field_fij_podium_b_3",
+      "label": "Open B — 3e",
+      "name": "fij_podium_b_3",
+      "type": "text",
+      "wrapper": {
+        "width": "33"
+      },
+      "placeholder": "Nom du joueur"
+    },
+    {
+      "key": "field_fij_podium_c_1",
+      "label": "Open C — 1er",
+      "name": "fij_podium_c_1",
+      "type": "text",
+      "wrapper": {
+        "width": "33"
+      },
+      "placeholder": "Nom du joueur"
+    },
+    {
+      "key": "field_fij_podium_c_2",
+      "label": "Open C — 2e",
+      "name": "fij_podium_c_2",
+      "type": "text",
+      "wrapper": {
+        "width": "33"
+      },
+      "placeholder": "Nom du joueur"
+    },
+    {
+      "key": "field_fij_podium_c_3",
+      "label": "Open C — 3e",
+      "name": "fij_podium_c_3",
+      "type": "text",
+      "wrapper": {
+        "width": "33"
+      },
+      "placeholder": "Nom du joueur"
+    },
+    {
+      "key": "field_fij_bilan_article",
+      "label": "Lien vers l'article du bilan",
+      "name": "fij_bilan_article",
+      "type": "url",
+      "instructions": "Copiez l'adresse de l'actualité publiée sur le site."
+    },
+    {
+      "key": "field_fij_bilan_photos",
+      "label": "Lien vers les photos",
+      "name": "fij_bilan_photos",
+      "type": "url",
+      "instructions": "Facebook, Google Photos…"
     }
   ],
   "location": [

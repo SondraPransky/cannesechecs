@@ -5,7 +5,7 @@
  *
  * Écrite pour des bénévoles non techniques : écrans WordPress natifs, libellés
  * en clair, un message après chaque action. Les modifications passent par
- * admin-post.php (jeton + droit manage_options) et sous le verrou des passages.
+ * admin-post.php (jeton + droit edit_others_posts) et sous le verrou des passages.
  *
  * @package Suivi_Tournoi
  */
@@ -18,7 +18,7 @@ class Suivi_Admin {
 
 	const PAGE   = 'suivi-tournoi';
 	const ACTION = 'suivi_tournoi_action';
-	const DROIT  = 'manage_options';
+	const DROIT  = 'edit_others_posts';   // administrateurs + compte du club (rôle « Gestion du club »)
 
 	const ONGLETS = array(
 		'suivi'    => 'Suivi',

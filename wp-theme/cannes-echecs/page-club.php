@@ -86,7 +86,7 @@ get_header(); ?>
   <section class="section-cta">
     <div class="cta-inner">
       <h2>Venez jouer<br><em>avec nous</em></h2>
-      <p>Enfants, adultes, compétiteurs : trouvez la formule qui vous convient pour la saison 2026–2027.</p>
+      <p>Enfants, adultes, compétiteurs : trouvez la formule qui vous convient pour la saison <?php echo esc_html(ce_saison()); ?>.</p>
       <div class="cta-btns">
         <button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">Voir les formules d'adhésion</button>
       </div>

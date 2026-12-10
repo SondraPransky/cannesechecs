@@ -68,7 +68,7 @@
         <a class="nav-link" id="nav-tournois" href="<?php echo esc_url(home_url('/tournois/')); ?>">Tournois</a>
       </div>
       <div class="nav-item">
-        <a class="nav-link nav-link-fij" id="nav-fij" href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ 2027</a>
+        <?php if (ce_fij_visible()) : ?><a class="nav-link nav-link-fij" id="nav-fij" href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ <?php echo ce_fij_annee(); ?></a><?php endif; ?>
       </div>
       <div class="nav-item">
         <button class="nav-link" id="nav-activites">Activités <span class="chevron">▾</span></button>
@@ -107,7 +107,7 @@
       </div>
     </details>
     <a class="nav-mobile-link" href="<?php echo esc_url(home_url('/tournois/')); ?>">Tournois</a>
-    <a class="nav-mobile-link gold" href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ 2027</a>
+    <?php if (ce_fij_visible()) : ?><a class="nav-mobile-link gold" href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ <?php echo ce_fij_annee(); ?></a><?php endif; ?>
     <details class="nav-mobile-groupe">
       <summary class="nav-mobile-link">Activités</summary>
       <div class="nav-mobile-sous">

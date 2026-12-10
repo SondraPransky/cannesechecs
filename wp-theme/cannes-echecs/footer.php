@@ -43,14 +43,14 @@
           <li><a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-stages">Stages</a></li>
           <li><a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-scolaire">Scolaire</a></li>
           <li><a href="<?php echo esc_url(home_url('/tournois/')); ?>">Tournois</a></li>
-          <li><a href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ 2027</a></li>
+          <?php if (ce_fij_visible()) : ?><li><a href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ <?php echo ce_fij_annee(); ?></a></li><?php endif; ?>
         </ul>
       </div>
     </div>
   </div>
   <div class="container footer-bottom">
     <div style="max-width:900px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-      <p class="footer-copy">© 2026 Cannes Échecs. Tous droits réservés.</p>
+      <p class="footer-copy">© <?php echo date('Y'); ?> Cannes Échecs. Tous droits réservés.</p>
       <div class="footer-links">
         <a onclick="showLegal('mentions')">Mentions légales</a>
         <a onclick="showLegal('confidentialite')">Confidentialité</a>

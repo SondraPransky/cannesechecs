@@ -42,8 +42,8 @@ get_header(); ?>
           <div class="agenda-prochain" style="background:var(--bleu);border-radius:14px;padding:22px;margin-bottom:16px;color:#fff">
             <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:6px">Prochain événement</div>
             <div id="ag-next-titre" style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:4px">Reprise des cours</div>
-            <div id="ag-next-date" style="font-size:13px;color:rgba(255,255,255,.72);margin-bottom:4px">Mercredi 9 septembre 2026</div>
-            <div id="ag-next-desc" style="font-size:13px;color:rgba(255,255,255,.72);margin-bottom:16px">Rentrée saison 2026–2027</div>
+            <div id="ag-next-date" style="font-size:13px;color:rgba(255,255,255,.72);margin-bottom:4px"><?php echo esc_html(ce_reprise_txt()); ?></div>
+            <div id="ag-next-desc" style="font-size:13px;color:rgba(255,255,255,.72);margin-bottom:16px">Rentrée saison <?php echo esc_html(ce_saison()); ?></div>
             <div id="ag-next-puis" style="border-top:1px solid rgba(255,255,255,.1);padding-top:14px;margin-bottom:8px">
               <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:6px">Puis</div>
               <div style="font-size:13px;color:rgba(255,255,255,.75);margin-bottom:4px">Ven. 18 sept. — Rapide du vendredi · 20h</div>

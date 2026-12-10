@@ -137,7 +137,7 @@ function updateCountdowns() {
     t.classList.toggle('is-actif', on);
   });
   var info = document.getElementById('fij-cd-info');
-  if (info) info.style.display = now < new Date('2027-01-01T00:00:00') ? '' : 'none';
+  if (info) info.style.display = now < new Date(FIJ_ANNEE + '-01-01T00:00:00') ? '' : 'none';
   // ── Compteur FIJ de l'en-tête — 3 états ──
   var state = now < FIJ_RONDES[0].date ? 'avant' : now < FIJ_FIN ? 'encours' : 'fini';
   if (state !== _fijState) {
@@ -250,7 +250,7 @@ function renderFijInscrits() {
   });
   if (rows.length === 0) { sec.style.display = 'none'; return; }
   sec.style.display = '';
-  sec.innerHTML = '<h3 style="font-family:\'Cormorant Garamond\',serif;font-size:22px;color:var(--bleu);margin-bottom:14px;margin-top:28px">Inscrits FIJ 2027</h3>'
+  sec.innerHTML = '<h3 style="font-family:\'Cormorant Garamond\',serif;font-size:22px;color:var(--bleu);margin-bottom:14px;margin-top:28px">Inscrits FIJ ' + FIJ_ANNEE + '</h3>'
     + '<div style="display:flex;flex-direction:column;gap:10px">' + rows.join('') + '</div>';
 }
 
@@ -1041,7 +1041,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 // ── HERO WIDGET ─────────────────────────────────────
 const HERO_WIDGETS = {
   fij: () => `
-    <h2>Festival International des Jeux 2027</h2>
+    <h2>Festival International des Jeux ${FIJ_ANNEE}</h2>
     <div class="cd-title">Ouverture des inscriptions dans</div>
     <div class="cd cd-sm" style="margin-bottom:20px">
       <div class="u"><span class="n" id="h-cd-j">--</span><span class="l">Jours</span></div>
@@ -1050,7 +1050,7 @@ const HERO_WIDGETS = {
       <span class="sep">:</span>
       <div class="u"><span class="n" id="h-cd-m">--</span><span class="l">Min</span></div>
     </div>
-    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('fij')">Découvrir le FIJ 2027</button>
+    <button class="btn btn-gold btn-full btn-sm" onclick="goTo('fij')">Découvrir le FIJ ${FIJ_ANNEE}</button>
     <div class="fij-hero-stats">
       <div class="fij-hs"><div class="n">100&nbsp;000+</div><div class="l">visiteurs FIJ</div></div>
       <div class="fij-hs"><div class="n">A · B · C</div><div class="l">tournois par Elo</div></div>
@@ -1059,7 +1059,7 @@ const HERO_WIDGETS = {
     <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-leaf"/></svg> Saison ${SAISON} : inscriptions ouvertes</div>
     <h2 style="font-size:22px">C'est la rentrée à Cannes Échecs !</h2>
     <div class="cd-title" style="margin-bottom:10px">Reprise des cours</div>
-    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px">Mercredi 9 septembre 2026</div>
+    <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px">${REPRISE_TXT}</div>
     <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Pitchounets, jeunes, adultes débutants et confirmés<br>Cours le mardi soir et le mercredi</div>
     <button class="btn btn-gold btn-full btn-sm" onclick="goTo('adhesion')">S'inscrire maintenant</button>
     <div class="fij-hero-stats">
@@ -1078,7 +1078,7 @@ const HERO_WIDGETS = {
       <div class="fij-hs"><div class="n">5</div><div class="l">rondes</div></div>
     </div>`,
   paques: () => `
-    <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Tournoi open de Pâques 2027</div>
+    <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Tournoi open de Pâques ${SAISON_AN2}</div>
     <h2 style="font-size:22px">Open de Pâques<br>Cannes Échecs</h2>
     <div class="cd-title" style="margin-bottom:10px">Date du tournoi</div>
     <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda</div>
@@ -1086,7 +1086,7 @@ const HERO_WIDGETS = {
     <button class="btn btn-gold btn-full btn-sm" onclick="haOpen(HELLOASSO.paques,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</button>
     <div class="fij-hero-stats">
       <div class="fij-hs"><div class="n">Open</div><div class="l">homologué FFE</div></div>
-      <div class="fij-hs"><div class="n">Pâques</div><div class="l">2027</div></div>
+      <div class="fij-hs"><div class="n">Pâques</div><div class="l">${SAISON_AN2}</div></div>
     </div>`,
   qualification: () => `
     <div class="fij-hero-card-label">Championnats et qualifications</div>

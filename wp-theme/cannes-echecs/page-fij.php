@@ -10,9 +10,9 @@ get_header(); ?>
   <section class="hero-shared hero-sombre" style="background:linear-gradient(160deg,var(--noir) 0%,var(--bleu-deep) 55%,var(--bleu) 100%)">
     <div class="container fij-hero">
       <div class="fij-hero-texte">
-        <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>FIJ 2027</span></div>
+        <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>FIJ <?php echo ce_fij_annee(); ?></span></div>
         <h1>Festival International <em>des Jeux</em></h1>
-        <p class="hero-desc">Palais des Festivals, Salon des Ambassadeurs, du 22 au 28 février 2027</p>
+        <p class="hero-desc">Palais des Festivals, Salon des Ambassadeurs, <?php echo esc_html(ce_fij_dates_txt()); ?></p>
       </div>
       <!-- Compteur — 3 états automatiques selon la date (avant / pendant / après le FIJ) -->
       <div class="fij-cd-hero" id="fij-sidebar" aria-live="off">
@@ -28,7 +28,7 @@ get_header(); ?>
           </div>
           <!-- ÉTAT 2 : FIJ en cours -->
           <div id="fij-sidebar-encours" style="display:none">
-            <div class="fij-cd-lbl">FIJ 2027 en cours</div>
+            <div class="fij-cd-lbl">FIJ <?php echo ce_fij_annee(); ?> en cours</div>
             <div id="fij-sb-inscrits" style="margin-bottom:16px"></div>
             <div style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:10px;padding:16px 18px">
               <div id="fij-sb-ronde-header" style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:10px;text-align:center">Prochaine ronde</div>
@@ -46,8 +46,8 @@ get_header(); ?>
           <div id="fij-sidebar-fini" style="display:none">
             <div style="text-align:center;padding:4px 0">
               <div style="font-size:36px;margin-bottom:8px;color:var(--gold)"><svg class="ic-xl" style="stroke:currentColor;fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></div>
-              <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:6px">FIJ 2027 terminé !</div>
-              <div style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.8">Merci à tous les participants.<br>Rendez-vous pour le FIJ 2028 !</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:6px">FIJ <?php echo ce_fij_annee(); ?> terminé !</div>
+              <div style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.8"><?php echo ce_fij_bilan_html(); ?></div>
             </div>
           </div>
       </div>
@@ -144,13 +144,13 @@ get_header(); ?>
           <div class="fij-tarifs" id="fij-tarifs">
             <h3 class="fij-tarifs-titre">Inscription <span>Mêmes tarifs pour les tournois A, B et C</span></h3>
             <div class="fij-tarifs-grille">
-              <div class="fij-tarif" data-jusqua="2027-01-01T00:00:00"><div class="fij-tarif-per">Jusqu'au 31 décembre</div><div class="fij-tarif-prix"><b>45 €</b> junior</div><div class="fij-tarif-prix"><b>75 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
-              <div class="fij-tarif" data-jusqua="2027-02-22T00:00:00"><div class="fij-tarif-per">À partir du 1er janvier</div><div class="fij-tarif-prix"><b>55 €</b> junior</div><div class="fij-tarif-prix"><b>85 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
-              <div class="fij-tarif" data-jusqua="2027-03-01T00:00:00"><div class="fij-tarif-per">Sur place</div><div class="fij-tarif-prix"><b>60 €</b> junior</div><div class="fij-tarif-prix"><b>95 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
+              <div class="fij-tarif" data-jusqua="<?php echo ce_fij_tarif_date(1); ?>"><div class="fij-tarif-per">Jusqu'au 31 décembre</div><div class="fij-tarif-prix"><b>45 €</b> junior</div><div class="fij-tarif-prix"><b>75 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
+              <div class="fij-tarif" data-jusqua="<?php echo ce_fij_tarif_date(2); ?>"><div class="fij-tarif-per">À partir du 1er janvier</div><div class="fij-tarif-prix"><b>55 €</b> junior</div><div class="fij-tarif-prix"><b>85 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
+              <div class="fij-tarif" data-jusqua="<?php echo ce_fij_tarif_date(3); ?>"><div class="fij-tarif-per">Sur place</div><div class="fij-tarif-prix"><b>60 €</b> junior</div><div class="fij-tarif-prix"><b>95 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
             </div>
             <p class="fij-tarifs-pied">MI et GMI : participation gratuite · <a onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</a></p>
           </div>
-          <!-- Inscrits FIJ 2027 — masquable depuis le panneau admin (?admin) -->
+          <!-- Inscrits FIJ <?php echo ce_fij_annee(); ?> — masquable depuis le panneau admin (?admin) -->
           <div id="fij-inscrits-section"></div>
         </div>
 
@@ -216,7 +216,7 @@ get_header(); ?>
   <!-- CTA FIJ finale -->
   <section style="background:linear-gradient(135deg,var(--noir) 0%,var(--bleu) 100%);padding:80px 0;text-align:center;position:relative;overflow:hidden">
     <div class="container" style="position:relative;z-index:1;max-width:620px">
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:46px;color:#fff;margin-bottom:12px">Réservez votre place<br>au <em style="color:var(--gold)">FIJ 2027</em></h2>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:46px;color:#fff;margin-bottom:12px">Réservez votre place<br>au <em style="color:var(--gold)">FIJ <?php echo ce_fij_annee(); ?></em></h2>
       <p style="font-size:15px;color:rgba(255,255,255,.6);margin-bottom:32px">Places limitées. Inscription sécurisée sur HelloAsso, confirmation immédiate.</p>
       <button class="btn btn-gold btn-lg" style="font-size:15px;padding:20px 48px;box-shadow:0 4px 24px var(--gold-tint-border)" onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire maintenant</button>
       <p style="font-size:13px;color:rgba(255,255,255,.6);margin-top:20px">Questions ? <a href="mailto:info@cannes-echecs.fr" style="color:var(--gold-pale);text-decoration:none">info@cannes-echecs.fr</a></p>

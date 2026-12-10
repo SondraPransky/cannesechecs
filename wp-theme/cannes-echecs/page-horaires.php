@@ -11,7 +11,7 @@ get_header(); ?>
     <div class="container">
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>Horaires & Tarifs</span></div>
       <h1>Horaires & <em>Tarifs</em></h1>
-      <p style="font-size:14px;color:var(--muted);margin-top:4px;font-style:italic">Saison 2026–2027, mise à jour en septembre 2026</p>
+      <p style="font-size:14px;color:var(--muted);margin-top:4px;font-style:italic">Saison <?php echo esc_html(ce_saison()); ?>, mise à jour en septembre <?php echo ce_saison_an1(); ?></p>
     </div>
   </section>
 

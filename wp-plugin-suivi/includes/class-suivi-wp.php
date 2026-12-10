@@ -270,7 +270,7 @@ class Suivi_WP {
 	const AJAX_SCAN = 'suivi_tournoi_scan';
 
 	public static function ajax_scan() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Suivi_Admin::DROIT ) ) {
 			wp_send_json_error( array( 'message' => 'Accès refusé.' ), 403 );
 		}
 		check_ajax_referer( self::AJAX_SCAN );
