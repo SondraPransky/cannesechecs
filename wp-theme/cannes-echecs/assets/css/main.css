@@ -209,7 +209,6 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
    Taille pilotée par le contexte (1em) ; modificateurs pour les usages fixes.
    ===================================================== */
 .ic{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.18em;flex-shrink:0}
-.ic-force{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--gold);display:block;margin:0 auto 12px}
 .ic-lg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ic-xl{width:52px;height:52px;stroke:currentColor;fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 
@@ -433,6 +432,7 @@ dd,dt,th,td,button,.btn,.badge,figcaption,.t-infos>div>div,.eq,[class*="titre"],
 .scol-tournois{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}@media(max-width:1100px){.scol-tournois{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.scol-tournois{grid-template-columns:1fr}}
 @media(max-width:560px){.force-img{aspect-ratio:16/10}}
 .link-all,.fij-lien,.palm-link,.pico-ins{position:relative}.link-all::after,.fij-lien::after,.palm-link::after{content:"";position:absolute;inset:-10px -4px}.pico-ins::after{content:"";position:absolute;inset:-6px -2px}
+.force-card{position:relative}.force-link::before{content:"";position:absolute;inset:0;border-radius:16px}.force-card:has(.force-link:hover) .force-link{color:var(--bleu)}
 .force-corps{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .force-titre{font-family:var(--font-serif);font-size:var(--fs-lead);font-weight:700;color:var(--bleu);line-height:1.2;margin-bottom:8px}
 .force-desc{font-size:14px;color:var(--muted);line-height:1.6}
