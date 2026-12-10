@@ -5191,7 +5191,7 @@ function calStamp(d, hm) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).s
 function calIcsDates(e) {
   var hm = calHeure(e.heure);
   if (!hm) { var lend = new Date(e.fin || e.d); lend.setDate(lend.getDate() + 1); return { allday: true, start: calStamp(e.d), end: calStamp(lend) }; }
-  var duree = e.type === 'pico' ? 5 : 3, h = +hm[0] + duree;
+  var duree = e.type === 'pico' ? 4 : 3, h = +hm[0] + duree;   // PICO 13h30 → 17h30 (récompenses), Rapide 19h → 22h
   return { allday: false, start: calStamp(e.d, hm), end: calStamp(e.fin || e.d, [('0' + Math.min(h, 23)).slice(-2), hm[1]]) };
 }
 function downloadICS() {
@@ -5200,7 +5200,8 @@ function downloadICS() {
   const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const esc = function (t) { return String(t).replace(/\\/g, '\\\\').replace(/[,;]/g, '\\$&').replace(/\n/g, '\\n'); };
   let ics = 'BEGIN:VCALENDAR' + CRLF + 'VERSION:2.0' + CRLF + 'PRODID:-//Cannes Echecs//FR' + CRLF
-    + 'CALSCALE:GREGORIAN' + CRLF + 'X-WR-CALNAME:Agenda Cannes Échecs' + CRLF + 'X-WR-TIMEZONE:Europe/Paris' + CRLF;
+    + 'CALSCALE:GREGORIAN' + CRLF + 'X-WR-CALNAME:Agenda Cannes Échecs' + CRLF + 'X-WR-TIMEZONE:Europe/Paris' + CRLF
+    + ['BEGIN:VTIMEZONE', 'TZID:Europe/Paris', 'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT', 'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD', 'END:VTIMEZONE'].join(CRLF) + CRLF;
   calTous().forEach(function (e, i) {
     var t = calIcsDates(e);
     ics += 'BEGIN:VEVENT' + CRLF
