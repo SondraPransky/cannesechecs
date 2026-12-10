@@ -245,7 +245,18 @@
 .sd-barre-deplacee .sd-barre .sd-maj { order: 1; font-size: 13px; color: var(--sd-muted); text-align: right; }
 .sd-barre-deplacee .sd-cherche { flex: 1 1 auto; }
 @media (max-width: 720px) { .sd-barre-deplacee .sd-barre .sd-maj { text-align: left; } }
-/* Plus d'air entre les titres de section et leur encart */
-.sd-titre { margin-bottom: 22px; }
+/* Plus d'air entre les titres de section et leur encart
+   (sélecteur renforcé : « .suivi-direct h3 { margin: 0 } » l'écrasait) */
+.suivi-direct .sd-titre { margin: 0 0 20px; }
 .sd-bloc + .sd-bloc { margin-top: 48px; }
 .sd-barre-ailleurs .sd-corps > .sd-bloc:first-child { margin-top: 4px; }
+
+/* Ronde du moment pas encore terminée : un mot plutôt qu'une case vide en pointillés */
+.sd-etiq { justify-self: end; font: 600 11px/1 var(--sd-label); color: var(--sd-muted); background: var(--sd-ivoire2); border-radius: 999px; padding: 5px 8px; white-space: nowrap; }
+.sd-etiq-live { color: var(--sd-vert); background: color-mix(in srgb, var(--sd-vert) 10%, transparent); }
+.sd-mini, .sd-c-l { grid-template-columns: 40px 14px minmax(0, 1fr) 44px auto; }
+.sd-mini { width: min(100%, 380px); }
+@media (max-width: 720px) { .sd-mini, .sd-c-l { grid-template-columns: 34px 12px minmax(0, 1fr) 38px auto; } }
+/* Retour au toucher sur une ligne joueur */
+.sd-jl { transition: background-color .15s ease; }
+@media (prefers-reduced-motion: reduce) { .sd-jl { transition: none; } }

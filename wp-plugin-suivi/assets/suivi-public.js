@@ -135,8 +135,8 @@
     return COULEUR[c] ? '<span class="sd-pion sd-pion-' + c + '" title="' + COULEUR[c] + '"><span class="sd-vh">' + COULEUR[c] + '</span></span>' : '<span></span>';
   }
   function caseRes(res) {
-    if (res === 'encours') return '<span class="sd-case sd-r-encours"><span class="sd-vh">en cours</span></span>';
-    if (res === 'avenir') return '<span class="sd-case sd-r-avenir"><span class="sd-vh">à jouer</span></span>';
+    if (res === 'encours') return '<span class="sd-etiq sd-etiq-live">en cours</span>';
+    if (res === 'avenir') return '<span class="sd-etiq">à jouer</span>';
     if (res === 'absent') return '<span class="sd-case sd-r-absent" aria-hidden="true">–</span>';
     return '<span class="sd-case sd-r-' + esc(res || 'x') + '"><span class="sd-vh">' + (RES_LONG[res] || '') + '</span><span aria-hidden="true">' + (RES[res] || '?') + '</span></span>';
   }
