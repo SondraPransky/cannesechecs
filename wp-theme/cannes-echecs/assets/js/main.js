@@ -417,7 +417,7 @@ function renderAgenda() {
       : '<div class="badge ' + (e.cat === 'tournois' ? 'badge-gold' : 'badge-bleu') + '" style="font-size:12px;flex-shrink:0">' + { tournois: 'Tournois', formation: 'Formation', stages: 'Stages', soirees: 'Soirées', competitions: 'FFE' }[e.cat] + '</div>';
     return '<div class="' + (e.vedette ? '' : 'card-hover ') + 'agenda-event" data-cat="' + e.cat + '" data-date="' + e.d.getFullYear() + '-' + ('0' + (e.d.getMonth() + 1)).slice(-2) + '-' + ('0' + e.d.getDate()).slice(-2) + '"'
       + (e.fin ? ' data-fin="' + e.fin.getFullYear() + '-' + ('0' + (e.fin.getMonth() + 1)).slice(-2) + '-' + ('0' + e.fin.getDate()).slice(-2) + '"' : '')
-      + (e.vedette ? ' style="background:#fff;border-radius:14px;padding:20px 24px;border:2px solid var(--gold);display:flex;align-items:flex-start;gap:18px;box-shadow:var(--sh-gold)"' : '') + '>'
+      + (e.vedette ? ' style="background:#fff;border-radius:14px;padding:20px 24px;border:3px solid var(--gold);display:flex;align-items:flex-start;gap:18px;box-shadow:var(--sh-gold)"' : '') + '>'
       + chip + corps + fin + '</div>';
   }).join('');
   cont.insertAdjacentHTML('afterbegin', html);

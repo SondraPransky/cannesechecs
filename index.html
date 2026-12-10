@@ -2909,7 +2909,7 @@ const CALENDRIER = {
     { date:'2026-12-21', fin:'2026-12-24', heure:'9h00', titre:'Stage échecs & activités sportives', desc:'Enfants de 5 à 12 ans, initiation ou perfectionnement, 9h00–16h30 (garderie possible 8h–9h et 16h30–17h30)', cat:'stages', lien:'', inscription:'https://www.helloasso.com/associations/association-cannes-echecs/evenements/stage-du-21-au-24-decembre-2026', lieu:'', vedette:false },
     { date:'2026-12-21', fin:'2026-12-24', heure:'9h00', titre:'Stage échecs ados', desc:'Collégiens et lycéens, perfectionnement, 9h00–16h30 (garderie possible 8h–9h et 16h30–17h30)', cat:'stages', lien:'', inscription:'https://www.helloasso.com/associations/association-cannes-echecs/evenements/stage-ado-du-21-au-24-decembre-2026', lieu:'', vedette:false },
     { date:'2027-02-22', fin:'2027-02-28', heure:'', titre:'Festival International des Jeux 2027', desc:'Tournois A, B et C, 9 rondes, homologués FIDE, au Palais des Festivals', cat:'tournois', lien:'fij', inscription:'https://www.helloasso.com/associations/association-cannes-echecs/evenements/40eme-festival-international-des-jeux-de-la-ville-de-cannes-d-echecs-2027', lieu:'Palais des Festivals, Cannes', vedette:true },
-    { date:'2027-03-27', fin:'2027-03-29', heure:'', titre:'Open de Pâques', desc:'6 rondes en 3 jours, 45 min + 15 s/coup, homologué Elo FIDE, ouvert à tous les licenciés FFE', cat:'tournois', lien:'tournois/t-paques', inscription:'', lieu:'Au club, 3 av. du Petit Juas, Cannes', vedette:false },
+    { date:'2027-03-27', fin:'2027-03-29', heure:'', titre:'Open de Pâques', desc:'6 rondes en 3 jours, 45 min + 15 s/coup, homologué Elo FIDE, ouvert à tous les licenciés FFE', cat:'tournois', lien:'tournois/t-paques', inscription:'', lieu:'Au club, 3 av. du Petit Juas, Cannes', vedette:true },
   ]
 };
 
@@ -5135,7 +5135,7 @@ function renderAgenda() {
       : '<div class="badge ' + (e.cat === 'tournois' ? 'badge-gold' : 'badge-bleu') + '" style="font-size:12px;flex-shrink:0">' + { tournois: 'Tournois', formation: 'Formation', stages: 'Stages', soirees: 'Soirées', competitions: 'FFE' }[e.cat] + '</div>';
     return '<div class="' + (e.vedette ? '' : 'card-hover ') + 'agenda-event" data-cat="' + e.cat + '" data-date="' + e.d.getFullYear() + '-' + ('0' + (e.d.getMonth() + 1)).slice(-2) + '-' + ('0' + e.d.getDate()).slice(-2) + '"'
       + (e.fin ? ' data-fin="' + e.fin.getFullYear() + '-' + ('0' + (e.fin.getMonth() + 1)).slice(-2) + '-' + ('0' + e.fin.getDate()).slice(-2) + '"' : '')
-      + (e.vedette ? ' style="background:#fff;border-radius:14px;padding:20px 24px;border:2px solid var(--gold);display:flex;align-items:flex-start;gap:18px;box-shadow:var(--sh-gold)"' : '') + '>'
+      + (e.vedette ? ' style="background:#fff;border-radius:14px;padding:20px 24px;border:3px solid var(--gold);display:flex;align-items:flex-start;gap:18px;box-shadow:var(--sh-gold)"' : '') + '>'
       + chip + corps + fin + '</div>';
   }).join('');
   cont.insertAdjacentHTML('afterbegin', html);
