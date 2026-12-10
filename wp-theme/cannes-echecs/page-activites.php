@@ -23,7 +23,7 @@ get_header(); ?>
   <div class="tab-panel tab-panel-active" id="tab-cours" style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire)">
     <div class="container">
       <div class="section-header" style="margin-bottom:32px"><h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu)">Cours & Formation</h2></div>
-      <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:900px;margin-bottom:28px">Chaque groupe a son créneau : trouvez le vôtre selon l'âge et le niveau.</p>
+      <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:900px;margin-bottom:28px">Chaque groupe a son créneau : trouvez le vôtre selon l'âge et le niveau. Cours hors vacances scolaires.</p>
 
       <!-- Grille des créneaux — Enfants & jeunes / Adultes -->
       <div class="cours-creneaux" style="margin-bottom:24px"><?php echo ce_html_creneaux(); ?>

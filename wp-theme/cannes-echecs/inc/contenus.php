@@ -31,7 +31,7 @@ function ce_formules(): array {
     return ce_rep('formules', [
         ['nom' => 'Pitchounets',  'public' => '4–6 ans',        'prix' => '220', 'details' => "1 h d'atelier ludique par semaine\nLicence FFE incluse\nMercredi 13h30–14h30", 'vedette' => 0, 'badge' => ''],
         ['nom' => 'Compétition',  'public' => 'Tous âges',      'prix' => '140', 'details' => "Adhésion sans cours\nInterclubs FFE inclus\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
-        ['nom' => 'École Échecs', 'public' => 'Enfants',        'prix' => '290', 'details' => "1 h de cours collectif par semaine\n1 h de pratique encadrée\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
+        ['nom' => 'École Échecs', 'public' => 'Enfants',        'prix' => '290', 'details' => "1 h de cours collectif + 1 h de pratique\nMardi 17h–19h ou mercredi 13h30–17h30\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
         ['nom' => 'Cours adultes','public' => 'Échecs Adultes', 'prix' => '290', 'details' => "Cours collectif du mercredi\nDébutants 17h30–18h30, confirmés 18h30–20h\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
         ['nom' => 'École Famille','public' => '2 membres',      'prix' => '550', 'details' => "2 membres du même foyer\nLicences FFE incluses\n3 membres : **830€**", 'vedette' => 1, 'badge' => 'Famille'],
         ['nom' => 'Licence A',    'public' => 'Accès libre',    'prix' => '60',  'details' => "Adhésion sans cours ni interclubs\nAccès libre au club\nParticipation PICO gratuite", 'vedette' => 0, 'badge' => ''],
@@ -80,12 +80,11 @@ function ce_cours_part(string $qui): string {
 function ce_creneaux(): array {
     return ce_rep('creneaux', [
         ['groupe' => 'jeunes',  'nom' => 'Pitchounets',              'precision' => '4–6 ans',          'horaire' => 'Mer. 13h30–14h30'],
-        ['groupe' => 'jeunes',  'nom' => 'Jeunes débutants',         'precision' => '6–12 ans',         'horaire' => 'Mar. 17h–19h'],
-        ['groupe' => 'jeunes',  'nom' => 'Jeunes confirmés',         'precision' => '8–18 ans',         'horaire' => 'Mar. 17h–19h'],
-        ['groupe' => 'jeunes',  'nom' => 'Cours jeunes du mercredi', 'precision' => '',                 'horaire' => 'Mer. 13h30–17h30'],
+        ['groupe' => 'jeunes',  'nom' => 'Débutants et intermédiaires', 'precision' => '1 h de cours + 1 h de pratique', 'horaire' => 'Mar. 17h–19h'],
+        ['groupe' => 'jeunes',  'nom' => 'Débutants à avancés',      'precision' => 'tous niveaux',     'horaire' => 'Mer. 13h30–17h30'],
         ['groupe' => 'adultes', 'nom' => 'Adultes débutants',        'precision' => '',                 'horaire' => 'Mer. 17h30–18h30'],
         ['groupe' => 'adultes', 'nom' => 'Adultes confirmés',        'precision' => '',                 'horaire' => 'Mer. 18h30–20h'],
-        ['groupe' => 'adultes', 'nom' => 'Cours particuliers',       'precision' => 'sur rendez-vous',  'horaire' => '{cours_particuliers}'],
+        ['groupe' => 'adultes', 'nom' => 'Cours particuliers',       'precision' => 'sur rendez-vous, {cours_particuliers_ext} / h non-adhérents',  'horaire' => '{cours_particuliers}'],
     ]);
 }
 function ce_html_creneaux(): string {
@@ -98,6 +97,7 @@ function ce_html_creneaux(): string {
         foreach (ce_creneaux() as $c) {
             if (($c['groupe'] ?? 'jeunes') !== $g) continue;
             $hor = str_replace('{cours_particuliers}', ce_cours_part('adh') . ' / h', (string) ($c['horaire'] ?? ''));
+            $c['precision'] = str_replace('{cours_particuliers_ext}', ce_cours_part('ext'), (string) ($c['precision'] ?? ''));
             $h .= '          <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)">'
                 . '<span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">' . esc_html($c['nom'] ?? '')
                 . (!empty($c['precision']) ? ' <span style="font-weight:400;color:var(--muted);font-size:12px">' . esc_html($c['precision']) . '</span>' : '') . '</span>'
