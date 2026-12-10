@@ -1227,7 +1227,7 @@ function renderHoraires() {
       : h.detail;
     return '<tr style="border-bottom:1px solid var(--border)' + bg + '">'
       + '<th scope="row" style="padding:12px 16px;font-weight:600;color:var(--bleu);text-align:left">' + h.jour + '</th>'
-      + '<td style="padding:12px 16px">' + h.h + '</td>'
+      + '<td style="padding:12px 16px;white-space:nowrap">' + h.h + '</td>'
       + '<td style="padding:12px 16px;color:var(--muted)">' + det + '</td></tr>';
   }).join('');
 }
@@ -1379,7 +1379,7 @@ document.querySelectorAll('a[onclick]:not([href])').forEach(function(a) {
 (function () {
   var NB = ' ', FINE = ' ';
   var SAUTER = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE|SELECT|OPTION|SVG|IFRAME)$/;
-  var BLOCS = 'p,li,label,figcaption,blockquote,.hero-desc,.section-header p,.cta-inner p';
+  var BLOCS = 'p,li,label,figcaption,blockquote,.hero-desc,.section-header p,.cta-inner p,.actu-extrait';
   function corrige(t) {
     return t
       .replace(/([^\s  \d])[  ]?([;?!])(?=\s|$)/g, function (m, a, b) { return a + FINE + b; })
@@ -1407,6 +1407,10 @@ document.querySelectorAll('a[onclick]:not([href])').forEach(function(a) {
     textes(racine, function (n) { var t = corrige(n.data); if (t !== n.data) n.data = t; });
     if (racine.matches && racine.matches(BLOCS)) veuve(racine);
     racine.querySelectorAll(BLOCS).forEach(veuve);
+    racine.querySelectorAll('div,dd,dt,td,h3,h4').forEach(function (d) {   // blocs de texte sans classe (agenda, cartes…)
+      for (var c = d.firstElementChild; c; c = c.nextElementSibling) if (/^(DIV|P|UL|OL|LI|TABLE|SECTION|H[1-6]|BUTTON)$/.test(c.tagName)) return;
+      if (!d.closest('button,.btn,nav,select')) veuve(d);
+    });
   }
   var file = new Set(), prevu = false;
   function vider() { prevu = false; file.forEach(passe); file.clear(); }

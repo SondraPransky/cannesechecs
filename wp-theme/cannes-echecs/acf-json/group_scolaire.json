@@ -26,7 +26,7 @@
       "label": "Élèves par an",
       "name": "scolaire_eleves",
       "type": "text",
-      "placeholder": "600+",
+      "placeholder": "1 000+",
       "wrapper": {
         "width": "50"
       }
@@ -46,7 +46,7 @@
       "label": "Phrase sous le titre",
       "name": "scolaire_bilan_resume",
       "type": "text",
-      "placeholder": "Saison terminée, 4 titres majeurs",
+      "placeholder": "Saison terminée, 5 titres majeurs",
       "wrapper": {
         "width": "65"
       }

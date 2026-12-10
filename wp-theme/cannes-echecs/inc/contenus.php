@@ -158,11 +158,12 @@ function ce_html_palmares_second(): string {
 // SCOLAIRE (Réglages CE › 🏫 Scolaire)
 // ══════════════════════════════════════════════════════════
 function ce_scol(string $k): string {
-    $d = ['ecoles' => '12', 'eleves' => '600+', 'bilan_saison' => '2025–2026', 'bilan_resume' => 'Saison terminée, 4 titres majeurs'];
+    $d = ['ecoles' => '12', 'eleves' => '1 000+', 'bilan_saison' => '2025–2026', 'bilan_resume' => 'Saison terminée, 5 titres majeurs'];
     return (string) ce_opt('scolaire_' . $k, $d[$k] ?? '');
 }
 function ce_html_scolaire_bilan(): string {
     $lignes = ce_rep('scolaire_bilan', [
+        ['texte' => 'Stanislas : champion de France des collèges', 'icone' => 'trophy'],
         ['texte' => 'Ville de Cannes : 130 enfants, 5 catégories', 'icone' => 'trophy'],
         ['texte' => "Sainte-Marie : championne d'académie, qualifiée pour la finale nationale", 'icone' => 'medal'],
         ['texte' => 'Stanislas : champion académique collèges', 'icone' => 'medal'],

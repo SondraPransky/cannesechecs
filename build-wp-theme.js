@@ -84,7 +84,7 @@ function transformLinks(frag) {
              .replace(/(font-weight:700">)600\+(<\/div><div[^>]*>Élèves\/an)/, '$1<?php echo esc_html(ce_scol(\'eleves\')); ?>$2')
              .replace(/(font-weight:700">)30\+(<\/div><div[^>]*>Ans de partenariat)/, '$1<?php echo esc_html(ce_ans_scolaire()); ?>+$2')
              .replace('margin-bottom:2px">Bilan 2025–2026</div>', 'margin-bottom:2px">Bilan <?php echo esc_html(ce_scol(\'bilan_saison\')); ?></div>')
-             .replace(/(letter-spacing:\.04em">)Saison terminée, 4 titres majeurs(<\/div>\n\s*<div style="display:flex;flex-direction:column;gap:10px">)[\s\S]*?(<\/div>\n\s*<button class="btn btn-outline-white btn-sm btn-full")/, '$1<?php echo esc_html(ce_scol(\'bilan_resume\')); ?>$2<?php echo ce_html_scolaire_bilan(); ?>$3');
+             .replace(/(letter-spacing:\.04em">)Saison terminée, 5 titres majeurs(<\/div>\n\s*<div style="display:flex;flex-direction:column;gap:10px">)[\s\S]*?(<\/div>\n\s*<button class="btn btn-outline-white btn-sm btn-full")/, '$1<?php echo esc_html(ce_scol(\'bilan_resume\')); ?>$2<?php echo ce_html_scolaire_bilan(); ?>$3');
   // Tarifs FIJ
   frag = frag.replace(/<div class="fij-tarif" data-jusqua="2027-01-01T00:00:00">[\s\S]*?data-jusqua="2027-03-01T00:00:00">.*?Tarif actuel<\/div><\/div>/, '<?php echo ce_html_fij_tarifs(); ?>');
   // Programme du FIJ (dates des rondes) et aperçu des tarifs (page Horaires)

@@ -23,7 +23,7 @@ get_header(); ?>
   <div class="tab-panel tab-panel-active" id="tab-cours" style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire)">
     <div class="container">
       <div class="section-header" style="margin-bottom:32px"><h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu)">Cours & Formation</h2></div>
-      <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:680px;margin-bottom:28px">Chaque groupe a son créneau : trouvez le vôtre selon l'âge et le niveau.</p>
+      <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:900px;margin-bottom:28px">Chaque groupe a son créneau : trouvez le vôtre selon l'âge et le niveau.</p>
 
       <!-- Grille des créneaux — Enfants & jeunes / Adultes -->
       <div class="cours-creneaux" style="margin-bottom:24px"><?php echo ce_html_creneaux(); ?>
@@ -47,7 +47,7 @@ get_header(); ?>
   <div class="tab-panel" id="tab-stages" style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire);display:none">
     <div class="container">
       <div class="section-header" style="margin-bottom:24px"><h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu)">Stages</h2></div>
-      <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:680px;margin-bottom:20px">Cannes Échecs organise des stages intensifs pendant les vacances scolaires. Tous niveaux, encadrés par nos formateurs agréés. Inscriptions en ligne via HelloAsso à l'ouverture de chaque stage.</p>
+      <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:900px;margin-bottom:20px">Cannes Échecs organise des stages intensifs pendant les vacances scolaires. Tous niveaux, encadrés par nos formateurs agréés. Inscriptions en ligne via HelloAsso à l'ouverture de chaque stage.</p>
       <button class="btn btn-gold" style="margin-bottom:36px" onclick="goToContactSujet('stage')">Être prévenu du prochain stage</button>
       <div class="act-cards-2" id="stages-cards" style="gap:20px">
 
@@ -115,7 +115,7 @@ get_header(); ?>
           <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:16px">Cannes Échecs intervient dans les établissements scolaires du bassin cannois depuis plus de <?php echo esc_html(ce_ans_scolaire()); ?> ans. Nos formateurs agréés par l'Éducation nationale dispensent des séances hebdomadaires d'initiation aux échecs.</p>
           <div style="display:flex;gap:20px;margin:24px 0;flex-wrap:wrap">
             <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700"><?php echo esc_html(ce_scol('ecoles')); ?></div><div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Écoles partenaires</div></div>
-            <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700"><?php echo esc_html(ce_scol('eleves')); ?></div><div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Élèves/an</div></div>
+            <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700">1 000+</div><div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Élèves/an</div></div>
             <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-text);font-weight:700"><?php echo esc_html(ce_ans_scolaire()); ?>+</div><div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.08em">Ans de partenariat</div></div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -135,10 +135,10 @@ get_header(); ?>
         <div class="section-header" style="margin-bottom:20px">
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--bleu)">Les tournois scolaires</h3>
         </div>
-        <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:680px;margin-bottom:24px">Cannes Échecs organise les tournois inter-établissements pour les élèves du primaire et du secondaire, du niveau départemental au niveau national.</p>
+        <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:900px;margin-bottom:24px">Cannes Échecs organise les tournois inter-établissements pour les élèves du primaire et du secondaire, du niveau départemental au niveau national.</p>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
-          <div style="background:#fff;border-radius:10px;padding:16px 18px;border:1px solid var(--border);display:flex;gap:12px;align-items:center"><span style="font-size:20px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-school"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Tournoi inter-écoles</div><div style="font-size:12px;color:var(--muted)">Au printemps, pour les primaires du bassin cannois</div></div></div>
-          <div style="background:#fff;border-radius:10px;padding:16px 18px;border:1px solid var(--border);display:flex;gap:12px;align-items:center"><span style="font-size:20px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-cap"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Tournoi inter-collèges</div><div style="font-size:12px;color:var(--muted)">En décembre, championnats départementaux</div></div></div>
+          <div style="background:#fff;border-radius:10px;padding:16px 18px;border:1px solid var(--border);display:flex;gap:12px;align-items:center"><span style="font-size:20px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-school"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Tournoi inter-écoles</div><div style="font-size:12px;color:var(--muted)">En décembre, championnat départemental des écoles</div></div></div>
+          <div style="background:#fff;border-radius:10px;padding:16px 18px;border:1px solid var(--border);display:flex;gap:12px;align-items:center"><span style="font-size:20px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-cap"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Tournoi inter-collèges</div><div style="font-size:12px;color:var(--muted)">En décembre, championnat départemental des collèges</div></div></div>
           <div style="background:#fff;border-radius:10px;padding:16px 18px;border:1px solid var(--border);display:flex;gap:12px;align-items:center"><span style="font-size:20px;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Sélection régionale &amp; nationale</div><div style="font-size:12px;color:var(--muted)">De février à avril, championnats académiques et de France</div></div></div>
         </div>
         <button class="btn btn-gold" onclick="goTo('contact')">Inscrire votre école</button>
