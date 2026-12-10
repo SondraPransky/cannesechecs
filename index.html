@@ -433,7 +433,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .fij-opens dd{margin:0;font-size:14.5px;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
 .fij-opens-n{margin-left:auto;font-size:13px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fij-opens-n b{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-right:5px}
-.fij-cadence{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 20px;padding:12px 18px;border-left:3px solid var(--gold);background:var(--ivoire);border-radius:0 8px 8px 0}.fij-cadence-l{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}.fij-cadence-t{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--bleu);line-height:1.3;text-wrap:balance}.fij-cadence-sombre{background:rgba(255,255,255,.05);margin:18px 0 10px}.fij-cadence-sombre .fij-cadence-l{color:var(--gold)}.fij-cadence-sombre .fij-cadence-t{color:#fff;font-size:19px}
+.fij-cadence{display:grid;gap:8px;margin:0 0 20px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--ivoire);border-radius:0 8px 8px 0}.fij-cadence-r{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:baseline;gap:12px;margin:0}.fij-cadence-l{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}.fij-cadence-t{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--bleu);line-height:1.3;text-wrap:balance}.fij-cadence-sombre{background:rgba(255,255,255,.05);margin:18px 0 10px}.fij-cadence-sombre .fij-cadence-l{color:var(--gold)}.fij-cadence-sombre .fij-cadence-t{color:#fff;font-size:19px}
 .fij-opens-note{font-size:13px;color:rgba(255,255,255,.55);margin:0 0 26px}
 .fij-lien{color:var(--gold);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(201,168,76,.45)}
 .fij-lien:hover{text-decoration-color:var(--gold)}
@@ -1446,8 +1446,8 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
             <div><dt>Open B</dt><dd>de 1 600 à 2 200</dd><span class="fij-opens-n" data-open="openB" hidden></span></div>
             <div><dt>Open C</dt><dd>moins de 1 700</dd><span class="fij-opens-n" data-open="openC" hidden></span></div>
           </dl>
-          <p class="fij-cadence fij-cadence-sombre"><span class="fij-cadence-l">Cadence</span><span class="fij-cadence-t">1h30 pour 40 coups, puis 30 min pour finir, avec 30 s ajoutées à chaque coup dès le 1er coup</span></p>
-          <p class="fij-opens-note">Neuf rondes homologuées FIDE, normes de MI et de GMI possibles.</p>
+          <div class="fij-cadence fij-cadence-sombre"><p class="fij-cadence-r"><span class="fij-cadence-l">Rondes</span><span class="fij-cadence-t fij-rondes-t">9 rondes homologuées FIDE</span></p><p class="fij-cadence-r"><span class="fij-cadence-l">Cadence</span><span class="fij-cadence-t">1h30 pour 40 coups, puis 30 min pour finir, avec 30 s ajoutées à chaque coup dès le 1er coup</span></p></div>
+          <p class="fij-opens-note">Normes de MI et de GMI possibles.</p>
           <a class="fij-lien" onclick="goTo('fij')">Programme, tarifs et inscrits sur la page du FIJ</a>
         </div>
         <div class="fij-cd-col">
@@ -2475,7 +2475,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
           </div>
           <!-- Catégories + Dotation fusionnées -->
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--bleu);margin-bottom:20px">Tournois par classement Elo</h3>
-          <p class="fij-cadence"><span class="fij-cadence-l">Cadence</span><span class="fij-cadence-t">1h30 pour 40 coups, puis 30 min pour finir, avec 30 s ajoutées à chaque coup dès le 1er coup</span></p>
+          <div class="fij-cadence"><p class="fij-cadence-r"><span class="fij-cadence-l">Rondes</span><span class="fij-cadence-t fij-rondes-t">9 rondes homologuées FIDE</span></p><p class="fij-cadence-r"><span class="fij-cadence-l">Cadence</span><span class="fij-cadence-t">1h30 pour 40 coups, puis 30 min pour finir, avec 30 s ajoutées à chaque coup dès le 1er coup</span></p></div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
 
             <!-- Open A -->
