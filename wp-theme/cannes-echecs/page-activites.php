@@ -153,7 +153,7 @@ get_header(); ?>
 
   <section class="section-cta">
     <div class="cta-inner">
-      <h2>Choisissez votre<br><em>formule</em></h2>
+      <h2>Choisissez votre <br><em>formule</em></h2>
       <p>Inscription en ligne via HelloAsso pour toutes nos activités.</p>
       <div class="cta-btns"><button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">Voir les formules d'adhésion</button></div>
     </div>

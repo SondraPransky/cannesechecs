@@ -21,7 +21,7 @@ get_header(); ?>
     <div class="container">
       <div class="club-histoire-grid">
         <div class="club-histoire-text">
-          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:20px">Les échecs à Cannes<br>depuis 1985</h2>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:20px">Les échecs à Cannes <br>depuis 1985</h2>
           <div class="gold-bar"></div>
           <p>Fondé en 1985, Cannes Échecs est installé depuis 2006 en plein cœur de Cannes, dans des locaux entièrement rénovés.</p>
           <p>Nous accueillons aussi bien les enfants qui découvrent le jeu que les joueurs classés, et nous enseignons les échecs dans les écoles depuis plus de trente ans.</p>
@@ -65,7 +65,7 @@ get_header(); ?>
 
   <section class="section-cta">
     <div class="cta-inner">
-      <h2>Venez jouer<br><em>avec nous</em></h2>
+      <h2>Venez jouer <br><em>avec nous</em></h2>
       <p>Enfants, adultes, compétiteurs : trouvez la formule qui vous convient pour la saison <?php echo esc_html(ce_saison()); ?>.</p>
       <div class="cta-btns">
         <button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">Voir les formules d'adhésion</button>

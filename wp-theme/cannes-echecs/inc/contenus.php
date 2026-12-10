@@ -32,7 +32,7 @@ function ce_formules(): array {
         ['nom' => 'Pitchounets',  'public' => '4–6 ans',        'prix' => '200', 'details' => "1 h d'atelier ludique par semaine\nLicence FFE incluse\nMercredi 13h30–14h30", 'vedette' => 0, 'badge' => ''],
         ['nom' => 'Compétition',  'public' => 'Tous âges',      'prix' => '120', 'details' => "Adhésion sans cours\nInterclubs FFE inclus\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
         ['nom' => 'École Échecs', 'public' => 'Enfants',        'prix' => '290', 'details' => "1 h de cours collectif par semaine\n1 h de pratique encadrée\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
-        ['nom' => 'Cours adultes','public' => 'Échecs Adultes', 'prix' => '290', 'details' => "Cours collectif du mercredi\nMercredi 18h–20h\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
+        ['nom' => 'Cours adultes','public' => 'Échecs Adultes', 'prix' => '290', 'details' => "Cours collectif du mercredi\nDébutants 17h30–18h30, confirmés 18h30–20h\nLicence FFE incluse", 'vedette' => 0, 'badge' => ''],
         ['nom' => 'École Famille','public' => '2 membres',      'prix' => '500', 'details' => "2 membres du même foyer\nLicences FFE incluses\n3 membres : **750€**", 'vedette' => 1, 'badge' => 'Famille'],
         ['nom' => 'Licence A',    'public' => 'Accès libre',    'prix' => '60',  'details' => "Adhésion sans cours ni interclubs\nAccès libre au club\nParticipation PICO gratuite", 'vedette' => 0, 'badge' => ''],
     ]);
@@ -78,12 +78,12 @@ function ce_cours_part(string $qui): string {
 // ══════════════════════════════════════════════════════════
 function ce_creneaux(): array {
     return ce_rep('creneaux', [
-        ['groupe' => 'jeunes',  'nom' => 'Pitchounets',              'precision' => '4–6 ans',          'horaire' => 'Mer. 13h30'],
+        ['groupe' => 'jeunes',  'nom' => 'Pitchounets',              'precision' => '4–6 ans',          'horaire' => 'Mer. 13h30–14h30'],
         ['groupe' => 'jeunes',  'nom' => 'Jeunes débutants',         'precision' => '6–12 ans',         'horaire' => 'Mar. 17h–19h'],
         ['groupe' => 'jeunes',  'nom' => 'Jeunes confirmés',         'precision' => '8–18 ans',         'horaire' => 'Mar. 17h–19h'],
-        ['groupe' => 'jeunes',  'nom' => 'Cours jeunes du mercredi', 'precision' => '',                 'horaire' => 'Mer. 13h30–18h'],
-        ['groupe' => 'adultes', 'nom' => 'Adultes débutants',        'precision' => '',                 'horaire' => 'Mer. 18h–20h'],
-        ['groupe' => 'adultes', 'nom' => 'Adultes confirmés',        'precision' => '',                 'horaire' => 'Mer. 18h–20h'],
+        ['groupe' => 'jeunes',  'nom' => 'Cours jeunes du mercredi', 'precision' => '',                 'horaire' => 'Mer. 13h30–17h30'],
+        ['groupe' => 'adultes', 'nom' => 'Adultes débutants',        'precision' => '',                 'horaire' => 'Mer. 17h30–18h30'],
+        ['groupe' => 'adultes', 'nom' => 'Adultes confirmés',        'precision' => '',                 'horaire' => 'Mer. 18h30–20h'],
         ['groupe' => 'adultes', 'nom' => 'Cours particuliers',       'precision' => 'sur rendez-vous',  'horaire' => '{cours_particuliers}'],
     ]);
 }

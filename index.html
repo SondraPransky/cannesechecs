@@ -434,7 +434,11 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .fij-opens-note{font-size:13px;color:rgba(255,255,255,.55);margin:0 0 26px}
 .fij-lien{color:var(--gold);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(201,168,76,.45)}
 .fij-lien:hover{text-decoration-color:var(--gold)}
-.t-infos>div>div{text-wrap:balance}
+/* Retours à la ligne : partout « pretty » (pas de mot seul en dernière ligne), « balance » pour les textes courts (titres de cartes, libellés, boutons, cases) */
+body{text-wrap:pretty}
+.eq{text-wrap:balance!important}
+@media (max-width:600px){h1 br,h2 br,h3 br{display:none}}
+dd,dt,th,td,button,.btn,.badge,figcaption,.t-infos>div>div,.eq,[class*="titre"],[class*="title"],[class*="label"],[class*="desc"],[class*="name"],[class*="nom"]{text-wrap:balance}
 .fij-billet{border-radius:18px;overflow:hidden;background:#13233a;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transform:rotate(-1.2deg)}
 .fij-billet-img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
 .fij-talon{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:20px 24px;background:#f6efe0;color:var(--bleu)}
@@ -1462,7 +1466,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
   <!-- CTA -->
   <section class="section-cta">
     <div class="cta-inner">
-      <h2>Rejoignez<br><em>Cannes Échecs</em></h2>
+      <h2>Rejoignez <br><em>Cannes Échecs</em></h2>
       <p>Inscription en ligne sécurisée via HelloAsso. Dès 60€/an, licence FFE incluse. Tous niveaux, tous âges.</p>
       <div class="cta-btns">
         <button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">S'inscrire maintenant</button>
@@ -1492,7 +1496,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
     <div class="container">
       <div class="club-histoire-grid">
         <div class="club-histoire-text">
-          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:20px">Les échecs à Cannes<br>depuis 1985</h2>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:20px">Les échecs à Cannes <br>depuis 1985</h2>
           <div class="gold-bar"></div>
           <p>Fondé en 1985, Cannes Échecs est installé depuis 2006 en plein cœur de Cannes, dans des locaux entièrement rénovés.</p>
           <p>Nous accueillons aussi bien les enfants qui découvrent le jeu que les joueurs classés, et nous enseignons les échecs dans les écoles depuis plus de trente ans.</p>
@@ -1556,7 +1560,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
 
   <section class="section-cta">
     <div class="cta-inner">
-      <h2>Venez jouer<br><em>avec nous</em></h2>
+      <h2>Venez jouer <br><em>avec nous</em></h2>
       <p>Enfants, adultes, compétiteurs : trouvez la formule qui vous convient pour la saison 2026–2027.</p>
       <div class="cta-btns">
         <button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">Voir les formules d'adhésion</button>
@@ -1709,16 +1713,16 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
         <div class="card" style="padding:24px 26px">
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">Enfants &amp; jeunes</div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin-bottom:14px">De 4 à 18 ans</div>
-          <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Pitchounets <span style="font-weight:400;color:var(--muted);font-size:12px">4–6 ans</span></span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mer. 13h30</span></div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Pitchounets <span style="font-weight:400;color:var(--muted);font-size:12px">4–6 ans</span></span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mer. 13h30–14h30</span></div>
           <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Jeunes débutants <span style="font-weight:400;color:var(--muted);font-size:12px">6–12 ans</span></span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mar. 17h–19h</span></div>
           <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Jeunes confirmés <span style="font-weight:400;color:var(--muted);font-size:12px">8–18 ans</span></span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mar. 17h–19h</span></div>
-          <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Cours jeunes du mercredi</span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mer. 13h30–18h</span></div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Cours jeunes du mercredi</span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mer. 13h30–17h30</span></div>
         </div>
         <div class="card" style="padding:24px 26px">
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu)">Adultes</div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin-bottom:14px">Débutant à confirmé</div>
-          <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Adultes débutants</span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mer. 18h–20h</span></div>
-          <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Adultes confirmés</span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mer. 18h–20h</span></div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Adultes débutants</span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mer. 17h30–18h30</span></div>
+          <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Adultes confirmés</span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">Mer. 18h30–20h</span></div>
           <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border)"><span style="flex:1;font-weight:700;color:var(--bleu);font-size:14px">Cours particuliers <span style="font-weight:400;color:var(--muted);font-size:12px">sur rendez-vous</span></span><span style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold-text);white-space:nowrap">40€ / h</span></div>
         </div>
       </div>
@@ -1847,7 +1851,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
 
   <section class="section-cta">
     <div class="cta-inner">
-      <h2>Choisissez votre<br><em>formule</em></h2>
+      <h2>Choisissez votre <br><em>formule</em></h2>
       <p>Inscription en ligne via HelloAsso pour toutes nos activités.</p>
       <div class="cta-btns"><button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">Voir les formules d'adhésion</button></div>
     </div>
@@ -1929,7 +1933,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
 
   <section class="section-cta">
     <div class="cta-inner">
-      <h2>Prêt à<br><em>nous rejoindre ?</em></h2>
+      <h2>Prêt à <br><em>nous rejoindre ?</em></h2>
       <p>Inscription en ligne sécurisée via HelloAsso. Paiement en 3 fois disponible.</p>
       <div class="cta-btns"><button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">S'inscrire maintenant</button></div>
     </div>
@@ -2007,7 +2011,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
           </div>
           <ul style="list-style:none;margin-bottom:20px">
             <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Cours collectif du mercredi</li>
-            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Mercredi 18h–20h</li>
+            <li style="font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border)">Débutants 17h30–18h30, confirmés 18h30–20h</li>
             <li style="font-size:13px;color:var(--text);padding:5px 0">Licence FFE incluse</li>
           </ul>
           <button class="btn btn-gold btn-full" onclick="haOpen(HELLOASSO.adhesion,'_blank','noopener,noreferrer')">S'inscrire via HelloAsso</button>
@@ -2131,7 +2135,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
     <div class="container">
       <div style="display:grid;grid-template-columns:60% 40%;gap:48px;align-items:start">
         <div>
-          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:28px">Envoyez-nous<br>un message</h2>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:28px">Envoyez-nous <br>un message</h2>
           <form id="contact-form" onsubmit="sendContact(event)" novalidate>
           <input type="text" id="cf-honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
@@ -2163,7 +2167,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
           </div>
           <div style="background:var(--ivoire);border-radius:14px;padding:24px;margin-bottom:14px;border:1px solid rgba(201,168,76,.3)">
             <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:14px">Quand nous rendre visite ?</h3>
-            <div style="font-size:14px;color:var(--text);line-height:1.8">Lun., jeu. et ven. : 13h30–18h30<br>Mardi : cours jeunes 17h–19h<br>Mercredi : cours jeunes 13h30–18h<br>Mercredi : cours adultes 18h–20h</div>
+            <div style="font-size:14px;color:var(--text);line-height:1.8">Lun., jeu. et ven. : 13h30–18h30<br>Mardi : cours jeunes 17h–19h<br>Mercredi : cours jeunes 13h30–17h30<br>Mercredi : cours adultes 17h30–20h</div>
           </div>
           <div class="ct-specialises" style="background:var(--bleu);border-radius:14px;padding:24px;color:#fff">
             <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-bottom:14px">Contact</h3>
@@ -2577,7 +2581,7 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
   <!-- CTA FIJ finale -->
   <section style="background:linear-gradient(135deg,var(--noir) 0%,var(--bleu) 100%);padding:80px 0;text-align:center;position:relative;overflow:hidden">
     <div class="container" style="position:relative;z-index:1;max-width:620px">
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:46px;color:#fff;margin-bottom:12px">Réservez votre place<br>au <em style="color:var(--gold)">FIJ 2027</em></h2>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:46px;color:#fff;margin-bottom:12px">Réservez votre place <br>au <em style="color:var(--gold)">FIJ 2027</em></h2>
       <p style="font-size:15px;color:rgba(255,255,255,.6);margin-bottom:32px">Places limitées. Inscription sécurisée sur HelloAsso, confirmation immédiate.</p>
       <button class="btn btn-gold btn-lg" style="font-size:15px;padding:20px 48px;box-shadow:0 4px 24px var(--gold-tint-border)" onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire maintenant</button>
       <p style="font-size:13px;color:rgba(255,255,255,.6);margin-top:20px">Questions ? <a href="mailto:info@cannes-echecs.fr" style="color:var(--gold-pale);text-decoration:none">info@cannes-echecs.fr</a></p>
@@ -2818,7 +2822,7 @@ const SAISON = '2026–2027';
 const HORAIRES = [
   { jour:'Lundi',    h:'13h30–18h30', detail:'Parties libres, accès au club' },
   { jour:'Mardi',    h:'17h00–19h00', detail:'Cours jeunes uniquement', highlight:true },
-  { jour:'Mercredi', h:'13h30–20h00', detail:'Cours jeunes 13h30–18h00 (Pitchounets 13h30), cours adultes 18h00–20h00' },
+  { jour:'Mercredi', h:'13h30–20h00', detail:'Cours jeunes 13h30–17h30 (Pitchounets 13h30–14h30), cours adultes 17h30–20h00' },
   { jour:'Jeudi',    h:'13h30–18h30', detail:'Parties libres, accès au club' },
   { jour:'Vendredi', h:'13h30–18h30', detail:'Parties libres, Rapide du vendredi le soir' },
   { jour:'Samedi',   h:'',            detail:'Fermé (sauf tournois PICO)', ferme:true },
@@ -2967,6 +2971,47 @@ const PAGE_TITLES = {
   agenda:'Agenda — Cannes Échecs'
 };
 
+
+// ── Retours à la ligne : un texte court (2 à 6 lignes) dont la dernière ligne est trop courte est rééquilibré (sinon « pretty » suffit) ──
+(function () {
+  var SEL = 'h1,h2,h3,h4,h5,p,li,dd,dt,td,figcaption,blockquote,div,span,a';
+  function lignes(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var L = [];
+    Array.prototype.forEach.call(r.getClientRects(), function (x) {
+      if (x.width < 2) return;
+      var l = L.filter(function (l) { return Math.abs(l.t - x.top) < 4; })[0];
+      if (l) { l.g = Math.min(l.g, x.left); l.d = Math.max(l.d, x.right); } else L.push({ t: x.top, g: x.left, d: x.right });
+    });
+    return L.map(function (l) { return l.d - l.g; });
+  }
+  function equilibrer() {
+    var page = document.querySelector('[id^="page-"].active') || document.body;
+    page.querySelectorAll(SEL).forEach(function (el) {
+      if (!el.offsetParent) return;
+      var texte = false, bloc = false;
+      for (var n = el.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3 && n.textContent.trim().length > 3) texte = true;
+        else if (n.nodeType === 1 && /^(DIV|P|UL|OL|LI|H[1-6]|TABLE|SECTION|FIGURE)$/.test(n.tagName)) bloc = true;
+      }
+      if (!texte || bloc) return;
+      while (el.parentElement && getComputedStyle(el).display === 'inline') el = el.parentElement;   // le retour à la ligne se règle sur le bloc
+      el.classList.remove('eq');
+      if (el.scrollHeight > el.clientHeight + 2) return;   // texte coupé (… en fin de ligne) : on n'y touche pas
+      var W = lignes(el);
+      var mx = Math.max.apply(null, W), der = W[W.length - 1];
+      if ((W.length >= 2 && W.length <= 3 && der < mx * 0.55) || (W.length >= 4 && W.length <= 6 && der < mx * 0.35)) el.classList.add('eq');
+    });
+  }
+  var t;
+  function plusTard() { clearTimeout(t); t = setTimeout(equilibrer, 120); }
+  window.addEventListener('load', plusTard);
+  window.addEventListener('resize', plusTard);
+  window.addEventListener('popstate', plusTard);
+  window.addEventListener('hashchange', plusTard);
+  document.addEventListener('click', plusTard);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plusTard);
+})();
 function goTo(id, opts) {
   opts = opts || {};
   var prevScroll = window.scrollY;   // position de la page qu'on quitte (avant le saut en haut)
@@ -5781,7 +5826,7 @@ const HERO_WIDGETS = {
     </div>`,
   pico: () => `
     <div class="fij-hero-card-label">PICO, tournoi mensuel</div>
-    <h2 style="font-size:22px">Prochain PICO<br>Cannes Échecs</h2>
+    <h2 style="font-size:22px">Prochain PICO <br>Cannes Échecs</h2>
     <div class="cd-title" style="margin-bottom:10px">Prochaine date</div>
     <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('tournois')">${(function(){ var p = calTrier(calData().pico).filter(function(x){ return x.d >= calAujourdhui(); })[0]; return p ? calEsc(calLong(p.d) + (p.heure ? ' · ' + p.heure : '')) : 'Voir le calendrier'; })()}</div>
     <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Réservé aux jeunes, tous niveaux<br>Gratuit pour les membres, 5 € sinon (premier tournoi offert)</div>
@@ -5792,7 +5837,7 @@ const HERO_WIDGETS = {
     </div>`,
   paques: () => `
     <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Tournoi open de Pâques 2027</div>
-    <h2 style="font-size:22px">Open de Pâques<br>Cannes Échecs</h2>
+    <h2 style="font-size:22px">Open de Pâques <br>Cannes Échecs</h2>
     <div class="cd-title" style="margin-bottom:10px">Date du tournoi</div>
     <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda</div>
     <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi open homologué FFE, tous niveaux<br>Prix garantis, inscription sur HelloAsso</div>
@@ -5803,7 +5848,7 @@ const HERO_WIDGETS = {
     </div>`,
   qualification: () => `
     <div class="fij-hero-card-label">Championnats et qualifications</div>
-    <h2 style="font-size:22px">Qualifications<br>en cours !</h2>
+    <h2 style="font-size:22px">Qualifications <br>en cours !</h2>
     <div class="cd-title" style="margin-bottom:10px">Prochaine échéance</div>
     <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda</div>
     <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Championnats départementaux & régionaux<br>Sélection des équipes : Top 16 et Top 12 Féminin</div>

@@ -73,7 +73,7 @@ get_header(); ?>
 
   <section class="section-cta">
     <div class="cta-inner">
-      <h2>Prêt à<br><em>nous rejoindre ?</em></h2>
+      <h2>Prêt à <br><em>nous rejoindre ?</em></h2>
       <p>Inscription en ligne sécurisée via HelloAsso. Paiement en 3 fois disponible.</p>
       <div class="cta-btns"><button class="btn btn-gold btn-lg" onclick="goTo('adhesion')">S'inscrire maintenant</button></div>
     </div>

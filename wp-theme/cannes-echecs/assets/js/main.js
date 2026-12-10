@@ -87,6 +87,48 @@ function goToPalmares() {
 // ── ROUTER ──────────────────────────────────────────
 
 
+// ── Retours à la ligne : un texte court (2 à 6 lignes) dont la dernière ligne est trop courte est rééquilibré (sinon « pretty » suffit) ──
+(function () {
+  var SEL = 'h1,h2,h3,h4,h5,p,li,dd,dt,td,figcaption,blockquote,div,span,a';
+  function lignes(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var L = [];
+    Array.prototype.forEach.call(r.getClientRects(), function (x) {
+      if (x.width < 2) return;
+      var l = L.filter(function (l) { return Math.abs(l.t - x.top) < 4; })[0];
+      if (l) { l.g = Math.min(l.g, x.left); l.d = Math.max(l.d, x.right); } else L.push({ t: x.top, g: x.left, d: x.right });
+    });
+    return L.map(function (l) { return l.d - l.g; });
+  }
+  function equilibrer() {
+    var page = document.querySelector('[id^="page-"].active') || document.body;
+    page.querySelectorAll(SEL).forEach(function (el) {
+      if (!el.offsetParent) return;
+      var texte = false, bloc = false;
+      for (var n = el.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3 && n.textContent.trim().length > 3) texte = true;
+        else if (n.nodeType === 1 && /^(DIV|P|UL|OL|LI|H[1-6]|TABLE|SECTION|FIGURE)$/.test(n.tagName)) bloc = true;
+      }
+      if (!texte || bloc) return;
+      while (el.parentElement && getComputedStyle(el).display === 'inline') el = el.parentElement;   // le retour à la ligne se règle sur le bloc
+      el.classList.remove('eq');
+      if (el.scrollHeight > el.clientHeight + 2) return;   // texte coupé (… en fin de ligne) : on n'y touche pas
+      var W = lignes(el);
+      var mx = Math.max.apply(null, W), der = W[W.length - 1];
+      if ((W.length >= 2 && W.length <= 3 && der < mx * 0.55) || (W.length >= 4 && W.length <= 6 && der < mx * 0.35)) el.classList.add('eq');
+    });
+  }
+  var t;
+  function plusTard() { clearTimeout(t); t = setTimeout(equilibrer, 120); }
+  window.addEventListener('load', plusTard);
+  window.addEventListener('resize', plusTard);
+  window.addEventListener('popstate', plusTard);
+  window.addEventListener('hashchange', plusTard);
+  document.addEventListener('click', plusTard);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plusTard);
+})();
+
+
 // ── COMPTE À REBOURS ────────────────────────────────
 
 function pad(n) { return String(n).padStart(2,'0'); }
@@ -1089,7 +1131,7 @@ const HERO_WIDGETS = {
     </div>`,
   pico: () => `
     <div class="fij-hero-card-label">PICO, tournoi mensuel</div>
-    <h2 style="font-size:22px">Prochain PICO<br>Cannes Échecs</h2>
+    <h2 style="font-size:22px">Prochain PICO <br>Cannes Échecs</h2>
     <div class="cd-title" style="margin-bottom:10px">Prochaine date</div>
     <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('tournois')">${(function(){ var p = calTrier(calData().pico).filter(function(x){ return x.d >= calAujourdhui(); })[0]; return p ? calEsc(calLong(p.d) + (p.heure ? ' · ' + p.heure : '')) : 'Voir le calendrier'; })()}</div>
     <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Réservé aux jeunes, tous niveaux<br>Gratuit pour les membres, 5 € sinon (premier tournoi offert)</div>
@@ -1100,7 +1142,7 @@ const HERO_WIDGETS = {
     </div>`,
   paques: () => `
     <div class="fij-hero-card-label"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Tournoi open de Pâques ${PAQUES_ANNEE}</div>
-    <h2 style="font-size:22px">Open de Pâques<br>Cannes Échecs</h2>
+    <h2 style="font-size:22px">Open de Pâques <br>Cannes Échecs</h2>
     <div class="cd-title" style="margin-bottom:10px">Date du tournoi</div>
     <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px">${PAQUES_TXT}</div>
     <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Tournoi open homologué FFE, tous niveaux<br>Prix garantis, inscription sur HelloAsso</div>
@@ -1111,7 +1153,7 @@ const HERO_WIDGETS = {
     </div>`,
   qualification: () => `
     <div class="fij-hero-card-label">Championnats et qualifications</div>
-    <h2 style="font-size:22px">Qualifications<br>en cours !</h2>
+    <h2 style="font-size:22px">Qualifications <br>en cours !</h2>
     <div class="cd-title" style="margin-bottom:10px">Prochaine échéance</div>
     <div style="font-size:17px;font-weight:700;color:var(--gold-pale);margin-bottom:6px;cursor:pointer" onclick="goTo('agenda')">Voir l'agenda</div>
     <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px;line-height:1.7">Championnats départementaux & régionaux<br>Sélection des équipes : Top 16 et Top 12 Féminin</div>

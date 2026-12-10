@@ -38,7 +38,7 @@ get_header(); ?>
     <div class="container">
       <div style="display:grid;grid-template-columns:60% 40%;gap:48px;align-items:start">
         <div>
-          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:28px">Envoyez-nous<br>un message</h2>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:28px">Envoyez-nous <br>un message</h2>
           <form id="contact-form" onsubmit="sendContact(event)" novalidate>
           <input type="text" id="cf-honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
@@ -70,7 +70,7 @@ get_header(); ?>
           </div>
           <div style="background:var(--ivoire);border-radius:14px;padding:24px;margin-bottom:14px;border:1px solid rgba(201,168,76,.3)">
             <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:14px">Quand nous rendre visite ?</h3>
-            <div style="font-size:14px;color:var(--text);line-height:1.8">Lun., jeu. et ven. : 13h30–18h30<br>Mardi : cours jeunes 17h–19h<br>Mercredi : cours jeunes 13h30–18h<br>Mercredi : cours adultes 18h–20h</div>
+            <div style="font-size:14px;color:var(--text);line-height:1.8">Lun., jeu. et ven. : 13h30–18h30<br>Mardi : cours jeunes 17h–19h<br>Mercredi : cours jeunes 13h30–17h30<br>Mercredi : cours adultes 17h30–20h</div>
           </div>
           <div class="ct-specialises" style="background:var(--bleu);border-radius:14px;padding:24px;color:#fff">
             <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-bottom:14px">Contact</h3>

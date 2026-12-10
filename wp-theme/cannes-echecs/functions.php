@@ -402,7 +402,7 @@ function ce_site_data_js(): string {
         $horaires = [
             ['jour' => 'Lundi',    'h' => '13h30–18h30', 'detail' => 'Parties libres, accès au club', 'ferme' => false, 'highlight' => false],
             ['jour' => 'Mardi',    'h' => '17h00–19h00', 'detail' => 'Cours jeunes uniquement', 'ferme' => false, 'highlight' => true],
-            ['jour' => 'Mercredi', 'h' => '13h30–20h00', 'detail' => 'Cours jeunes 13h30–18h00 (Pitchounets 13h30), cours adultes 18h00–20h00', 'ferme' => false, 'highlight' => false],
+            ['jour' => 'Mercredi', 'h' => '13h30–20h00', 'detail' => 'Cours jeunes 13h30–17h30 (Pitchounets 13h30–14h30), cours adultes 17h30–20h00', 'ferme' => false, 'highlight' => false],
             ['jour' => 'Jeudi',    'h' => '13h30–18h30', 'detail' => 'Parties libres, accès au club', 'ferme' => false, 'highlight' => false],
             ['jour' => 'Vendredi', 'h' => '13h30–18h30', 'detail' => 'Parties libres, Rapide du vendredi le soir', 'ferme' => false, 'highlight' => false],
             ['jour' => 'Samedi',   'h' => '', 'detail' => 'Fermé (sauf tournois PICO)', 'ferme' => true, 'highlight' => false],

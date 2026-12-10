@@ -171,7 +171,7 @@ get_header(); ?>
   <!-- CTA FIJ finale -->
   <section style="background:linear-gradient(135deg,var(--noir) 0%,var(--bleu) 100%);padding:80px 0;text-align:center;position:relative;overflow:hidden">
     <div class="container" style="position:relative;z-index:1;max-width:620px">
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:46px;color:#fff;margin-bottom:12px">Réservez votre place<br>au <em style="color:var(--gold)">FIJ <?php echo ce_fij_annee(); ?></em></h2>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:46px;color:#fff;margin-bottom:12px">Réservez votre place <br>au <em style="color:var(--gold)">FIJ <?php echo ce_fij_annee(); ?></em></h2>
       <p style="font-size:15px;color:rgba(255,255,255,.6);margin-bottom:32px">Places limitées. Inscription sécurisée sur HelloAsso, confirmation immédiate.</p>
       <button class="btn btn-gold btn-lg" style="font-size:15px;padding:20px 48px;box-shadow:0 4px 24px var(--gold-tint-border)" onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire maintenant</button>
       <p style="font-size:13px;color:rgba(255,255,255,.6);margin-top:20px">Questions ? <a href="mailto:info@cannes-echecs.fr" style="color:var(--gold-pale);text-decoration:none">info@cannes-echecs.fr</a></p>
