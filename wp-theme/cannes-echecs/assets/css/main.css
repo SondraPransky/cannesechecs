@@ -357,6 +357,7 @@ a[onclick]{cursor:pointer}     /* couvre breadcrumbs, footer, liens inline */
 .fij-opens-note{font-size:13px;color:rgba(255,255,255,.55);margin:0 0 26px}
 .fij-lien{color:var(--gold);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(201,168,76,.45)}
 .fij-lien:hover{text-decoration-color:var(--gold)}
+.t-infos>div>div{text-wrap:balance}
 .fij-billet{border-radius:18px;overflow:hidden;background:#13233a;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transform:rotate(-1.2deg)}
 .fij-billet-img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
 .fij-talon{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:20px 24px;background:#f6efe0;color:var(--bleu)}
