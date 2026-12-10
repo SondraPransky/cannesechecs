@@ -267,7 +267,7 @@ function calMaj(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 function calAujourdhui() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
 function calLong(d) { return calMaj(CAL_JOURS[d.getDay()]) + ' ' + d.getDate() + ' ' + CAL_MOIS[d.getMonth()] + ' ' + d.getFullYear(); }
 function calTrier(liste) { return (liste || []).map(function (e) { return Object.assign({}, e, { d: calDate(e.date) }); }).filter(function (e) { return e.d; }).sort(function (a, b) { return a.d - b.d; }); }
-function calNomPico(p) { return p.nom ? p.nom : 'PICO ' + calMaj(CAL_MOIS[p.d.getMonth()]); }
+function calNomPico(p) { var m = CAL_MOIS[p.d.getMonth()]; return p.nom ? p.nom : 'PICO ' + (/^[aeiouéèêâ]/i.test(m) ? "d'" : 'de ') + m; }
 // Tous les événements de la saison, au même format, triés par date
 function calTous() {
   var C = calData(), tous = [];
@@ -1243,6 +1243,52 @@ document.querySelectorAll('a[onclick]:not([href])').forEach(function(a) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); }
   });
 });
+
+// ── Typographie française, appliquée à tout le texte affiché (y compris actualités WordPress) ──
+//    espaces insécables devant : ; ? ! et dans « », avant € et %, et pas de mot seul en fin de paragraphe.
+(function () {
+  var NB = ' ', FINE = ' ';
+  var SAUTER = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE|SELECT|OPTION|SVG|IFRAME)$/;
+  var BLOCS = 'p,li,label,figcaption,blockquote,.hero-desc,.section-header p,.cta-inner p';
+  function corrige(t) {
+    return t
+      .replace(/([^\s  \d])[  ]?([;?!])(?=\s|$)/g, function (m, a, b) { return a + FINE + b; })
+      .replace(/(\S) (:)(?=\s|$)/g, '$1' + NB + '$2')
+      .replace(/« ?/g, '«' + NB).replace(/ ?»/g, NB + '»')
+      .replace(/(\d) ?(€|%)/g, '$1' + NB + '$2')
+      .replace(/([A-Za-zÀ-ÿœŒ])'(?=[A-Za-zÀ-ÿœŒ])/g, '$1’');
+  }
+  function textes(racine, f) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      for (var e = n.parentNode; e && e !== racine.parentNode; e = e.parentNode) { if (e.nodeType === 1 && (SAUTER.test(e.tagName) || e.isContentEditable || e.classList.contains('sans-typo'))) return NodeFilter.FILTER_REJECT; }
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n, l = []; while ((n = w.nextNode())) l.push(n); l.forEach(f);
+  }
+  function veuve(bloc) {
+    if ((bloc.textContent || '').trim().length < 40) return;
+    var l = []; textes(bloc, function (n) { if (n.data.trim()) l.push(n); });
+    var n = l[l.length - 1]; if (!n) return;
+    var m = n.data.match(/^([\s\S]*\S) (\S{1,14}\s*)$/);
+    if (m) n.data = m[1] + NB + m[2];
+    else if (/^ \S{1,14}\s*$/.test(n.data)) n.data = NB + n.data.slice(1);
+  }
+  function passe(racine) {
+    if (!racine || racine.nodeType !== 1) return;
+    textes(racine, function (n) { var t = corrige(n.data); if (t !== n.data) n.data = t; });
+    if (racine.matches && racine.matches(BLOCS)) veuve(racine);
+    racine.querySelectorAll(BLOCS).forEach(veuve);
+  }
+  var file = new Set(), prevu = false;
+  function vider() { prevu = false; file.forEach(passe); file.clear(); }
+  function demarrer() {
+    passe(document.body);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) file.add(n); else if (n.parentNode) file.add(n.parentNode); }); });
+      if (file.size && !prevu) { prevu = true; requestAnimationFrame(vider); }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
+})();
 
 
 // ═══════════════════════════════════════════════════════════

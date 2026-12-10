@@ -46,7 +46,8 @@
 html{scroll-behavior:smooth}
 body{font-feature-settings:"lnum" 1;font-family:var(--font-sans);background:var(--ivoire);color:var(--noir);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;line-height:1.6}
 h1,h2,h3,h4,h5{font-family:var(--font-serif);font-weight:700;line-height:1.15;text-wrap:balance}
-p,li,figcaption,blockquote{text-wrap:pretty}
+p,li,figcaption,blockquote,label{text-wrap:pretty}
+.cta-inner p,.section-header p,[style*="text-align:center"] p{text-wrap:balance}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
 /* Scopé à #app : WordPress met aussi class="page" sur le <body> des Pages */

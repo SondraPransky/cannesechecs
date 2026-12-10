@@ -99,7 +99,7 @@ get_header(); ?>
           <div class="gold-bar"></div>
           <p class="desc">Le FIJ est le plus grand festival de jeux de société du monde, organisé chaque année au Palais des Festivals de Cannes. Cannes Échecs y organise les tournois d'échecs officiels, homologués FIDE.</p>
           <ul class="fij-list">
-            <li>Tournois A (2100 et +), B (1600 à 2200) et C (moins de 1700), pour tous les niveaux</li>
+            <li>Tournois A (2 100 Elo et +), B (1 600 à 2 200) et C (moins de 1 700), pour tous les niveaux</li>
             <li>9 rondes, 1h30/40 coups + 30 min + 30 s/coup, normes MI et GMI possibles</li>
             <li>Palais des Festivals (Salon des Ambassadeurs), chaque année en février</li>
           </ul>

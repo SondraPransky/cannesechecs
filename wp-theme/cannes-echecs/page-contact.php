@@ -11,7 +11,7 @@ get_header(); ?>
     <div class="container">
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>Contact</span></div>
       <h1>Contactez-<em>nous</em></h1>
-      <p class="hero-desc">Une question sur les cours, les tarifs, les inscriptions ? Nous répondons sous 48h.</p>
+      <p class="hero-desc">Une question sur les cours, les tarifs, les inscriptions ? Nous répondons sous 48 heures.</p>
     </div>
   </section>
 
@@ -24,7 +24,7 @@ get_header(); ?>
       </div>
       <div style="display:flex;align-items:center;gap:14px;justify-content:center">
         <div style="font-size:24px"><svg class="ic-lg" style="stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><use href="#ic-mail"/></svg></div>
-        <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.5);margin-bottom:2px">Email</div><a href="mailto:info@cannes-echecs.fr" style="font-size:15px;font-weight:600;color:var(--noir);text-decoration:none">info@cannes-echecs.fr</a></div>
+        <div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.5);margin-bottom:2px">E-mail</div><a href="mailto:info@cannes-echecs.fr" style="font-size:15px;font-weight:600;color:var(--noir);text-decoration:none">info@cannes-echecs.fr</a></div>
       </div>
       <div style="display:flex;align-items:center;gap:14px;justify-content:center">
         <div style="font-size:24px"><svg class="ic-lg" style="stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><use href="#ic-pin"/></svg></div>

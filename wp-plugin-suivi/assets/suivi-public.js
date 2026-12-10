@@ -210,12 +210,22 @@
       + '</li>';
   }
 
+  // Lien vers la grille (américaine, ou Berger pour un toutes-rondes) plutôt que le simple classement.
   function liens(eng, court) {
-    var l = (eng[0].liens || []).filter(function (x) { return x.cle === 'classement'; })[0]
-      || (eng[0].liens || []).filter(function (x) { return x.cle === 'fiche' || x.cle === 'participants'; })[0];
-    if (!l) return '';
+    var tous = eng[0].liens || [];
+    function de(cle) { return tous.filter(function (x) { return x.cle === cle; })[0]; }
     var site = eng[0].source === 'ffe' ? 'FFE' : 'chess-results';
-    var txt = (court ? 'Résultats ' : 'Classement ') + site;
+    var l = de('grille'), txt;
+    if (l) {
+      txt = 'Grille ' + (l.type === 'Berger' ? 'Berger' : 'américaine') + ' ' + site;
+    } else if (site === 'chess-results' && (l = de('fiche')) && /tnr\d+\.aspx/.test(l.href)) {
+      l = { href: l.href.replace(/[?&]art=\d+/, '') + (l.href.indexOf('?') < 0 ? '?' : '&') + 'art=4' };
+      txt = 'Grille américaine ' + site;
+    } else {
+      l = de('classement') || de('fiche') || de('participants');
+      if (!l) return '';
+      txt = (court ? 'Résultats ' : 'Classement ') + site;
+    }
     return '<a class="sd-lien" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + txt + ' <span aria-hidden="true">' + FLECHE + '</span><span class="sd-vh"> (site externe, nouvel onglet)</span></a>';
   }
 
