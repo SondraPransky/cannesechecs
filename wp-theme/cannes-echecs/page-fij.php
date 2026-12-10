@@ -53,7 +53,7 @@ get_header(); ?>
       </div>
       <div class="fij-hero-btns">
         <button class="btn btn-gold btn-lg" onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</button>
-        <button class="btn btn-outline-white btn-lg fij-btn-prog" onclick="document.getElementById('fij-details').scrollIntoView({behavior:'smooth'})">Programme complet</button>
+        <button class="btn btn-outline-white btn-lg fij-btn-prog" onclick="document.getElementById('fij-programme').scrollIntoView({behavior:'smooth'})">Programme complet</button>
         <a class="fij-lien-prog" onclick="document.getElementById('fij-tarifs').scrollIntoView({behavior:'smooth',block:'center'})">Voir le programme et les tarifs</a>
       </div>
     </div>
@@ -162,7 +162,7 @@ get_header(); ?>
   </section>
 
   <!-- Programme -->
-  <section style="padding:80px 0;background:var(--ivoire)">
+  <section id="fij-programme" style="scroll-margin-top:72px;padding:80px 0;background:var(--ivoire)">
     <div class="container">
       <div class="section-header center" style="margin-bottom:40px">
         <h2 style="font-size:var(--fs-h2);color:var(--bleu)">Programme</h2>

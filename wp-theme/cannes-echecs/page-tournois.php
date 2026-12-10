@@ -179,10 +179,6 @@ get_header(); ?>
 
   <!-- Tab Scolaires -->
 
-  <!-- Renvoi scolaire — regroupé dans Activités › Les échecs à l'école -->
-  <div class="container" style="padding:8px 0 44px;text-align:center">
-    <p style="font-size:13px;color:var(--muted)">Le club intervient aussi dans les écoles : voir <a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-scolaire" style="color:var(--gold-text);font-weight:600;cursor:pointer">Activités › Les échecs à l'école</a></p>
-  </div>
 
 </div><!-- fin page-tournois -->
 
