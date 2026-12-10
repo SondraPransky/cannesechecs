@@ -211,8 +211,11 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
   if (!document.getElementById('hero-widget')) return;
   var mode = window.CE_HERO_MODE;
   if (mode && typeof HERO_WIDGETS !== 'undefined' && HERO_WIDGETS[mode]) { setHeroWidget(mode, window.CE_HERO_DATA); return; }
-  var m = new Date().getMonth() + 1;
-  setHeroWidget(m >= 6 && m <= 8 ? 'rentree' : 'fij');
+  // Auto : rentrée l'été, FIJ jusqu'à la fin du tournoi, Open de Pâques en mars-avril, sinon PICO du mois
+  var now = new Date(), m = now.getMonth() + 1;
+  var finFij = typeof FIJ_FIN !== 'undefined' ? FIJ_FIN : null;
+  var cle = (m >= 6 && m <= 8) ? 'rentree' : (finFij && now <= finFij) ? 'fij' : (m >= 3 && m <= 4) ? 'paques' : 'pico';
+  setHeroWidget(HERO_WIDGETS[cle] ? cle : 'fij');
 })();
 
 // Galerie d'article (single-actualite.php) + bouton de partage natif
@@ -358,7 +361,7 @@ fs.writeFileSync(path.join(THEME, 'front-page.php'), `<?php
  * front-page.php — Accueil Cannes Échecs.
  * Généré depuis index.html par build-wp-theme.js — ne pas éditer ici.
  * Les 4 dernières actualités sont rendues côté PHP (ce_actu_card).
- * Le widget héro est piloté par ACF (Réglages CE → Infos Club) via CE_HERO_MODE.
+ * Le widget héro est piloté par ACF (Réglages CE → Encart d'accueil) via CE_HERO_MODE.
  */
 get_header(); ?>
 

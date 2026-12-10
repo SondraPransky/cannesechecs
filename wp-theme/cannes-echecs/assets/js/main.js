@@ -308,9 +308,9 @@ function renderPicoCal() {
     return '<div class="pico-row" data-pico="' + calEsc(p.date) + '" data-heure="' + calEsc(p.heure || '') + '">'
       + '<div class="pico-chip"><span class="n">' + ('0' + p.d.getDate()).slice(-2) + '</span><span class="mo">' + CAL_MOIS_CHIP[p.d.getMonth()] + '</span></div>'
       + '<div class="pico-lbl">' + calEsc(calNomPico(p)) + (p.heure ? ' · <strong>' + calEsc(p.heure) + '</strong>' : '') + '</div>'
-      + '<button class="pico-ins" data-i="' + i + '">S\'inscrire</button></div>';
+      + (calLienOk(p.lien) ? '<button class="pico-ins" data-i="' + i + '">S\'inscrire</button>' : '<span class="pico-ins pico-bientot">Inscriptions à venir</span>') + '</div>';
   }).join('');
-  cont.querySelectorAll('.pico-ins').forEach(function (b) {
+  cont.querySelectorAll('button.pico-ins').forEach(function (b) {
     b.addEventListener('click', function () { haOpen(picos[+b.getAttribute('data-i')].lien, '_blank', 'noopener,noreferrer'); });
   });
 }
@@ -1381,8 +1381,11 @@ function renderArchiveGrid() {} // rendu côté PHP — archive-actualite.php
   if (!document.getElementById('hero-widget')) return;
   var mode = window.CE_HERO_MODE;
   if (mode && typeof HERO_WIDGETS !== 'undefined' && HERO_WIDGETS[mode]) { setHeroWidget(mode, window.CE_HERO_DATA); return; }
-  var m = new Date().getMonth() + 1;
-  setHeroWidget(m >= 6 && m <= 8 ? 'rentree' : 'fij');
+  // Auto : rentrée l'été, FIJ jusqu'à la fin du tournoi, Open de Pâques en mars-avril, sinon PICO du mois
+  var now = new Date(), m = now.getMonth() + 1;
+  var finFij = typeof FIJ_FIN !== 'undefined' ? FIJ_FIN : null;
+  var cle = (m >= 6 && m <= 8) ? 'rentree' : (finFij && now <= finFij) ? 'fij' : (m >= 3 && m <= 4) ? 'paques' : 'pico';
+  setHeroWidget(HERO_WIDGETS[cle] ? cle : 'fij');
 })();
 
 // Galerie d'article (single-actualite.php) + bouton de partage natif

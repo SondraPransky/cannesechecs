@@ -144,6 +144,7 @@ function ce_register_options_pages() {
         'position'   => 3,
         'redirect'   => true,
     ]);
+    acf_add_options_sub_page(['page_title' => 'Encart sous la vidéo', 'menu_title' => '🏠 Encart d\'accueil', 'menu_slug' => 'encart-accueil', 'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
     acf_add_options_sub_page(['page_title' => 'Réglages FIJ 2027', 'menu_title' => '♟ FIJ 2027',   'menu_slug' => 'reglages-fij',    'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
     acf_add_options_sub_page(['page_title' => 'Liens HelloAsso',   'menu_title' => '🔗 HelloAsso',  'menu_slug' => 'liens-helloasso', 'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
     acf_add_options_sub_page(['page_title' => 'Calendrier de la saison', 'menu_title' => '📅 Calendrier', 'menu_slug' => 'calendrier', 'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);

@@ -44,7 +44,7 @@ get_header(); ?>
               <div class="pn-lbl"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg> Prochaine édition</div>
               <div class="pn-date">Samedi 12 décembre 2026 · 13h30</div>
             </div>
-            <button class="btn btn-gold btn-sm" style="font-size:12px;padding:8px 14px" onclick="var b=document.querySelector('#tab-t-pico .pico-row.is-next .pico-ins'); if(b) b.click();">S'inscrire</button>
+            <button class="btn btn-gold btn-sm" style="font-size:12px;padding:8px 14px" onclick="var b=document.querySelector('#tab-t-pico .pico-row.is-next button.pico-ins'); if(b) b.click(); else haNotice();">S'inscrire</button>
           </div>
         </div>
         <div class="pico-cal">

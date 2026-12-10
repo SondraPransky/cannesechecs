@@ -3,7 +3,7 @@
  * front-page.php — Accueil Cannes Échecs.
  * Généré depuis index.html par build-wp-theme.js — ne pas éditer ici.
  * Les 4 dernières actualités sont rendues côté PHP (ce_actu_card).
- * Le widget héro est piloté par ACF (Réglages CE → Infos Club) via CE_HERO_MODE.
+ * Le widget héro est piloté par ACF (Réglages CE → Encart d'accueil) via CE_HERO_MODE.
  */
 get_header(); ?>
 
