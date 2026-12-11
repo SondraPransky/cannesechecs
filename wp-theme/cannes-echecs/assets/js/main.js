@@ -522,12 +522,20 @@ function shareLi() {
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 // Instagram n'a pas de lien de partage web : on copie l'adresse pour la coller (story, bio, message)
+function toggleShare(btn) {
+  const box = document.getElementById('share-icons');
+  if (!box) return;
+  const ouvrir = box.hidden;
+  box.hidden = !ouvrir;
+  btn.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+}
 function copyShareLink(btn) {
   const lien = window._shareUrl || 'https://cannes-echecs.fr/';
   const ok = function() {
-    if (!btn) return;
-    const txt = btn.textContent; btn.textContent = 'Lien copié ✓';
-    setTimeout(function() { btn.textContent = txt; }, 2000);
+    const st = document.getElementById('share-status');
+    if (!st) return;
+    st.textContent = 'Lien copié ✓';
+    setTimeout(function() { st.textContent = ''; }, 2500);
   };
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(lien).then(ok, function() { window.prompt('Copiez le lien :', lien); });

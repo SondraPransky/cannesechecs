@@ -683,6 +683,17 @@ dd,dt,th,td,button,.btn,.badge,figcaption,.t-infos>div>div,.eq,[class*="titre"],
 .share-label{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .share-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;min-height:var(--hit-min);border-radius:6px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease-out),var(--press-tap);border:1.5px solid var(--bleu);color:var(--bleu);background:transparent;cursor:pointer}
 .share-fb,.share-tw{background:transparent;color:var(--bleu);border-color:var(--bleu)}
+.share-toggle svg{width:16px;height:16px;flex:none}
+.share-toggle[aria-expanded="true"]{background:var(--bleu);color:#fff}
+.share-icons{display:flex;flex-wrap:wrap;align-items:center;gap:8px;animation:share-in .18s var(--ease-out)}
+.share-icons[hidden]{display:none}
+@keyframes share-in{from{opacity:0;transform:translateX(-6px)}}
+.share-ico{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1.5px solid var(--bleu);color:var(--bleu);background:transparent;cursor:pointer;transition:background-color .2s,color .2s}
+.share-ico svg{width:18px;height:18px}
+.share-ico:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.share-ico:hover{background:var(--bleu);color:#fff}}
+@media (prefers-reduced-motion:reduce){.share-icons{animation:none}}
+.share-status{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;color:var(--bleu)}
 .share-btn:hover{background:var(--bleu);color:#fff;border-color:var(--bleu);transform:translateY(-1px)}
 .article-related{padding:var(--sp-8) 0;background:var(--ivoire)}
 /* Grille creneaux Cours & Formation — 1 colonne sous 560px (les horaires en white-space:nowrap debordaient des cartes a 2 colonnes en mobile) */
@@ -1662,12 +1673,15 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
       <!-- Galerie photos générée dynamiquement par goToArticle() si a.gallery est défini -->
       <div id="art-gallery" class="art-gallery" style="display:none"></div>
       <div class="article-share">
-        <span class="share-label">Partager :</span>
-        <button id="share-fb" class="share-btn share-fb" onclick="shareFb()">Facebook</button>
-        <button id="share-li" class="share-btn share-li" onclick="shareLi()">LinkedIn</button>
-        <button id="share-tw" class="share-btn share-tw" onclick="shareTw()">X</button>
-        <button id="share-native" class="share-btn" style="display:none" onclick="shareNative()">Instagram, WhatsApp…</button>
-        <button id="share-copy" class="share-btn" onclick="copyShareLink(this)">Copier le lien</button>
+        <button id="share-toggle" class="share-btn share-toggle" aria-expanded="false" aria-controls="share-icons" onclick="toggleShare(this)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Partager</button>
+        <div id="share-icons" class="share-icons" hidden>
+          <button class="share-ico" onclick="shareFb()" aria-label="Partager sur Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg></button>
+          <button class="share-ico" onclick="shareLi()" aria-label="Partager sur LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></button>
+          <button class="share-ico" onclick="shareTw()" aria-label="Partager sur X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button>
+          <button id="share-native" class="share-ico" style="display:none" onclick="shareNative()" aria-label="Partager sur Instagram, WhatsApp…" title="Instagram, WhatsApp…"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <button id="share-copy" class="share-ico" onclick="copyShareLink(this)" aria-label="Copier le lien" title="Copier le lien"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+          <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -5039,6 +5053,9 @@ function goToArticle(id, opts) {
   const btnNative = document.getElementById('share-native');
   // Facebook, LinkedIn, X et « Copier le lien » toujours visibles ; le partage natif (Instagram, WhatsApp…) en plus quand l'appareil le propose
   if (btnNative) btnNative.style.display = navigator.share ? 'inline-flex' : 'none';
+  const boxShare = document.getElementById('share-icons'), btnShare = document.getElementById('share-toggle');
+  if (boxShare) boxShare.hidden = true;
+  if (btnShare) btnShare.setAttribute('aria-expanded', 'false');
   // Articles suggérés : 3 suivants dans ARCHIVE_ORDER
   const others = ARCHIVE_ORDER.filter(function(k) { return k !== id && ARTICLES[k]; }).slice(0, 3);
   const rel = document.getElementById('art-related');
@@ -5252,12 +5269,20 @@ function shareLi() {
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 // Instagram n'a pas de lien de partage web : on copie l'adresse pour la coller (story, bio, message)
+function toggleShare(btn) {
+  const box = document.getElementById('share-icons');
+  if (!box) return;
+  const ouvrir = box.hidden;
+  box.hidden = !ouvrir;
+  btn.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+}
 function copyShareLink(btn) {
   const lien = window._shareUrl || 'https://cannes-echecs.fr/';
   const ok = function() {
-    if (!btn) return;
-    const txt = btn.textContent; btn.textContent = 'Lien copié ✓';
-    setTimeout(function() { btn.textContent = txt; }, 2000);
+    const st = document.getElementById('share-status');
+    if (!st) return;
+    st.textContent = 'Lien copié ✓';
+    setTimeout(function() { st.textContent = ''; }, 2500);
   };
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(lien).then(ok, function() { window.prompt('Copiez le lien :', lien); });

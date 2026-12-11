@@ -59,12 +59,15 @@ while (have_posts()) : the_post();
       <?php endif; ?>
 
       <div class="article-share">
-        <span class="share-label">Partager :</span>
-        <button id="share-fb" class="share-btn share-fb" onclick="shareFb()">Facebook</button>
-        <button id="share-li" class="share-btn share-li" onclick="shareLi()">LinkedIn</button>
-        <button id="share-tw" class="share-btn share-tw" onclick="shareTw()">X</button>
-        <button id="share-native" class="share-btn" style="display:none" onclick="shareNative()">Instagram, WhatsApp…</button>
-        <button id="share-copy" class="share-btn" onclick="copyShareLink(this)">Copier le lien</button>
+        <button id="share-toggle" class="share-btn share-toggle" aria-expanded="false" aria-controls="share-icons" onclick="toggleShare(this)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Partager</button>
+        <div id="share-icons" class="share-icons" hidden>
+          <button class="share-ico" onclick="shareFb()" aria-label="Partager sur Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg></button>
+          <button class="share-ico" onclick="shareLi()" aria-label="Partager sur LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></button>
+          <button class="share-ico" onclick="shareTw()" aria-label="Partager sur X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button>
+          <button id="share-native" class="share-ico" style="display:none" onclick="shareNative()" aria-label="Partager sur Instagram, WhatsApp…" title="Instagram, WhatsApp…"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <button id="share-copy" class="share-ico" onclick="copyShareLink(this)" aria-label="Copier le lien" title="Copier le lien"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+          <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
+        </div>
       </div>
 
     </div>
