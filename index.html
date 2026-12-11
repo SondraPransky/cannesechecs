@@ -679,7 +679,7 @@ dd,dt,th,td,button,.btn,.badge,figcaption,.t-infos>div>div,.eq,[class*="titre"],
 .article-body h2{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--bleu);margin:40px 0 16px;line-height:1.2}
 .article-body p{margin-bottom:20px}
 .article-body blockquote{padding:20px 28px;background:var(--gold-pale);border:1px solid rgba(201,168,76,.3);border-radius:8px;margin:32px 0;font-style:italic;color:var(--bleu);font-size:18px;line-height:1.6}
-.article-share{display:flex;align-items:center;gap:12px;padding:24px 0;border-top:1px solid var(--border);margin-top:40px}
+.article-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:24px 0;border-top:1px solid var(--border);margin-top:40px}
 .share-label{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .share-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;min-height:var(--hit-min);border-radius:6px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease-out),var(--press-tap);border:1.5px solid var(--bleu);color:var(--bleu);background:transparent;cursor:pointer}
 .share-fb,.share-tw{background:transparent;color:var(--bleu);border-color:var(--bleu)}
@@ -1663,9 +1663,11 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
       <div id="art-gallery" class="art-gallery" style="display:none"></div>
       <div class="article-share">
         <span class="share-label">Partager :</span>
-        <button id="share-native" class="share-btn" style="background:var(--bleu);color:#fff;display:none" onclick="shareNative()">Partager</button>
         <button id="share-fb" class="share-btn share-fb" onclick="shareFb()">Facebook</button>
-        <button id="share-tw" class="share-btn share-tw" onclick="shareTw()">X / Twitter</button>
+        <button id="share-li" class="share-btn share-li" onclick="shareLi()">LinkedIn</button>
+        <button id="share-tw" class="share-btn share-tw" onclick="shareTw()">X</button>
+        <button id="share-native" class="share-btn" style="display:none" onclick="shareNative()">Instagram, WhatsApp…</button>
+        <button id="share-copy" class="share-btn" onclick="copyShareLink(this)">Copier le lien</button>
       </div>
     </div>
   </div>
@@ -5035,17 +5037,8 @@ function goToArticle(id, opts) {
   window._shareText  = (EXTRAITS[id] || a.title) + ' — Cannes Échecs';
   // Afficher le bouton natif sur mobile si disponible
   const btnNative = document.getElementById('share-native');
-  const btnFb = document.getElementById('share-fb');
-  const btnTw = document.getElementById('share-tw');
-  if (navigator.share) {
-    if (btnNative) btnNative.style.display = 'inline-flex';
-    if (btnFb) btnFb.style.display = 'none';
-    if (btnTw) btnTw.style.display = 'none';
-  } else {
-    if (btnNative) btnNative.style.display = 'none';
-    if (btnFb) btnFb.style.display = '';
-    if (btnTw) btnTw.style.display = '';
-  }
+  // Facebook, LinkedIn, X et « Copier le lien » toujours visibles ; le partage natif (Instagram, WhatsApp…) en plus quand l'appareil le propose
+  if (btnNative) btnNative.style.display = navigator.share ? 'inline-flex' : 'none';
   // Articles suggérés : 3 suivants dans ARCHIVE_ORDER
   const others = ARCHIVE_ORDER.filter(function(k) { return k !== id && ARTICLES[k]; }).slice(0, 3);
   const rel = document.getElementById('art-related');
@@ -5252,6 +5245,25 @@ function shareTw() {
     + encodeURIComponent(window._shareUrl || 'https://cannes-echecs.fr/')
     + '&text=' + encodeURIComponent((window._shareTitle || '') + ' | Cannes Échecs');
   window.open(url, '_blank', 'noopener,noreferrer');
+}
+function shareLi() {
+  const url = 'https://www.linkedin.com/sharing/share-offsite/?url='
+    + encodeURIComponent(window._shareUrl || 'https://cannes-echecs.fr/');
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+// Instagram n'a pas de lien de partage web : on copie l'adresse pour la coller (story, bio, message)
+function copyShareLink(btn) {
+  const lien = window._shareUrl || 'https://cannes-echecs.fr/';
+  const ok = function() {
+    if (!btn) return;
+    const txt = btn.textContent; btn.textContent = 'Lien copié ✓';
+    setTimeout(function() { btn.textContent = txt; }, 2000);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(lien).then(ok, function() { window.prompt('Copiez le lien :', lien); });
+  } else {
+    window.prompt('Copiez le lien :', lien);
+  }
 }
 function shareNative() {
   if (!navigator.share) return;

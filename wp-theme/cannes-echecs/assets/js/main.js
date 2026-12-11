@@ -516,6 +516,25 @@ function shareTw() {
     + '&text=' + encodeURIComponent((window._shareTitle || '') + ' | Cannes Échecs');
   window.open(url, '_blank', 'noopener,noreferrer');
 }
+function shareLi() {
+  const url = 'https://www.linkedin.com/sharing/share-offsite/?url='
+    + encodeURIComponent(window._shareUrl || 'https://cannes-echecs.fr/');
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+// Instagram n'a pas de lien de partage web : on copie l'adresse pour la coller (story, bio, message)
+function copyShareLink(btn) {
+  const lien = window._shareUrl || 'https://cannes-echecs.fr/';
+  const ok = function() {
+    if (!btn) return;
+    const txt = btn.textContent; btn.textContent = 'Lien copié ✓';
+    setTimeout(function() { btn.textContent = txt; }, 2000);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(lien).then(ok, function() { window.prompt('Copiez le lien :', lien); });
+  } else {
+    window.prompt('Copiez le lien :', lien);
+  }
+}
 function shareNative() {
   if (!navigator.share) return;
   navigator.share({
@@ -1512,10 +1531,5 @@ window.addEventListener('hashchange', ceOngletDuHash);
 (function() {
   if (window.CE_GALLERY && window.CE_GALLERY.length) currentGallery = window.CE_GALLERY;
   var bn = document.getElementById('share-native');
-  if (bn && navigator.share) {
-    bn.style.display = 'inline-flex';
-    var bf = document.getElementById('share-fb'), bt = document.getElementById('share-tw');
-    if (bf) bf.style.display = 'none';
-    if (bt) bt.style.display = 'none';
-  }
+  if (bn && navigator.share) bn.style.display = 'inline-flex';
 })();

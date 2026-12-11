@@ -60,9 +60,11 @@ while (have_posts()) : the_post();
 
       <div class="article-share">
         <span class="share-label">Partager :</span>
-        <button id="share-native" class="share-btn" style="background:var(--bleu);color:#fff;display:none" onclick="shareNative()">Partager</button>
         <button id="share-fb" class="share-btn share-fb" onclick="shareFb()">Facebook</button>
-        <button id="share-tw" class="share-btn share-tw" onclick="shareTw()">X / Twitter</button>
+        <button id="share-li" class="share-btn share-li" onclick="shareLi()">LinkedIn</button>
+        <button id="share-tw" class="share-btn share-tw" onclick="shareTw()">X</button>
+        <button id="share-native" class="share-btn" style="display:none" onclick="shareNative()">Instagram, WhatsApp…</button>
+        <button id="share-copy" class="share-btn" onclick="copyShareLink(this)">Copier le lien</button>
       </div>
 
     </div>

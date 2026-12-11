@@ -307,12 +307,7 @@ window.addEventListener('hashchange', ceOngletDuHash);
 (function() {
   if (window.CE_GALLERY && window.CE_GALLERY.length) currentGallery = window.CE_GALLERY;
   var bn = document.getElementById('share-native');
-  if (bn && navigator.share) {
-    bn.style.display = 'inline-flex';
-    var bf = document.getElementById('share-fb'), bt = document.getElementById('share-tw');
-    if (bf) bf.style.display = 'none';
-    if (bt) bt.style.display = 'none';
-  }
+  if (bn && navigator.share) bn.style.display = 'inline-flex';
 })();
 `;
 

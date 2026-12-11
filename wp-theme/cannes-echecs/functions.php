@@ -679,3 +679,36 @@ add_action('init', function () {
         }, 10, 3);
     }
 });
+
+/* ── Adresses (slugs) sans emoji ni symbole ─────────────────────────────
+ * Un emoji dans le titre (« ♟️ CANNES ÉCHECS RECRUTE ! ») finissait dans l'adresse.
+ * Facebook et d'autres applis « nettoient » l'emoji en partageant le lien, l'adresse
+ * ne correspond plus et l'aperçu affichait « Page non trouvée ».
+ * 1. Les nouvelles adresses ne gardent que lettres, chiffres et tirets.
+ * 2. Une adresse cassée de ce type (déjà partagée) est redirigée vers le bon article.
+ */
+function ce_slug_propre($slug) {
+    $slug = preg_replace('/%[89a-f][0-9a-f]/i', '', $slug);   // octets UTF-8 encodés non ASCII (emoji, symboles)
+    $slug = preg_replace('/[^a-z0-9\-]+/', '', strtolower($slug));
+    return trim(preg_replace('/-{2,}/', '-', $slug), '-');
+}
+add_filter('sanitize_title', function ($title, $raw, $context) {
+    if ($context !== 'save' || $title === '') return $title;
+    $propre = ce_slug_propre($title);
+    return $propre !== '' ? $propre : $title;
+}, 20, 3);
+
+add_action('template_redirect', function () {
+    if (!is_404()) return;
+    $chemin = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    if ($chemin === '') return;
+    $parts = explode('/', $chemin);
+    $dernier = rawurlencode(rawurldecode(end($parts)));       // forme encodée homogène
+    $propre = ce_slug_propre($dernier);
+    if ($propre === '' || $propre === strtolower(end($parts))) return;
+    $post = get_page_by_path($propre, OBJECT, ['actualite', 'post', 'page']);
+    if ($post && $post->post_status === 'publish') {
+        wp_safe_redirect(get_permalink($post), 301);
+        exit;
+    }
+});
