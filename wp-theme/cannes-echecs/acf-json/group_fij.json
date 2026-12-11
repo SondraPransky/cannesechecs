@@ -65,7 +65,7 @@
             "type": "text",
             "placeholder": "",
             "instructions": "Affichée en avant sur l'accueil et sur la page FIJ.",
-            "default_value": "1h30 pour 40 coups, puis 30 min pour finir, avec 30 s ajoutées à chaque coup dès le 1er coup"
+            "default_value": "1h30/40 coups + 30 min, +30 s/coup"
         },
         {
             "key": "field_fij_pointage",

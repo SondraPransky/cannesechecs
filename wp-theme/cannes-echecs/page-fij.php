@@ -85,7 +85,7 @@ get_header(); ?>
           </div>
           <!-- Catégories + Dotation fusionnées -->
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--bleu);margin-bottom:20px">Tournois par classement Elo</h3>
-          <div class="fij-cadence"><p class="fij-cadence-r"><span class="fij-cadence-l">Rondes</span><span class="fij-cadence-t fij-rondes-t"><?php echo esc_html(ce_opt('fij_rondes', '9 rondes homologuées FIDE')); ?></span></p><p class="fij-cadence-r"><span class="fij-cadence-l">Cadence</span><span class="fij-cadence-t"><?php echo esc_html(ce_opt('fij_cadence', '1h30 pour 40 coups, puis 30 min pour finir, avec 30 s ajoutées à chaque coup dès le 1er coup')); ?></span></p></div>
+          <div class="fij-cadence"><p class="fij-cadence-r"><span class="fij-cadence-l">Rondes</span><span class="fij-cadence-t fij-rondes-t"><?php echo esc_html(ce_opt('fij_rondes', '9 rondes homologuées FIDE')); ?></span></p><p class="fij-cadence-r"><span class="fij-cadence-l">Cadence</span><span class="fij-cadence-t"><?php echo esc_html(ce_opt('fij_cadence', '1h30/40 coups + 30 min, +30 s/coup')); ?></span></p></div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
 
             <!-- Open A -->
