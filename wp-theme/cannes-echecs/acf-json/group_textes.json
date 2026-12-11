@@ -12,140 +12,569 @@
       "message": "<p>Tous les textes du site, page par page et dans l'ordre de la page. Modifiez un texte puis cliquez sur <strong>Mettre à jour</strong>. Un champ vidé reprend le texte d'origine. Mise en forme : <code>*mots*</code> = mots en valeur (italique doré dans les titres), <code>**mots**</code> = gras, retour à la ligne = saut de ligne. Les tarifs, horaires, dates, l'équipe, le palmarès, le calendrier et les partenaires se modifient dans leurs propres pages de Réglages CE.</p>"
     },
     {
-      "key": "field_txt_tab_pied",
-      "label": "Pied de page (toutes les pages)",
+      "key": "field_txt_tab_accueil",
+      "label": "Accueil",
       "name": "",
       "type": "tab",
       "placement": "left",
       "endpoint": 0
     },
     {
-      "key": "field_txt_pied_274ef178",
-      "label": "3 Av. du Petit Juas, 06400 Cannes",
-      "name": "txt_pied_274ef178",
-      "type": "text",
-      "default_value": "3 Av. du Petit Juas, 06400 Cannes",
-      "placeholder": "3 Av. du Petit Juas, 06400 Cannes"
+      "key": "field_txt_s_c11a621ca5",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Cannes Échecs</h3>"
     },
     {
-      "key": "field_txt_pied_918cb771",
-      "label": "Le Club",
-      "name": "txt_pied_918cb771",
+      "key": "field_txt_accueil_a0247ce9",
+      "label": "Cannes *Échecs*",
+      "name": "txt_accueil_a0247ce9",
       "type": "text",
-      "default_value": "Le Club",
-      "placeholder": "Le Club"
+      "default_value": "Cannes *Échecs*",
+      "placeholder": "Cannes *Échecs*"
     },
     {
-      "key": "field_txt_pied_eba846fb",
-      "label": "Présentation",
-      "name": "txt_pied_eba846fb",
-      "type": "text",
-      "default_value": "Présentation",
-      "placeholder": "Présentation"
+      "key": "field_txt_s_27b5091b4d",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Festival International des Jeux</h3>"
     },
     {
-      "key": "field_txt_pied_d07c9d65",
-      "label": "Actualités",
-      "name": "txt_pied_d07c9d65",
-      "type": "text",
-      "default_value": "Actualités",
-      "placeholder": "Actualités"
+      "key": "field_txt_accueil_c77172fb",
+      "label": "Festival International\ndes *Jeux*",
+      "name": "txt_accueil_c77172fb",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Festival International\ndes *Jeux*",
+      "placeholder": "Festival International\ndes *Jeux*"
     },
     {
-      "key": "field_txt_pied_49098c06",
-      "label": "Agenda",
-      "name": "txt_pied_49098c06",
-      "type": "text",
-      "default_value": "Agenda",
-      "placeholder": "Agenda"
+      "key": "field_txt_accueil_5a74f896",
+      "label": "jours avant\nla ronde 1",
+      "name": "txt_accueil_5a74f896",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "jours avant\nla ronde 1",
+      "placeholder": "jours avant\nla ronde 1"
     },
     {
-      "key": "field_txt_pied_60fcabfa",
-      "label": "Adhésion",
-      "name": "txt_pied_60fcabfa",
-      "type": "text",
-      "default_value": "Adhésion",
-      "placeholder": "Adhésion"
+      "key": "field_txt_s_3ee9a82e95",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Rejoignez Cannes Échecs</h3>"
     },
     {
-      "key": "field_txt_pied_bbaff128",
-      "label": "Contact",
-      "name": "txt_pied_bbaff128",
-      "type": "text",
-      "default_value": "Contact",
-      "placeholder": "Contact"
+      "key": "field_txt_accueil_f7c98cd3",
+      "label": "Rejoignez\n*Cannes Échecs*",
+      "name": "txt_accueil_f7c98cd3",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Rejoignez\n*Cannes Échecs*",
+      "placeholder": "Rejoignez\n*Cannes Échecs*"
     },
     {
-      "key": "field_txt_pied_76868c4f",
-      "label": "Activités",
-      "name": "txt_pied_76868c4f",
-      "type": "text",
-      "default_value": "Activités",
-      "placeholder": "Activités"
+      "key": "field_txt_s_4aba473f57",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Cannes Échecs</h3>"
     },
     {
-      "key": "field_txt_pied_fbafacc3",
-      "label": "Cours & Formation",
-      "name": "txt_pied_fbafacc3",
+      "key": "field_txt_accueil_3741a804",
+      "label": "Club d'excellence depuis 1985",
+      "name": "txt_accueil_3741a804",
       "type": "text",
-      "default_value": "Cours & Formation",
-      "placeholder": "Cours & Formation"
+      "default_value": "Club d'excellence depuis 1985",
+      "placeholder": "Club d'excellence depuis 1985"
     },
     {
-      "key": "field_txt_pied_8a59e368",
-      "label": "Stages",
-      "name": "txt_pied_8a59e368",
-      "type": "text",
-      "default_value": "Stages",
-      "placeholder": "Stages"
+      "key": "field_txt_accueil_eec6852f",
+      "label": "Des cours pour enfants et adultes, des tournoi…",
+      "name": "txt_accueil_eec6852f",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Des cours pour enfants et adultes, des tournois toute la saison et une équipe jeunes",
+      "placeholder": "Des cours pour enfants et adultes, des tournois toute la saison et une équipe jeunes"
     },
     {
-      "key": "field_txt_pied_090777b0",
-      "label": "Scolaire",
-      "name": "txt_pied_090777b0",
+      "key": "field_txt_accueil_e5cbe099",
+      "label": "fois championne de France. Un club de plus de",
+      "name": "txt_accueil_e5cbe099",
       "type": "text",
-      "default_value": "Scolaire",
-      "placeholder": "Scolaire"
+      "default_value": "fois championne de France. Un club de plus de",
+      "placeholder": "fois championne de France. Un club de plus de"
     },
     {
-      "key": "field_txt_pied_9d78f066",
-      "label": "Tournois",
-      "name": "txt_pied_9d78f066",
+      "key": "field_txt_accueil_09705d44",
+      "label": "membres, en plein cœur de Cannes.",
+      "name": "txt_accueil_09705d44",
       "type": "text",
-      "default_value": "Tournois",
-      "placeholder": "Tournois"
+      "default_value": "membres, en plein cœur de Cannes.",
+      "placeholder": "membres, en plein cœur de Cannes."
     },
     {
-      "key": "field_txt_pied_54924189",
-      "label": "FIJ",
-      "name": "txt_pied_54924189",
+      "key": "field_txt_accueil_b441e8c9",
+      "label": "Rejoindre le club",
+      "name": "txt_accueil_b441e8c9",
       "type": "text",
-      "default_value": "FIJ",
-      "placeholder": "FIJ"
+      "default_value": "Rejoindre le club",
+      "placeholder": "Rejoindre le club"
     },
     {
-      "key": "field_txt_pied_90b91e65",
-      "label": "Cannes Échecs. Tous droits réservés.",
-      "name": "txt_pied_90b91e65",
+      "key": "field_txt_accueil_a8c17773",
+      "label": "Découvrir le club",
+      "name": "txt_accueil_a8c17773",
       "type": "text",
-      "default_value": "Cannes Échecs. Tous droits réservés.",
-      "placeholder": "Cannes Échecs. Tous droits réservés."
+      "default_value": "Découvrir le club",
+      "placeholder": "Découvrir le club"
     },
     {
-      "key": "field_txt_pied_6ba68484",
-      "label": "Mentions légales",
-      "name": "txt_pied_6ba68484",
+      "key": "field_txt_accueil_7adeec60",
+      "label": "Le club en une minute",
+      "name": "txt_accueil_7adeec60",
       "type": "text",
-      "default_value": "Mentions légales",
-      "placeholder": "Mentions légales"
+      "default_value": "Le club en une minute",
+      "placeholder": "Le club en une minute"
     },
     {
-      "key": "field_txt_pied_3db25c95",
-      "label": "Confidentialité",
-      "name": "txt_pied_3db25c95",
+      "key": "field_txt_accueil_894bf915",
+      "label": "Festival International des Jeux",
+      "name": "txt_accueil_894bf915",
       "type": "text",
-      "default_value": "Confidentialité",
-      "placeholder": "Confidentialité"
+      "default_value": "Festival International des Jeux",
+      "placeholder": "Festival International des Jeux"
+    },
+    {
+      "key": "field_txt_s_71897fec19",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Festival International des Jeux</h3>"
+    },
+    {
+      "key": "field_txt_accueil_ac66d7ab",
+      "label": "Ouverture des inscriptions dans",
+      "name": "txt_accueil_ac66d7ab",
+      "type": "text",
+      "default_value": "Ouverture des inscriptions dans",
+      "placeholder": "Ouverture des inscriptions dans"
+    },
+    {
+      "key": "field_txt_accueil_d828e6c3",
+      "label": "Jours",
+      "name": "txt_accueil_d828e6c3",
+      "type": "text",
+      "default_value": "Jours",
+      "placeholder": "Jours"
+    },
+    {
+      "key": "field_txt_accueil_2618187b",
+      "label": "Heures",
+      "name": "txt_accueil_2618187b",
+      "type": "text",
+      "default_value": "Heures",
+      "placeholder": "Heures"
+    },
+    {
+      "key": "field_txt_accueil_78d811e9",
+      "label": "Min",
+      "name": "txt_accueil_78d811e9",
+      "type": "text",
+      "default_value": "Min",
+      "placeholder": "Min"
+    },
+    {
+      "key": "field_txt_accueil_7e5f04ab",
+      "label": "Découvrir le FIJ",
+      "name": "txt_accueil_7e5f04ab",
+      "type": "text",
+      "default_value": "Découvrir le FIJ",
+      "placeholder": "Découvrir le FIJ"
+    },
+    {
+      "key": "field_txt_accueil_77f10fba",
+      "label": "100 000+",
+      "name": "txt_accueil_77f10fba",
+      "type": "text",
+      "default_value": "100 000+",
+      "placeholder": "100 000+"
+    },
+    {
+      "key": "field_txt_accueil_d4862e2c",
+      "label": "visiteurs FIJ",
+      "name": "txt_accueil_d4862e2c",
+      "type": "text",
+      "default_value": "visiteurs FIJ",
+      "placeholder": "visiteurs FIJ"
+    },
+    {
+      "key": "field_txt_accueil_a30cd012",
+      "label": "A · B · C",
+      "name": "txt_accueil_a30cd012",
+      "type": "text",
+      "default_value": "A · B · C",
+      "placeholder": "A · B · C"
+    },
+    {
+      "key": "field_txt_accueil_f634bdf4",
+      "label": "tournois par Elo",
+      "name": "txt_accueil_f634bdf4",
+      "type": "text",
+      "default_value": "tournois par Elo",
+      "placeholder": "tournois par Elo"
+    },
+    {
+      "key": "field_txt_accueil_d3ea5c3e",
+      "label": "Membres actifs",
+      "name": "txt_accueil_d3ea5c3e",
+      "type": "text",
+      "default_value": "Membres actifs",
+      "placeholder": "Membres actifs"
+    },
+    {
+      "key": "field_txt_accueil_294d0e60",
+      "label": "Champion de France Jeunes",
+      "name": "txt_accueil_294d0e60",
+      "type": "text",
+      "default_value": "Champion de France Jeunes",
+      "placeholder": "Champion de France Jeunes"
+    },
+    {
+      "key": "field_txt_accueil_c799eb9b",
+      "label": "Ans d'intervention scolaire",
+      "name": "txt_accueil_c799eb9b",
+      "type": "text",
+      "default_value": "Ans d'intervention scolaire",
+      "placeholder": "Ans d'intervention scolaire"
+    },
+    {
+      "key": "field_txt_accueil_94b0470f",
+      "label": "FFE",
+      "name": "txt_accueil_94b0470f",
+      "type": "text",
+      "default_value": "FFE",
+      "placeholder": "FFE"
+    },
+    {
+      "key": "field_txt_accueil_c17bec59",
+      "label": "Label Club Formateur",
+      "name": "txt_accueil_c17bec59",
+      "type": "text",
+      "default_value": "Label Club Formateur",
+      "placeholder": "Label Club Formateur"
+    },
+    {
+      "key": "field_txt_s_c3eabf4314",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Dernières actualités</h3>"
+    },
+    {
+      "key": "field_txt_accueil_eeff7cc5",
+      "label": "Dernières actualités",
+      "name": "txt_accueil_eeff7cc5",
+      "type": "text",
+      "default_value": "Dernières actualités",
+      "placeholder": "Dernières actualités"
+    },
+    {
+      "key": "field_txt_accueil_6c313eb0",
+      "label": "Toutes les actualités",
+      "name": "txt_accueil_6c313eb0",
+      "type": "text",
+      "default_value": "Toutes les actualités",
+      "placeholder": "Toutes les actualités"
+    },
+    {
+      "key": "field_txt_s_04fd371fe0",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Festival International des Jeux</h3>"
+    },
+    {
+      "key": "field_txt_accueil_9e31b0e5",
+      "label": "Open A",
+      "name": "txt_accueil_9e31b0e5",
+      "type": "text",
+      "default_value": "Open A",
+      "placeholder": "Open A"
+    },
+    {
+      "key": "field_txt_accueil_87a930e3",
+      "label": "Open B",
+      "name": "txt_accueil_87a930e3",
+      "type": "text",
+      "default_value": "Open B",
+      "placeholder": "Open B"
+    },
+    {
+      "key": "field_txt_accueil_92b83ccd",
+      "label": "Open C",
+      "name": "txt_accueil_92b83ccd",
+      "type": "text",
+      "default_value": "Open C",
+      "placeholder": "Open C"
+    },
+    {
+      "key": "field_txt_accueil_d1996828",
+      "label": "Rondes",
+      "name": "txt_accueil_d1996828",
+      "type": "text",
+      "default_value": "Rondes",
+      "placeholder": "Rondes"
+    },
+    {
+      "key": "field_txt_accueil_bce431d0",
+      "label": "Cadence",
+      "name": "txt_accueil_bce431d0",
+      "type": "text",
+      "default_value": "Cadence",
+      "placeholder": "Cadence"
+    },
+    {
+      "key": "field_txt_accueil_95bf130c",
+      "label": "Programme, tarifs et inscrits sur la page du FIJ",
+      "name": "txt_accueil_95bf130c",
+      "type": "text",
+      "default_value": "Programme, tarifs et inscrits sur la page du FIJ",
+      "placeholder": "Programme, tarifs et inscrits sur la page du FIJ"
+    },
+    {
+      "key": "field_txt_accueil_29d88d1c",
+      "label": "S'inscrire",
+      "name": "txt_accueil_29d88d1c",
+      "type": "text",
+      "default_value": "S'inscrire",
+      "placeholder": "S'inscrire"
+    },
+    {
+      "key": "field_txt_accueil_f4f2f9ff",
+      "label": "Apprendre, jouer, progresser",
+      "name": "txt_accueil_f4f2f9ff",
+      "type": "text",
+      "default_value": "Apprendre, jouer, progresser",
+      "placeholder": "Apprendre, jouer, progresser"
+    },
+    {
+      "key": "field_txt_s_9196093bf2",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Apprendre, jouer, progresser</h3>"
+    },
+    {
+      "key": "field_txt_accueil_cf69f3d9",
+      "label": "Des cours pour tous",
+      "name": "txt_accueil_cf69f3d9",
+      "type": "text",
+      "default_value": "Des cours pour tous",
+      "placeholder": "Des cours pour tous"
+    },
+    {
+      "key": "field_txt_accueil_eb1fbb72",
+      "label": "Du Pitchounet de 4 ans à l'adulte confirmé, un…",
+      "name": "txt_accueil_eb1fbb72",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Du Pitchounet de 4 ans à l'adulte confirmé, un groupe adapté à chaque âge et chaque niveau.",
+      "placeholder": "Du Pitchounet de 4 ans à l'adulte confirmé, un groupe adapté à chaque âge et chaque niveau."
+    },
+    {
+      "key": "field_txt_s_a498a5c3a9",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Des cours pour tous</h3>"
+    },
+    {
+      "key": "field_txt_accueil_7778f81d",
+      "label": "Voir les cours",
+      "name": "txt_accueil_7778f81d",
+      "type": "text",
+      "default_value": "Voir les cours",
+      "placeholder": "Voir les cours"
+    },
+    {
+      "key": "field_txt_accueil_a1132cd7",
+      "label": "Les échecs à l'école",
+      "name": "txt_accueil_a1132cd7",
+      "type": "text",
+      "default_value": "Les échecs à l'école",
+      "placeholder": "Les échecs à l'école"
+    },
+    {
+      "key": "field_txt_accueil_9fb99af7",
+      "label": "Plus de trente ans d'interventions dans les éc…",
+      "name": "txt_accueil_9fb99af7",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Plus de trente ans d'interventions dans les écoles, en partenariat avec l'Éducation nationale.",
+      "placeholder": "Plus de trente ans d'interventions dans les écoles, en partenariat avec l'Éducation nationale."
+    },
+    {
+      "key": "field_txt_s_8c7c469d89",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Les échecs à l'école</h3>"
+    },
+    {
+      "key": "field_txt_accueil_ef28bb9d",
+      "label": "Voir le scolaire",
+      "name": "txt_accueil_ef28bb9d",
+      "type": "text",
+      "default_value": "Voir le scolaire",
+      "placeholder": "Voir le scolaire"
+    },
+    {
+      "key": "field_txt_accueil_87846032",
+      "label": "La compétition",
+      "name": "txt_accueil_87846032",
+      "type": "text",
+      "default_value": "La compétition",
+      "placeholder": "La compétition"
+    },
+    {
+      "key": "field_txt_accueil_d6dcb60a",
+      "label": "Tournois PICO, rapides, compétitions FFE : nos…",
+      "name": "txt_accueil_d6dcb60a",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Tournois PICO, rapides, compétitions FFE : nos jeunes visent les titres nationaux.",
+      "placeholder": "Tournois PICO, rapides, compétitions FFE : nos jeunes visent les titres nationaux."
+    },
+    {
+      "key": "field_txt_s_64a1ab67db",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">La compétition</h3>"
+    },
+    {
+      "key": "field_txt_accueil_e8c8cb61",
+      "label": "Voir le palmarès",
+      "name": "txt_accueil_e8c8cb61",
+      "type": "text",
+      "default_value": "Voir le palmarès",
+      "placeholder": "Voir le palmarès"
+    },
+    {
+      "key": "field_txt_accueil_7df358c5",
+      "label": "Le Festival International des Jeux",
+      "name": "txt_accueil_7df358c5",
+      "type": "text",
+      "default_value": "Le Festival International des Jeux",
+      "placeholder": "Le Festival International des Jeux"
+    },
+    {
+      "key": "field_txt_s_d1c6d07243",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Le Festival International des Jeux</h3>"
+    },
+    {
+      "key": "field_txt_accueil_196d4b21",
+      "label": "Chaque février, le club organise les tournois…",
+      "name": "txt_accueil_196d4b21",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Chaque février, le club organise les tournois d'échecs du FIJ au Palais des Festivals.",
+      "placeholder": "Chaque février, le club organise les tournois d'échecs du FIJ au Palais des Festivals."
+    },
+    {
+      "key": "field_txt_accueil_7e5f04ab_2",
+      "label": "Découvrir le FIJ",
+      "name": "txt_accueil_7e5f04ab_2",
+      "type": "text",
+      "default_value": "Découvrir le FIJ",
+      "placeholder": "Découvrir le FIJ"
+    },
+    {
+      "key": "field_txt_accueil_01fd6600",
+      "label": "Inscription en ligne sécurisée via HelloAsso.…",
+      "name": "txt_accueil_01fd6600",
+      "type": "text",
+      "default_value": "Inscription en ligne sécurisée via HelloAsso. Dès",
+      "placeholder": "Inscription en ligne sécurisée via HelloAsso. Dès"
+    },
+    {
+      "key": "field_txt_accueil_606d8902",
+      "label": "/an, licence FFE incluse. Tous niveaux, tous â…",
+      "name": "txt_accueil_606d8902",
+      "type": "text",
+      "default_value": "/an, licence FFE incluse. Tous niveaux, tous âges.",
+      "placeholder": "/an, licence FFE incluse. Tous niveaux, tous âges."
+    },
+    {
+      "key": "field_txt_s_48476c5163",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Rejoignez Cannes Échecs</h3>"
+    },
+    {
+      "key": "field_txt_accueil_220e1ede",
+      "label": "S'inscrire maintenant",
+      "name": "txt_accueil_220e1ede",
+      "type": "text",
+      "default_value": "S'inscrire maintenant",
+      "placeholder": "S'inscrire maintenant"
+    },
+    {
+      "key": "field_txt_accueil_a8c17773_2",
+      "label": "Découvrir le club",
+      "name": "txt_accueil_a8c17773_2",
+      "type": "text",
+      "default_value": "Découvrir le club",
+      "placeholder": "Découvrir le club"
+    },
+    {
+      "key": "field_txt_accueil_c3a33f0a",
+      "label": "Paiement sécurisé, confirmation immédiate, ann…",
+      "name": "txt_accueil_c3a33f0a",
+      "type": "text",
+      "default_value": "Paiement sécurisé, confirmation immédiate, annulation possible.",
+      "placeholder": "Paiement sécurisé, confirmation immédiate, annulation possible."
     },
     {
       "key": "field_txt_tab_club",
@@ -3747,569 +4176,140 @@
       "placeholder": "Les Cannois en tournoi"
     },
     {
-      "key": "field_txt_tab_accueil",
-      "label": "Accueil",
+      "key": "field_txt_tab_pied",
+      "label": "Pied de page (toutes les pages)",
       "name": "",
       "type": "tab",
       "placement": "left",
       "endpoint": 0
     },
     {
-      "key": "field_txt_s_c11a621ca5",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Cannes Échecs</h3>"
-    },
-    {
-      "key": "field_txt_accueil_a0247ce9",
-      "label": "Cannes *Échecs*",
-      "name": "txt_accueil_a0247ce9",
+      "key": "field_txt_pied_274ef178",
+      "label": "3 Av. du Petit Juas, 06400 Cannes",
+      "name": "txt_pied_274ef178",
       "type": "text",
-      "default_value": "Cannes *Échecs*",
-      "placeholder": "Cannes *Échecs*"
+      "default_value": "3 Av. du Petit Juas, 06400 Cannes",
+      "placeholder": "3 Av. du Petit Juas, 06400 Cannes"
     },
     {
-      "key": "field_txt_s_27b5091b4d",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Festival International des Jeux</h3>"
-    },
-    {
-      "key": "field_txt_accueil_c77172fb",
-      "label": "Festival International\ndes *Jeux*",
-      "name": "txt_accueil_c77172fb",
-      "type": "textarea",
-      "rows": 1,
-      "new_lines": "",
-      "default_value": "Festival International\ndes *Jeux*",
-      "placeholder": "Festival International\ndes *Jeux*"
-    },
-    {
-      "key": "field_txt_accueil_5a74f896",
-      "label": "jours avant\nla ronde 1",
-      "name": "txt_accueil_5a74f896",
-      "type": "textarea",
-      "rows": 1,
-      "new_lines": "",
-      "default_value": "jours avant\nla ronde 1",
-      "placeholder": "jours avant\nla ronde 1"
-    },
-    {
-      "key": "field_txt_s_3ee9a82e95",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Rejoignez Cannes Échecs</h3>"
-    },
-    {
-      "key": "field_txt_accueil_f7c98cd3",
-      "label": "Rejoignez\n*Cannes Échecs*",
-      "name": "txt_accueil_f7c98cd3",
-      "type": "textarea",
-      "rows": 1,
-      "new_lines": "",
-      "default_value": "Rejoignez\n*Cannes Échecs*",
-      "placeholder": "Rejoignez\n*Cannes Échecs*"
-    },
-    {
-      "key": "field_txt_s_4aba473f57",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Cannes Échecs</h3>"
-    },
-    {
-      "key": "field_txt_accueil_3741a804",
-      "label": "Club d'excellence depuis 1985",
-      "name": "txt_accueil_3741a804",
+      "key": "field_txt_pied_918cb771",
+      "label": "Le Club",
+      "name": "txt_pied_918cb771",
       "type": "text",
-      "default_value": "Club d'excellence depuis 1985",
-      "placeholder": "Club d'excellence depuis 1985"
+      "default_value": "Le Club",
+      "placeholder": "Le Club"
     },
     {
-      "key": "field_txt_accueil_eec6852f",
-      "label": "Des cours pour enfants et adultes, des tournoi…",
-      "name": "txt_accueil_eec6852f",
-      "type": "textarea",
-      "rows": 1,
-      "new_lines": "",
-      "default_value": "Des cours pour enfants et adultes, des tournois toute la saison et une équipe jeunes",
-      "placeholder": "Des cours pour enfants et adultes, des tournois toute la saison et une équipe jeunes"
-    },
-    {
-      "key": "field_txt_accueil_e5cbe099",
-      "label": "fois championne de France. Un club de plus de",
-      "name": "txt_accueil_e5cbe099",
+      "key": "field_txt_pied_eba846fb",
+      "label": "Présentation",
+      "name": "txt_pied_eba846fb",
       "type": "text",
-      "default_value": "fois championne de France. Un club de plus de",
-      "placeholder": "fois championne de France. Un club de plus de"
+      "default_value": "Présentation",
+      "placeholder": "Présentation"
     },
     {
-      "key": "field_txt_accueil_09705d44",
-      "label": "membres, en plein cœur de Cannes.",
-      "name": "txt_accueil_09705d44",
+      "key": "field_txt_pied_d07c9d65",
+      "label": "Actualités",
+      "name": "txt_pied_d07c9d65",
       "type": "text",
-      "default_value": "membres, en plein cœur de Cannes.",
-      "placeholder": "membres, en plein cœur de Cannes."
+      "default_value": "Actualités",
+      "placeholder": "Actualités"
     },
     {
-      "key": "field_txt_accueil_b441e8c9",
-      "label": "Rejoindre le club",
-      "name": "txt_accueil_b441e8c9",
+      "key": "field_txt_pied_49098c06",
+      "label": "Agenda",
+      "name": "txt_pied_49098c06",
       "type": "text",
-      "default_value": "Rejoindre le club",
-      "placeholder": "Rejoindre le club"
+      "default_value": "Agenda",
+      "placeholder": "Agenda"
     },
     {
-      "key": "field_txt_accueil_a8c17773",
-      "label": "Découvrir le club",
-      "name": "txt_accueil_a8c17773",
+      "key": "field_txt_pied_60fcabfa",
+      "label": "Adhésion",
+      "name": "txt_pied_60fcabfa",
       "type": "text",
-      "default_value": "Découvrir le club",
-      "placeholder": "Découvrir le club"
+      "default_value": "Adhésion",
+      "placeholder": "Adhésion"
     },
     {
-      "key": "field_txt_accueil_7adeec60",
-      "label": "Le club en une minute",
-      "name": "txt_accueil_7adeec60",
+      "key": "field_txt_pied_bbaff128",
+      "label": "Contact",
+      "name": "txt_pied_bbaff128",
       "type": "text",
-      "default_value": "Le club en une minute",
-      "placeholder": "Le club en une minute"
+      "default_value": "Contact",
+      "placeholder": "Contact"
     },
     {
-      "key": "field_txt_accueil_894bf915",
-      "label": "Festival International des Jeux",
-      "name": "txt_accueil_894bf915",
+      "key": "field_txt_pied_76868c4f",
+      "label": "Activités",
+      "name": "txt_pied_76868c4f",
       "type": "text",
-      "default_value": "Festival International des Jeux",
-      "placeholder": "Festival International des Jeux"
+      "default_value": "Activités",
+      "placeholder": "Activités"
     },
     {
-      "key": "field_txt_s_71897fec19",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Festival International des Jeux</h3>"
-    },
-    {
-      "key": "field_txt_accueil_ac66d7ab",
-      "label": "Ouverture des inscriptions dans",
-      "name": "txt_accueil_ac66d7ab",
+      "key": "field_txt_pied_fbafacc3",
+      "label": "Cours & Formation",
+      "name": "txt_pied_fbafacc3",
       "type": "text",
-      "default_value": "Ouverture des inscriptions dans",
-      "placeholder": "Ouverture des inscriptions dans"
+      "default_value": "Cours & Formation",
+      "placeholder": "Cours & Formation"
     },
     {
-      "key": "field_txt_accueil_d828e6c3",
-      "label": "Jours",
-      "name": "txt_accueil_d828e6c3",
+      "key": "field_txt_pied_8a59e368",
+      "label": "Stages",
+      "name": "txt_pied_8a59e368",
       "type": "text",
-      "default_value": "Jours",
-      "placeholder": "Jours"
+      "default_value": "Stages",
+      "placeholder": "Stages"
     },
     {
-      "key": "field_txt_accueil_2618187b",
-      "label": "Heures",
-      "name": "txt_accueil_2618187b",
+      "key": "field_txt_pied_090777b0",
+      "label": "Scolaire",
+      "name": "txt_pied_090777b0",
       "type": "text",
-      "default_value": "Heures",
-      "placeholder": "Heures"
+      "default_value": "Scolaire",
+      "placeholder": "Scolaire"
     },
     {
-      "key": "field_txt_accueil_78d811e9",
-      "label": "Min",
-      "name": "txt_accueil_78d811e9",
+      "key": "field_txt_pied_9d78f066",
+      "label": "Tournois",
+      "name": "txt_pied_9d78f066",
       "type": "text",
-      "default_value": "Min",
-      "placeholder": "Min"
+      "default_value": "Tournois",
+      "placeholder": "Tournois"
     },
     {
-      "key": "field_txt_accueil_7e5f04ab",
-      "label": "Découvrir le FIJ",
-      "name": "txt_accueil_7e5f04ab",
+      "key": "field_txt_pied_54924189",
+      "label": "FIJ",
+      "name": "txt_pied_54924189",
       "type": "text",
-      "default_value": "Découvrir le FIJ",
-      "placeholder": "Découvrir le FIJ"
+      "default_value": "FIJ",
+      "placeholder": "FIJ"
     },
     {
-      "key": "field_txt_accueil_77f10fba",
-      "label": "100 000+",
-      "name": "txt_accueil_77f10fba",
+      "key": "field_txt_pied_90b91e65",
+      "label": "Cannes Échecs. Tous droits réservés.",
+      "name": "txt_pied_90b91e65",
       "type": "text",
-      "default_value": "100 000+",
-      "placeholder": "100 000+"
+      "default_value": "Cannes Échecs. Tous droits réservés.",
+      "placeholder": "Cannes Échecs. Tous droits réservés."
     },
     {
-      "key": "field_txt_accueil_d4862e2c",
-      "label": "visiteurs FIJ",
-      "name": "txt_accueil_d4862e2c",
+      "key": "field_txt_pied_6ba68484",
+      "label": "Mentions légales",
+      "name": "txt_pied_6ba68484",
       "type": "text",
-      "default_value": "visiteurs FIJ",
-      "placeholder": "visiteurs FIJ"
+      "default_value": "Mentions légales",
+      "placeholder": "Mentions légales"
     },
     {
-      "key": "field_txt_accueil_a30cd012",
-      "label": "A · B · C",
-      "name": "txt_accueil_a30cd012",
+      "key": "field_txt_pied_3db25c95",
+      "label": "Confidentialité",
+      "name": "txt_pied_3db25c95",
       "type": "text",
-      "default_value": "A · B · C",
-      "placeholder": "A · B · C"
-    },
-    {
-      "key": "field_txt_accueil_f634bdf4",
-      "label": "tournois par Elo",
-      "name": "txt_accueil_f634bdf4",
-      "type": "text",
-      "default_value": "tournois par Elo",
-      "placeholder": "tournois par Elo"
-    },
-    {
-      "key": "field_txt_accueil_d3ea5c3e",
-      "label": "Membres actifs",
-      "name": "txt_accueil_d3ea5c3e",
-      "type": "text",
-      "default_value": "Membres actifs",
-      "placeholder": "Membres actifs"
-    },
-    {
-      "key": "field_txt_accueil_294d0e60",
-      "label": "Champion de France Jeunes",
-      "name": "txt_accueil_294d0e60",
-      "type": "text",
-      "default_value": "Champion de France Jeunes",
-      "placeholder": "Champion de France Jeunes"
-    },
-    {
-      "key": "field_txt_accueil_c799eb9b",
-      "label": "Ans d'intervention scolaire",
-      "name": "txt_accueil_c799eb9b",
-      "type": "text",
-      "default_value": "Ans d'intervention scolaire",
-      "placeholder": "Ans d'intervention scolaire"
-    },
-    {
-      "key": "field_txt_accueil_94b0470f",
-      "label": "FFE",
-      "name": "txt_accueil_94b0470f",
-      "type": "text",
-      "default_value": "FFE",
-      "placeholder": "FFE"
-    },
-    {
-      "key": "field_txt_accueil_c17bec59",
-      "label": "Label Club Formateur",
-      "name": "txt_accueil_c17bec59",
-      "type": "text",
-      "default_value": "Label Club Formateur",
-      "placeholder": "Label Club Formateur"
-    },
-    {
-      "key": "field_txt_s_c3eabf4314",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Dernières actualités</h3>"
-    },
-    {
-      "key": "field_txt_accueil_eeff7cc5",
-      "label": "Dernières actualités",
-      "name": "txt_accueil_eeff7cc5",
-      "type": "text",
-      "default_value": "Dernières actualités",
-      "placeholder": "Dernières actualités"
-    },
-    {
-      "key": "field_txt_accueil_6c313eb0",
-      "label": "Toutes les actualités",
-      "name": "txt_accueil_6c313eb0",
-      "type": "text",
-      "default_value": "Toutes les actualités",
-      "placeholder": "Toutes les actualités"
-    },
-    {
-      "key": "field_txt_s_04fd371fe0",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Festival International des Jeux</h3>"
-    },
-    {
-      "key": "field_txt_accueil_9e31b0e5",
-      "label": "Open A",
-      "name": "txt_accueil_9e31b0e5",
-      "type": "text",
-      "default_value": "Open A",
-      "placeholder": "Open A"
-    },
-    {
-      "key": "field_txt_accueil_87a930e3",
-      "label": "Open B",
-      "name": "txt_accueil_87a930e3",
-      "type": "text",
-      "default_value": "Open B",
-      "placeholder": "Open B"
-    },
-    {
-      "key": "field_txt_accueil_92b83ccd",
-      "label": "Open C",
-      "name": "txt_accueil_92b83ccd",
-      "type": "text",
-      "default_value": "Open C",
-      "placeholder": "Open C"
-    },
-    {
-      "key": "field_txt_accueil_d1996828",
-      "label": "Rondes",
-      "name": "txt_accueil_d1996828",
-      "type": "text",
-      "default_value": "Rondes",
-      "placeholder": "Rondes"
-    },
-    {
-      "key": "field_txt_accueil_bce431d0",
-      "label": "Cadence",
-      "name": "txt_accueil_bce431d0",
-      "type": "text",
-      "default_value": "Cadence",
-      "placeholder": "Cadence"
-    },
-    {
-      "key": "field_txt_accueil_95bf130c",
-      "label": "Programme, tarifs et inscrits sur la page du FIJ",
-      "name": "txt_accueil_95bf130c",
-      "type": "text",
-      "default_value": "Programme, tarifs et inscrits sur la page du FIJ",
-      "placeholder": "Programme, tarifs et inscrits sur la page du FIJ"
-    },
-    {
-      "key": "field_txt_accueil_29d88d1c",
-      "label": "S'inscrire",
-      "name": "txt_accueil_29d88d1c",
-      "type": "text",
-      "default_value": "S'inscrire",
-      "placeholder": "S'inscrire"
-    },
-    {
-      "key": "field_txt_accueil_f4f2f9ff",
-      "label": "Apprendre, jouer, progresser",
-      "name": "txt_accueil_f4f2f9ff",
-      "type": "text",
-      "default_value": "Apprendre, jouer, progresser",
-      "placeholder": "Apprendre, jouer, progresser"
-    },
-    {
-      "key": "field_txt_s_9196093bf2",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Apprendre, jouer, progresser</h3>"
-    },
-    {
-      "key": "field_txt_accueil_cf69f3d9",
-      "label": "Des cours pour tous",
-      "name": "txt_accueil_cf69f3d9",
-      "type": "text",
-      "default_value": "Des cours pour tous",
-      "placeholder": "Des cours pour tous"
-    },
-    {
-      "key": "field_txt_accueil_eb1fbb72",
-      "label": "Du Pitchounet de 4 ans à l'adulte confirmé, un…",
-      "name": "txt_accueil_eb1fbb72",
-      "type": "textarea",
-      "rows": 2,
-      "new_lines": "",
-      "default_value": "Du Pitchounet de 4 ans à l'adulte confirmé, un groupe adapté à chaque âge et chaque niveau.",
-      "placeholder": "Du Pitchounet de 4 ans à l'adulte confirmé, un groupe adapté à chaque âge et chaque niveau."
-    },
-    {
-      "key": "field_txt_s_a498a5c3a9",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Des cours pour tous</h3>"
-    },
-    {
-      "key": "field_txt_accueil_7778f81d",
-      "label": "Voir les cours",
-      "name": "txt_accueil_7778f81d",
-      "type": "text",
-      "default_value": "Voir les cours",
-      "placeholder": "Voir les cours"
-    },
-    {
-      "key": "field_txt_accueil_a1132cd7",
-      "label": "Les échecs à l'école",
-      "name": "txt_accueil_a1132cd7",
-      "type": "text",
-      "default_value": "Les échecs à l'école",
-      "placeholder": "Les échecs à l'école"
-    },
-    {
-      "key": "field_txt_accueil_9fb99af7",
-      "label": "Plus de trente ans d'interventions dans les éc…",
-      "name": "txt_accueil_9fb99af7",
-      "type": "textarea",
-      "rows": 2,
-      "new_lines": "",
-      "default_value": "Plus de trente ans d'interventions dans les écoles, en partenariat avec l'Éducation nationale.",
-      "placeholder": "Plus de trente ans d'interventions dans les écoles, en partenariat avec l'Éducation nationale."
-    },
-    {
-      "key": "field_txt_s_8c7c469d89",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Les échecs à l'école</h3>"
-    },
-    {
-      "key": "field_txt_accueil_ef28bb9d",
-      "label": "Voir le scolaire",
-      "name": "txt_accueil_ef28bb9d",
-      "type": "text",
-      "default_value": "Voir le scolaire",
-      "placeholder": "Voir le scolaire"
-    },
-    {
-      "key": "field_txt_accueil_87846032",
-      "label": "La compétition",
-      "name": "txt_accueil_87846032",
-      "type": "text",
-      "default_value": "La compétition",
-      "placeholder": "La compétition"
-    },
-    {
-      "key": "field_txt_accueil_d6dcb60a",
-      "label": "Tournois PICO, rapides, compétitions FFE : nos…",
-      "name": "txt_accueil_d6dcb60a",
-      "type": "textarea",
-      "rows": 1,
-      "new_lines": "",
-      "default_value": "Tournois PICO, rapides, compétitions FFE : nos jeunes visent les titres nationaux.",
-      "placeholder": "Tournois PICO, rapides, compétitions FFE : nos jeunes visent les titres nationaux."
-    },
-    {
-      "key": "field_txt_s_64a1ab67db",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">La compétition</h3>"
-    },
-    {
-      "key": "field_txt_accueil_e8c8cb61",
-      "label": "Voir le palmarès",
-      "name": "txt_accueil_e8c8cb61",
-      "type": "text",
-      "default_value": "Voir le palmarès",
-      "placeholder": "Voir le palmarès"
-    },
-    {
-      "key": "field_txt_accueil_7df358c5",
-      "label": "Le Festival International des Jeux",
-      "name": "txt_accueil_7df358c5",
-      "type": "text",
-      "default_value": "Le Festival International des Jeux",
-      "placeholder": "Le Festival International des Jeux"
-    },
-    {
-      "key": "field_txt_s_d1c6d07243",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Le Festival International des Jeux</h3>"
-    },
-    {
-      "key": "field_txt_accueil_196d4b21",
-      "label": "Chaque février, le club organise les tournois…",
-      "name": "txt_accueil_196d4b21",
-      "type": "textarea",
-      "rows": 1,
-      "new_lines": "",
-      "default_value": "Chaque février, le club organise les tournois d'échecs du FIJ au Palais des Festivals.",
-      "placeholder": "Chaque février, le club organise les tournois d'échecs du FIJ au Palais des Festivals."
-    },
-    {
-      "key": "field_txt_accueil_7e5f04ab_2",
-      "label": "Découvrir le FIJ",
-      "name": "txt_accueil_7e5f04ab_2",
-      "type": "text",
-      "default_value": "Découvrir le FIJ",
-      "placeholder": "Découvrir le FIJ"
-    },
-    {
-      "key": "field_txt_accueil_01fd6600",
-      "label": "Inscription en ligne sécurisée via HelloAsso.…",
-      "name": "txt_accueil_01fd6600",
-      "type": "text",
-      "default_value": "Inscription en ligne sécurisée via HelloAsso. Dès",
-      "placeholder": "Inscription en ligne sécurisée via HelloAsso. Dès"
-    },
-    {
-      "key": "field_txt_accueil_606d8902",
-      "label": "/an, licence FFE incluse. Tous niveaux, tous â…",
-      "name": "txt_accueil_606d8902",
-      "type": "text",
-      "default_value": "/an, licence FFE incluse. Tous niveaux, tous âges.",
-      "placeholder": "/an, licence FFE incluse. Tous niveaux, tous âges."
-    },
-    {
-      "key": "field_txt_s_48476c5163",
-      "label": "",
-      "name": "",
-      "type": "message",
-      "new_lines": "",
-      "esc_html": 0,
-      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Rejoignez Cannes Échecs</h3>"
-    },
-    {
-      "key": "field_txt_accueil_220e1ede",
-      "label": "S'inscrire maintenant",
-      "name": "txt_accueil_220e1ede",
-      "type": "text",
-      "default_value": "S'inscrire maintenant",
-      "placeholder": "S'inscrire maintenant"
-    },
-    {
-      "key": "field_txt_accueil_a8c17773_2",
-      "label": "Découvrir le club",
-      "name": "txt_accueil_a8c17773_2",
-      "type": "text",
-      "default_value": "Découvrir le club",
-      "placeholder": "Découvrir le club"
-    },
-    {
-      "key": "field_txt_accueil_c3a33f0a",
-      "label": "Paiement sécurisé, confirmation immédiate, ann…",
-      "name": "txt_accueil_c3a33f0a",
-      "type": "text",
-      "default_value": "Paiement sécurisé, confirmation immédiate, annulation possible.",
-      "placeholder": "Paiement sécurisé, confirmation immédiate, annulation possible."
+      "default_value": "Confidentialité",
+      "placeholder": "Confidentialité"
     }
   ],
   "location": [
@@ -4327,5 +4327,5 @@
   "label_placement": "top",
   "instruction_placement": "label",
   "active": true,
-  "modified": 1796975523
+  "modified": 1796976830
 }

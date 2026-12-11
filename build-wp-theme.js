@@ -447,7 +447,8 @@ function ecrireTextes() {
   fs.writeFileSync(path.join(THEME, 'inc', 'textes-defaut.php'), php + '];\n');
   const fields = [{ key: 'field_txt_aide', label: '', name: '', type: 'message', new_lines: '', esc_html: 0,
     message: "<p>Tous les textes du site, page par page et dans l'ordre de la page. Modifiez un texte puis cliquez sur <strong>Mettre à jour</strong>. Un champ vidé reprend le texte d'origine. Mise en forme : <code>*mots*</code> = mots en valeur (italique doré dans les titres), <code>**mots**</code> = gras, retour à la ligne = saut de ligne. Les tarifs, horaires, dates, l'équipe, le palmarès, le calendrier et les partenaires se modifient dans leurs propres pages de Réglages CE.</p>" }];
-  for (const [page, items] of Object.entries(TEXTES)) {
+  const ORDRE = Object.keys(NOMS);
+  for (const [page, items] of Object.entries(TEXTES).sort((x, y) => ORDRE.indexOf(x[0]) - ORDRE.indexOf(y[0]))) {
     if (!items.length) continue;
     fields.push({ key: 'field_txt_tab_' + page, label: NOMS[page] || page, name: '', type: 'tab', placement: 'left', endpoint: 0 });
     let sect = null; const deja = new Set();

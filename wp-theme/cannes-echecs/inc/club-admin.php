@@ -303,10 +303,15 @@ function ce_fij_nb_inscrits(string $url): int {
 // Menu Réglages CE rangé par usage : contenu du quotidien d'abord, réglages techniques à la fin
 add_action('admin_menu', function () {
     global $submenu;
-    if (empty($submenu['reglages-ce'])) return;
+    // Avec « redirect », ACF range les sous-pages sous le slug de la première : on cherche le bon groupe.
+    $parent = null;
+    foreach ((array) $submenu as $cle => $items) {
+        foreach ((array) $items as $it) { if (($it[2] ?? '') === 'textes-pages') { $parent = $cle; break 2; } }
+    }
+    if ($parent === null) return;
     $ordre = ['reglages-ce', 'encart-accueil', 'calendrier', 'textes-pages', 'tarifs-cours', 'infos-club',
               'reglages-fij', 'open-paques', 'scolaire', 'partenaires-ce', 'liens-helloasso', 'nouvelle-saison'];
-    usort($submenu['reglages-ce'], function ($x, $y) use ($ordre) {
+    usort($submenu[$parent], function ($x, $y) use ($ordre) {
         $i = array_search($x[2], $ordre, true); $j = array_search($y[2], $ordre, true);
         return ($i === false ? 99 : $i) <=> ($j === false ? 99 : $j);
     });
