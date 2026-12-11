@@ -719,3 +719,20 @@ add_action('template_redirect', function () {
         exit;
     }
 });
+
+// Ne pas exposer les identifiants de connexion : pas de comptes dans le sitemap,
+// et les pages « auteur » (/author/xxx/, ?author=1) renvoient vers l'accueil.
+add_filter('wp_sitemaps_add_provider', function ($provider, $name) {
+    return 'users' === $name ? false : $provider;
+}, 10, 2);
+// Priorité 1 : avant redirect_canonical (qui enverrait ?author=1 vers /author/identifiant/).
+add_action('template_redirect', function () {
+    if (is_author() || isset($_GET['author'])) { wp_safe_redirect(home_url('/'), 301); exit; }
+}, 1);
+// Liste des comptes de l'API REST réservée aux personnes connectées (l'éditeur s'en sert).
+add_filter('rest_endpoints', function ($endpoints) {
+    if (!is_user_logged_in()) {
+        unset($endpoints['/wp/v2/users'], $endpoints['/wp/v2/users/(?P<id>[\\d]+)']);
+    }
+    return $endpoints;
+});
