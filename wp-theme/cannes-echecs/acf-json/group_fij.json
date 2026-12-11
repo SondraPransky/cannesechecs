@@ -247,7 +247,7 @@
             "label": "",
             "name": "",
             "type": "message",
-            "message": "<p>Pour chaque Open : sur echecs.asso.fr, ouvrez la fiche du tournoi, cliquez sur <strong>Joueurs</strong> puis triez par Elo (l'adresse finit par <code>Action=Cl</code>), et collez l'adresse ici. Le nombre d'inscrits se met à jour tout seul (toutes les 6 heures) : la case « nb inscrits » ne sert qu'en secours.</p>",
+            "message": "<p>Pour chaque Open : sur echecs.asso.fr, ouvrez la fiche du tournoi, cliquez sur <strong>Joueurs</strong> puis triez par Elo (l'adresse finit par <code>Action=Cl</code>), et collez l'adresse ici. Le nombre d'inscrits se met à jour tout seul (toutes les 3 heures) : la case « nb inscrits » ne sert qu'en secours.</p>",
             "new_lines": "",
             "esc_html": 0
         },

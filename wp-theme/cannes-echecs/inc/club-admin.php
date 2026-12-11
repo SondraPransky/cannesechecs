@@ -283,7 +283,7 @@ function ce_mode_emploi() {
 
 /**
  * Nombre d'inscrits d'un Open du FIJ, compté sur la liste FFE (lien « Joueurs » de la fiche du tournoi).
- * Relu toutes les 6 h ; si la FFE ne répond pas, 0 (le nombre saisi à la main prend alors le relais), réessai dans 1 h.
+ * Relu toutes les 3 h ; si la FFE ne répond pas, 0 (le nombre saisi à la main prend alors le relais), réessai dans 1 h.
  */
 function ce_fij_nb_inscrits(string $url): int {
     if ($url === '' || stripos($url, 'echecs.asso.fr') === false) return 0;
@@ -296,7 +296,7 @@ function ce_fij_nb_inscrits(string $url): int {
         return 0;
     }
     $n = (int) preg_match_all('/<tr class="?papi_liste_[cf]"?>/i', (string) wp_remote_retrieve_body($r));
-    set_transient($cle, $n, 6 * HOUR_IN_SECONDS);
+    set_transient($cle, $n, 3 * HOUR_IN_SECONDS);
     return $n;
 }
 
