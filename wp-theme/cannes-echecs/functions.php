@@ -450,7 +450,8 @@ function ce_site_data_js(): string {
         ];
     }
 
-    return 'var CE_URLS = ' . $json($urls) . ';'
+    return 'var CE_CLUB = ' . $json(['email' => ce_club_email(), 'tel' => ce_club_tel(), 'telLien' => ce_club_tel_lien()]) . ';'
+         . 'var CE_URLS = ' . $json($urls) . ';'
         . 'var CE_HERO_MODE = ' . $json($hero_mode ?: null) . ';'
         . 'var CE_HERO_DATA = ' . $json($hero_data) . ';'
         . 'const SAISON = ' . $json(ce_saison()) . ';'
@@ -526,8 +527,8 @@ function ce_meta_tags() {
             'description' => 'Club d\'échecs en centre-ville de Cannes depuis 1985. Cours tous niveaux, compétitions FFE, tournois FIJ.',
             'url'         => home_url('/'),
             'logo'        => $logo,
-            'telephone'   => '+33493394139',
-            'email'       => 'info@cannes-echecs.fr',
+            'telephone'   => ce_club_tel_lien(),
+            'email'       => ce_club_email(),
             'address'     => [
                 '@type'           => 'PostalAddress',
                 'streetAddress'   => '3 Avenue du Petit Juas',
@@ -541,9 +542,9 @@ function ce_meta_tags() {
                 ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => 'Wednesday', 'opens' => '13:30', 'closes' => '20:00'],
             ],
             'sameAs' => [
-                'https://www.facebook.com/canneschessclub',
+                ce_club_facebook(),
                 'https://x.com/CannesChessClub',
-                'https://www.instagram.com/cannes_echecs',
+                ce_club_instagram(),
             ],
         ];
         echo '<script type="application/ld+json">' . wp_json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";

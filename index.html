@@ -5333,6 +5333,7 @@ function sendContact(e) {
   const sujetSel = document.getElementById('cf-sujet');
   const sujet = sujetSel ? sujetSel.options[sujetSel.selectedIndex].text : '';
   fb.style.display = 'none';
+  btn.dataset.txt = btn.dataset.txt || btn.textContent;   // libellé modifiable dans l'admin : on le restaure tel quel
   btn.textContent = 'Envoi en cours…';
   btn.disabled = true;
   fetch('https://formsubmit.co/ajax/info@cannes-echecs.fr', {
@@ -5363,7 +5364,7 @@ function sendContact(e) {
     fb.style.color = '#b91c1c';
     fb.innerHTML = 'Votre message n\'est pas parti. Réessayez, ou écrivez-nous à <a href="mailto:info@cannes-echecs.fr" style="color:var(--bleu)">info@cannes-echecs.fr</a>';
   }).finally(function() {
-    btn.textContent = 'Envoyer mon message';
+    btn.textContent = btn.dataset.txt || 'Envoyer mon message';
     btn.disabled = false;
   });
 }

@@ -370,7 +370,12 @@ function ce_txt(string $k): string {
 }
 function ce_club_email(): string { $v = trim((string) ce_opt('club_email', '')); return is_email($v) ? $v : 'info@cannes-echecs.fr'; }
 function ce_club_tel(): string { $v = trim((string) ce_opt('club_tel', '')); return $v !== '' ? $v : '04 93 39 41 39'; }
-function ce_club_tel_lien(): string { $n = preg_replace('/[^0-9+]/', '', ce_club_tel()); return strpos($n, '0') === 0 ? '+33' . substr($n, 1) : $n; }
+function ce_club_tel_lien(): string {
+    $n = preg_replace('/[^0-9+]/', '', str_replace('(0)', '', ce_club_tel()));
+    if (strpos($n, '00') === 0) $n = '+' . substr($n, 2);                       // 0033… → +33…
+    if (preg_match('/^0\d{9}$/', $n)) $n = '+33' . substr($n, 1);               // 04 93… → +33 4 93…
+    return $n;
+}
 function ce_club_facebook(): string { $v = trim((string) ce_opt('club_facebook', '')); return $v !== '' ? $v : 'https://www.facebook.com/canneschessclub'; }
 function ce_club_instagram(): string { $v = trim((string) ce_opt('club_instagram', '')); return $v !== '' ? $v : 'https://www.instagram.com/cannes_echecs'; }
 /** Texte avec mise en forme simple : **gras**, *en valeur*, retours à la ligne. */

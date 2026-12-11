@@ -1,3 +1,4 @@
+var CE_MAIL = (window.CE_CLUB && CE_CLUB.email) || 'info@cannes-echecs.fr', CE_TEL = (window.CE_CLUB && CE_CLUB.tel) || '04 93 39 41 39', CE_TELL = (window.CE_CLUB && CE_CLUB.telLien) || '+33493394139';
 
 // ── HELLOASSO — LIENS D'INSCRIPTION ─────────────────
 // ⚠️ Remplacer chaque URL provisoire par le vrai lien HelloAsso
@@ -52,8 +53,8 @@ function haNotice() {
   n.setAttribute('role', 'status');
   n.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:var(--bleu);color:#fff;border:1px solid rgba(201,168,76,.5);border-radius:12px;padding:18px 40px 18px 22px;max-width:440px;width:calc(100% - 32px);box-shadow:0 8px 32px rgba(0,0,0,.35);font-size:14px;line-height:1.6';
   n.innerHTML = '<strong style="color:var(--gold)">Inscriptions en ligne bientôt disponibles</strong><br>'
-    + 'En attendant, contactez le club : <a href="tel:+33493394139" style="color:var(--gold)">04 93 39 41 39</a> ou '
-    + '<a href="mailto:info@cannes-echecs.fr" style="color:var(--gold)">info@cannes-echecs.fr</a>'
+    + 'En attendant, contactez le club : <a href="tel:' + CE_TELL + '" style="color:var(--gold)">' + CE_TEL + '</a> ou '
+    + '<a href="mailto:' + CE_MAIL + '" style="color:var(--gold)">' + CE_MAIL + '</a>'
     + '<button class="ha-notice-close" onclick="this.parentElement.remove()" aria-label="Fermer">×</button>';
   document.body.appendChild(n);
   setTimeout(function() { if (n.parentElement) n.remove(); }, 8000);
@@ -595,9 +596,10 @@ function sendContact(e) {
   const sujetSel = document.getElementById('cf-sujet');
   const sujet = sujetSel ? sujetSel.options[sujetSel.selectedIndex].text : '';
   fb.style.display = 'none';
+  btn.dataset.txt = btn.dataset.txt || btn.textContent;   // libellé modifiable dans l'admin : on le restaure tel quel
   btn.textContent = 'Envoi en cours…';
   btn.disabled = true;
-  fetch('https://formsubmit.co/ajax/info@cannes-echecs.fr', {
+  fetch('https://formsubmit.co/ajax/' + CE_MAIL + '', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
@@ -623,9 +625,9 @@ function sendContact(e) {
     fb.style.background = '#fef2f2';
     fb.style.border = '1px solid #fca5a5';
     fb.style.color = '#b91c1c';
-    fb.innerHTML = 'Votre message n\'est pas parti. Réessayez, ou écrivez-nous à <a href="mailto:info@cannes-echecs.fr" style="color:var(--bleu)">info@cannes-echecs.fr</a>';
+    fb.innerHTML = 'Votre message n\'est pas parti. Réessayez, ou écrivez-nous à <a href="mailto:' + CE_MAIL + '" style="color:var(--bleu)">' + CE_MAIL + '</a>';
   }).finally(function() {
-    btn.textContent = 'Envoyer mon message';
+    btn.textContent = btn.dataset.txt || 'Envoyer mon message';
     btn.disabled = false;
   });
 }
@@ -634,13 +636,13 @@ function sendContact(e) {
 function showLegal(type) {
   const content = {
     mentions: '<h2 style="font-size:24px;color:var(--bleu);margin-bottom:16px">Mentions légales</h2>'
-      + '<p><strong>Éditeur :</strong> Association Cannes Échecs<br>3 Avenue du Petit Juas, 06400 Cannes<br>Email : <a href="mailto:info@cannes-echecs.fr" style="color:inherit">info@cannes-echecs.fr</a> · Tél : <a href="tel:+33493394139" style="color:inherit">04 93 39 41 39</a></p>'
+      + '<p><strong>Éditeur :</strong> Association Cannes Échecs<br>3 Avenue du Petit Juas, 06400 Cannes<br>Email : <a href="mailto:' + CE_MAIL + '" style="color:inherit">' + CE_MAIL + '</a> · Tél : <a href="tel:' + CE_TELL + '" style="color:inherit">' + CE_TEL + '</a></p>'
       + '<p style="margin-top:12px"><strong>Hébergeur :</strong> GitHub Pages (Microsoft)</p>'
       + '<p style="margin-top:12px"><strong>Directeur de publication :</strong> La Présidente de l\'association</p>'
       ,
     confidentialite: '<h2 style="font-size:24px;color:var(--bleu);margin-bottom:16px">Confidentialité</h2>'
       + '<p>Ce site ne collecte aucune donnée personnelle sans votre consentement. Les données saisies dans le formulaire de contact sont utilisées uniquement pour répondre à votre demande.</p>'
-      + '<p style="margin-top:12px">Conformément au RGPD, vous disposez d\'un droit d\'accès, de rectification et de suppression de vos données en contactant : <a href="mailto:info@cannes-echecs.fr" style="color:var(--bleu)">info@cannes-echecs.fr</a></p>'
+      + '<p style="margin-top:12px">Conformément au RGPD, vous disposez d\'un droit d\'accès, de rectification et de suppression de vos données en contactant : <a href="mailto:' + CE_MAIL + '" style="color:var(--bleu)">' + CE_MAIL + '</a></p>'
   };
   const retour = document.activeElement;
   const overlay = document.createElement('div');

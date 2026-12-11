@@ -22,7 +22,7 @@ get_header(); ?>
   <!-- Onglet Cours -->
   <div class="tab-panel tab-panel-active" id="tab-cours" style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire)">
     <div class="container">
-      <div class="section-header" style="margin-bottom:32px"><h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu)"><?php echo ce_txt('activites_fbafacc3_2'); ?></h2></div>
+      <div class="section-header" style="margin-bottom:32px"><h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu)"><?php echo ce_txt('activites_fbafacc3_6fcb'); ?></h2></div>
       <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:900px;margin-bottom:28px"><?php echo ce_txt('activites_0d16843d'); ?></p>
 
       <!-- Grille des créneaux — Enfants & jeunes / Adultes -->
@@ -46,7 +46,7 @@ get_header(); ?>
   <!-- Onglet Stages -->
   <div class="tab-panel" id="tab-stages" style="padding:var(--sp-5) 0 var(--sp-8);background:var(--ivoire);display:none">
     <div class="container">
-      <div class="section-header" style="margin-bottom:24px"><h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu)"><?php echo ce_txt('activites_8a59e368_2'); ?></h2></div>
+      <div class="section-header" style="margin-bottom:24px"><h2 class="titre-onglet" style="font-size:var(--fs-h2);color:var(--bleu)"><?php echo ce_txt('activites_8a59e368_4be4'); ?></h2></div>
       <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:900px;margin-bottom:20px"><?php echo ce_txt('activites_cde7a0a5'); ?></p>
       <button class="btn btn-gold" style="margin-bottom:36px" onclick="goToContactSujet('stage')"><?php echo ce_txt('activites_9ae37aaa'); ?></button>
       <div class="act-cards-2" id="stages-cards" style="gap:20px">
@@ -75,11 +75,11 @@ get_header(); ?>
           </div>
           <div style="padding:20px 22px">
             <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg></span><span><?php echo ce_txt('activites_722c2f00_2'); ?></span></div>
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span><?php echo ce_txt('activites_1083a908_2'); ?></span></div>
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg></span><span><?php echo ce_txt('activites_208bffb7_2'); ?></span></div>
+              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg></span><span><?php echo ce_txt('activites_722c2f00_3f87'); ?></span></div>
+              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span><?php echo ce_txt('activites_1083a908_3f87'); ?></span></div>
+              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg></span><span><?php echo ce_txt('activites_208bffb7_3f87'); ?></span></div>
             </div>
-            <button class="btn btn-outline-dark btn-sm btn-full" disabled style="opacity:.45;cursor:not-allowed"><?php echo ce_txt('activites_0293ddeb_2'); ?></button>
+            <button class="btn btn-outline-dark btn-sm btn-full" disabled style="opacity:.45;cursor:not-allowed"><?php echo ce_txt('activites_0293ddeb_3f87'); ?></button>
           </div>
         </div>
 
@@ -91,11 +91,11 @@ get_header(); ?>
           </div>
           <div style="padding:20px 22px">
             <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg></span><span><?php echo ce_txt('activites_722c2f00_3'); ?></span></div>
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span><?php echo ce_txt('activites_1083a908_3'); ?></span></div>
-              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg></span><span><?php echo ce_txt('activites_208bffb7_3'); ?></span></div>
+              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg></span><span><?php echo ce_txt('activites_722c2f00_3f87_2'); ?></span></div>
+              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span><?php echo ce_txt('activites_1083a908_3f87_2'); ?></span></div>
+              <div style="font-size:13px;color:var(--muted);display:flex;gap:8px"><span style="color:var(--gold);flex-shrink:0"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg></span><span><?php echo ce_txt('activites_208bffb7_3f87_2'); ?></span></div>
             </div>
-            <button class="btn btn-outline-dark btn-sm btn-full" disabled style="opacity:.45;cursor:not-allowed"><?php echo ce_txt('activites_0293ddeb_3'); ?></button>
+            <button class="btn btn-outline-dark btn-sm btn-full" disabled style="opacity:.45;cursor:not-allowed"><?php echo ce_txt('activites_0293ddeb_3f87_2'); ?></button>
           </div>
         </div>
 

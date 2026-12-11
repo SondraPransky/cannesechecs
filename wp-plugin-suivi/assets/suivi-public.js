@@ -106,7 +106,7 @@
   function adoucir(m, tout) {
     if (!/[A-ZÀ-Ý]{2}/.test(m) || /[a-zà-ÿ]/.test(m)) return m;
     if (/^[IVXLC]+\.?$/.test(m)) return m;
-    if (/^[A-Z]{2}$/.test(m)) return m;   // sigles courts : GM, IM, U8…
+    if (/^(?:W?[GIFC]M|U\d{1,2}|FIDE|FFE|ELO|UAE|USA|XTX)$/.test(m)) return m;   // sigles connus : GM, IM, U12…
     if (!tout && m.replace(/[^A-ZÀ-Ý]/g, '').length < 5) return m;
     return m.toLowerCase().replace(/(^|[-'’.(])([a-zà-ÿ])/g, function (x, a, b) { return a + b.toUpperCase(); });
   }
@@ -124,8 +124,8 @@
     // Raccourcir : année / saison, dates, numéro d'édition, « International », parenthèses, « Group(e) »
     s = s.replace(/\s*\([^)]*\)/g, '');
     s = s.replace(/\s+\d{1,2}[./]\d{1,2}[./]\d{2,4}\b/g, '');
-    s = s.replace(/(^|\s)(?:19|20)\d{2}(?:\s*[-/]\s*(?:19|20)?\d{2})?(?=\s|$|[,–|-])/g, '$1');
-    s = s.replace(/^(?:[IVXLC]+|\d{1,3}(?:st|nd|rd|th|e|è|ème|eme|er|ère|°|º)?\.?)\s+(?=\S)/i, '');
+    s = s.replace(/(^|\s)20[1-3]\d(?:\s*[-/]\s*(?:20)?[1-3]\d)?(?!\s*(?:et plus|\+|[-–]\s*\d))(?=\s|$|[,–|-])/gi, '$1');   // années 2010-2039 (pas les Elo : 2000, 2100…)
+    s = s.replace(/^[IVXLC]{1,6}\s+(?=\S)/, '').replace(/^\d{1,3}(?:st|nd|rd|th|e|è|ème|eme|er|ère|°|º)\.?\s+(?=\S)/i, '');   // n° d'édition (« XIII », « 41ème »), jamais un nombre seul
     s = s.replace(/\b(?:International(?:e|es)?|Internacional|Internazionale|Internationale[sn]?)\b\s*/gi, '');
     s = s.replace(/\bGroup(?:e|o)?\b\s*/gi, '');
     s = s.replace(/\bChess\b(?!\s+(?:club|academy|school|center|centre)\b)\s*/gi, '');   // « Chess » est implicite (sauf nom de club)
@@ -395,13 +395,13 @@
     }
 
     // 1 bis. Derniers résultats (parties terminées des 3 derniers jours)
-    var fil = (d.fil || []).filter(function (f) { return self.filtre(f.joueur) && f.a && maintenant() - new Date(f.a).getTime() < 3 * 864e5; });
+    var fil = (d.fil || []).filter(function (f) { return RES[f.resultat] && !sansAdversaire(f.adversaire) && self.filtre(f.joueur) && f.a && maintenant() - new Date(f.a).getTime() < 3 * 864e5; });
     if (fil.length) {
       h += '<section class="sd-bloc sd-bloc-fil"><h3 class="sd-titre">Derniers résultats</h3><ol class="sd-fil">';
       fil.slice(0, 8).forEach(function (f) {
         h += '<li class="sd-f-l">' + caseRes(f.resultat)
           + '<span class="sd-f-txt"><span class="sd-f-qui">' + prenomNom(f.joueur) + '</span> '
-          + '<span class="sd-f-contre">' + (f.resultat === 'gagne' ? 'bat' : f.resultat === 'perdu' ? 'perd contre' : 'nulle contre') + ' ' + adversaire(f.adversaire) + '</span>'
+          + '<span class="sd-f-contre">' + ({ gagne: 'bat', perdu: 'perd contre', nulle: 'nulle contre' })[f.resultat] + ' ' + adversaire(f.adversaire) + '</span>'
           + '<span class="sd-f-ou">Ronde ' + esc(f.ronde) + ' · ' + esc(joliNom(f.tournoi)) + '</span></span>'
           + '<span class="sd-f-quand">' + esc(ilya(f.a)) + '</span>'
           + (f.lien ? '<a class="sd-f-lien" href="' + esc(f.lien) + '" target="_blank" rel="noopener" aria-label="Voir la partie sur le site du tournoi (nouvel onglet)">' + FLECHE + '</a>' : '')
@@ -419,7 +419,7 @@
         var plusieursJours = t.dateDebut && t.dateFin && t.dateDebut !== t.dateFin;
         var meta = [joliVille(t.ville), plusieursJours || !t.dateDebut ? periode(t) : ''].filter(Boolean).join(' · ');
         var dj = dansJours(t.dateDebut), quand = dj == null ? '' : dj <= 0 ? 'aujourd’hui' : dj === 1 ? 'demain' : 'dans ' + dj + ' jours';
-        h += '<li class="sd-ligne"><div class="sd-ligne-fixe">' + (t.dateDebut ? dateCase(t.dateDebut) : '<span class="sd-date sd-date-vide" aria-hidden="true"></span>')
+        h += '<li class="sd-ligne"><div class="sd-ligne-fixe sd-ligne-avenir">' + (t.dateDebut ? dateCase(t.dateDebut) : '<span class="sd-date sd-date-vide" aria-hidden="true"></span>')
           + '<span class="sd-l-txt"><span class="sd-t-nom" title="' + esc(t.nomOriginal || t.nom) + '">' + esc(joliNom(t.nom)) + '</span>' + (meta ? '<span class="sd-t-meta">' + esc(meta) + '</span>' : '') + noms(eng) + '</span>'
           + '<span class="sd-quand' + (dj != null && dj <= 1 ? ' sd-quand-proche' : '') + '">' + esc(quand) + '</span></div></li>';
       });

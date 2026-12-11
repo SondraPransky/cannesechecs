@@ -38,7 +38,7 @@ get_header(); ?>
           </div>
           <div class="fij-hero-card" id="hero-widget">
             <h2><?php echo ce_txt('accueil_894bf915'); ?> <?php echo ce_fij_annee(); ?></h2>
-            <div class="cd-title"><?php echo ce_txt('accueil_ac66d7ab'); ?></div>
+            <div class="cd-title">Ouverture des inscriptions dans</div>
             <div class="cd cd-sm" style="margin-bottom:20px">
               <div class="u"><span class="n" id="h-cd-j">--</span><span class="l"><?php echo ce_txt('accueil_d828e6c3'); ?></span></div>
               <span class="sep">:</span>
@@ -111,9 +111,9 @@ get_header(); ?>
           <div class="fij-billet">
             <img class="fij-billet-img" src="<?php echo esc_url(ce_fij_affiche_url()); ?>" alt="Affiche du Festival International des Jeux de Cannes <?php echo ce_fij_annee(); ?>" width="738" height="369" loading="lazy" decoding="async">
             <div class="fij-talon" id="fij-talon">
-              <div class="fij-talon-j"><span class="n" id="fij-talon-n">--</span><span class="t" id="fij-talon-t"><?php echo ce_txt_riche('accueil_5a74f896'); ?></span></div>
+              <div class="fij-talon-j"><span class="n" id="fij-talon-n">--</span><span class="t" id="fij-talon-t">jours avant<br>la ronde 1</span></div>
               <div class="fij-talon-d"><?php echo esc_html(ce_fij_dates_court()); ?><br><span><?php echo esc_html(ce_opt('fij_lieu_court', 'Palais des Festivals')); ?></span></div>
-              <button class="btn btn-gold fij-talon-btn" id="fij-talon-btn" onclick="fijTalonAction()"><?php echo ce_txt('accueil_29d88d1c'); ?></button>
+              <button class="btn btn-gold fij-talon-btn" id="fij-talon-btn" onclick="fijTalonAction()">S'inscrire</button>
             </div>
           </div>
         </div>
@@ -131,7 +131,7 @@ get_header(); ?>
         <div class="force-card"><img class="force-img" src="<?php echo esc_url(ce_photo_accueil('cours')); ?>" alt="Un animateur joue aux échecs avec des enfants" width="900" height="675" loading="lazy" decoding="async"><div class="force-corps"><h3 class="force-titre"><?php echo ce_txt('accueil_cf69f3d9'); ?></h3><p class="force-desc"><?php echo ce_txt('accueil_eb1fbb72'); ?></p><button type="button" class="force-link" onclick="goToTab('activites','cours')"><?php echo ce_txt('accueil_7778f81d'); ?></button></div></div>
         <div class="force-card"><img class="force-img" src="<?php echo esc_url(ce_photo_accueil('ecole')); ?>" alt="Championnat scolaire de la Ville de Cannes en plein air" width="900" height="675" loading="lazy" decoding="async"><div class="force-corps"><h3 class="force-titre"><?php echo ce_txt('accueil_a1132cd7'); ?></h3><p class="force-desc"><?php echo ce_txt('accueil_9fb99af7'); ?></p><button type="button" class="force-link" onclick="goToTab('activites','scolaire')"><?php echo ce_txt('accueil_ef28bb9d'); ?></button></div></div>
         <div class="force-card"><img class="force-img" src="<?php echo esc_url(ce_photo_accueil('competition')); ?>" alt="Jeunes du club en partie de compétition" width="900" height="675" loading="lazy" decoding="async"><div class="force-corps"><h3 class="force-titre"><?php echo ce_txt('accueil_87846032'); ?></h3><p class="force-desc"><?php echo ce_txt('accueil_d6dcb60a'); ?></p><button type="button" class="force-link" onclick="goToPalmares()"><?php echo ce_txt('accueil_e8c8cb61'); ?></button></div></div>
-        <div class="force-card"><img class="force-img" src="<?php echo esc_url(ce_photo_accueil('fij')); ?>" alt="La grande salle du FIJ au Palais des Festivals" width="900" height="675" loading="lazy" decoding="async"><div class="force-corps"><h3 class="force-titre"><?php echo ce_txt('accueil_7df358c5'); ?></h3><p class="force-desc"><?php echo ce_txt('accueil_196d4b21'); ?></p><button type="button" class="force-link" onclick="goTo('fij')"><?php echo ce_txt('accueil_7e5f04ab_2'); ?></button></div></div>
+        <div class="force-card"><img class="force-img" src="<?php echo esc_url(ce_photo_accueil('fij')); ?>" alt="La grande salle du FIJ au Palais des Festivals" width="900" height="675" loading="lazy" decoding="async"><div class="force-corps"><h3 class="force-titre"><?php echo ce_txt('accueil_7df358c5'); ?></h3><p class="force-desc"><?php echo ce_txt('accueil_196d4b21'); ?></p><button type="button" class="force-link" onclick="goTo('fij')"><?php echo ce_txt('accueil_7e5f04ab_7ba9'); ?></button></div></div>
       </div>
     </div>
   </section>
@@ -143,7 +143,7 @@ get_header(); ?>
       <p><?php echo ce_txt('accueil_01fd6600'); ?> <?php echo esc_html(ce_prix_min()); ?><?php echo ce_txt('accueil_606d8902'); ?></p>
       <div class="cta-btns">
         <button class="btn btn-gold btn-lg" onclick="goTo('adhesion')"><?php echo ce_txt('accueil_220e1ede'); ?></button>
-        <button class="btn btn-outline-white btn-lg" onclick="goTo('club')"><?php echo ce_txt('accueil_a8c17773_2'); ?></button>
+        <button class="btn btn-outline-white btn-lg" onclick="goTo('club')"><?php echo ce_txt('accueil_a8c17773_7ba9'); ?></button>
       </div>
       <p class="cta-note"><?php echo ce_txt('accueil_c3a33f0a'); ?></p>
     </div>

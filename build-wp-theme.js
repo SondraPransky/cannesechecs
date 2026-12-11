@@ -397,7 +397,11 @@ function textesModifiables(code, page) {
   let c = code.replace(/<\?php[\s\S]*?\?>/g, hold)
               .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<!--[\s\S]*?-->/g, hold)
               .replace(/<button class="filtre-btn[^"]*"[^>]*>[^<]*<\/button>/g, hold)
-              .replace(/<div class="breadcrumb">[\s\S]*?<\/div>/g, hold);
+              .replace(/<div class="breadcrumb">[\s\S]*?<\/div>/g, hold)
+              // textes réécrits par main.js au chargement (compte à rebours, billet FIJ, prochain rendez-vous) : pas de champ trompeur
+              .replace(/<div class="cd-title">[^<]*<\/div>/g, hold)
+              .replace(/<(\w+)\b[^>]*\bid="(?:ag-next-(?:titre|date|desc)|fij-talon-[ntb][a-z]*)"[^>]*>(?:[^<]|<br\s*\/?>)*<\/\1>/g, hold)
+              .replace(/(<div id="ag-next-puis"[^>]*>\s*<div[^>]*>[^<]*<\/div>)((?:\s*<div[^>]*>[^<]*<\/div>)*)/, (m, a, b) => a + hold(b));
   const titres = [];
   c.replace(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g, (m, t, off) => {
     const txt = decodeEnt(t.replace(/\u0001\d+\u0002/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
@@ -405,12 +409,20 @@ function textesModifiables(code, page) {
     return m;
   });
   const vus = {}; TEXTES[page] = TEXTES[page] || [];
-  const enregistre = (def, off) => {
+  const enregistre = (def, off, riche) => {
     const h = crypto.createHash('md5').update(def).digest('hex').slice(0, 8);
+    // Texte en double sur la page : la clé dépend de l'élément à id le plus proche (pas de l'ordre d'apparition),
+    // pour qu'un texte ajouté plus haut ne récupère jamais la modification faite ailleurs.
+    let k = page + '_' + h;
+    if (vus[h]) {
+      const ids = c.slice(0, off).match(/\bid="([^"]+)"/g);
+      const ancre = ids ? ids[ids.length - 1].slice(4, -1) : 'debut';
+      const base = k + '_' + crypto.createHash('md5').update(ancre).digest('hex').slice(0, 4);
+      k = base; let n = 2; while (TEXTES_DEF[k] !== undefined) k = base + '_' + n++;
+    }
     vus[h] = (vus[h] || 0) + 1;
-    const k = page + '_' + h + (vus[h] > 1 ? '_' + vus[h] : '');
     let sect = ''; for (const [o, t] of titres) { if (o <= off) sect = t; else break; }
-    TEXTES[page].push({ k, def, sect }); TEXTES_DEF[k] = def;
+    TEXTES[page].push({ k, def, sect, riche: !!riche }); TEXTES_DEF[k] = def;
     return k;
   };
   // Phrases avec mots en valeur (<em>, <strong>, <br>) : un seul champ, mise en forme par repères *…* / **…**
@@ -418,7 +430,7 @@ function textesModifiables(code, page) {
     if (!/<(em|strong|br)\b/.test(inner)) return m;
     const def = decodeEnt(inner.replace(/<br\s*\/?>\s*/g, '\n').replace(/<\/?strong>/g, '**').replace(/<\/?em>/g, '*')).replace(/[ \t\r]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
     if (!/[A-Za-zÀ-ÿ0-9]/.test(def)) return m;
-    const k = enregistre(def, off);
+    const k = enregistre(def, off, true);
     return open + hold("<?php echo ce_txt_riche('" + k + "'); ?>") + close;
   });
   c = c.replace(/>([^<>]+)</g, (m, inner, off) => {
@@ -434,6 +446,15 @@ function textesModifiables(code, page) {
     return '>' + out + '<';
   });
   for (let i = 0; i < 3; i++) c = c.replace(/\u0001(\d+)\u0002/g, (m, n) => keep[+n]);
+  // Ordre et rubriques lus sur le gabarit final : les champs suivent exactement l'ordre de la page
+  const resout = t => decodeEnt(t.replace(/<\?php echo ce_txt(?:_riche)?\('([^']+)'\); \?>/g, (x, k) => TEXTES_DEF[k] || '')
+    .replace(/<\?php[\s\S]*?\?>/g, '').replace(/<[^>]+>/g, ' ')).replace(/\*+/g, '').replace(/\s+/g, ' ').trim();
+  const rubriques = [...c.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g)].map(m => [m.index, resout(m[1])]).filter(x => x[1]);
+  TEXTES[page].forEach(it => {
+    it.pos = c.indexOf("('" + it.k + "')");
+    it.sect = ''; for (const [o, t] of rubriques) { if (o <= it.pos) it.sect = t; else break; }
+  });
+  TEXTES[page].sort((a, b) => a.pos - b.pos);
   return c;
 }
 
@@ -446,7 +467,7 @@ function ecrireTextes() {
   for (const [k, d] of Object.entries(TEXTES_DEF)) php += '    ' + phpStr(k) + ' => ' + phpStr(d) + ',\n';
   fs.writeFileSync(path.join(THEME, 'inc', 'textes-defaut.php'), php + '];\n');
   const fields = [{ key: 'field_txt_aide', label: '', name: '', type: 'message', new_lines: '', esc_html: 0,
-    message: "<p>Tous les textes du site, page par page et dans l'ordre de la page. Modifiez un texte puis cliquez sur <strong>Mettre à jour</strong>. Un champ vidé reprend le texte d'origine. Mise en forme : <code>*mots*</code> = mots en valeur (italique doré dans les titres), <code>**mots**</code> = gras, retour à la ligne = saut de ligne. Les tarifs, horaires, dates, l'équipe, le palmarès, le calendrier et les partenaires se modifient dans leurs propres pages de Réglages CE.</p>" }];
+    message: "<p>Tous les textes du site, page par page et dans l'ordre de la page. Modifiez un texte puis cliquez sur <strong>Mettre à jour</strong>. Un champ vidé reprend le texte d'origine. Les champs marqués <strong>« mise en forme possible »</strong> acceptent <code>*mots*</code> (mots en valeur, italique doré dans les titres), <code>**mots**</code> (gras) et les retours à la ligne ; ailleurs, le texte s'affiche tel quel. Les tarifs, horaires, dates, l'équipe, le palmarès, le calendrier et les partenaires se modifient dans leurs propres pages de Réglages CE.</p>" }];
   const ORDRE = Object.keys(NOMS);
   for (const [page, items] of Object.entries(TEXTES).sort((x, y) => ORDRE.indexOf(x[0]) - ORDRE.indexOf(y[0]))) {
     if (!items.length) continue;
@@ -462,7 +483,7 @@ function ecrireTextes() {
       const long = it.def.length > 70 || it.def.includes('\n');
       fields.push({ key: 'field_txt_' + it.k, label: it.def.length > 48 ? it.def.slice(0, 46).trim() + '…' : it.def, name: 'txt_' + it.k,
         type: long ? 'textarea' : 'text', rows: long ? Math.min(6, Math.ceil(it.def.length / 90)) : undefined, new_lines: long ? '' : undefined,
-        default_value: it.def, placeholder: it.def });
+        default_value: it.def, placeholder: it.def, instructions: it.riche ? 'Mise en forme possible : *mots en valeur*, **gras**, retour à la ligne.' : '' });
     }
   }
   const group = { key: 'group_textes', title: 'Textes des pages', fields, location: [[{ param: 'options_page', operator: '==', value: 'textes-pages' }]],
@@ -476,6 +497,13 @@ fs.mkdirSync(path.join(THEME, 'assets', 'js'), { recursive: true });
 fs.mkdirSync(DEV, { recursive: true });
 
 fs.writeFileSync(path.join(THEME, 'assets', 'css', 'main.css'), css);
+// Coordonnées du club (Réglages CE › Infos club) : toutes les occurrences sont dans des chaînes entre apostrophes
+{
+  const avant = (js.match(/info@cannes-echecs\.fr|\+33493394139|04 93 39 41 39/g) || []).length;
+  js = js.replace(/tel:\+33493394139/g, "tel:' + CE_TELL + '").replace(/info@cannes-echecs\.fr/g, "' + CE_MAIL + '").replace(/04 93 39 41 39/g, "' + CE_TEL + '");
+  js = "var CE_MAIL = (window.CE_CLUB && CE_CLUB.email) || 'info@cannes-echecs.fr', CE_TEL = (window.CE_CLUB && CE_CLUB.tel) || '04 93 39 41 39', CE_TELL = (window.CE_CLUB && CE_CLUB.telLien) || '+33493394139';\n" + js;
+  console.log('✓ Coordonnées du club branchées dans main.js (' + avant + ' occurrences)');
+}
 fs.writeFileSync(path.join(THEME, 'assets', 'js', 'main.js'), js);
 
 const headerPhp = `<?php

@@ -41,13 +41,13 @@ get_header(); ?>
         <div>
           <div class="agenda-prochain" style="background:var(--bleu);border-radius:14px;padding:22px;margin-bottom:16px;color:#fff">
             <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:6px"><?php echo ce_txt('agenda_43d0a5ed'); ?></div>
-            <div id="ag-next-titre" style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:4px"><?php echo ce_txt('agenda_96473106'); ?></div>
+            <div id="ag-next-titre" style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:4px">Reprise des cours</div>
             <div id="ag-next-date" style="font-size:13px;color:rgba(255,255,255,.72);margin-bottom:4px"><?php echo esc_html(ce_reprise_txt()); ?></div>
-            <div id="ag-next-desc" style="font-size:13px;color:rgba(255,255,255,.72);margin-bottom:16px"><?php echo ce_txt('agenda_2c2f599d'); ?> <?php echo esc_html(ce_saison()); ?></div>
+            <div id="ag-next-desc" style="font-size:13px;color:rgba(255,255,255,.72);margin-bottom:16px">Rentrée saison <?php echo esc_html(ce_saison()); ?></div>
             <div id="ag-next-puis" style="border-top:1px solid rgba(255,255,255,.1);padding-top:14px;margin-bottom:8px">
               <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:6px"><?php echo ce_txt('agenda_422dae45'); ?></div>
-              <div style="font-size:13px;color:rgba(255,255,255,.75);margin-bottom:4px"><?php echo ce_txt('agenda_643e61be'); ?></div>
-              <div style="font-size:13px;color:rgba(255,255,255,.75)"><?php echo ce_txt('agenda_f8c43b02'); ?></div>
+              <div style="font-size:13px;color:rgba(255,255,255,.75);margin-bottom:4px">Ven. 18 sept. — Rapide du vendredi · 19h</div>
+              <div style="font-size:13px;color:rgba(255,255,255,.75)">Sam. 12 déc. — PICO Décembre · 13h30</div>
             </div>
           </div>
           <div style="background:var(--ivoire2);border-radius:14px;padding:22px;text-align:center">

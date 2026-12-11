@@ -36,9 +36,9 @@ get_header(); ?>
               <div id="fij-sb-countdown" class="cd cd-sm">
                 <div class="u"><span class="n" id="fij-sb-h">--</span><span class="l">H</span></div>
                 <span class="sep">:</span>
-                <div class="u"><span class="n" id="fij-sb-m">--</span><span class="l"><?php echo ce_txt('fij_78d811e9_2'); ?></span></div>
+                <div class="u"><span class="n" id="fij-sb-m">--</span><span class="l"><?php echo ce_txt('fij_78d811e9_97dd'); ?></span></div>
                 <span class="sep">:</span>
-                <div class="u"><span class="n" id="fij-sb-s">--</span><span class="l"><?php echo ce_txt('fij_2d5cc554_2'); ?></span></div>
+                <div class="u"><span class="n" id="fij-sb-s">--</span><span class="l"><?php echo ce_txt('fij_2d5cc554_911c'); ?></span></div>
               </div>
             </div>
           </div>
@@ -46,7 +46,7 @@ get_header(); ?>
           <div id="fij-sidebar-fini" style="display:none">
             <div style="text-align:center;padding:4px 0">
               <div style="font-size:36px;margin-bottom:8px;color:var(--gold)"><svg class="ic-xl" style="stroke:currentColor;fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></div>
-              <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:6px"><?php echo ce_txt('fij_54924189_2'); ?> <?php echo ce_fij_annee(); ?> <?php echo ce_txt('fij_9f28820f'); ?></div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:6px"><?php echo ce_txt('fij_54924189_28c6'); ?> <?php echo ce_fij_annee(); ?> <?php echo ce_txt('fij_9f28820f'); ?></div>
               <div style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.8"><?php echo ce_fij_bilan_html(); ?></div>
             </div>
           </div>
@@ -85,7 +85,7 @@ get_header(); ?>
           </div>
           <!-- Catégories + Dotation fusionnées -->
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--bleu);margin-bottom:20px"><?php echo ce_txt('fij_56d8d929'); ?></h3>
-          <div class="fij-cadence"><p class="fij-cadence-r"><span class="fij-cadence-l"><?php echo ce_txt('fij_d1996828_2'); ?></span><span class="fij-cadence-t fij-rondes-t"><?php echo esc_html(ce_opt('fij_rondes', '9 rondes homologuées FIDE')); ?></span></p><p class="fij-cadence-r"><span class="fij-cadence-l"><?php echo ce_txt('fij_bce431d0'); ?></span><span class="fij-cadence-t"><?php echo esc_html(ce_opt('fij_cadence', '1h30/40 coups + 30 min, +30 s/coup')); ?></span></p></div>
+          <div class="fij-cadence"><p class="fij-cadence-r"><span class="fij-cadence-l"><?php echo ce_txt('fij_d1996828_50cb'); ?></span><span class="fij-cadence-t fij-rondes-t"><?php echo esc_html(ce_opt('fij_rondes', '9 rondes homologuées FIDE')); ?></span></p><p class="fij-cadence-r"><span class="fij-cadence-l"><?php echo ce_txt('fij_bce431d0'); ?></span><span class="fij-cadence-t"><?php echo esc_html(ce_opt('fij_cadence', '1h30/40 coups + 30 min, +30 s/coup')); ?></span></p></div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
 
             <!-- Open A -->
@@ -111,16 +111,16 @@ get_header(); ?>
             <div class="fij-open" style="border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.10)">
               <div style="background:linear-gradient(150deg,#060f22,#1a2a5c);padding:26px 18px 22px;text-align:center;position:relative;overflow:hidden">
                 <div style="position:absolute;font-family:'Cormorant Garamond',serif;font-size:120px;font-weight:700;color:#fff;opacity:.06;line-height:1;top:50%;left:50%;transform:translate(-50%,-44%)">B</div>
-                <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px"><?php echo ce_txt('fij_c3bf447e_2'); ?></div>
+                <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px"><?php echo ce_txt('fij_c3bf447e_50cb'); ?></div>
                 <div style="font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:700;color:#fff;line-height:1">B</div>
                 <div style="display:inline-block;margin-top:10px;background:var(--gold-tint);border:1px solid var(--gold-tint-border);border-radius:20px;padding:3px 12px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold-pale);letter-spacing:.04em"><?php echo ce_txt('fij_13a46909'); ?></div>
               </div>
               <div style="background:var(--ivoire);padding:18px">
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><?php echo ce_txt('fij_29d4b6ce'); ?></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_2db659c5_2'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_b01ad4a6'); ?></span></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_bba19fea_2'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_e69c2c20'); ?></span></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_8aee1f74_2'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_7b564583_2'); ?></span></div>
-                <details class="fij-prix-tous"><summary><?php echo ce_txt('fij_6b8d734a_2'); ?></summary><div class="fij-prix-l"><span><?php echo ce_txt('fij_aea07c4d_2'); ?></span><span><?php echo ce_txt('fij_4e494f72_2'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_18a368e1_2'); ?></span><span><?php echo ce_txt('fij_6532a995'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_63ebe9d3_2'); ?></span><span><?php echo ce_txt('fij_f23ac999_2'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_e52660a7_2'); ?></span><span><?php echo ce_txt('fij_32cc978f'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_79559392_2'); ?></span><span><?php echo ce_txt('fij_29f802a3'); ?></span></div><p class="fij-prix-note"><?php echo ce_txt('fij_b765998a_2'); ?></p></details>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_2db659c5_50cb'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_b01ad4a6'); ?></span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_bba19fea_50cb'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_e69c2c20'); ?></span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_8aee1f74_50cb'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_7b564583_50cb'); ?></span></div>
+                <details class="fij-prix-tous"><summary><?php echo ce_txt('fij_6b8d734a_50cb'); ?></summary><div class="fij-prix-l"><span><?php echo ce_txt('fij_aea07c4d_50cb'); ?></span><span><?php echo ce_txt('fij_4e494f72_50cb'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_18a368e1_50cb'); ?></span><span><?php echo ce_txt('fij_6532a995'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_63ebe9d3_50cb'); ?></span><span><?php echo ce_txt('fij_f23ac999_50cb'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_e52660a7_50cb'); ?></span><span><?php echo ce_txt('fij_32cc978f'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_79559392_50cb'); ?></span><span><?php echo ce_txt('fij_29f802a3'); ?></span></div><p class="fij-prix-note"><?php echo ce_txt('fij_b765998a_50cb'); ?></p></details>
               </div>
             </div>
 
@@ -128,16 +128,16 @@ get_header(); ?>
             <div class="fij-open" style="border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.10)">
               <div style="background:linear-gradient(150deg,#0f0f1e,#2e3350);padding:26px 18px 22px;text-align:center;position:relative;overflow:hidden">
                 <div style="position:absolute;font-family:'Cormorant Garamond',serif;font-size:120px;font-weight:700;color:#fff;opacity:.06;line-height:1;top:50%;left:50%;transform:translate(-50%,-44%)">C</div>
-                <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px"><?php echo ce_txt('fij_c3bf447e_3'); ?></div>
+                <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px"><?php echo ce_txt('fij_c3bf447e_50cb_2'); ?></div>
                 <div style="font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:700;color:#fff;line-height:1">C</div>
                 <div style="display:inline-block;margin-top:10px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:3px 12px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold-pale);letter-spacing:.04em"><?php echo ce_txt('fij_34624595'); ?></div>
               </div>
               <div style="background:var(--ivoire);padding:18px">
                 <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px"><?php echo ce_txt('fij_4b6ad450'); ?></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_2db659c5_3'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_4e494f72_3'); ?></span></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_bba19fea_3'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_6532a995_2'); ?></span></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_8aee1f74_3'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_f23ac999_3'); ?></span></div>
-                <details class="fij-prix-tous"><summary><?php echo ce_txt('fij_6b8d734a_3'); ?></summary><div class="fij-prix-l"><span><?php echo ce_txt('fij_aea07c4d_3'); ?></span><span><?php echo ce_txt('fij_32cc978f_2'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_18a368e1_3'); ?></span><span><?php echo ce_txt('fij_4c38a22d'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_63ebe9d3_3'); ?></span><span><?php echo ce_txt('fij_a0429900'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_e52660a7_3'); ?></span><span><?php echo ce_txt('fij_a0429900_2'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_79559392_3'); ?></span><span><?php echo ce_txt('fij_6df665c3'); ?></span></div><p class="fij-prix-note"><?php echo ce_txt('fij_b765998a_3'); ?></p></details>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:var(--gold);width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_2db659c5_50cb_2'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_4e494f72_50cb_2'); ?></span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)"><svg class="ic" style="color:#9AA0AE;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_bba19fea_50cb_2'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_6532a995_50cb'); ?></span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)"><svg class="ic" style="color:#C08457;width:.95em;height:.95em" viewBox="0 0 24 24"><use href="#ic-medal"/></svg> <?php echo ce_txt('fij_8aee1f74_50cb_2'); ?></span><span style="font-weight:600;color:var(--bleu)"><?php echo ce_txt('fij_f23ac999_50cb_2'); ?></span></div>
+                <details class="fij-prix-tous"><summary><?php echo ce_txt('fij_6b8d734a_50cb_2'); ?></summary><div class="fij-prix-l"><span><?php echo ce_txt('fij_aea07c4d_50cb_2'); ?></span><span><?php echo ce_txt('fij_32cc978f_50cb'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_18a368e1_50cb_2'); ?></span><span><?php echo ce_txt('fij_4c38a22d'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_63ebe9d3_50cb_2'); ?></span><span><?php echo ce_txt('fij_a0429900'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_e52660a7_50cb_2'); ?></span><span><?php echo ce_txt('fij_a0429900_50cb'); ?></span></div><div class="fij-prix-l"><span><?php echo ce_txt('fij_79559392_50cb_2'); ?></span><span><?php echo ce_txt('fij_6df665c3'); ?></span></div><p class="fij-prix-note"><?php echo ce_txt('fij_b765998a_50cb_2'); ?></p></details>
                 <div style="border-top:1px solid var(--border);margin:12px 0 10px"></div>
                 <div style="font-size:12px;color:var(--muted)"><?php echo ce_txt('fij_ae3b43c7'); ?></div>
               </div>
@@ -151,7 +151,7 @@ get_header(); ?>
             <div class="fij-tarifs-grille">
               <?php echo ce_html_fij_tarifs(); ?>
             </div>
-            <p class="fij-tarifs-pied"><?php echo ce_txt('fij_8643c827'); ?> <a onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')"><?php echo ce_txt('fij_baf75ae6_2'); ?></a></p>
+            <p class="fij-tarifs-pied"><?php echo ce_txt('fij_8643c827'); ?> <a onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')"><?php echo ce_txt('fij_baf75ae6_d6db'); ?></a></p>
           </div>
           <!-- Inscrits FIJ <?php echo ce_fij_annee(); ?> — masquable depuis le panneau admin (?admin) -->
           <div id="fij-inscrits-section"></div>
@@ -198,13 +198,13 @@ get_header(); ?>
           <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px"><?php echo ce_txt('fij_c9309658'); ?></div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px"><?php echo ce_txt('fij_4d4d79ba'); ?></div>
-          <div style="font-size:14px;color:var(--muted)"><?php echo ce_txt('fij_88ee5383_2'); ?></div>
+          <div style="font-size:14px;color:var(--muted)"><?php echo ce_txt('fij_88ee5383_5a91'); ?></div>
         </div>
         <div style="position:relative;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)">
           <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
           <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-bottom:4px"><?php echo ce_txt('fij_c4ff1640'); ?></div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--bleu);margin-bottom:6px"><?php echo ce_txt('fij_c9c5f6ea'); ?></div>
-          <div style="font-size:14px;color:var(--muted)"><?php echo ce_txt('fij_88ee5383_3'); ?></div>
+          <div style="font-size:14px;color:var(--muted)"><?php echo ce_txt('fij_88ee5383_5a91_2'); ?></div>
         </div>
         <div style="position:relative">
           <div style="position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 3px rgba(201,168,76,.25)"></div>
@@ -219,7 +219,7 @@ get_header(); ?>
   <!-- CTA FIJ finale -->
   <section style="background:linear-gradient(135deg,var(--noir) 0%,var(--bleu) 100%);padding:80px 0;text-align:center;position:relative;overflow:hidden">
     <div class="container" style="position:relative;z-index:1;max-width:620px">
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:48px;color:#fff;margin-bottom:12px"><?php echo ce_txt('fij_e2b98224'); ?> <br><?php echo ce_txt('fij_8bcc25c9'); ?> <em style="color:var(--gold)"><?php echo ce_txt('fij_54924189_3'); ?> <?php echo ce_fij_annee(); ?></em></h2>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:48px;color:#fff;margin-bottom:12px"><?php echo ce_txt('fij_e2b98224'); ?> <br><?php echo ce_txt('fij_8bcc25c9'); ?> <em style="color:var(--gold)"><?php echo ce_txt('fij_54924189_5a91'); ?> <?php echo ce_fij_annee(); ?></em></h2>
       <p style="font-size:15px;color:rgba(255,255,255,.6);margin-bottom:32px"><?php echo ce_txt('fij_a3ea2505'); ?></p>
       <button class="btn btn-gold btn-lg" style="font-size:15px;padding:20px 48px;box-shadow:0 4px 24px var(--gold-tint-border)" onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')"><?php echo ce_txt('fij_220e1ede'); ?></button>
       <p style="font-size:13px;color:rgba(255,255,255,.6);margin-top:20px"><?php echo ce_txt('fij_a6e94a16'); ?> <a href="mailto:<?php echo esc_attr(ce_club_email()); ?>" style="color:var(--gold-pale);text-decoration:none"><?php echo esc_html(ce_club_email()); ?></a></p>

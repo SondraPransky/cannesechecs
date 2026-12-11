@@ -316,3 +316,23 @@ add_action('admin_menu', function () {
         return ($i === false ? 99 : $i) <=> ($j === false ? 99 : $j);
     });
 }, 999);
+
+// Textes des pages : signaler les modifications enregistrées dont le texte d'origine n'existe plus
+// (page refaite depuis) — sinon elles disparaîtraient sans prévenir.
+add_action('admin_notices', function () {
+    if (($_GET['page'] ?? '') !== 'textes-pages') return;
+    $f = get_template_directory() . '/inc/textes-defaut.php';
+    if (!is_readable($f)) return;
+    $def = (array) include $f;
+    global $wpdb;
+    $orph = [];
+    foreach ((array) $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'options\\_txt\\_%'") as $r) {
+        $k = substr($r->option_name, 12);
+        if (!isset($def[$k]) && trim((string) $r->option_value) !== '') $orph[] = $r->option_value;
+    }
+    if (!$orph) return;
+    echo '<div class="notice notice-warning"><p><strong>' . count($orph) . ' texte(s) modifié(s) ne sont plus affichés</strong> : la page a changé depuis. '
+        . 'Recopiez-les dans le bon champ si besoin :</p><ul style="list-style:disc;margin-left:20px">';
+    foreach (array_slice($orph, 0, 20) as $t) echo '<li>' . esc_html(wp_trim_words($t, 30)) . '</li>';
+    echo '</ul></div>';
+});
