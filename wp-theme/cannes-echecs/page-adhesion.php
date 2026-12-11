@@ -67,7 +67,7 @@ get_header(); ?>
   <section style="padding:72px 0;background:var(--ivoire)">
     <div class="container">
       <div class="tenue-club">
-        <img src="photos/chptPACA.jpg" alt="Jeunes joueurs et entraîneurs de Cannes Échecs en veste du club, avec leurs trophées" width="1000" height="1000" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url(ce_photo_tenue_url()); ?>" alt="Polo et veste bleu marine de Cannes Échecs, logo du club brodé sur la poitrine" width="899" height="1199" loading="lazy" decoding="async">
         <div>
           <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:14px"><?php echo ce_txt('adhesion_2b13ff74'); ?></h2>
           <p style="font-size:15px;color:var(--text);line-height:1.8;max-width:460px;margin-bottom:24px"><?php echo ce_txt('adhesion_90b080fa'); ?></p>

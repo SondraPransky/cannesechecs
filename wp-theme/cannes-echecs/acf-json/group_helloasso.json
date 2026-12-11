@@ -33,6 +33,15 @@
       "type": "url",
       "instructions": "Lien de la boutique HelloAsso du club : bouton « Commander » de l'encart « La tenue du club » (page Adhésion).",
       "default_value": "https://www.helloasso.com/associations/association-cannes-echecs/boutiques/polo-et-veste-cannes-echecs"
+    },
+    {
+      "key": "field_ha_tenue_photo",
+      "label": "Photo de la tenue du club (page Adhésion)",
+      "name": "tenue_photo",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium",
+      "instructions": "Photo en hauteur (format portrait). Laisser vide pour garder la photo du polo et de la veste."
     }
   ],
   "location": [

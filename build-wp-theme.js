@@ -63,6 +63,7 @@ function transformLinks(frag) {
     (m, cls, page, tab, label) => '<a class="' + cls + '" href="' + phpUrl(page) + '#' + page + '-' + tab + '">' + label + '</a>');
   // Photo de présentation du club (modifiable dans Réglages CE)
   frag = frag.replace(/src="photos\/francejeunes_albi13\.jpg"/g, 'src="<?php echo esc_url(ce_photo_club_url()); ?>"');
+  frag = frag.replace(/src="photos\/tenue-club\.jpg"/g, 'src="<?php echo esc_url(ce_photo_tenue_url()); ?>"');
   frag = frag.replace(/src="photos\/FIJ2027\.jpg"/g, 'src="<?php echo esc_url(ce_fij_affiche_url()); ?>"');
   // ── Contenus modifiables (inc/contenus.php) : remplacés AVANT les années ci-dessous ──
   frag = frag.replace('<strong style="color:var(--bleu)">Pour tous les membres :</strong> accès libre au club et à la bibliothèque, participation gratuite aux tournois PICO, licence FFE incluse.</p>', '<strong style="color:var(--bleu)">Pour tous les membres :</strong> <?php echo esc_html(ce_opt(\'tous_membres\', \'accès libre au club et à la bibliothèque, participation gratuite aux tournois PICO, licence FFE incluse.\')); ?></p>');

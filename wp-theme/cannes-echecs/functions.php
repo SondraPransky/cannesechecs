@@ -197,6 +197,13 @@ function ce_photo_club_url(): string {
     return get_template_directory_uri() . '/assets/img/club-presentation.jpg';
 }
 
+/** Photo de la tenue du club (page Adhésion) : Réglages CE › HelloAsso, sinon photo du thème. */
+function ce_photo_tenue_url(): string {
+    $img = function_exists('get_field') ? get_field('tenue_photo', 'option') : null;
+    if (is_array($img)) return $img['sizes']['large'] ?? $img['url'];
+    return get_template_directory_uri() . '/assets/img/tenue-club.jpg';
+}
+
 // URL de l'image principale d'une actualité (ACF, sinon vignette WP)
 function ce_actu_image_url(int $post_id, string $size = 'large'): string {
     $img = function_exists('get_field') ? get_field('image_principale', $post_id) : null;
