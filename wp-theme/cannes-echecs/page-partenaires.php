@@ -10,8 +10,8 @@ get_header(); ?>
   <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>Partenaires</span></div>
-      <h1>Nos <em>partenaires</em></h1>
-      <p class="hero-desc">Ils soutiennent Cannes Échecs et contribuent au rayonnement des échecs sur la Côte d'Azur.</p>
+      <h1><?php echo ce_txt_riche('partenaires_7557f2d0'); ?></h1>
+      <p class="hero-desc"><?php echo ce_txt('partenaires_13472b43'); ?></p>
     </div>
   </section>
 
@@ -19,7 +19,7 @@ get_header(); ?>
   <section style="padding:80px 0;background:#fff">
     <div class="container">
       <div class="section-header center" style="margin-bottom:48px">
-        <h2 style="font-size:var(--fs-h2);color:var(--bleu)">Ils nous font confiance</h2>
+        <h2 style="font-size:var(--fs-h2);color:var(--bleu)"><?php echo ce_txt('partenaires_09e359b4'); ?></h2>
       </div>
       <div class="part-grid">
 <?php echo ce_html_partenaires(); ?>
@@ -32,12 +32,12 @@ get_header(); ?>
   <section class="part-cta">
     <div class="container part-cta-in">
       <div>
-        <h2>Devenez partenaire de Cannes Échecs</h2>
-        <p>Entreprise ou commerce, soutenez un club formateur cannois et ses événements. Parlons&#8209;en&nbsp;: nous construisons chaque partenariat avec vous.</p>
+        <h2><?php echo ce_txt('partenaires_f5df963e'); ?></h2>
+        <p><?php echo ce_txt('partenaires_677155ae'); ?></p>
       </div>
       <div class="part-cta-act">
-        <button class="btn btn-gold" onclick="goToContactSujet('partenariat')">Nous contacter</button>
-        <a href="mailto:info@cannes-echecs.fr">info@cannes-echecs.fr</a>
+        <button class="btn btn-gold" onclick="goToContactSujet('partenariat')"><?php echo ce_txt('partenaires_c552303a'); ?></button>
+        <a href="mailto:<?php echo esc_attr(ce_club_email()); ?>"><?php echo esc_html(ce_club_email()); ?></a>
       </div>
     </div>
   </section>

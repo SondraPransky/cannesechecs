@@ -12,7 +12,7 @@ get_header(); ?>
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>En direct</span></div>
       <div class="direct-tete">
         <div>
-          <h1>Les Cannois en tournoi</h1>
+          <h1><?php echo ce_txt('direct_c314818c'); ?></h1>
         </div>
         <div class="suivi-direct direct-outils" data-suivi-barre></div>
       </div>

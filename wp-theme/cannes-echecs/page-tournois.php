@@ -10,17 +10,17 @@ get_header(); ?>
   <section class="hero-shared">
     <div class="container">
       <div class="breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Accueil</a><span>›</span><span>Tournois</span></div>
-      <h1>Nos <em>tournois</em></h1>
-      <p class="hero-desc">Compétitions régulières, accessibles à tous les niveaux.</p>
+      <h1><?php echo ce_txt_riche('tournois_8cb11ae6'); ?></h1>
+      <p class="hero-desc"><?php echo ce_txt('tournois_d520c070'); ?></p>
     </div>
   </section>
 
   <!-- Onglets tournois -->
   <div class="tab-bar">
     <div class="tab-bar-inner">
-      <button class="tab-btn tab-active" data-tab="t-pico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-target"/></svg> PICO</button>
-      <button class="tab-btn" data-tab="t-rapide"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-bolt"/></svg> Rapide du vendredi</button>
-      <button class="tab-btn" data-tab="t-paques"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> Open Pâques</button>
+      <button class="tab-btn tab-active" data-tab="t-pico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-target"/></svg> <?php echo ce_txt('tournois_cb918ce2'); ?></button>
+      <button class="tab-btn" data-tab="t-rapide"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-bolt"/></svg> <?php echo ce_txt('tournois_1f1e4c5d'); ?></button>
+      <button class="tab-btn" data-tab="t-paques"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-sprout"/></svg> <?php echo ce_txt('tournois_ee6f3163'); ?></button>
     </div>
   </div>
 
@@ -29,30 +29,30 @@ get_header(); ?>
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
         <div>
-          <div class="badge badge-gold" style="margin-bottom:14px">Un samedi par mois</div>
-          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Tournois PICO</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Le tournoi mensuel des jeunes du club : cinq rondes rapides dans une ambiance conviviale, toutes catégories d'âge.</p>
+          <div class="badge badge-gold" style="margin-bottom:14px"><?php echo ce_txt('tournois_d43e560d'); ?></div>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px"><?php echo ce_txt('tournois_01cf372a'); ?></h2>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px"><?php echo ce_txt('tournois_92265ff8'); ?></p>
           <div class="t-infos" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">15 min + 10 s/coup</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">5 rondes l'après-midi</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Accès</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Réservé aux jeunes</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Tarif</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Gratuit pour les membres, 5 € sinon (1er tournoi offert)</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Horaires</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Accueil 13h30, récompenses 17h30</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Récompenses</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Médaille pour tous, coupe aux 3 premiers</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px"><?php echo ce_txt('tournois_520d0db3'); ?></div><div style="font-size:14px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_4f23103a'); ?></div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px"><?php echo ce_txt('tournois_d1996828'); ?></div><div style="font-size:14px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_a98ed635'); ?></div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px"><?php echo ce_txt('tournois_ca0aceee'); ?></div><div style="font-size:14px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_40698c0f'); ?></div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px"><?php echo ce_txt('tournois_884ba338'); ?></div><div style="font-size:14px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_7b02e790'); ?></div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px"><?php echo ce_txt('tournois_990e1f56'); ?></div><div style="font-size:14px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_d3008c39'); ?></div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px"><?php echo ce_txt('tournois_8fc3c806'); ?></div><div style="font-size:14px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_9e1f70aa'); ?></div></div>
           </div>
           <div class="pico-next" id="pico-focal">
-            <div class="pn-cal"><span class="d">19</span><span class="m">Sep</span></div>
+            <div class="pn-cal"><span class="d"><?php echo ce_txt('tournois_1f0e3dad'); ?></span><span class="m"><?php echo ce_txt('tournois_f04aa701'); ?></span></div>
             <div class="pn-body">
-              <div class="pn-lbl"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg> Prochaine édition</div>
-              <div class="pn-date">Samedi 12 décembre 2026 · 13h30</div>
+              <div class="pn-lbl"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg> <?php echo ce_txt('tournois_e68b2ad0'); ?></div>
+              <div class="pn-date"><?php echo ce_txt('tournois_86f384b1'); ?></div>
             </div>
-            <button class="btn btn-gold btn-sm" style="font-size:12px;padding:8px 14px" onclick="var b=document.querySelector('#tab-t-pico .pico-row.is-next button.pico-ins'); if(b) b.click(); else haNotice();">S'inscrire</button>
+            <button class="btn btn-gold btn-sm" style="font-size:12px;padding:8px 14px" onclick="var b=document.querySelector('#tab-t-pico .pico-row.is-next button.pico-ins'); if(b) b.click(); else haNotice();"><?php echo ce_txt('tournois_29d88d1c'); ?></button>
           </div>
         </div>
         <div class="pico-cal">
-          <div class="pico-cal-h"><span class="t">Calendrier PICO</span><span class="s" id="pico-saison"><?php echo esc_html(ce_saison()); ?></span></div>
+          <div class="pico-cal-h"><span class="t"><?php echo ce_txt('tournois_40d72222'); ?></span><span class="s" id="pico-saison"><?php echo esc_html(ce_saison()); ?></span></div>
           <div class="pico-rows" id="pico-rows"></div>
-          <div class="pico-cal-foot">Un samedi par mois, inscription en ligne sur HelloAsso</div>
+          <div class="pico-cal-foot"><?php echo ce_txt('tournois_921d7672'); ?></div>
         </div>
       </div>
 
@@ -61,14 +61,14 @@ get_header(); ?>
            classement.html dans ce dossier → git push. L'iframe s'auto-dimensionne (même origine). -->
       <div class="pico-classement" style="margin-top:56px;padding-top:48px;border-top:1px solid var(--border)">
         <div style="text-align:center;max-width:640px;margin:0 auto 28px">
-          <div class="badge badge-gold" style="margin-bottom:14px">Mis à jour chaque mois</div>
-          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:10px">Classement Pico Elo</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8">Le classement interne des jeunes du club, recalculé après chaque tournoi PICO.</p>
+          <div class="badge badge-gold" style="margin-bottom:14px"><?php echo ce_txt('tournois_e13835f8'); ?></div>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:10px"><?php echo ce_txt('tournois_8d0c6bb4'); ?></h2>
+          <p style="font-size:15px;color:var(--text);line-height:1.8"><?php echo ce_txt('tournois_249f23f4'); ?></p>
         </div>
         <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--sh-sm);background:var(--ivoire)">
           <iframe id="pico-classement-frame" src="<?php echo esc_url((function_exists('ce_pico_classement_url') && ce_pico_classement_url()) ? ce_pico_classement_url() : get_template_directory_uri() . '/assets/classement.html'); ?>" title="Classement Pico Elo — Cannes Échecs" loading="lazy" scrolling="no" onload="window.fitPicoFrame&&fitPicoFrame(this)" style="display:block;width:100%;height:900px;border:0"></iframe>
         </div>
-        <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:12px;font-style:italic">Classement indicatif, calculé avec le système Pico Elo interne au club</p>
+        <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:12px;font-style:italic"><?php echo ce_txt('tournois_3eaefd4b'); ?></p>
       </div>
       <script>
         // Ajuste la hauteur de l'iframe au contenu (possible car classement.html est même origine).
@@ -122,27 +122,27 @@ get_header(); ?>
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
         <div>
-          <div class="badge badge-gold" style="margin-bottom:14px">Annuel, ouvert à tous</div>
-          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Open de Pâques</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Tournoi ouvert à tous les joueurs licenciés FFE. Cadence classique, homologation Elo FIDE. Six parties homologuées en deux jours.</p>
+          <div class="badge badge-gold" style="margin-bottom:14px"><?php echo ce_txt('tournois_2abf981d'); ?></div>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px"><?php echo ce_txt('tournois_fba9ceae'); ?></h2>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px"><?php echo ce_txt('tournois_a9fdbfd2'); ?></p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
-            <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Format</div><div style="font-size:13px;color:var(--bleu);font-weight:600">45 min + 15 s/coup</div></div>
-            <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Rondes</div><div style="font-size:13px;color:var(--bleu);font-weight:600">6 rondes en 2 jours</div></div>
-            <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Homologation</div><div style="font-size:13px;color:var(--bleu);font-weight:600">Elo FIDE</div></div>
+            <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em"><?php echo ce_txt('tournois_520d0db3_2'); ?></div><div style="font-size:13px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_95163241'); ?></div></div>
+            <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em"><?php echo ce_txt('tournois_d1996828_2'); ?></div><div style="font-size:13px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_64684164'); ?></div></div>
+            <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em"><?php echo ce_txt('tournois_2488dda9'); ?></div><div style="font-size:13px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_b365ecf3'); ?></div></div>
           </div>
           <div style="background:var(--gold-pale);border:1px solid rgba(201,168,76,.35);border-radius:8px;padding:14px 18px;margin-bottom:20px">
             <div style="font-size:14px;font-weight:600;color:var(--bleu)"><svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg> <?php echo esc_html(ce_paques_dates_txt()); ?></div>
-            <div style="font-size:13px;color:var(--muted);margin-top:2px">Au club, 3 Av. du Petit Juas, Cannes</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:2px"><?php echo ce_txt('tournois_c265cbd2'); ?></div>
           </div>
           <?php echo ce_html_paques_bouton(); ?>
         </div>
         <div class="card card-lg">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--bleu);margin-bottom:20px">Infos pratiques</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--bleu);margin-bottom:20px"><?php echo ce_txt('tournois_2dcab2ec'); ?></div>
           <div style="display:flex;flex-direction:column;gap:14px">
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Prix</div><div style="font-size:13px;color:var(--muted)">Dotations par catégories d'âge et de classement</div></div></div>
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-user"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Public</div><div style="font-size:13px;color:var(--muted)">Tous les joueurs licenciés FFE, toutes catégories</div></div></div>
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-card"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Inscription</div><div style="font-size:13px;color:var(--muted)">En ligne sur HelloAsso, confirmation immédiate</div></div></div>
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-pin"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px">Lieu</div><div style="font-size:13px;color:var(--muted)">3 Av. du Petit Juas, 06400 Cannes</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px"><?php echo ce_txt('tournois_bc138131'); ?></div><div style="font-size:13px;color:var(--muted)"><?php echo ce_txt('tournois_6fe1c48e'); ?></div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-user"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px"><?php echo ce_txt('tournois_3d067bed'); ?></div><div style="font-size:13px;color:var(--muted)"><?php echo ce_txt('tournois_2dc78178'); ?></div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-card"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px"><?php echo ce_txt('tournois_edbbd7a7'); ?></div><div style="font-size:13px;color:var(--muted)"><?php echo ce_txt('tournois_7e822001'); ?></div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px;flex-shrink:0;color:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-pin"/></svg></span><div><div style="font-weight:600;color:var(--bleu);font-size:14px"><?php echo ce_txt('tournois_8145e629'); ?></div><div style="font-size:13px;color:var(--muted)"><?php echo ce_txt('tournois_274ef178'); ?></div></div></div>
           </div>
         </div>
       </div>
@@ -154,24 +154,24 @@ get_header(); ?>
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
         <div>
-          <div class="badge badge-gold" style="margin-bottom:14px">Mensuel, homologué FIDE</div>
-          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px">Rapide du vendredi</h2>
-          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px">Un vendredi par mois, en général la veille du PICO, un tournoi rapide homologué FIDE au club, ouvert à tous. 50 € de prix.</p>
+          <div class="badge badge-gold" style="margin-bottom:14px"><?php echo ce_txt('tournois_6c55de03'); ?></div>
+          <h2 style="font-size:var(--fs-h2);color:var(--bleu);margin-bottom:12px"><?php echo ce_txt('tournois_1f1e4c5d_2'); ?></h2>
+          <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:20px"><?php echo ce_txt('tournois_12d3928e'); ?></p>
           <div class="t-infos" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Format</div><div style="font-size:14px;color:var(--bleu);font-weight:600">10 min + 3 s/coup</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Rondes</div><div style="font-size:14px;color:var(--bleu);font-weight:600">5 rondes</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Horaire</div><div style="font-size:14px;color:var(--bleu);font-weight:600">Pointage à 19h00</div></div>
-            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Tarif</div><div style="font-size:14px;color:var(--bleu);font-weight:600">5 €, ouvert à tous</div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px"><?php echo ce_txt('tournois_520d0db3_3'); ?></div><div style="font-size:14px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_73f19399'); ?></div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px"><?php echo ce_txt('tournois_d1996828_3'); ?></div><div style="font-size:14px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_b2140923'); ?></div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px"><?php echo ce_txt('tournois_862be84d'); ?></div><div style="font-size:14px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_db89ba90'); ?></div></div>
+            <div style="background:#fff;border-radius:8px;padding:12px 14px;border:1px solid var(--border)"><div style="font-size:12px;color:var(--gold-text);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px"><?php echo ce_txt('tournois_884ba338_2'); ?></div><div style="font-size:14px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_e8d174e6'); ?></div></div>
           </div>
           <div style="background:var(--ivoire2);border:1px solid var(--border);border-radius:8px;padding:14px 18px">
-            <div style="font-size:14px;color:var(--bleu);font-weight:600">Aucune inscription préalable.</div>
-            <div style="font-size:13px;color:var(--muted);margin-top:2px">Venez directement le vendredi soir : pointage à 19h00.</div>
+            <div style="font-size:14px;color:var(--bleu);font-weight:600"><?php echo ce_txt('tournois_6db734e0'); ?></div>
+            <div style="font-size:13px;color:var(--muted);margin-top:2px"><?php echo ce_txt('tournois_1878d0e7'); ?></div>
           </div>
         </div>
         <div style="background:var(--bleu);border-radius:14px;padding:24px">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-bottom:16px">Prochains vendredis</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-bottom:16px"><?php echo ce_txt('tournois_f33feb3a'); ?></div>
           <div id="rapide-rows" style="display:flex;flex-direction:column;gap:0"></div>
-          <div id="rapide-foot" style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.45);font-style:italic">Un vendredi par mois, en général la veille du PICO</div>
+          <div id="rapide-foot" style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.45);font-style:italic"><?php echo ce_txt('tournois_003e7ec1'); ?></div>
         </div>
       </div>
     </div>

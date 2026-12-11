@@ -1,0 +1,4331 @@
+{
+  "key": "group_textes",
+  "title": "Textes des pages",
+  "fields": [
+    {
+      "key": "field_txt_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<p>Tous les textes du site, page par page et dans l'ordre de la page. Modifiez un texte puis cliquez sur <strong>Mettre à jour</strong>. Un champ vidé reprend le texte d'origine. Mise en forme : <code>*mots*</code> = mots en valeur (italique doré dans les titres), <code>**mots**</code> = gras, retour à la ligne = saut de ligne. Les tarifs, horaires, dates, l'équipe, le palmarès, le calendrier et les partenaires se modifient dans leurs propres pages de Réglages CE.</p>"
+    },
+    {
+      "key": "field_txt_tab_pied",
+      "label": "Pied de page (toutes les pages)",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_pied_274ef178",
+      "label": "3 Av. du Petit Juas, 06400 Cannes",
+      "name": "txt_pied_274ef178",
+      "type": "text",
+      "default_value": "3 Av. du Petit Juas, 06400 Cannes",
+      "placeholder": "3 Av. du Petit Juas, 06400 Cannes"
+    },
+    {
+      "key": "field_txt_pied_918cb771",
+      "label": "Le Club",
+      "name": "txt_pied_918cb771",
+      "type": "text",
+      "default_value": "Le Club",
+      "placeholder": "Le Club"
+    },
+    {
+      "key": "field_txt_pied_eba846fb",
+      "label": "Présentation",
+      "name": "txt_pied_eba846fb",
+      "type": "text",
+      "default_value": "Présentation",
+      "placeholder": "Présentation"
+    },
+    {
+      "key": "field_txt_pied_d07c9d65",
+      "label": "Actualités",
+      "name": "txt_pied_d07c9d65",
+      "type": "text",
+      "default_value": "Actualités",
+      "placeholder": "Actualités"
+    },
+    {
+      "key": "field_txt_pied_49098c06",
+      "label": "Agenda",
+      "name": "txt_pied_49098c06",
+      "type": "text",
+      "default_value": "Agenda",
+      "placeholder": "Agenda"
+    },
+    {
+      "key": "field_txt_pied_60fcabfa",
+      "label": "Adhésion",
+      "name": "txt_pied_60fcabfa",
+      "type": "text",
+      "default_value": "Adhésion",
+      "placeholder": "Adhésion"
+    },
+    {
+      "key": "field_txt_pied_bbaff128",
+      "label": "Contact",
+      "name": "txt_pied_bbaff128",
+      "type": "text",
+      "default_value": "Contact",
+      "placeholder": "Contact"
+    },
+    {
+      "key": "field_txt_pied_76868c4f",
+      "label": "Activités",
+      "name": "txt_pied_76868c4f",
+      "type": "text",
+      "default_value": "Activités",
+      "placeholder": "Activités"
+    },
+    {
+      "key": "field_txt_pied_fbafacc3",
+      "label": "Cours & Formation",
+      "name": "txt_pied_fbafacc3",
+      "type": "text",
+      "default_value": "Cours & Formation",
+      "placeholder": "Cours & Formation"
+    },
+    {
+      "key": "field_txt_pied_8a59e368",
+      "label": "Stages",
+      "name": "txt_pied_8a59e368",
+      "type": "text",
+      "default_value": "Stages",
+      "placeholder": "Stages"
+    },
+    {
+      "key": "field_txt_pied_090777b0",
+      "label": "Scolaire",
+      "name": "txt_pied_090777b0",
+      "type": "text",
+      "default_value": "Scolaire",
+      "placeholder": "Scolaire"
+    },
+    {
+      "key": "field_txt_pied_9d78f066",
+      "label": "Tournois",
+      "name": "txt_pied_9d78f066",
+      "type": "text",
+      "default_value": "Tournois",
+      "placeholder": "Tournois"
+    },
+    {
+      "key": "field_txt_pied_54924189",
+      "label": "FIJ",
+      "name": "txt_pied_54924189",
+      "type": "text",
+      "default_value": "FIJ",
+      "placeholder": "FIJ"
+    },
+    {
+      "key": "field_txt_pied_90b91e65",
+      "label": "Cannes Échecs. Tous droits réservés.",
+      "name": "txt_pied_90b91e65",
+      "type": "text",
+      "default_value": "Cannes Échecs. Tous droits réservés.",
+      "placeholder": "Cannes Échecs. Tous droits réservés."
+    },
+    {
+      "key": "field_txt_pied_6ba68484",
+      "label": "Mentions légales",
+      "name": "txt_pied_6ba68484",
+      "type": "text",
+      "default_value": "Mentions légales",
+      "placeholder": "Mentions légales"
+    },
+    {
+      "key": "field_txt_pied_3db25c95",
+      "label": "Confidentialité",
+      "name": "txt_pied_3db25c95",
+      "type": "text",
+      "default_value": "Confidentialité",
+      "placeholder": "Confidentialité"
+    },
+    {
+      "key": "field_txt_tab_club",
+      "label": "Le Club",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_s_b0219f3110",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Le Club</h3>"
+    },
+    {
+      "key": "field_txt_club_aa64c420",
+      "label": "Le *Club*",
+      "name": "txt_club_aa64c420",
+      "type": "text",
+      "default_value": "Le *Club*",
+      "placeholder": "Le *Club*"
+    },
+    {
+      "key": "field_txt_s_49900ad23a",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Les échecs à Cannes depuis 1985</h3>"
+    },
+    {
+      "key": "field_txt_club_1ae9ab9b",
+      "label": "Les échecs à Cannes\ndepuis 1985",
+      "name": "txt_club_1ae9ab9b",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Les échecs à Cannes\ndepuis 1985",
+      "placeholder": "Les échecs à Cannes\ndepuis 1985"
+    },
+    {
+      "key": "field_txt_s_c5982f67d4",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Champion de France Jeunes</h3>"
+    },
+    {
+      "key": "field_txt_club_357ce8e5",
+      "label": "Champion de *France* Jeunes",
+      "name": "txt_club_357ce8e5",
+      "type": "text",
+      "default_value": "Champion de *France* Jeunes",
+      "placeholder": "Champion de *France* Jeunes"
+    },
+    {
+      "key": "field_txt_club_8e5476f5",
+      "label": "Interclubs Jeunes (Top Jeunes) : le **record n…",
+      "name": "txt_club_8e5476f5",
+      "type": "text",
+      "default_value": "Interclubs Jeunes (Top Jeunes) : le **record national de titres**.",
+      "placeholder": "Interclubs Jeunes (Top Jeunes) : le **record national de titres**."
+    },
+    {
+      "key": "field_txt_s_b26284d30e",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Venez jouer avec nous</h3>"
+    },
+    {
+      "key": "field_txt_club_dd56e7c6",
+      "label": "Venez jouer\n*avec nous*",
+      "name": "txt_club_dd56e7c6",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Venez jouer\n*avec nous*",
+      "placeholder": "Venez jouer\n*avec nous*"
+    },
+    {
+      "key": "field_txt_s_a5e941bd3b",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Le Club</h3>"
+    },
+    {
+      "key": "field_txt_club_102ef1a2",
+      "label": "Plus de 40 ans d'excellence échiquéenne sur la…",
+      "name": "txt_club_102ef1a2",
+      "type": "text",
+      "default_value": "Plus de 40 ans d'excellence échiquéenne sur la Côte d'Azur",
+      "placeholder": "Plus de 40 ans d'excellence échiquéenne sur la Côte d'Azur"
+    },
+    {
+      "key": "field_txt_s_cd1f95d382",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Les échecs à Cannes depuis 1985</h3>"
+    },
+    {
+      "key": "field_txt_club_a4c272cd",
+      "label": "Fondé en 1985, Cannes Échecs est installé depu…",
+      "name": "txt_club_a4c272cd",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Fondé en 1985, Cannes Échecs est installé depuis 2006 en plein cœur de Cannes, dans des locaux entièrement rénovés.",
+      "placeholder": "Fondé en 1985, Cannes Échecs est installé depuis 2006 en plein cœur de Cannes, dans des locaux entièrement rénovés."
+    },
+    {
+      "key": "field_txt_club_d871bcdb",
+      "label": "Nous accueillons aussi bien les enfants qui dé…",
+      "name": "txt_club_d871bcdb",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Nous accueillons aussi bien les enfants qui découvrent le jeu que les joueurs classés, et nous enseignons les échecs dans les écoles depuis plus de trente ans.",
+      "placeholder": "Nous accueillons aussi bien les enfants qui découvrent le jeu que les joueurs classés, et nous enseignons les échecs dans les écoles depuis plus de trente ans."
+    },
+    {
+      "key": "field_txt_club_09feab04",
+      "label": "Plus de",
+      "name": "txt_club_09feab04",
+      "type": "text",
+      "default_value": "Plus de",
+      "placeholder": "Plus de"
+    },
+    {
+      "key": "field_txt_club_25cf92d7",
+      "label": "membres et",
+      "name": "txt_club_25cf92d7",
+      "type": "text",
+      "default_value": "membres et",
+      "placeholder": "membres et"
+    },
+    {
+      "key": "field_txt_club_9e43a683",
+      "label": "titres de champion de France jeunes plus tard,…",
+      "name": "txt_club_9e43a683",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "titres de champion de France jeunes plus tard, notre ambition reste la même : rendre les échecs accessibles à tous.",
+      "placeholder": "titres de champion de France jeunes plus tard, notre ambition reste la même : rendre les échecs accessibles à tous."
+    },
+    {
+      "key": "field_txt_club_4bd18f83",
+      "label": "Championnat de France Jeunes, Albi",
+      "name": "txt_club_4bd18f83",
+      "type": "text",
+      "default_value": "Championnat de France Jeunes, Albi",
+      "placeholder": "Championnat de France Jeunes, Albi"
+    },
+    {
+      "key": "field_txt_club_9586097f",
+      "label": "Palmarès national",
+      "name": "txt_club_9586097f",
+      "type": "text",
+      "default_value": "Palmarès national",
+      "placeholder": "Palmarès national"
+    },
+    {
+      "key": "field_txt_s_aaceb1d7f9",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Champion de France Jeunes</h3>"
+    },
+    {
+      "key": "field_txt_club_fe3ab5ee",
+      "label": "Palmarès officiel de la Fédération Française d…",
+      "name": "txt_club_fe3ab5ee",
+      "type": "text",
+      "default_value": "Palmarès officiel de la Fédération Française des Échecs",
+      "placeholder": "Palmarès officiel de la Fédération Française des Échecs"
+    },
+    {
+      "key": "field_txt_club_a81924e0",
+      "label": "Ceux qui font vivre le club",
+      "name": "txt_club_a81924e0",
+      "type": "text",
+      "default_value": "Ceux qui font vivre le club",
+      "placeholder": "Ceux qui font vivre le club"
+    },
+    {
+      "key": "field_txt_s_e003c0b46a",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Ceux qui font vivre le club</h3>"
+    },
+    {
+      "key": "field_txt_club_ea204c52",
+      "label": "Enfants, adultes, compétiteurs : trouvez la fo…",
+      "name": "txt_club_ea204c52",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Enfants, adultes, compétiteurs : trouvez la formule qui vous convient pour la saison",
+      "placeholder": "Enfants, adultes, compétiteurs : trouvez la formule qui vous convient pour la saison"
+    },
+    {
+      "key": "field_txt_s_7b0e522428",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Venez jouer avec nous</h3>"
+    },
+    {
+      "key": "field_txt_club_65063d29",
+      "label": "Voir les formules d'adhésion",
+      "name": "txt_club_65063d29",
+      "type": "text",
+      "default_value": "Voir les formules d'adhésion",
+      "placeholder": "Voir les formules d'adhésion"
+    },
+    {
+      "key": "field_txt_tab_activites",
+      "label": "Activités",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_s_35bf43e5a2",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Choisissez votre formule</h3>"
+    },
+    {
+      "key": "field_txt_activites_9e951fde",
+      "label": "Choisissez votre\n*formule*",
+      "name": "txt_activites_9e951fde",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Choisissez votre\n*formule*",
+      "placeholder": "Choisissez votre\n*formule*"
+    },
+    {
+      "key": "field_txt_s_a74221d0cc",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Nos activités</h3>"
+    },
+    {
+      "key": "field_txt_activites_60add237",
+      "label": "Nos activités",
+      "name": "txt_activites_60add237",
+      "type": "text",
+      "default_value": "Nos activités",
+      "placeholder": "Nos activités"
+    },
+    {
+      "key": "field_txt_activites_fbafacc3",
+      "label": "Cours & Formation",
+      "name": "txt_activites_fbafacc3",
+      "type": "text",
+      "default_value": "Cours & Formation",
+      "placeholder": "Cours & Formation"
+    },
+    {
+      "key": "field_txt_activites_8a59e368",
+      "label": "Stages",
+      "name": "txt_activites_8a59e368",
+      "type": "text",
+      "default_value": "Stages",
+      "placeholder": "Stages"
+    },
+    {
+      "key": "field_txt_activites_090777b0",
+      "label": "Scolaire",
+      "name": "txt_activites_090777b0",
+      "type": "text",
+      "default_value": "Scolaire",
+      "placeholder": "Scolaire"
+    },
+    {
+      "key": "field_txt_s_b77370ccff",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Cours & Formation</h3>"
+    },
+    {
+      "key": "field_txt_activites_fbafacc3_2",
+      "label": "Cours & Formation",
+      "name": "txt_activites_fbafacc3_2",
+      "type": "text",
+      "default_value": "Cours & Formation",
+      "placeholder": "Cours & Formation"
+    },
+    {
+      "key": "field_txt_activites_0d16843d",
+      "label": "Chaque groupe a son créneau : trouvez le vôtre…",
+      "name": "txt_activites_0d16843d",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Chaque groupe a son créneau : trouvez le vôtre selon l'âge et le niveau. Cours hors vacances scolaires.",
+      "placeholder": "Chaque groupe a son créneau : trouvez le vôtre selon l'âge et le niveau. Cours hors vacances scolaires."
+    },
+    {
+      "key": "field_txt_activites_ef844630",
+      "label": "Saison",
+      "name": "txt_activites_ef844630",
+      "type": "text",
+      "default_value": "Saison",
+      "placeholder": "Saison"
+    },
+    {
+      "key": "field_txt_activites_76e42eff",
+      "label": ": inscriptions ouvertes",
+      "name": "txt_activites_76e42eff",
+      "type": "text",
+      "default_value": ": inscriptions ouvertes",
+      "placeholder": ": inscriptions ouvertes"
+    },
+    {
+      "key": "field_txt_activites_612d64d9",
+      "label": "Quel groupe choisir ?",
+      "name": "txt_activites_612d64d9",
+      "type": "text",
+      "default_value": "Quel groupe choisir ?",
+      "placeholder": "Quel groupe choisir ?"
+    },
+    {
+      "key": "field_txt_activites_422958ee",
+      "label": "Écrivez-nous : nous vous orienterons vers le b…",
+      "name": "txt_activites_422958ee",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Écrivez-nous : nous vous orienterons vers le bon niveau ou conviendrons d'un cours d'essai.",
+      "placeholder": "Écrivez-nous : nous vous orienterons vers le bon niveau ou conviendrons d'un cours d'essai."
+    },
+    {
+      "key": "field_txt_activites_29d88d1c",
+      "label": "S'inscrire",
+      "name": "txt_activites_29d88d1c",
+      "type": "text",
+      "default_value": "S'inscrire",
+      "placeholder": "S'inscrire"
+    },
+    {
+      "key": "field_txt_activites_c552303a",
+      "label": "Nous contacter",
+      "name": "txt_activites_c552303a",
+      "type": "text",
+      "default_value": "Nous contacter",
+      "placeholder": "Nous contacter"
+    },
+    {
+      "key": "field_txt_s_4b3352550b",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Stages</h3>"
+    },
+    {
+      "key": "field_txt_activites_8a59e368_2",
+      "label": "Stages",
+      "name": "txt_activites_8a59e368_2",
+      "type": "text",
+      "default_value": "Stages",
+      "placeholder": "Stages"
+    },
+    {
+      "key": "field_txt_activites_cde7a0a5",
+      "label": "Cannes Échecs organise des stages intensifs pe…",
+      "name": "txt_activites_cde7a0a5",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": "",
+      "default_value": "Cannes Échecs organise des stages intensifs pendant les vacances scolaires. Tous niveaux, encadrés par nos formateurs agréés. Inscriptions en ligne via HelloAsso à l'ouverture de chaque stage.",
+      "placeholder": "Cannes Échecs organise des stages intensifs pendant les vacances scolaires. Tous niveaux, encadrés par nos formateurs agréés. Inscriptions en ligne via HelloAsso à l'ouverture de chaque stage."
+    },
+    {
+      "key": "field_txt_activites_9ae37aaa",
+      "label": "Être prévenu du prochain stage",
+      "name": "txt_activites_9ae37aaa",
+      "type": "text",
+      "default_value": "Être prévenu du prochain stage",
+      "placeholder": "Être prévenu du prochain stage"
+    },
+    {
+      "key": "field_txt_activites_278ef27b",
+      "label": "Hiver",
+      "name": "txt_activites_278ef27b",
+      "type": "text",
+      "default_value": "Hiver",
+      "placeholder": "Hiver"
+    },
+    {
+      "key": "field_txt_activites_47eeff31",
+      "label": "Stage Hiver",
+      "name": "txt_activites_47eeff31",
+      "type": "text",
+      "default_value": "Stage Hiver",
+      "placeholder": "Stage Hiver"
+    },
+    {
+      "key": "field_txt_activites_722c2f00",
+      "label": "Dates à confirmer",
+      "name": "txt_activites_722c2f00",
+      "type": "text",
+      "default_value": "Dates à confirmer",
+      "placeholder": "Dates à confirmer"
+    },
+    {
+      "key": "field_txt_activites_1083a908",
+      "label": "Enfants, tous niveaux",
+      "name": "txt_activites_1083a908",
+      "type": "text",
+      "default_value": "Enfants, tous niveaux",
+      "placeholder": "Enfants, tous niveaux"
+    },
+    {
+      "key": "field_txt_activites_208bffb7",
+      "label": "5 jours · 9h–12h",
+      "name": "txt_activites_208bffb7",
+      "type": "text",
+      "default_value": "5 jours · 9h–12h",
+      "placeholder": "5 jours · 9h–12h"
+    },
+    {
+      "key": "field_txt_activites_0293ddeb",
+      "label": "Inscriptions à venir",
+      "name": "txt_activites_0293ddeb",
+      "type": "text",
+      "default_value": "Inscriptions à venir",
+      "placeholder": "Inscriptions à venir"
+    },
+    {
+      "key": "field_txt_activites_f457f17a",
+      "label": "Pâques",
+      "name": "txt_activites_f457f17a",
+      "type": "text",
+      "default_value": "Pâques",
+      "placeholder": "Pâques"
+    },
+    {
+      "key": "field_txt_activites_a9bd8864",
+      "label": "Stage Pâques",
+      "name": "txt_activites_a9bd8864",
+      "type": "text",
+      "default_value": "Stage Pâques",
+      "placeholder": "Stage Pâques"
+    },
+    {
+      "key": "field_txt_activites_722c2f00_2",
+      "label": "Dates à confirmer",
+      "name": "txt_activites_722c2f00_2",
+      "type": "text",
+      "default_value": "Dates à confirmer",
+      "placeholder": "Dates à confirmer"
+    },
+    {
+      "key": "field_txt_activites_1083a908_2",
+      "label": "Enfants, tous niveaux",
+      "name": "txt_activites_1083a908_2",
+      "type": "text",
+      "default_value": "Enfants, tous niveaux",
+      "placeholder": "Enfants, tous niveaux"
+    },
+    {
+      "key": "field_txt_activites_208bffb7_2",
+      "label": "5 jours · 9h–12h",
+      "name": "txt_activites_208bffb7_2",
+      "type": "text",
+      "default_value": "5 jours · 9h–12h",
+      "placeholder": "5 jours · 9h–12h"
+    },
+    {
+      "key": "field_txt_activites_0293ddeb_2",
+      "label": "Inscriptions à venir",
+      "name": "txt_activites_0293ddeb_2",
+      "type": "text",
+      "default_value": "Inscriptions à venir",
+      "placeholder": "Inscriptions à venir"
+    },
+    {
+      "key": "field_txt_activites_f3ce910d",
+      "label": "Été",
+      "name": "txt_activites_f3ce910d",
+      "type": "text",
+      "default_value": "Été",
+      "placeholder": "Été"
+    },
+    {
+      "key": "field_txt_activites_fca34d7f",
+      "label": "Stage Été",
+      "name": "txt_activites_fca34d7f",
+      "type": "text",
+      "default_value": "Stage Été",
+      "placeholder": "Stage Été"
+    },
+    {
+      "key": "field_txt_activites_722c2f00_3",
+      "label": "Dates à confirmer",
+      "name": "txt_activites_722c2f00_3",
+      "type": "text",
+      "default_value": "Dates à confirmer",
+      "placeholder": "Dates à confirmer"
+    },
+    {
+      "key": "field_txt_activites_1083a908_3",
+      "label": "Enfants, tous niveaux",
+      "name": "txt_activites_1083a908_3",
+      "type": "text",
+      "default_value": "Enfants, tous niveaux",
+      "placeholder": "Enfants, tous niveaux"
+    },
+    {
+      "key": "field_txt_activites_208bffb7_3",
+      "label": "5 jours · 9h–12h",
+      "name": "txt_activites_208bffb7_3",
+      "type": "text",
+      "default_value": "5 jours · 9h–12h",
+      "placeholder": "5 jours · 9h–12h"
+    },
+    {
+      "key": "field_txt_activites_0293ddeb_3",
+      "label": "Inscriptions à venir",
+      "name": "txt_activites_0293ddeb_3",
+      "type": "text",
+      "default_value": "Inscriptions à venir",
+      "placeholder": "Inscriptions à venir"
+    },
+    {
+      "key": "field_txt_activites_f1f74d35",
+      "label": "Être prévenu des prochains stages",
+      "name": "txt_activites_f1f74d35",
+      "type": "text",
+      "default_value": "Être prévenu des prochains stages",
+      "placeholder": "Être prévenu des prochains stages"
+    },
+    {
+      "key": "field_txt_s_e592783c36",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Les échecs à l'école</h3>"
+    },
+    {
+      "key": "field_txt_activites_a1132cd7",
+      "label": "Les échecs à l'école",
+      "name": "txt_activites_a1132cd7",
+      "type": "text",
+      "default_value": "Les échecs à l'école",
+      "placeholder": "Les échecs à l'école"
+    },
+    {
+      "key": "field_txt_activites_c35be921",
+      "label": "Cannes Échecs intervient dans les établissemen…",
+      "name": "txt_activites_c35be921",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Cannes Échecs intervient dans les établissements scolaires du bassin cannois depuis plus de",
+      "placeholder": "Cannes Échecs intervient dans les établissements scolaires du bassin cannois depuis plus de"
+    },
+    {
+      "key": "field_txt_activites_2e0cc0fd",
+      "label": "ans. Nos formateurs agréés par l'Éducation nat…",
+      "name": "txt_activites_2e0cc0fd",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "ans. Nos formateurs agréés par l'Éducation nationale dispensent des séances hebdomadaires d'initiation aux échecs.",
+      "placeholder": "ans. Nos formateurs agréés par l'Éducation nationale dispensent des séances hebdomadaires d'initiation aux échecs."
+    },
+    {
+      "key": "field_txt_activites_0517e9b3",
+      "label": "Écoles partenaires",
+      "name": "txt_activites_0517e9b3",
+      "type": "text",
+      "default_value": "Écoles partenaires",
+      "placeholder": "Écoles partenaires"
+    },
+    {
+      "key": "field_txt_activites_d06d7f79",
+      "label": "1 000+",
+      "name": "txt_activites_d06d7f79",
+      "type": "text",
+      "default_value": "1 000+",
+      "placeholder": "1 000+"
+    },
+    {
+      "key": "field_txt_activites_4dd4765f",
+      "label": "Élèves/an",
+      "name": "txt_activites_4dd4765f",
+      "type": "text",
+      "default_value": "Élèves/an",
+      "placeholder": "Élèves/an"
+    },
+    {
+      "key": "field_txt_activites_aa38a8c5",
+      "label": "Ans de partenariat",
+      "name": "txt_activites_aa38a8c5",
+      "type": "text",
+      "default_value": "Ans de partenariat",
+      "placeholder": "Ans de partenariat"
+    },
+    {
+      "key": "field_txt_activites_e173aa2d",
+      "label": "Faire venir les échecs dans votre école",
+      "name": "txt_activites_e173aa2d",
+      "type": "text",
+      "default_value": "Faire venir les échecs dans votre école",
+      "placeholder": "Faire venir les échecs dans votre école"
+    },
+    {
+      "key": "field_txt_activites_4f9cc2ad",
+      "label": "Bilan",
+      "name": "txt_activites_4f9cc2ad",
+      "type": "text",
+      "default_value": "Bilan",
+      "placeholder": "Bilan"
+    },
+    {
+      "key": "field_txt_activites_721f40e2",
+      "label": "Voir tous les résultats",
+      "name": "txt_activites_721f40e2",
+      "type": "text",
+      "default_value": "Voir tous les résultats",
+      "placeholder": "Voir tous les résultats"
+    },
+    {
+      "key": "field_txt_s_51ed343978",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Les tournois scolaires</h3>"
+    },
+    {
+      "key": "field_txt_activites_8d99fb4e",
+      "label": "Les tournois scolaires",
+      "name": "txt_activites_8d99fb4e",
+      "type": "text",
+      "default_value": "Les tournois scolaires",
+      "placeholder": "Les tournois scolaires"
+    },
+    {
+      "key": "field_txt_activites_7aa5c935",
+      "label": "Cannes Échecs organise les tournois inter-étab…",
+      "name": "txt_activites_7aa5c935",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Cannes Échecs organise les tournois inter-établissements pour les élèves du primaire et du secondaire, du niveau départemental au niveau national.",
+      "placeholder": "Cannes Échecs organise les tournois inter-établissements pour les élèves du primaire et du secondaire, du niveau départemental au niveau national."
+    },
+    {
+      "key": "field_txt_activites_6b5f4f64",
+      "label": "Tournoi inter-écoles",
+      "name": "txt_activites_6b5f4f64",
+      "type": "text",
+      "default_value": "Tournoi inter-écoles",
+      "placeholder": "Tournoi inter-écoles"
+    },
+    {
+      "key": "field_txt_activites_7a72b2ed",
+      "label": "En décembre, championnat départemental des éco…",
+      "name": "txt_activites_7a72b2ed",
+      "type": "text",
+      "default_value": "En décembre, championnat départemental des écoles",
+      "placeholder": "En décembre, championnat départemental des écoles"
+    },
+    {
+      "key": "field_txt_activites_aea60f77",
+      "label": "Tournoi inter-collèges",
+      "name": "txt_activites_aea60f77",
+      "type": "text",
+      "default_value": "Tournoi inter-collèges",
+      "placeholder": "Tournoi inter-collèges"
+    },
+    {
+      "key": "field_txt_activites_e513d0ad",
+      "label": "En décembre, championnat départemental des col…",
+      "name": "txt_activites_e513d0ad",
+      "type": "text",
+      "default_value": "En décembre, championnat départemental des collèges",
+      "placeholder": "En décembre, championnat départemental des collèges"
+    },
+    {
+      "key": "field_txt_activites_5083bcb2",
+      "label": "Sélection régionale & nationale",
+      "name": "txt_activites_5083bcb2",
+      "type": "text",
+      "default_value": "Sélection régionale & nationale",
+      "placeholder": "Sélection régionale & nationale"
+    },
+    {
+      "key": "field_txt_activites_3d84156d",
+      "label": "De février à avril, championnats académiques e…",
+      "name": "txt_activites_3d84156d",
+      "type": "text",
+      "default_value": "De février à avril, championnats académiques et de France",
+      "placeholder": "De février à avril, championnats académiques et de France"
+    },
+    {
+      "key": "field_txt_activites_f5a3bead",
+      "label": "Championnat scolaire de Cannes",
+      "name": "txt_activites_f5a3bead",
+      "type": "text",
+      "default_value": "Championnat scolaire de Cannes",
+      "placeholder": "Championnat scolaire de Cannes"
+    },
+    {
+      "key": "field_txt_activites_3615df0e",
+      "label": "Fin mai, le grand tournoi des écoles de la vil…",
+      "name": "txt_activites_3615df0e",
+      "type": "text",
+      "default_value": "Fin mai, le grand tournoi des écoles de la ville, organisé par le club",
+      "placeholder": "Fin mai, le grand tournoi des écoles de la ville, organisé par le club"
+    },
+    {
+      "key": "field_txt_activites_fb7afed4",
+      "label": "Inscrire votre école",
+      "name": "txt_activites_fb7afed4",
+      "type": "text",
+      "default_value": "Inscrire votre école",
+      "placeholder": "Inscrire votre école"
+    },
+    {
+      "key": "field_txt_s_0436be4fa3",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Choisissez votre formule</h3>"
+    },
+    {
+      "key": "field_txt_activites_220cd8e9",
+      "label": "Inscription en ligne via HelloAsso pour toutes…",
+      "name": "txt_activites_220cd8e9",
+      "type": "text",
+      "default_value": "Inscription en ligne via HelloAsso pour toutes nos activités.",
+      "placeholder": "Inscription en ligne via HelloAsso pour toutes nos activités."
+    },
+    {
+      "key": "field_txt_activites_65063d29",
+      "label": "Voir les formules d'adhésion",
+      "name": "txt_activites_65063d29",
+      "type": "text",
+      "default_value": "Voir les formules d'adhésion",
+      "placeholder": "Voir les formules d'adhésion"
+    },
+    {
+      "key": "field_txt_tab_horaires",
+      "label": "Horaires & Tarifs",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_s_1023331cd1",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Horaires & Tarifs</h3>"
+    },
+    {
+      "key": "field_txt_horaires_78abeb41",
+      "label": "Horaires & *Tarifs*",
+      "name": "txt_horaires_78abeb41",
+      "type": "text",
+      "default_value": "Horaires & *Tarifs*",
+      "placeholder": "Horaires & *Tarifs*"
+    },
+    {
+      "key": "field_txt_s_8038bcfd4b",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Horaires d'ouverture</h3>"
+    },
+    {
+      "key": "field_txt_horaires_701c0f45",
+      "label": "3 Av. du Petit Juas\n06400 Cannes",
+      "name": "txt_horaires_701c0f45",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "3 Av. du Petit Juas\n06400 Cannes",
+      "placeholder": "3 Av. du Petit Juas\n06400 Cannes"
+    },
+    {
+      "key": "field_txt_s_9912063f11",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Prêt à nous rejoindre ?</h3>"
+    },
+    {
+      "key": "field_txt_horaires_84492001",
+      "label": "Prêt à\n*nous rejoindre ?*",
+      "name": "txt_horaires_84492001",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Prêt à\n*nous rejoindre ?*",
+      "placeholder": "Prêt à\n*nous rejoindre ?*"
+    },
+    {
+      "key": "field_txt_s_02b33d9b9a",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Horaires & Tarifs</h3>"
+    },
+    {
+      "key": "field_txt_horaires_ef844630",
+      "label": "Saison",
+      "name": "txt_horaires_ef844630",
+      "type": "text",
+      "default_value": "Saison",
+      "placeholder": "Saison"
+    },
+    {
+      "key": "field_txt_horaires_e09a748d",
+      "label": ", mise à jour en septembre",
+      "name": "txt_horaires_e09a748d",
+      "type": "text",
+      "default_value": ", mise à jour en septembre",
+      "placeholder": ", mise à jour en septembre"
+    },
+    {
+      "key": "field_txt_s_e313536e65",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Horaires d'ouverture</h3>"
+    },
+    {
+      "key": "field_txt_horaires_c66ee86e",
+      "label": "Horaires d'ouverture",
+      "name": "txt_horaires_c66ee86e",
+      "type": "text",
+      "default_value": "Horaires d'ouverture",
+      "placeholder": "Horaires d'ouverture"
+    },
+    {
+      "key": "field_txt_horaires_45760b53",
+      "label": "Jour",
+      "name": "txt_horaires_45760b53",
+      "type": "text",
+      "default_value": "Jour",
+      "placeholder": "Jour"
+    },
+    {
+      "key": "field_txt_horaires_990e1f56",
+      "label": "Horaires",
+      "name": "txt_horaires_990e1f56",
+      "type": "text",
+      "default_value": "Horaires",
+      "placeholder": "Horaires"
+    },
+    {
+      "key": "field_txt_horaires_d76c8848",
+      "label": "Activité",
+      "name": "txt_horaires_d76c8848",
+      "type": "text",
+      "default_value": "Activité",
+      "placeholder": "Activité"
+    },
+    {
+      "key": "field_txt_horaires_50d46c2f",
+      "label": "Adresse",
+      "name": "txt_horaires_50d46c2f",
+      "type": "text",
+      "default_value": "Adresse",
+      "placeholder": "Adresse"
+    },
+    {
+      "key": "field_txt_horaires_912273e8",
+      "label": "Voir sur Google Maps",
+      "name": "txt_horaires_912273e8",
+      "type": "text",
+      "default_value": "Voir sur Google Maps",
+      "placeholder": "Voir sur Google Maps"
+    },
+    {
+      "key": "field_txt_horaires_301dc874",
+      "label": "Téléphone",
+      "name": "txt_horaires_301dc874",
+      "type": "text",
+      "default_value": "Téléphone",
+      "placeholder": "Téléphone"
+    },
+    {
+      "key": "field_txt_horaires_ce8ae9da",
+      "label": "Email",
+      "name": "txt_horaires_ce8ae9da",
+      "type": "text",
+      "default_value": "Email",
+      "placeholder": "Email"
+    },
+    {
+      "key": "field_txt_horaires_e79faacb",
+      "label": "Tarifs en un coup d'œil",
+      "name": "txt_horaires_e79faacb",
+      "type": "text",
+      "default_value": "Tarifs en un coup d'œil",
+      "placeholder": "Tarifs en un coup d'œil"
+    },
+    {
+      "key": "field_txt_s_6125d8bf67",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Tarifs en un coup d'œil</h3>"
+    },
+    {
+      "key": "field_txt_horaires_9eca7e17",
+      "label": "Licence FFE et accès illimité au club inclus d…",
+      "name": "txt_horaires_9eca7e17",
+      "type": "text",
+      "default_value": "Licence FFE et accès illimité au club inclus dans chaque formule.",
+      "placeholder": "Licence FFE et accès illimité au club inclus dans chaque formule."
+    },
+    {
+      "key": "field_txt_horaires_4882d96b",
+      "label": "formules d'adhésion",
+      "name": "txt_horaires_4882d96b",
+      "type": "text",
+      "default_value": "formules d'adhésion",
+      "placeholder": "formules d'adhésion"
+    },
+    {
+      "key": "field_txt_horaires_f9ea57d3",
+      "label": "De l'accès libre à la formule Famille, un tari…",
+      "name": "txt_horaires_f9ea57d3",
+      "type": "text",
+      "default_value": "De l'accès libre à la formule Famille, un tarif pour chaque profil.",
+      "placeholder": "De l'accès libre à la formule Famille, un tarif pour chaque profil."
+    },
+    {
+      "key": "field_txt_horaires_3cd883c3",
+      "label": "Voir les",
+      "name": "txt_horaires_3cd883c3",
+      "type": "text",
+      "default_value": "Voir les",
+      "placeholder": "Voir les"
+    },
+    {
+      "key": "field_txt_horaires_f59de633",
+      "label": "formules",
+      "name": "txt_horaires_f59de633",
+      "type": "text",
+      "default_value": "formules",
+      "placeholder": "formules"
+    },
+    {
+      "key": "field_txt_horaires_ff04990f",
+      "label": "Inscription en ligne sécurisée via HelloAsso.…",
+      "name": "txt_horaires_ff04990f",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Inscription en ligne sécurisée via HelloAsso. Paiement en 3 fois disponible.",
+      "placeholder": "Inscription en ligne sécurisée via HelloAsso. Paiement en 3 fois disponible."
+    },
+    {
+      "key": "field_txt_s_df0da02619",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Prêt à nous rejoindre ?</h3>"
+    },
+    {
+      "key": "field_txt_horaires_220e1ede",
+      "label": "S'inscrire maintenant",
+      "name": "txt_horaires_220e1ede",
+      "type": "text",
+      "default_value": "S'inscrire maintenant",
+      "placeholder": "S'inscrire maintenant"
+    },
+    {
+      "key": "field_txt_tab_adhesion",
+      "label": "Adhésion",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_s_d7007d69b6",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Rejoindre le club</h3>"
+    },
+    {
+      "key": "field_txt_adhesion_9dbfe1b6",
+      "label": "Rejoindre le *club*",
+      "name": "txt_adhesion_9dbfe1b6",
+      "type": "text",
+      "default_value": "Rejoindre le *club*",
+      "placeholder": "Rejoindre le *club*"
+    },
+    {
+      "key": "field_txt_adhesion_57d2064d",
+      "label": "Inscription en ligne sécurisée via HelloAsso.…",
+      "name": "txt_adhesion_57d2064d",
+      "type": "text",
+      "default_value": "Inscription en ligne sécurisée via HelloAsso. Confirmation immédiate.",
+      "placeholder": "Inscription en ligne sécurisée via HelloAsso. Confirmation immédiate."
+    },
+    {
+      "key": "field_txt_s_b58e7b2152",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Choisissez votre formule</h3>"
+    },
+    {
+      "key": "field_txt_adhesion_a12d93a0",
+      "label": "Choisissez votre formule",
+      "name": "txt_adhesion_a12d93a0",
+      "type": "text",
+      "default_value": "Choisissez votre formule",
+      "placeholder": "Choisissez votre formule"
+    },
+    {
+      "key": "field_txt_adhesion_3a16e30c",
+      "label": "Pour tous les membres :",
+      "name": "txt_adhesion_3a16e30c",
+      "type": "text",
+      "default_value": "Pour tous les membres :",
+      "placeholder": "Pour tous les membres :"
+    },
+    {
+      "key": "field_txt_adhesion_367808a6",
+      "label": "Cours particuliers",
+      "name": "txt_adhesion_367808a6",
+      "type": "text",
+      "default_value": "Cours particuliers",
+      "placeholder": "Cours particuliers"
+    },
+    {
+      "key": "field_txt_adhesion_b5184296",
+      "label": "Sur rendez-vous avec l'un de nos entraîneurs",
+      "name": "txt_adhesion_b5184296",
+      "type": "text",
+      "default_value": "Sur rendez-vous avec l'un de nos entraîneurs",
+      "placeholder": "Sur rendez-vous avec l'un de nos entraîneurs"
+    },
+    {
+      "key": "field_txt_adhesion_3a74436d",
+      "label": "/ heure (adhérents)",
+      "name": "txt_adhesion_3a74436d",
+      "type": "text",
+      "default_value": "/ heure (adhérents)",
+      "placeholder": "/ heure (adhérents)"
+    },
+    {
+      "key": "field_txt_adhesion_59b61ff6",
+      "label": "/ heure (non-adhérents)",
+      "name": "txt_adhesion_59b61ff6",
+      "type": "text",
+      "default_value": "/ heure (non-adhérents)",
+      "placeholder": "/ heure (non-adhérents)"
+    },
+    {
+      "key": "field_txt_s_30840184ad",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">S'inscrire en 3 étapes</h3>"
+    },
+    {
+      "key": "field_txt_adhesion_dfd76c01",
+      "label": "S'inscrire en 3 étapes",
+      "name": "txt_adhesion_dfd76c01",
+      "type": "text",
+      "default_value": "S'inscrire en 3 étapes",
+      "placeholder": "S'inscrire en 3 étapes"
+    },
+    {
+      "key": "field_txt_s_626b52cbd2",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Choisir votre formule</h3>"
+    },
+    {
+      "key": "field_txt_adhesion_d7d52901",
+      "label": "Choisir votre formule",
+      "name": "txt_adhesion_d7d52901",
+      "type": "text",
+      "default_value": "Choisir votre formule",
+      "placeholder": "Choisir votre formule"
+    },
+    {
+      "key": "field_txt_adhesion_85068792",
+      "label": "Selon l'âge et l'envie : cours, compétition ou…",
+      "name": "txt_adhesion_85068792",
+      "type": "text",
+      "default_value": "Selon l'âge et l'envie : cours, compétition ou accès libre.",
+      "placeholder": "Selon l'âge et l'envie : cours, compétition ou accès libre."
+    },
+    {
+      "key": "field_txt_s_8532ec2607",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Régler en ligne</h3>"
+    },
+    {
+      "key": "field_txt_adhesion_a77f674a",
+      "label": "Régler en ligne",
+      "name": "txt_adhesion_a77f674a",
+      "type": "text",
+      "default_value": "Régler en ligne",
+      "placeholder": "Régler en ligne"
+    },
+    {
+      "key": "field_txt_adhesion_6c6aa3d9",
+      "label": "Par carte bancaire sur HelloAsso, en une fois…",
+      "name": "txt_adhesion_6c6aa3d9",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Par carte bancaire sur HelloAsso, en une fois ou en trois fois sans frais.",
+      "placeholder": "Par carte bancaire sur HelloAsso, en une fois ou en trois fois sans frais."
+    },
+    {
+      "key": "field_txt_s_6f9623b158",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Venir au club !</h3>"
+    },
+    {
+      "key": "field_txt_adhesion_33684781",
+      "label": "Venir au club !",
+      "name": "txt_adhesion_33684781",
+      "type": "text",
+      "default_value": "Venir au club !",
+      "placeholder": "Venir au club !"
+    },
+    {
+      "key": "field_txt_adhesion_f565a646",
+      "label": "Vous recevez une confirmation par e-mail : il…",
+      "name": "txt_adhesion_f565a646",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Vous recevez une confirmation par e-mail : il ne reste qu'à venir au prochain cours.",
+      "placeholder": "Vous recevez une confirmation par e-mail : il ne reste qu'à venir au prochain cours."
+    },
+    {
+      "key": "field_txt_s_c71e4271bf",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">La tenue du club</h3>"
+    },
+    {
+      "key": "field_txt_adhesion_2b13ff74",
+      "label": "La tenue du club",
+      "name": "txt_adhesion_2b13ff74",
+      "type": "text",
+      "default_value": "La tenue du club",
+      "placeholder": "La tenue du club"
+    },
+    {
+      "key": "field_txt_adhesion_90b080fa",
+      "label": "Polo et veste aux couleurs de Cannes Échecs, p…",
+      "name": "txt_adhesion_90b080fa",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Polo et veste aux couleurs de Cannes Échecs, portés par nos joueurs en tournoi et en compétition. Ils se commandent sur la boutique HelloAsso du club.",
+      "placeholder": "Polo et veste aux couleurs de Cannes Échecs, portés par nos joueurs en tournoi et en compétition. Ils se commandent sur la boutique HelloAsso du club."
+    },
+    {
+      "key": "field_txt_adhesion_b8dfe01a",
+      "label": "Commander sur HelloAsso",
+      "name": "txt_adhesion_b8dfe01a",
+      "type": "text",
+      "default_value": "Commander sur HelloAsso",
+      "placeholder": "Commander sur HelloAsso"
+    },
+    {
+      "key": "field_txt_tab_contact",
+      "label": "Contact",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_s_54a3e324f3",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Contactez- nous</h3>"
+    },
+    {
+      "key": "field_txt_contact_614766be",
+      "label": "Contactez-*nous*",
+      "name": "txt_contact_614766be",
+      "type": "text",
+      "default_value": "Contactez-*nous*",
+      "placeholder": "Contactez-*nous*"
+    },
+    {
+      "key": "field_txt_s_145f66cd6a",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Envoyez-nous un message</h3>"
+    },
+    {
+      "key": "field_txt_contact_6ec3f3d4",
+      "label": "Envoyez-nous\nun message",
+      "name": "txt_contact_6ec3f3d4",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Envoyez-nous\nun message",
+      "placeholder": "Envoyez-nous\nun message"
+    },
+    {
+      "key": "field_txt_s_f200cd89e0",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Nous trouver</h3>"
+    },
+    {
+      "key": "field_txt_contact_701c0f45",
+      "label": "3 Av. du Petit Juas\n06400 Cannes",
+      "name": "txt_contact_701c0f45",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "3 Av. du Petit Juas\n06400 Cannes",
+      "placeholder": "3 Av. du Petit Juas\n06400 Cannes"
+    },
+    {
+      "key": "field_txt_s_8e8b734e05",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Quand nous rendre visite ?</h3>"
+    },
+    {
+      "key": "field_txt_contact_d43e227d",
+      "label": "Lun., jeu. et ven. : 13h30–18h30\nMardi : cours…",
+      "name": "txt_contact_d43e227d",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Lun., jeu. et ven. : 13h30–18h30\nMardi : cours jeunes 17h–19h\nMercredi : cours jeunes 13h30–17h30\nMercredi : cours adultes 17h30–20h",
+      "placeholder": "Lun., jeu. et ven. : 13h30–18h30\nMardi : cours jeunes 17h–19h\nMercredi : cours jeunes 13h30–17h30\nMercredi : cours adultes 17h30–20h"
+    },
+    {
+      "key": "field_txt_s_289a035358",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Contactez- nous</h3>"
+    },
+    {
+      "key": "field_txt_contact_be38a973",
+      "label": "Une question sur les cours, les tarifs, les in…",
+      "name": "txt_contact_be38a973",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Une question sur les cours, les tarifs, les inscriptions ? Nous répondons sous 48 heures.",
+      "placeholder": "Une question sur les cours, les tarifs, les inscriptions ? Nous répondons sous 48 heures."
+    },
+    {
+      "key": "field_txt_contact_301dc874",
+      "label": "Téléphone",
+      "name": "txt_contact_301dc874",
+      "type": "text",
+      "default_value": "Téléphone",
+      "placeholder": "Téléphone"
+    },
+    {
+      "key": "field_txt_contact_1e884e30",
+      "label": "E-mail",
+      "name": "txt_contact_1e884e30",
+      "type": "text",
+      "default_value": "E-mail",
+      "placeholder": "E-mail"
+    },
+    {
+      "key": "field_txt_contact_1a99a861",
+      "label": "En personne",
+      "name": "txt_contact_1a99a861",
+      "type": "text",
+      "default_value": "En personne",
+      "placeholder": "En personne"
+    },
+    {
+      "key": "field_txt_contact_dd5811b9",
+      "label": "3 Av. du Petit Juas",
+      "name": "txt_contact_dd5811b9",
+      "type": "text",
+      "default_value": "3 Av. du Petit Juas",
+      "placeholder": "3 Av. du Petit Juas"
+    },
+    {
+      "key": "field_txt_contact_a156c202",
+      "label": "(itinéraire Google Maps, nouvel onglet)",
+      "name": "txt_contact_a156c202",
+      "type": "text",
+      "default_value": "(itinéraire Google Maps, nouvel onglet)",
+      "placeholder": "(itinéraire Google Maps, nouvel onglet)"
+    },
+    {
+      "key": "field_txt_s_ac1cd42346",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Envoyez-nous un message</h3>"
+    },
+    {
+      "key": "field_txt_contact_2621c019",
+      "label": "Prénom & Nom *",
+      "name": "txt_contact_2621c019",
+      "type": "text",
+      "default_value": "Prénom & Nom *",
+      "placeholder": "Prénom & Nom *"
+    },
+    {
+      "key": "field_txt_contact_2800934e",
+      "label": "Email *",
+      "name": "txt_contact_2800934e",
+      "type": "text",
+      "default_value": "Email *",
+      "placeholder": "Email *"
+    },
+    {
+      "key": "field_txt_contact_62b0a539",
+      "label": "Objet",
+      "name": "txt_contact_62b0a539",
+      "type": "text",
+      "default_value": "Objet",
+      "placeholder": "Objet"
+    },
+    {
+      "key": "field_txt_contact_beb3f87a",
+      "label": "Renseignements sur les cours",
+      "name": "txt_contact_beb3f87a",
+      "type": "text",
+      "default_value": "Renseignements sur les cours",
+      "placeholder": "Renseignements sur les cours"
+    },
+    {
+      "key": "field_txt_contact_c584615a",
+      "label": "Tarifs et inscriptions",
+      "name": "txt_contact_c584615a",
+      "type": "text",
+      "default_value": "Tarifs et inscriptions",
+      "placeholder": "Tarifs et inscriptions"
+    },
+    {
+      "key": "field_txt_contact_00d6b3f8",
+      "label": "Partenariat / sponsoring",
+      "name": "txt_contact_00d6b3f8",
+      "type": "text",
+      "default_value": "Partenariat / sponsoring",
+      "placeholder": "Partenariat / sponsoring"
+    },
+    {
+      "key": "field_txt_contact_23b8cb7f",
+      "label": "Intervention scolaire",
+      "name": "txt_contact_23b8cb7f",
+      "type": "text",
+      "default_value": "Intervention scolaire",
+      "placeholder": "Intervention scolaire"
+    },
+    {
+      "key": "field_txt_contact_23949349",
+      "label": "Stages vacances",
+      "name": "txt_contact_23949349",
+      "type": "text",
+      "default_value": "Stages vacances",
+      "placeholder": "Stages vacances"
+    },
+    {
+      "key": "field_txt_contact_8a1b768f",
+      "label": "Presse et médias",
+      "name": "txt_contact_8a1b768f",
+      "type": "text",
+      "default_value": "Presse et médias",
+      "placeholder": "Presse et médias"
+    },
+    {
+      "key": "field_txt_contact_977a7223",
+      "label": "Autre",
+      "name": "txt_contact_977a7223",
+      "type": "text",
+      "default_value": "Autre",
+      "placeholder": "Autre"
+    },
+    {
+      "key": "field_txt_contact_44f689bd",
+      "label": "Message *",
+      "name": "txt_contact_44f689bd",
+      "type": "text",
+      "default_value": "Message *",
+      "placeholder": "Message *"
+    },
+    {
+      "key": "field_txt_contact_927d4091",
+      "label": "J'accepte que mes données soient utilisées pou…",
+      "name": "txt_contact_927d4091",
+      "type": "text",
+      "default_value": "J'accepte que mes données soient utilisées pour traiter ma demande.",
+      "placeholder": "J'accepte que mes données soient utilisées pour traiter ma demande."
+    },
+    {
+      "key": "field_txt_contact_20c37d48",
+      "label": "Envoyer mon message",
+      "name": "txt_contact_20c37d48",
+      "type": "text",
+      "default_value": "Envoyer mon message",
+      "placeholder": "Envoyer mon message"
+    },
+    {
+      "key": "field_txt_s_9c84605806",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Nous trouver</h3>"
+    },
+    {
+      "key": "field_txt_contact_db15ae45",
+      "label": "Nous trouver",
+      "name": "txt_contact_db15ae45",
+      "type": "text",
+      "default_value": "Nous trouver",
+      "placeholder": "Nous trouver"
+    },
+    {
+      "key": "field_txt_contact_7db811de",
+      "label": "Itinéraire Google Maps",
+      "name": "txt_contact_7db811de",
+      "type": "text",
+      "default_value": "Itinéraire Google Maps",
+      "placeholder": "Itinéraire Google Maps"
+    },
+    {
+      "key": "field_txt_s_b592534207",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Quand nous rendre visite ?</h3>"
+    },
+    {
+      "key": "field_txt_contact_4beabebb",
+      "label": "Quand nous rendre visite ?",
+      "name": "txt_contact_4beabebb",
+      "type": "text",
+      "default_value": "Quand nous rendre visite ?",
+      "placeholder": "Quand nous rendre visite ?"
+    },
+    {
+      "key": "field_txt_contact_bbaff128",
+      "label": "Contact",
+      "name": "txt_contact_bbaff128",
+      "type": "text",
+      "default_value": "Contact",
+      "placeholder": "Contact"
+    },
+    {
+      "key": "field_txt_tab_tournois",
+      "label": "Tournois",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_s_38e35fa8b6",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Nos tournois</h3>"
+    },
+    {
+      "key": "field_txt_tournois_8cb11ae6",
+      "label": "Nos *tournois*",
+      "name": "txt_tournois_8cb11ae6",
+      "type": "text",
+      "default_value": "Nos *tournois*",
+      "placeholder": "Nos *tournois*"
+    },
+    {
+      "key": "field_txt_tournois_d520c070",
+      "label": "Compétitions régulières, accessibles à tous le…",
+      "name": "txt_tournois_d520c070",
+      "type": "text",
+      "default_value": "Compétitions régulières, accessibles à tous les niveaux.",
+      "placeholder": "Compétitions régulières, accessibles à tous les niveaux."
+    },
+    {
+      "key": "field_txt_tournois_cb918ce2",
+      "label": "PICO",
+      "name": "txt_tournois_cb918ce2",
+      "type": "text",
+      "default_value": "PICO",
+      "placeholder": "PICO"
+    },
+    {
+      "key": "field_txt_tournois_1f1e4c5d",
+      "label": "Rapide du vendredi",
+      "name": "txt_tournois_1f1e4c5d",
+      "type": "text",
+      "default_value": "Rapide du vendredi",
+      "placeholder": "Rapide du vendredi"
+    },
+    {
+      "key": "field_txt_tournois_ee6f3163",
+      "label": "Open Pâques",
+      "name": "txt_tournois_ee6f3163",
+      "type": "text",
+      "default_value": "Open Pâques",
+      "placeholder": "Open Pâques"
+    },
+    {
+      "key": "field_txt_tournois_d43e560d",
+      "label": "Un samedi par mois",
+      "name": "txt_tournois_d43e560d",
+      "type": "text",
+      "default_value": "Un samedi par mois",
+      "placeholder": "Un samedi par mois"
+    },
+    {
+      "key": "field_txt_s_459e089579",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Tournois PICO</h3>"
+    },
+    {
+      "key": "field_txt_tournois_01cf372a",
+      "label": "Tournois PICO",
+      "name": "txt_tournois_01cf372a",
+      "type": "text",
+      "default_value": "Tournois PICO",
+      "placeholder": "Tournois PICO"
+    },
+    {
+      "key": "field_txt_tournois_92265ff8",
+      "label": "Le tournoi mensuel des jeunes du club : cinq r…",
+      "name": "txt_tournois_92265ff8",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Le tournoi mensuel des jeunes du club : cinq rondes rapides dans une ambiance conviviale, toutes catégories d'âge.",
+      "placeholder": "Le tournoi mensuel des jeunes du club : cinq rondes rapides dans une ambiance conviviale, toutes catégories d'âge."
+    },
+    {
+      "key": "field_txt_tournois_520d0db3",
+      "label": "Format",
+      "name": "txt_tournois_520d0db3",
+      "type": "text",
+      "default_value": "Format",
+      "placeholder": "Format"
+    },
+    {
+      "key": "field_txt_tournois_4f23103a",
+      "label": "15 min + 10 s/coup",
+      "name": "txt_tournois_4f23103a",
+      "type": "text",
+      "default_value": "15 min + 10 s/coup",
+      "placeholder": "15 min + 10 s/coup"
+    },
+    {
+      "key": "field_txt_tournois_d1996828",
+      "label": "Rondes",
+      "name": "txt_tournois_d1996828",
+      "type": "text",
+      "default_value": "Rondes",
+      "placeholder": "Rondes"
+    },
+    {
+      "key": "field_txt_tournois_a98ed635",
+      "label": "5 rondes l'après-midi",
+      "name": "txt_tournois_a98ed635",
+      "type": "text",
+      "default_value": "5 rondes l'après-midi",
+      "placeholder": "5 rondes l'après-midi"
+    },
+    {
+      "key": "field_txt_tournois_ca0aceee",
+      "label": "Accès",
+      "name": "txt_tournois_ca0aceee",
+      "type": "text",
+      "default_value": "Accès",
+      "placeholder": "Accès"
+    },
+    {
+      "key": "field_txt_tournois_40698c0f",
+      "label": "Réservé aux jeunes",
+      "name": "txt_tournois_40698c0f",
+      "type": "text",
+      "default_value": "Réservé aux jeunes",
+      "placeholder": "Réservé aux jeunes"
+    },
+    {
+      "key": "field_txt_tournois_884ba338",
+      "label": "Tarif",
+      "name": "txt_tournois_884ba338",
+      "type": "text",
+      "default_value": "Tarif",
+      "placeholder": "Tarif"
+    },
+    {
+      "key": "field_txt_tournois_7b02e790",
+      "label": "Gratuit pour les membres, 5 € sinon (1er tourn…",
+      "name": "txt_tournois_7b02e790",
+      "type": "text",
+      "default_value": "Gratuit pour les membres, 5 € sinon (1er tournoi offert)",
+      "placeholder": "Gratuit pour les membres, 5 € sinon (1er tournoi offert)"
+    },
+    {
+      "key": "field_txt_tournois_990e1f56",
+      "label": "Horaires",
+      "name": "txt_tournois_990e1f56",
+      "type": "text",
+      "default_value": "Horaires",
+      "placeholder": "Horaires"
+    },
+    {
+      "key": "field_txt_tournois_d3008c39",
+      "label": "Accueil 13h30, récompenses 17h30",
+      "name": "txt_tournois_d3008c39",
+      "type": "text",
+      "default_value": "Accueil 13h30, récompenses 17h30",
+      "placeholder": "Accueil 13h30, récompenses 17h30"
+    },
+    {
+      "key": "field_txt_tournois_8fc3c806",
+      "label": "Récompenses",
+      "name": "txt_tournois_8fc3c806",
+      "type": "text",
+      "default_value": "Récompenses",
+      "placeholder": "Récompenses"
+    },
+    {
+      "key": "field_txt_tournois_9e1f70aa",
+      "label": "Médaille pour tous, coupe aux 3 premiers",
+      "name": "txt_tournois_9e1f70aa",
+      "type": "text",
+      "default_value": "Médaille pour tous, coupe aux 3 premiers",
+      "placeholder": "Médaille pour tous, coupe aux 3 premiers"
+    },
+    {
+      "key": "field_txt_tournois_1f0e3dad",
+      "label": "19",
+      "name": "txt_tournois_1f0e3dad",
+      "type": "text",
+      "default_value": "19",
+      "placeholder": "19"
+    },
+    {
+      "key": "field_txt_tournois_f04aa701",
+      "label": "Sep",
+      "name": "txt_tournois_f04aa701",
+      "type": "text",
+      "default_value": "Sep",
+      "placeholder": "Sep"
+    },
+    {
+      "key": "field_txt_tournois_e68b2ad0",
+      "label": "Prochaine édition",
+      "name": "txt_tournois_e68b2ad0",
+      "type": "text",
+      "default_value": "Prochaine édition",
+      "placeholder": "Prochaine édition"
+    },
+    {
+      "key": "field_txt_tournois_86f384b1",
+      "label": "Samedi 12 décembre 2026 · 13h30",
+      "name": "txt_tournois_86f384b1",
+      "type": "text",
+      "default_value": "Samedi 12 décembre 2026 · 13h30",
+      "placeholder": "Samedi 12 décembre 2026 · 13h30"
+    },
+    {
+      "key": "field_txt_tournois_29d88d1c",
+      "label": "S'inscrire",
+      "name": "txt_tournois_29d88d1c",
+      "type": "text",
+      "default_value": "S'inscrire",
+      "placeholder": "S'inscrire"
+    },
+    {
+      "key": "field_txt_tournois_40d72222",
+      "label": "Calendrier PICO",
+      "name": "txt_tournois_40d72222",
+      "type": "text",
+      "default_value": "Calendrier PICO",
+      "placeholder": "Calendrier PICO"
+    },
+    {
+      "key": "field_txt_tournois_921d7672",
+      "label": "Un samedi par mois, inscription en ligne sur H…",
+      "name": "txt_tournois_921d7672",
+      "type": "text",
+      "default_value": "Un samedi par mois, inscription en ligne sur HelloAsso",
+      "placeholder": "Un samedi par mois, inscription en ligne sur HelloAsso"
+    },
+    {
+      "key": "field_txt_tournois_e13835f8",
+      "label": "Mis à jour chaque mois",
+      "name": "txt_tournois_e13835f8",
+      "type": "text",
+      "default_value": "Mis à jour chaque mois",
+      "placeholder": "Mis à jour chaque mois"
+    },
+    {
+      "key": "field_txt_s_6425b96ba4",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Classement Pico Elo</h3>"
+    },
+    {
+      "key": "field_txt_tournois_8d0c6bb4",
+      "label": "Classement Pico Elo",
+      "name": "txt_tournois_8d0c6bb4",
+      "type": "text",
+      "default_value": "Classement Pico Elo",
+      "placeholder": "Classement Pico Elo"
+    },
+    {
+      "key": "field_txt_tournois_249f23f4",
+      "label": "Le classement interne des jeunes du club, reca…",
+      "name": "txt_tournois_249f23f4",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Le classement interne des jeunes du club, recalculé après chaque tournoi PICO.",
+      "placeholder": "Le classement interne des jeunes du club, recalculé après chaque tournoi PICO."
+    },
+    {
+      "key": "field_txt_tournois_3eaefd4b",
+      "label": "Classement indicatif, calculé avec le système…",
+      "name": "txt_tournois_3eaefd4b",
+      "type": "text",
+      "default_value": "Classement indicatif, calculé avec le système Pico Elo interne au club",
+      "placeholder": "Classement indicatif, calculé avec le système Pico Elo interne au club"
+    },
+    {
+      "key": "field_txt_tournois_2abf981d",
+      "label": "Annuel, ouvert à tous",
+      "name": "txt_tournois_2abf981d",
+      "type": "text",
+      "default_value": "Annuel, ouvert à tous",
+      "placeholder": "Annuel, ouvert à tous"
+    },
+    {
+      "key": "field_txt_s_d425b212cd",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Open de Pâques</h3>"
+    },
+    {
+      "key": "field_txt_tournois_fba9ceae",
+      "label": "Open de Pâques",
+      "name": "txt_tournois_fba9ceae",
+      "type": "text",
+      "default_value": "Open de Pâques",
+      "placeholder": "Open de Pâques"
+    },
+    {
+      "key": "field_txt_tournois_a9fdbfd2",
+      "label": "Tournoi ouvert à tous les joueurs licenciés FF…",
+      "name": "txt_tournois_a9fdbfd2",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Tournoi ouvert à tous les joueurs licenciés FFE. Cadence classique, homologation Elo FIDE. Six parties homologuées en deux jours.",
+      "placeholder": "Tournoi ouvert à tous les joueurs licenciés FFE. Cadence classique, homologation Elo FIDE. Six parties homologuées en deux jours."
+    },
+    {
+      "key": "field_txt_tournois_520d0db3_2",
+      "label": "Format",
+      "name": "txt_tournois_520d0db3_2",
+      "type": "text",
+      "default_value": "Format",
+      "placeholder": "Format"
+    },
+    {
+      "key": "field_txt_tournois_95163241",
+      "label": "45 min + 15 s/coup",
+      "name": "txt_tournois_95163241",
+      "type": "text",
+      "default_value": "45 min + 15 s/coup",
+      "placeholder": "45 min + 15 s/coup"
+    },
+    {
+      "key": "field_txt_tournois_d1996828_2",
+      "label": "Rondes",
+      "name": "txt_tournois_d1996828_2",
+      "type": "text",
+      "default_value": "Rondes",
+      "placeholder": "Rondes"
+    },
+    {
+      "key": "field_txt_tournois_64684164",
+      "label": "6 rondes en 2 jours",
+      "name": "txt_tournois_64684164",
+      "type": "text",
+      "default_value": "6 rondes en 2 jours",
+      "placeholder": "6 rondes en 2 jours"
+    },
+    {
+      "key": "field_txt_tournois_2488dda9",
+      "label": "Homologation",
+      "name": "txt_tournois_2488dda9",
+      "type": "text",
+      "default_value": "Homologation",
+      "placeholder": "Homologation"
+    },
+    {
+      "key": "field_txt_tournois_b365ecf3",
+      "label": "Elo FIDE",
+      "name": "txt_tournois_b365ecf3",
+      "type": "text",
+      "default_value": "Elo FIDE",
+      "placeholder": "Elo FIDE"
+    },
+    {
+      "key": "field_txt_tournois_c265cbd2",
+      "label": "Au club, 3 Av. du Petit Juas, Cannes",
+      "name": "txt_tournois_c265cbd2",
+      "type": "text",
+      "default_value": "Au club, 3 Av. du Petit Juas, Cannes",
+      "placeholder": "Au club, 3 Av. du Petit Juas, Cannes"
+    },
+    {
+      "key": "field_txt_tournois_2dcab2ec",
+      "label": "Infos pratiques",
+      "name": "txt_tournois_2dcab2ec",
+      "type": "text",
+      "default_value": "Infos pratiques",
+      "placeholder": "Infos pratiques"
+    },
+    {
+      "key": "field_txt_tournois_bc138131",
+      "label": "Prix",
+      "name": "txt_tournois_bc138131",
+      "type": "text",
+      "default_value": "Prix",
+      "placeholder": "Prix"
+    },
+    {
+      "key": "field_txt_tournois_6fe1c48e",
+      "label": "Dotations par catégories d'âge et de classement",
+      "name": "txt_tournois_6fe1c48e",
+      "type": "text",
+      "default_value": "Dotations par catégories d'âge et de classement",
+      "placeholder": "Dotations par catégories d'âge et de classement"
+    },
+    {
+      "key": "field_txt_tournois_3d067bed",
+      "label": "Public",
+      "name": "txt_tournois_3d067bed",
+      "type": "text",
+      "default_value": "Public",
+      "placeholder": "Public"
+    },
+    {
+      "key": "field_txt_tournois_2dc78178",
+      "label": "Tous les joueurs licenciés FFE, toutes catégor…",
+      "name": "txt_tournois_2dc78178",
+      "type": "text",
+      "default_value": "Tous les joueurs licenciés FFE, toutes catégories",
+      "placeholder": "Tous les joueurs licenciés FFE, toutes catégories"
+    },
+    {
+      "key": "field_txt_tournois_edbbd7a7",
+      "label": "Inscription",
+      "name": "txt_tournois_edbbd7a7",
+      "type": "text",
+      "default_value": "Inscription",
+      "placeholder": "Inscription"
+    },
+    {
+      "key": "field_txt_tournois_7e822001",
+      "label": "En ligne sur HelloAsso, confirmation immédiate",
+      "name": "txt_tournois_7e822001",
+      "type": "text",
+      "default_value": "En ligne sur HelloAsso, confirmation immédiate",
+      "placeholder": "En ligne sur HelloAsso, confirmation immédiate"
+    },
+    {
+      "key": "field_txt_tournois_8145e629",
+      "label": "Lieu",
+      "name": "txt_tournois_8145e629",
+      "type": "text",
+      "default_value": "Lieu",
+      "placeholder": "Lieu"
+    },
+    {
+      "key": "field_txt_tournois_274ef178",
+      "label": "3 Av. du Petit Juas, 06400 Cannes",
+      "name": "txt_tournois_274ef178",
+      "type": "text",
+      "default_value": "3 Av. du Petit Juas, 06400 Cannes",
+      "placeholder": "3 Av. du Petit Juas, 06400 Cannes"
+    },
+    {
+      "key": "field_txt_tournois_6c55de03",
+      "label": "Mensuel, homologué FIDE",
+      "name": "txt_tournois_6c55de03",
+      "type": "text",
+      "default_value": "Mensuel, homologué FIDE",
+      "placeholder": "Mensuel, homologué FIDE"
+    },
+    {
+      "key": "field_txt_s_5b1e0ffffe",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Rapide du vendredi</h3>"
+    },
+    {
+      "key": "field_txt_tournois_1f1e4c5d_2",
+      "label": "Rapide du vendredi",
+      "name": "txt_tournois_1f1e4c5d_2",
+      "type": "text",
+      "default_value": "Rapide du vendredi",
+      "placeholder": "Rapide du vendredi"
+    },
+    {
+      "key": "field_txt_tournois_12d3928e",
+      "label": "Un vendredi par mois, en général la veille du…",
+      "name": "txt_tournois_12d3928e",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Un vendredi par mois, en général la veille du PICO, un tournoi rapide homologué FIDE au club, ouvert à tous. 50 € de prix.",
+      "placeholder": "Un vendredi par mois, en général la veille du PICO, un tournoi rapide homologué FIDE au club, ouvert à tous. 50 € de prix."
+    },
+    {
+      "key": "field_txt_tournois_520d0db3_3",
+      "label": "Format",
+      "name": "txt_tournois_520d0db3_3",
+      "type": "text",
+      "default_value": "Format",
+      "placeholder": "Format"
+    },
+    {
+      "key": "field_txt_tournois_73f19399",
+      "label": "10 min + 3 s/coup",
+      "name": "txt_tournois_73f19399",
+      "type": "text",
+      "default_value": "10 min + 3 s/coup",
+      "placeholder": "10 min + 3 s/coup"
+    },
+    {
+      "key": "field_txt_tournois_d1996828_3",
+      "label": "Rondes",
+      "name": "txt_tournois_d1996828_3",
+      "type": "text",
+      "default_value": "Rondes",
+      "placeholder": "Rondes"
+    },
+    {
+      "key": "field_txt_tournois_b2140923",
+      "label": "5 rondes",
+      "name": "txt_tournois_b2140923",
+      "type": "text",
+      "default_value": "5 rondes",
+      "placeholder": "5 rondes"
+    },
+    {
+      "key": "field_txt_tournois_862be84d",
+      "label": "Horaire",
+      "name": "txt_tournois_862be84d",
+      "type": "text",
+      "default_value": "Horaire",
+      "placeholder": "Horaire"
+    },
+    {
+      "key": "field_txt_tournois_db89ba90",
+      "label": "Pointage à 19h00",
+      "name": "txt_tournois_db89ba90",
+      "type": "text",
+      "default_value": "Pointage à 19h00",
+      "placeholder": "Pointage à 19h00"
+    },
+    {
+      "key": "field_txt_tournois_884ba338_2",
+      "label": "Tarif",
+      "name": "txt_tournois_884ba338_2",
+      "type": "text",
+      "default_value": "Tarif",
+      "placeholder": "Tarif"
+    },
+    {
+      "key": "field_txt_tournois_e8d174e6",
+      "label": "5 €, ouvert à tous",
+      "name": "txt_tournois_e8d174e6",
+      "type": "text",
+      "default_value": "5 €, ouvert à tous",
+      "placeholder": "5 €, ouvert à tous"
+    },
+    {
+      "key": "field_txt_tournois_6db734e0",
+      "label": "Aucune inscription préalable.",
+      "name": "txt_tournois_6db734e0",
+      "type": "text",
+      "default_value": "Aucune inscription préalable.",
+      "placeholder": "Aucune inscription préalable."
+    },
+    {
+      "key": "field_txt_tournois_1878d0e7",
+      "label": "Venez directement le vendredi soir : pointage…",
+      "name": "txt_tournois_1878d0e7",
+      "type": "text",
+      "default_value": "Venez directement le vendredi soir : pointage à 19h00.",
+      "placeholder": "Venez directement le vendredi soir : pointage à 19h00."
+    },
+    {
+      "key": "field_txt_tournois_f33feb3a",
+      "label": "Prochains vendredis",
+      "name": "txt_tournois_f33feb3a",
+      "type": "text",
+      "default_value": "Prochains vendredis",
+      "placeholder": "Prochains vendredis"
+    },
+    {
+      "key": "field_txt_tournois_003e7ec1",
+      "label": "Un vendredi par mois, en général la veille du…",
+      "name": "txt_tournois_003e7ec1",
+      "type": "text",
+      "default_value": "Un vendredi par mois, en général la veille du PICO",
+      "placeholder": "Un vendredi par mois, en général la veille du PICO"
+    },
+    {
+      "key": "field_txt_tab_fij",
+      "label": "FIJ",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_s_13905721e5",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Festival International des Jeux</h3>"
+    },
+    {
+      "key": "field_txt_fij_2e5e4cc9",
+      "label": "Festival International *des Jeux*",
+      "name": "txt_fij_2e5e4cc9",
+      "type": "text",
+      "default_value": "Festival International *des Jeux*",
+      "placeholder": "Festival International *des Jeux*"
+    },
+    {
+      "key": "field_txt_s_248b3d2584",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Le plus grand festival de jeux du monde, avec les échecs en vedette</h3>"
+    },
+    {
+      "key": "field_txt_fij_7487ea19",
+      "label": "Le **Festival International des Jeux** se tien…",
+      "name": "txt_fij_7487ea19",
+      "type": "textarea",
+      "rows": 4,
+      "new_lines": "",
+      "default_value": "Le **Festival International des Jeux** se tient chaque année en février au Palais des Festivals de Cannes. Avec plus de 100 000 visiteurs et 60 000 m² d'exposition, c'est l'un des plus grands rendez-vous de jeux au monde. Cannes Échecs y organise les tournois d'échecs officiels depuis de nombreuses années.",
+      "placeholder": "Le **Festival International des Jeux** se tient chaque année en février au Palais des Festivals de Cannes. Avec plus de 100 000 visiteurs et 60 000 m² d'exposition, c'est l'un des plus grands rendez-vous de jeux au monde. Cannes Échecs y organise les tournois d'échecs officiels depuis de nombreuses années."
+    },
+    {
+      "key": "field_txt_fij_da817338",
+      "label": "Les tournois sont homologués **FIDE**, avec de…",
+      "name": "txt_fij_da817338",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Les tournois sont homologués **FIDE**, avec des normes de Maître International (MI) et de Grand Maître International (GMI) possibles dans le tournoi A.",
+      "placeholder": "Les tournois sont homologués **FIDE**, avec des normes de Maître International (MI) et de Grand Maître International (GMI) possibles dans le tournoi A."
+    },
+    {
+      "key": "field_txt_s_90d292b25e",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Festival International des Jeux</h3>"
+    },
+    {
+      "key": "field_txt_fij_c81a4784",
+      "label": "Palais des Festivals, Salon des Ambassadeurs,",
+      "name": "txt_fij_c81a4784",
+      "type": "text",
+      "default_value": "Palais des Festivals, Salon des Ambassadeurs,",
+      "placeholder": "Palais des Festivals, Salon des Ambassadeurs,"
+    },
+    {
+      "key": "field_txt_fij_eb9d4bd3",
+      "label": "Coup d'envoi dans",
+      "name": "txt_fij_eb9d4bd3",
+      "type": "text",
+      "default_value": "Coup d'envoi dans",
+      "placeholder": "Coup d'envoi dans"
+    },
+    {
+      "key": "field_txt_fij_d828e6c3",
+      "label": "Jours",
+      "name": "txt_fij_d828e6c3",
+      "type": "text",
+      "default_value": "Jours",
+      "placeholder": "Jours"
+    },
+    {
+      "key": "field_txt_fij_2618187b",
+      "label": "Heures",
+      "name": "txt_fij_2618187b",
+      "type": "text",
+      "default_value": "Heures",
+      "placeholder": "Heures"
+    },
+    {
+      "key": "field_txt_fij_78d811e9",
+      "label": "Min",
+      "name": "txt_fij_78d811e9",
+      "type": "text",
+      "default_value": "Min",
+      "placeholder": "Min"
+    },
+    {
+      "key": "field_txt_fij_2d5cc554",
+      "label": "Sec",
+      "name": "txt_fij_2d5cc554",
+      "type": "text",
+      "default_value": "Sec",
+      "placeholder": "Sec"
+    },
+    {
+      "key": "field_txt_fij_f943c9ac",
+      "label": "Tarif réduit jusqu'au 31 décembre",
+      "name": "txt_fij_f943c9ac",
+      "type": "text",
+      "default_value": "Tarif réduit jusqu'au 31 décembre",
+      "placeholder": "Tarif réduit jusqu'au 31 décembre"
+    },
+    {
+      "key": "field_txt_fij_54924189",
+      "label": "FIJ",
+      "name": "txt_fij_54924189",
+      "type": "text",
+      "default_value": "FIJ",
+      "placeholder": "FIJ"
+    },
+    {
+      "key": "field_txt_fij_3008164f",
+      "label": "en cours",
+      "name": "txt_fij_3008164f",
+      "type": "text",
+      "default_value": "en cours",
+      "placeholder": "en cours"
+    },
+    {
+      "key": "field_txt_fij_29b49931",
+      "label": "Prochaine ronde",
+      "name": "txt_fij_29b49931",
+      "type": "text",
+      "default_value": "Prochaine ronde",
+      "placeholder": "Prochaine ronde"
+    },
+    {
+      "key": "field_txt_fij_78d811e9_2",
+      "label": "Min",
+      "name": "txt_fij_78d811e9_2",
+      "type": "text",
+      "default_value": "Min",
+      "placeholder": "Min"
+    },
+    {
+      "key": "field_txt_fij_2d5cc554_2",
+      "label": "Sec",
+      "name": "txt_fij_2d5cc554_2",
+      "type": "text",
+      "default_value": "Sec",
+      "placeholder": "Sec"
+    },
+    {
+      "key": "field_txt_fij_54924189_2",
+      "label": "FIJ",
+      "name": "txt_fij_54924189_2",
+      "type": "text",
+      "default_value": "FIJ",
+      "placeholder": "FIJ"
+    },
+    {
+      "key": "field_txt_fij_9f28820f",
+      "label": "terminé !",
+      "name": "txt_fij_9f28820f",
+      "type": "text",
+      "default_value": "terminé !",
+      "placeholder": "terminé !"
+    },
+    {
+      "key": "field_txt_fij_baf75ae6",
+      "label": "S'inscrire sur HelloAsso",
+      "name": "txt_fij_baf75ae6",
+      "type": "text",
+      "default_value": "S'inscrire sur HelloAsso",
+      "placeholder": "S'inscrire sur HelloAsso"
+    },
+    {
+      "key": "field_txt_fij_eea83817",
+      "label": "Programme complet",
+      "name": "txt_fij_eea83817",
+      "type": "text",
+      "default_value": "Programme complet",
+      "placeholder": "Programme complet"
+    },
+    {
+      "key": "field_txt_fij_8d15aa01",
+      "label": "Voir le programme et les tarifs",
+      "name": "txt_fij_8d15aa01",
+      "type": "text",
+      "default_value": "Voir le programme et les tarifs",
+      "placeholder": "Voir le programme et les tarifs"
+    },
+    {
+      "key": "field_txt_fij_77f10fba",
+      "label": "100 000+",
+      "name": "txt_fij_77f10fba",
+      "type": "text",
+      "default_value": "100 000+",
+      "placeholder": "100 000+"
+    },
+    {
+      "key": "field_txt_fij_fdab51a3",
+      "label": "Visiteurs du festival",
+      "name": "txt_fij_fdab51a3",
+      "type": "text",
+      "default_value": "Visiteurs du festival",
+      "placeholder": "Visiteurs du festival"
+    },
+    {
+      "key": "field_txt_fij_a30cd012",
+      "label": "A · B · C",
+      "name": "txt_fij_a30cd012",
+      "type": "text",
+      "default_value": "A · B · C",
+      "placeholder": "A · B · C"
+    },
+    {
+      "key": "field_txt_fij_4363efd9",
+      "label": "Tournois par Elo",
+      "name": "txt_fij_4363efd9",
+      "type": "text",
+      "default_value": "Tournois par Elo",
+      "placeholder": "Tournois par Elo"
+    },
+    {
+      "key": "field_txt_fij_d1996828",
+      "label": "Rondes",
+      "name": "txt_fij_d1996828",
+      "type": "text",
+      "default_value": "Rondes",
+      "placeholder": "Rondes"
+    },
+    {
+      "key": "field_txt_fij_41fa99f3",
+      "label": "FIDE",
+      "name": "txt_fij_41fa99f3",
+      "type": "text",
+      "default_value": "FIDE",
+      "placeholder": "FIDE"
+    },
+    {
+      "key": "field_txt_fij_f5ea886f",
+      "label": "Homologué, normes MI/GMI",
+      "name": "txt_fij_f5ea886f",
+      "type": "text",
+      "default_value": "Homologué, normes MI/GMI",
+      "placeholder": "Homologué, normes MI/GMI"
+    },
+    {
+      "key": "field_txt_s_d8a3f84a11",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Le plus grand festival de jeux du monde, avec les échecs en vedette</h3>"
+    },
+    {
+      "key": "field_txt_fij_1d6e6c65",
+      "label": "Le plus grand festival de jeux du monde, avec…",
+      "name": "txt_fij_1d6e6c65",
+      "type": "text",
+      "default_value": "Le plus grand festival de jeux du monde, avec les échecs en vedette",
+      "placeholder": "Le plus grand festival de jeux du monde, avec les échecs en vedette"
+    },
+    {
+      "key": "field_txt_fij_a12b0f24",
+      "label": "« Le tournoi du FIJ, c'est jouer aux échecs da…",
+      "name": "txt_fij_a12b0f24",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "« Le tournoi du FIJ, c'est jouer aux échecs dans l'une des plus belles villes de France, au cœur d'un festival qui fait vibrer 100 000 passionnés de jeux. »",
+      "placeholder": "« Le tournoi du FIJ, c'est jouer aux échecs dans l'une des plus belles villes de France, au cœur d'un festival qui fait vibrer 100 000 passionnés de jeux. »"
+    },
+    {
+      "key": "field_txt_fij_56d8d929",
+      "label": "Tournois par classement Elo",
+      "name": "txt_fij_56d8d929",
+      "type": "text",
+      "default_value": "Tournois par classement Elo",
+      "placeholder": "Tournois par classement Elo"
+    },
+    {
+      "key": "field_txt_fij_d1996828_2",
+      "label": "Rondes",
+      "name": "txt_fij_d1996828_2",
+      "type": "text",
+      "default_value": "Rondes",
+      "placeholder": "Rondes"
+    },
+    {
+      "key": "field_txt_fij_bce431d0",
+      "label": "Cadence",
+      "name": "txt_fij_bce431d0",
+      "type": "text",
+      "default_value": "Cadence",
+      "placeholder": "Cadence"
+    },
+    {
+      "key": "field_txt_s_1350f4d99b",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Tournois par classement Elo</h3>"
+    },
+    {
+      "key": "field_txt_fij_c3bf447e",
+      "label": "Open",
+      "name": "txt_fij_c3bf447e",
+      "type": "text",
+      "default_value": "Open",
+      "placeholder": "Open"
+    },
+    {
+      "key": "field_txt_fij_e64e6192",
+      "label": "2 100 Elo et +",
+      "name": "txt_fij_e64e6192",
+      "type": "text",
+      "default_value": "2 100 Elo et +",
+      "placeholder": "2 100 Elo et +"
+    },
+    {
+      "key": "field_txt_fij_69b849a7",
+      "label": "Dotation : 6 000 €",
+      "name": "txt_fij_69b849a7",
+      "type": "text",
+      "default_value": "Dotation : 6 000 €",
+      "placeholder": "Dotation : 6 000 €"
+    },
+    {
+      "key": "field_txt_fij_2db659c5",
+      "label": "1er",
+      "name": "txt_fij_2db659c5",
+      "type": "text",
+      "default_value": "1er",
+      "placeholder": "1er"
+    },
+    {
+      "key": "field_txt_fij_f859843b",
+      "label": "1 800 €",
+      "name": "txt_fij_f859843b",
+      "type": "text",
+      "default_value": "1 800 €",
+      "placeholder": "1 800 €"
+    },
+    {
+      "key": "field_txt_fij_bba19fea",
+      "label": "2e",
+      "name": "txt_fij_bba19fea",
+      "type": "text",
+      "default_value": "2e",
+      "placeholder": "2e"
+    },
+    {
+      "key": "field_txt_fij_1b8c0ec8",
+      "label": "1 200 €",
+      "name": "txt_fij_1b8c0ec8",
+      "type": "text",
+      "default_value": "1 200 €",
+      "placeholder": "1 200 €"
+    },
+    {
+      "key": "field_txt_fij_8aee1f74",
+      "label": "3e",
+      "name": "txt_fij_8aee1f74",
+      "type": "text",
+      "default_value": "3e",
+      "placeholder": "3e"
+    },
+    {
+      "key": "field_txt_fij_73e42bc1",
+      "label": "700 €",
+      "name": "txt_fij_73e42bc1",
+      "type": "text",
+      "default_value": "700 €",
+      "placeholder": "700 €"
+    },
+    {
+      "key": "field_txt_fij_6b8d734a",
+      "label": "Voir tous les prix",
+      "name": "txt_fij_6b8d734a",
+      "type": "text",
+      "default_value": "Voir tous les prix",
+      "placeholder": "Voir tous les prix"
+    },
+    {
+      "key": "field_txt_fij_aea07c4d",
+      "label": "4e",
+      "name": "txt_fij_aea07c4d",
+      "type": "text",
+      "default_value": "4e",
+      "placeholder": "4e"
+    },
+    {
+      "key": "field_txt_fij_d34b26a2",
+      "label": "550 €",
+      "name": "txt_fij_d34b26a2",
+      "type": "text",
+      "default_value": "550 €",
+      "placeholder": "550 €"
+    },
+    {
+      "key": "field_txt_fij_18a368e1",
+      "label": "5e",
+      "name": "txt_fij_18a368e1",
+      "type": "text",
+      "default_value": "5e",
+      "placeholder": "5e"
+    },
+    {
+      "key": "field_txt_fij_7b564583",
+      "label": "400 €",
+      "name": "txt_fij_7b564583",
+      "type": "text",
+      "default_value": "400 €",
+      "placeholder": "400 €"
+    },
+    {
+      "key": "field_txt_fij_63ebe9d3",
+      "label": "6e",
+      "name": "txt_fij_63ebe9d3",
+      "type": "text",
+      "default_value": "6e",
+      "placeholder": "6e"
+    },
+    {
+      "key": "field_txt_fij_4e494f72",
+      "label": "300 €",
+      "name": "txt_fij_4e494f72",
+      "type": "text",
+      "default_value": "300 €",
+      "placeholder": "300 €"
+    },
+    {
+      "key": "field_txt_fij_e746640a",
+      "label": "7e",
+      "name": "txt_fij_e746640a",
+      "type": "text",
+      "default_value": "7e",
+      "placeholder": "7e"
+    },
+    {
+      "key": "field_txt_fij_8f7cf842",
+      "label": "250 €",
+      "name": "txt_fij_8f7cf842",
+      "type": "text",
+      "default_value": "250 €",
+      "placeholder": "250 €"
+    },
+    {
+      "key": "field_txt_fij_435a5dc2",
+      "label": "8e",
+      "name": "txt_fij_435a5dc2",
+      "type": "text",
+      "default_value": "8e",
+      "placeholder": "8e"
+    },
+    {
+      "key": "field_txt_fij_3d75494d",
+      "label": "150 €",
+      "name": "txt_fij_3d75494d",
+      "type": "text",
+      "default_value": "150 €",
+      "placeholder": "150 €"
+    },
+    {
+      "key": "field_txt_fij_e52660a7",
+      "label": "Prix féminin",
+      "name": "txt_fij_e52660a7",
+      "type": "text",
+      "default_value": "Prix féminin",
+      "placeholder": "Prix féminin"
+    },
+    {
+      "key": "field_txt_fij_f23ac999",
+      "label": "100 €",
+      "name": "txt_fij_f23ac999",
+      "type": "text",
+      "default_value": "100 €",
+      "placeholder": "100 €"
+    },
+    {
+      "key": "field_txt_fij_79559392",
+      "label": "Catégories, performance, cannois",
+      "name": "txt_fij_79559392",
+      "type": "text",
+      "default_value": "Catégories, performance, cannois",
+      "placeholder": "Catégories, performance, cannois"
+    },
+    {
+      "key": "field_txt_fij_13105797",
+      "label": "350 € au total",
+      "name": "txt_fij_13105797",
+      "type": "text",
+      "default_value": "350 € au total",
+      "placeholder": "350 € au total"
+    },
+    {
+      "key": "field_txt_fij_b765998a",
+      "label": "Trophée pour le 1er, coupe pour les 2e et 3e.",
+      "name": "txt_fij_b765998a",
+      "type": "text",
+      "default_value": "Trophée pour le 1er, coupe pour les 2e et 3e.",
+      "placeholder": "Trophée pour le 1er, coupe pour les 2e et 3e."
+    },
+    {
+      "key": "field_txt_fij_e231815b",
+      "label": "Normes MI / GMI possibles",
+      "name": "txt_fij_e231815b",
+      "type": "text",
+      "default_value": "Normes MI / GMI possibles",
+      "placeholder": "Normes MI / GMI possibles"
+    },
+    {
+      "key": "field_txt_fij_c3bf447e_2",
+      "label": "Open",
+      "name": "txt_fij_c3bf447e_2",
+      "type": "text",
+      "default_value": "Open",
+      "placeholder": "Open"
+    },
+    {
+      "key": "field_txt_fij_13a46909",
+      "label": "1 600 – 2 200 Elo",
+      "name": "txt_fij_13a46909",
+      "type": "text",
+      "default_value": "1 600 – 2 200 Elo",
+      "placeholder": "1 600 – 2 200 Elo"
+    },
+    {
+      "key": "field_txt_fij_29d4b6ce",
+      "label": "Dotation : 3 000 €",
+      "name": "txt_fij_29d4b6ce",
+      "type": "text",
+      "default_value": "Dotation : 3 000 €",
+      "placeholder": "Dotation : 3 000 €"
+    },
+    {
+      "key": "field_txt_fij_2db659c5_2",
+      "label": "1er",
+      "name": "txt_fij_2db659c5_2",
+      "type": "text",
+      "default_value": "1er",
+      "placeholder": "1er"
+    },
+    {
+      "key": "field_txt_fij_b01ad4a6",
+      "label": "600 €",
+      "name": "txt_fij_b01ad4a6",
+      "type": "text",
+      "default_value": "600 €",
+      "placeholder": "600 €"
+    },
+    {
+      "key": "field_txt_fij_bba19fea_2",
+      "label": "2e",
+      "name": "txt_fij_bba19fea_2",
+      "type": "text",
+      "default_value": "2e",
+      "placeholder": "2e"
+    },
+    {
+      "key": "field_txt_fij_e69c2c20",
+      "label": "500 €",
+      "name": "txt_fij_e69c2c20",
+      "type": "text",
+      "default_value": "500 €",
+      "placeholder": "500 €"
+    },
+    {
+      "key": "field_txt_fij_8aee1f74_2",
+      "label": "3e",
+      "name": "txt_fij_8aee1f74_2",
+      "type": "text",
+      "default_value": "3e",
+      "placeholder": "3e"
+    },
+    {
+      "key": "field_txt_fij_7b564583_2",
+      "label": "400 €",
+      "name": "txt_fij_7b564583_2",
+      "type": "text",
+      "default_value": "400 €",
+      "placeholder": "400 €"
+    },
+    {
+      "key": "field_txt_fij_6b8d734a_2",
+      "label": "Voir tous les prix",
+      "name": "txt_fij_6b8d734a_2",
+      "type": "text",
+      "default_value": "Voir tous les prix",
+      "placeholder": "Voir tous les prix"
+    },
+    {
+      "key": "field_txt_fij_aea07c4d_2",
+      "label": "4e",
+      "name": "txt_fij_aea07c4d_2",
+      "type": "text",
+      "default_value": "4e",
+      "placeholder": "4e"
+    },
+    {
+      "key": "field_txt_fij_4e494f72_2",
+      "label": "300 €",
+      "name": "txt_fij_4e494f72_2",
+      "type": "text",
+      "default_value": "300 €",
+      "placeholder": "300 €"
+    },
+    {
+      "key": "field_txt_fij_18a368e1_2",
+      "label": "5e",
+      "name": "txt_fij_18a368e1_2",
+      "type": "text",
+      "default_value": "5e",
+      "placeholder": "5e"
+    },
+    {
+      "key": "field_txt_fij_6532a995",
+      "label": "200 €",
+      "name": "txt_fij_6532a995",
+      "type": "text",
+      "default_value": "200 €",
+      "placeholder": "200 €"
+    },
+    {
+      "key": "field_txt_fij_63ebe9d3_2",
+      "label": "6e",
+      "name": "txt_fij_63ebe9d3_2",
+      "type": "text",
+      "default_value": "6e",
+      "placeholder": "6e"
+    },
+    {
+      "key": "field_txt_fij_f23ac999_2",
+      "label": "100 €",
+      "name": "txt_fij_f23ac999_2",
+      "type": "text",
+      "default_value": "100 €",
+      "placeholder": "100 €"
+    },
+    {
+      "key": "field_txt_fij_e52660a7_2",
+      "label": "Prix féminin",
+      "name": "txt_fij_e52660a7_2",
+      "type": "text",
+      "default_value": "Prix féminin",
+      "placeholder": "Prix féminin"
+    },
+    {
+      "key": "field_txt_fij_32cc978f",
+      "label": "80 €",
+      "name": "txt_fij_32cc978f",
+      "type": "text",
+      "default_value": "80 €",
+      "placeholder": "80 €"
+    },
+    {
+      "key": "field_txt_fij_79559392_2",
+      "label": "Catégories, performance, cannois",
+      "name": "txt_fij_79559392_2",
+      "type": "text",
+      "default_value": "Catégories, performance, cannois",
+      "placeholder": "Catégories, performance, cannois"
+    },
+    {
+      "key": "field_txt_fij_29f802a3",
+      "label": "300 € au total",
+      "name": "txt_fij_29f802a3",
+      "type": "text",
+      "default_value": "300 € au total",
+      "placeholder": "300 € au total"
+    },
+    {
+      "key": "field_txt_fij_b765998a_2",
+      "label": "Trophée pour le 1er, coupe pour les 2e et 3e.",
+      "name": "txt_fij_b765998a_2",
+      "type": "text",
+      "default_value": "Trophée pour le 1er, coupe pour les 2e et 3e.",
+      "placeholder": "Trophée pour le 1er, coupe pour les 2e et 3e."
+    },
+    {
+      "key": "field_txt_fij_c3bf447e_3",
+      "label": "Open",
+      "name": "txt_fij_c3bf447e_3",
+      "type": "text",
+      "default_value": "Open",
+      "placeholder": "Open"
+    },
+    {
+      "key": "field_txt_fij_34624595",
+      "label": "moins de 1 700 Elo",
+      "name": "txt_fij_34624595",
+      "type": "text",
+      "default_value": "moins de 1 700 Elo",
+      "placeholder": "moins de 1 700 Elo"
+    },
+    {
+      "key": "field_txt_fij_4b6ad450",
+      "label": "Dotation : 1 000 €",
+      "name": "txt_fij_4b6ad450",
+      "type": "text",
+      "default_value": "Dotation : 1 000 €",
+      "placeholder": "Dotation : 1 000 €"
+    },
+    {
+      "key": "field_txt_fij_2db659c5_3",
+      "label": "1er",
+      "name": "txt_fij_2db659c5_3",
+      "type": "text",
+      "default_value": "1er",
+      "placeholder": "1er"
+    },
+    {
+      "key": "field_txt_fij_4e494f72_3",
+      "label": "300 €",
+      "name": "txt_fij_4e494f72_3",
+      "type": "text",
+      "default_value": "300 €",
+      "placeholder": "300 €"
+    },
+    {
+      "key": "field_txt_fij_bba19fea_3",
+      "label": "2e",
+      "name": "txt_fij_bba19fea_3",
+      "type": "text",
+      "default_value": "2e",
+      "placeholder": "2e"
+    },
+    {
+      "key": "field_txt_fij_6532a995_2",
+      "label": "200 €",
+      "name": "txt_fij_6532a995_2",
+      "type": "text",
+      "default_value": "200 €",
+      "placeholder": "200 €"
+    },
+    {
+      "key": "field_txt_fij_8aee1f74_3",
+      "label": "3e",
+      "name": "txt_fij_8aee1f74_3",
+      "type": "text",
+      "default_value": "3e",
+      "placeholder": "3e"
+    },
+    {
+      "key": "field_txt_fij_f23ac999_3",
+      "label": "100 €",
+      "name": "txt_fij_f23ac999_3",
+      "type": "text",
+      "default_value": "100 €",
+      "placeholder": "100 €"
+    },
+    {
+      "key": "field_txt_fij_6b8d734a_3",
+      "label": "Voir tous les prix",
+      "name": "txt_fij_6b8d734a_3",
+      "type": "text",
+      "default_value": "Voir tous les prix",
+      "placeholder": "Voir tous les prix"
+    },
+    {
+      "key": "field_txt_fij_aea07c4d_3",
+      "label": "4e",
+      "name": "txt_fij_aea07c4d_3",
+      "type": "text",
+      "default_value": "4e",
+      "placeholder": "4e"
+    },
+    {
+      "key": "field_txt_fij_32cc978f_2",
+      "label": "80 €",
+      "name": "txt_fij_32cc978f_2",
+      "type": "text",
+      "default_value": "80 €",
+      "placeholder": "80 €"
+    },
+    {
+      "key": "field_txt_fij_18a368e1_3",
+      "label": "5e",
+      "name": "txt_fij_18a368e1_3",
+      "type": "text",
+      "default_value": "5e",
+      "placeholder": "5e"
+    },
+    {
+      "key": "field_txt_fij_4c38a22d",
+      "label": "60 €",
+      "name": "txt_fij_4c38a22d",
+      "type": "text",
+      "default_value": "60 €",
+      "placeholder": "60 €"
+    },
+    {
+      "key": "field_txt_fij_63ebe9d3_3",
+      "label": "6e",
+      "name": "txt_fij_63ebe9d3_3",
+      "type": "text",
+      "default_value": "6e",
+      "placeholder": "6e"
+    },
+    {
+      "key": "field_txt_fij_a0429900",
+      "label": "50 €",
+      "name": "txt_fij_a0429900",
+      "type": "text",
+      "default_value": "50 €",
+      "placeholder": "50 €"
+    },
+    {
+      "key": "field_txt_fij_e52660a7_3",
+      "label": "Prix féminin",
+      "name": "txt_fij_e52660a7_3",
+      "type": "text",
+      "default_value": "Prix féminin",
+      "placeholder": "Prix féminin"
+    },
+    {
+      "key": "field_txt_fij_a0429900_2",
+      "label": "50 €",
+      "name": "txt_fij_a0429900_2",
+      "type": "text",
+      "default_value": "50 €",
+      "placeholder": "50 €"
+    },
+    {
+      "key": "field_txt_fij_79559392_3",
+      "label": "Catégories, performance, cannois",
+      "name": "txt_fij_79559392_3",
+      "type": "text",
+      "default_value": "Catégories, performance, cannois",
+      "placeholder": "Catégories, performance, cannois"
+    },
+    {
+      "key": "field_txt_fij_6df665c3",
+      "label": "280 € au total",
+      "name": "txt_fij_6df665c3",
+      "type": "text",
+      "default_value": "280 € au total",
+      "placeholder": "280 € au total"
+    },
+    {
+      "key": "field_txt_fij_b765998a_3",
+      "label": "Trophée pour le 1er, coupe pour les 2e et 3e.",
+      "name": "txt_fij_b765998a_3",
+      "type": "text",
+      "default_value": "Trophée pour le 1er, coupe pour les 2e et 3e.",
+      "placeholder": "Trophée pour le 1er, coupe pour les 2e et 3e."
+    },
+    {
+      "key": "field_txt_fij_ae3b43c7",
+      "label": "Idéal pour progresser en compétition",
+      "name": "txt_fij_ae3b43c7",
+      "type": "text",
+      "default_value": "Idéal pour progresser en compétition",
+      "placeholder": "Idéal pour progresser en compétition"
+    },
+    {
+      "key": "field_txt_fij_b016f48d",
+      "label": "chess",
+      "name": "txt_fij_b016f48d",
+      "type": "text",
+      "default_value": "chess",
+      "placeholder": "chess"
+    },
+    {
+      "key": "field_txt_fij_244dd31c",
+      "label": "stalker",
+      "name": "txt_fij_244dd31c",
+      "type": "text",
+      "default_value": "stalker",
+      "placeholder": "stalker"
+    },
+    {
+      "key": "field_txt_fij_dd533dae",
+      "label": "En plus des prix :",
+      "name": "txt_fij_dd533dae",
+      "type": "text",
+      "default_value": "En plus des prix :",
+      "placeholder": "En plus des prix :"
+    },
+    {
+      "key": "field_txt_fij_5da37749",
+      "label": "Entre 2 100 et 2 200 Elo, vous choisissez entr…",
+      "name": "txt_fij_5da37749",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Entre 2 100 et 2 200 Elo, vous choisissez entre les tournois A et B. Entre 1 600 et 1 700 Elo, entre les tournois B et C.",
+      "placeholder": "Entre 2 100 et 2 200 Elo, vous choisissez entre les tournois A et B. Entre 1 600 et 1 700 Elo, entre les tournois B et C."
+    },
+    {
+      "key": "field_txt_fij_edbbd7a7",
+      "label": "Inscription",
+      "name": "txt_fij_edbbd7a7",
+      "type": "text",
+      "default_value": "Inscription",
+      "placeholder": "Inscription"
+    },
+    {
+      "key": "field_txt_fij_1043a030",
+      "label": "Mêmes tarifs pour les tournois A, B et C",
+      "name": "txt_fij_1043a030",
+      "type": "text",
+      "default_value": "Mêmes tarifs pour les tournois A, B et C",
+      "placeholder": "Mêmes tarifs pour les tournois A, B et C"
+    },
+    {
+      "key": "field_txt_fij_8643c827",
+      "label": "MI et GMI : participation gratuite ·",
+      "name": "txt_fij_8643c827",
+      "type": "text",
+      "default_value": "MI et GMI : participation gratuite ·",
+      "placeholder": "MI et GMI : participation gratuite ·"
+    },
+    {
+      "key": "field_txt_fij_baf75ae6_2",
+      "label": "S'inscrire sur HelloAsso",
+      "name": "txt_fij_baf75ae6_2",
+      "type": "text",
+      "default_value": "S'inscrire sur HelloAsso",
+      "placeholder": "S'inscrire sur HelloAsso"
+    },
+    {
+      "key": "field_txt_s_db8b21bc2e",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Inscription Mêmes tarifs pour les tournois A, B et C</h3>"
+    },
+    {
+      "key": "field_txt_fij_8913b656",
+      "label": "Programme",
+      "name": "txt_fij_8913b656",
+      "type": "text",
+      "default_value": "Programme",
+      "placeholder": "Programme"
+    },
+    {
+      "key": "field_txt_fij_798979b4",
+      "label": "Rappel :",
+      "name": "txt_fij_798979b4",
+      "type": "text",
+      "default_value": "Rappel :",
+      "placeholder": "Rappel :"
+    },
+    {
+      "key": "field_txt_fij_c75d3553",
+      "label": "les joueurs ont la possibilité de prendre au m…",
+      "name": "txt_fij_c75d3553",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "les joueurs ont la possibilité de prendre au maximum 2 « byes » dans les 6 premières rondes, à savoir sortir du tournoi pendant une ronde en marquant un demi-point.",
+      "placeholder": "les joueurs ont la possibilité de prendre au maximum 2 « byes » dans les 6 premières rondes, à savoir sortir du tournoi pendant une ronde en marquant un demi-point."
+    },
+    {
+      "key": "field_txt_s_03e5493d67",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Programme</h3>"
+    },
+    {
+      "key": "field_txt_fij_c6b9c09b",
+      "label": "Lundi 22 février",
+      "name": "txt_fij_c6b9c09b",
+      "type": "text",
+      "default_value": "Lundi 22 février",
+      "placeholder": "Lundi 22 février"
+    },
+    {
+      "key": "field_txt_fij_fcb6a6c6",
+      "label": "Pointage et ronde 1",
+      "name": "txt_fij_fcb6a6c6",
+      "type": "text",
+      "default_value": "Pointage et ronde 1",
+      "placeholder": "Pointage et ronde 1"
+    },
+    {
+      "key": "field_txt_fij_626d13de",
+      "label": "Pointage obligatoire de 12h00 à 14h30, ronde 1…",
+      "name": "txt_fij_626d13de",
+      "type": "text",
+      "default_value": "Pointage obligatoire de 12h00 à 14h30, ronde 1 à 16h30",
+      "placeholder": "Pointage obligatoire de 12h00 à 14h30, ronde 1 à 16h30"
+    },
+    {
+      "key": "field_txt_fij_212313ef",
+      "label": "Mardi 23 février",
+      "name": "txt_fij_212313ef",
+      "type": "text",
+      "default_value": "Mardi 23 février",
+      "placeholder": "Mardi 23 février"
+    },
+    {
+      "key": "field_txt_fij_c9afce4e",
+      "label": "Rondes 2 et 3",
+      "name": "txt_fij_c9afce4e",
+      "type": "text",
+      "default_value": "Rondes 2 et 3",
+      "placeholder": "Rondes 2 et 3"
+    },
+    {
+      "key": "field_txt_fij_e3486524",
+      "label": "Ronde 2 à 9h00, ronde 3 à 16h00",
+      "name": "txt_fij_e3486524",
+      "type": "text",
+      "default_value": "Ronde 2 à 9h00, ronde 3 à 16h00",
+      "placeholder": "Ronde 2 à 9h00, ronde 3 à 16h00"
+    },
+    {
+      "key": "field_txt_fij_a131bdee",
+      "label": "Mercredi 24 février",
+      "name": "txt_fij_a131bdee",
+      "type": "text",
+      "default_value": "Mercredi 24 février",
+      "placeholder": "Mercredi 24 février"
+    },
+    {
+      "key": "field_txt_fij_605bccc4",
+      "label": "Ronde 4",
+      "name": "txt_fij_605bccc4",
+      "type": "text",
+      "default_value": "Ronde 4",
+      "placeholder": "Ronde 4"
+    },
+    {
+      "key": "field_txt_fij_88ee5383",
+      "label": "À 15h00",
+      "name": "txt_fij_88ee5383",
+      "type": "text",
+      "default_value": "À 15h00",
+      "placeholder": "À 15h00"
+    },
+    {
+      "key": "field_txt_fij_209a483e",
+      "label": "Jeudi 25 février",
+      "name": "txt_fij_209a483e",
+      "type": "text",
+      "default_value": "Jeudi 25 février",
+      "placeholder": "Jeudi 25 février"
+    },
+    {
+      "key": "field_txt_fij_1ceaab42",
+      "label": "Rondes 5 et 6",
+      "name": "txt_fij_1ceaab42",
+      "type": "text",
+      "default_value": "Rondes 5 et 6",
+      "placeholder": "Rondes 5 et 6"
+    },
+    {
+      "key": "field_txt_fij_07ab0c4c",
+      "label": "Ronde 5 à 9h00, ronde 6 à 16h00",
+      "name": "txt_fij_07ab0c4c",
+      "type": "text",
+      "default_value": "Ronde 5 à 9h00, ronde 6 à 16h00",
+      "placeholder": "Ronde 5 à 9h00, ronde 6 à 16h00"
+    },
+    {
+      "key": "field_txt_fij_c9309658",
+      "label": "Vendredi 26 février",
+      "name": "txt_fij_c9309658",
+      "type": "text",
+      "default_value": "Vendredi 26 février",
+      "placeholder": "Vendredi 26 février"
+    },
+    {
+      "key": "field_txt_fij_4d4d79ba",
+      "label": "Ronde 7",
+      "name": "txt_fij_4d4d79ba",
+      "type": "text",
+      "default_value": "Ronde 7",
+      "placeholder": "Ronde 7"
+    },
+    {
+      "key": "field_txt_fij_88ee5383_2",
+      "label": "À 15h00",
+      "name": "txt_fij_88ee5383_2",
+      "type": "text",
+      "default_value": "À 15h00",
+      "placeholder": "À 15h00"
+    },
+    {
+      "key": "field_txt_fij_c4ff1640",
+      "label": "Samedi 27 février",
+      "name": "txt_fij_c4ff1640",
+      "type": "text",
+      "default_value": "Samedi 27 février",
+      "placeholder": "Samedi 27 février"
+    },
+    {
+      "key": "field_txt_fij_c9c5f6ea",
+      "label": "Ronde 8",
+      "name": "txt_fij_c9c5f6ea",
+      "type": "text",
+      "default_value": "Ronde 8",
+      "placeholder": "Ronde 8"
+    },
+    {
+      "key": "field_txt_fij_88ee5383_3",
+      "label": "À 15h00",
+      "name": "txt_fij_88ee5383_3",
+      "type": "text",
+      "default_value": "À 15h00",
+      "placeholder": "À 15h00"
+    },
+    {
+      "key": "field_txt_fij_11ad0803",
+      "label": "Dimanche 28 février (clôture)",
+      "name": "txt_fij_11ad0803",
+      "type": "text",
+      "default_value": "Dimanche 28 février (clôture)",
+      "placeholder": "Dimanche 28 février (clôture)"
+    },
+    {
+      "key": "field_txt_fij_8bb23952",
+      "label": "Ronde 9 et remise des prix",
+      "name": "txt_fij_8bb23952",
+      "type": "text",
+      "default_value": "Ronde 9 et remise des prix",
+      "placeholder": "Ronde 9 et remise des prix"
+    },
+    {
+      "key": "field_txt_fij_a8c90b17",
+      "label": "Ronde 9 à 10h00, remise des prix et trophées à…",
+      "name": "txt_fij_a8c90b17",
+      "type": "text",
+      "default_value": "Ronde 9 à 10h00, remise des prix et trophées à 16h30",
+      "placeholder": "Ronde 9 à 10h00, remise des prix et trophées à 16h30"
+    },
+    {
+      "key": "field_txt_fij_e2b98224",
+      "label": "Réservez votre place",
+      "name": "txt_fij_e2b98224",
+      "type": "text",
+      "default_value": "Réservez votre place",
+      "placeholder": "Réservez votre place"
+    },
+    {
+      "key": "field_txt_fij_8bcc25c9",
+      "label": "au",
+      "name": "txt_fij_8bcc25c9",
+      "type": "text",
+      "default_value": "au",
+      "placeholder": "au"
+    },
+    {
+      "key": "field_txt_fij_54924189_3",
+      "label": "FIJ",
+      "name": "txt_fij_54924189_3",
+      "type": "text",
+      "default_value": "FIJ",
+      "placeholder": "FIJ"
+    },
+    {
+      "key": "field_txt_fij_a3ea2505",
+      "label": "Places limitées. Inscription sécurisée sur Hel…",
+      "name": "txt_fij_a3ea2505",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Places limitées. Inscription sécurisée sur HelloAsso, confirmation immédiate.",
+      "placeholder": "Places limitées. Inscription sécurisée sur HelloAsso, confirmation immédiate."
+    },
+    {
+      "key": "field_txt_s_028d10e3fa",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Réservez votre place au FIJ</h3>"
+    },
+    {
+      "key": "field_txt_fij_220e1ede",
+      "label": "S'inscrire maintenant",
+      "name": "txt_fij_220e1ede",
+      "type": "text",
+      "default_value": "S'inscrire maintenant",
+      "placeholder": "S'inscrire maintenant"
+    },
+    {
+      "key": "field_txt_fij_a6e94a16",
+      "label": "Questions ?",
+      "name": "txt_fij_a6e94a16",
+      "type": "text",
+      "default_value": "Questions ?",
+      "placeholder": "Questions ?"
+    },
+    {
+      "key": "field_txt_tab_partenaires",
+      "label": "Partenaires",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_s_ab81f67613",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Nos partenaires</h3>"
+    },
+    {
+      "key": "field_txt_partenaires_7557f2d0",
+      "label": "Nos *partenaires*",
+      "name": "txt_partenaires_7557f2d0",
+      "type": "text",
+      "default_value": "Nos *partenaires*",
+      "placeholder": "Nos *partenaires*"
+    },
+    {
+      "key": "field_txt_partenaires_13472b43",
+      "label": "Ils soutiennent Cannes Échecs et contribuent a…",
+      "name": "txt_partenaires_13472b43",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Ils soutiennent Cannes Échecs et contribuent au rayonnement des échecs sur la Côte d'Azur.",
+      "placeholder": "Ils soutiennent Cannes Échecs et contribuent au rayonnement des échecs sur la Côte d'Azur."
+    },
+    {
+      "key": "field_txt_s_4b81e10edf",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Ils nous font confiance</h3>"
+    },
+    {
+      "key": "field_txt_partenaires_09e359b4",
+      "label": "Ils nous font confiance",
+      "name": "txt_partenaires_09e359b4",
+      "type": "text",
+      "default_value": "Ils nous font confiance",
+      "placeholder": "Ils nous font confiance"
+    },
+    {
+      "key": "field_txt_partenaires_f5df963e",
+      "label": "Devenez partenaire de Cannes Échecs",
+      "name": "txt_partenaires_f5df963e",
+      "type": "text",
+      "default_value": "Devenez partenaire de Cannes Échecs",
+      "placeholder": "Devenez partenaire de Cannes Échecs"
+    },
+    {
+      "key": "field_txt_s_d5006d42a1",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Devenez partenaire de Cannes Échecs</h3>"
+    },
+    {
+      "key": "field_txt_partenaires_677155ae",
+      "label": "Entreprise ou commerce, soutenez un club forma…",
+      "name": "txt_partenaires_677155ae",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Entreprise ou commerce, soutenez un club formateur cannois et ses événements. Parlons‑en : nous construisons chaque partenariat avec vous.",
+      "placeholder": "Entreprise ou commerce, soutenez un club formateur cannois et ses événements. Parlons‑en : nous construisons chaque partenariat avec vous."
+    },
+    {
+      "key": "field_txt_partenaires_c552303a",
+      "label": "Nous contacter",
+      "name": "txt_partenaires_c552303a",
+      "type": "text",
+      "default_value": "Nous contacter",
+      "placeholder": "Nous contacter"
+    },
+    {
+      "key": "field_txt_tab_agenda",
+      "label": "Agenda",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_s_fb2a074059",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Agenda</h3>"
+    },
+    {
+      "key": "field_txt_agenda_49098c06",
+      "label": "Agenda",
+      "name": "txt_agenda_49098c06",
+      "type": "text",
+      "default_value": "Agenda",
+      "placeholder": "Agenda"
+    },
+    {
+      "key": "field_txt_agenda_3fcb96cb",
+      "label": "Tous les événements du club : tournois, cours,…",
+      "name": "txt_agenda_3fcb96cb",
+      "type": "text",
+      "default_value": "Tous les événements du club : tournois, cours, stages et soirées.",
+      "placeholder": "Tous les événements du club : tournois, cours, stages et soirées."
+    },
+    {
+      "key": "field_txt_s_c8434bd4e4",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Prochains événements</h3>"
+    },
+    {
+      "key": "field_txt_agenda_61617ffd",
+      "label": "Prochains événements",
+      "name": "txt_agenda_61617ffd",
+      "type": "text",
+      "default_value": "Prochains événements",
+      "placeholder": "Prochains événements"
+    },
+    {
+      "key": "field_txt_agenda_52f65dce",
+      "label": "Aucun événement dans cette catégorie.",
+      "name": "txt_agenda_52f65dce",
+      "type": "text",
+      "default_value": "Aucun événement dans cette catégorie.",
+      "placeholder": "Aucun événement dans cette catégorie."
+    },
+    {
+      "key": "field_txt_agenda_43d0a5ed",
+      "label": "Prochain événement",
+      "name": "txt_agenda_43d0a5ed",
+      "type": "text",
+      "default_value": "Prochain événement",
+      "placeholder": "Prochain événement"
+    },
+    {
+      "key": "field_txt_agenda_96473106",
+      "label": "Reprise des cours",
+      "name": "txt_agenda_96473106",
+      "type": "text",
+      "default_value": "Reprise des cours",
+      "placeholder": "Reprise des cours"
+    },
+    {
+      "key": "field_txt_agenda_2c2f599d",
+      "label": "Rentrée saison",
+      "name": "txt_agenda_2c2f599d",
+      "type": "text",
+      "default_value": "Rentrée saison",
+      "placeholder": "Rentrée saison"
+    },
+    {
+      "key": "field_txt_agenda_422dae45",
+      "label": "Puis",
+      "name": "txt_agenda_422dae45",
+      "type": "text",
+      "default_value": "Puis",
+      "placeholder": "Puis"
+    },
+    {
+      "key": "field_txt_agenda_643e61be",
+      "label": "Ven. 18 sept. — Rapide du vendredi · 19h",
+      "name": "txt_agenda_643e61be",
+      "type": "text",
+      "default_value": "Ven. 18 sept. — Rapide du vendredi · 19h",
+      "placeholder": "Ven. 18 sept. — Rapide du vendredi · 19h"
+    },
+    {
+      "key": "field_txt_agenda_f8c43b02",
+      "label": "Sam. 12 déc. — PICO Décembre · 13h30",
+      "name": "txt_agenda_f8c43b02",
+      "type": "text",
+      "default_value": "Sam. 12 déc. — PICO Décembre · 13h30",
+      "placeholder": "Sam. 12 déc. — PICO Décembre · 13h30"
+    },
+    {
+      "key": "field_txt_agenda_4ee04624",
+      "label": "Abonnez-vous à l'agenda",
+      "name": "txt_agenda_4ee04624",
+      "type": "text",
+      "default_value": "Abonnez-vous à l'agenda",
+      "placeholder": "Abonnez-vous à l'agenda"
+    },
+    {
+      "key": "field_txt_agenda_250841d3",
+      "label": "Importez tous les événements directement dans…",
+      "name": "txt_agenda_250841d3",
+      "type": "text",
+      "default_value": "Importez tous les événements directement dans votre calendrier.",
+      "placeholder": "Importez tous les événements directement dans votre calendrier."
+    },
+    {
+      "key": "field_txt_agenda_f8494c88",
+      "label": "Télécharger le calendrier (.ics)",
+      "name": "txt_agenda_f8494c88",
+      "type": "text",
+      "default_value": "Télécharger le calendrier (.ics)",
+      "placeholder": "Télécharger le calendrier (.ics)"
+    },
+    {
+      "key": "field_txt_agenda_6889704a",
+      "label": "Ajouter sur Google Calendar",
+      "name": "txt_agenda_6889704a",
+      "type": "text",
+      "default_value": "Ajouter sur Google Calendar",
+      "placeholder": "Ajouter sur Google Calendar"
+    },
+    {
+      "key": "field_txt_agenda_e81af486",
+      "label": "Compatible iPhone, Android, Outlook, Apple Cal…",
+      "name": "txt_agenda_e81af486",
+      "type": "text",
+      "default_value": "Compatible iPhone, Android, Outlook, Apple Calendar",
+      "placeholder": "Compatible iPhone, Android, Outlook, Apple Calendar"
+    },
+    {
+      "key": "field_txt_tab_direct",
+      "label": "En direct",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_s_4c35673319",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Les Cannois en tournoi</h3>"
+    },
+    {
+      "key": "field_txt_direct_c314818c",
+      "label": "Les Cannois en tournoi",
+      "name": "txt_direct_c314818c",
+      "type": "text",
+      "default_value": "Les Cannois en tournoi",
+      "placeholder": "Les Cannois en tournoi"
+    },
+    {
+      "key": "field_txt_tab_accueil",
+      "label": "Accueil",
+      "name": "",
+      "type": "tab",
+      "placement": "left",
+      "endpoint": 0
+    },
+    {
+      "key": "field_txt_s_c11a621ca5",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Cannes Échecs</h3>"
+    },
+    {
+      "key": "field_txt_accueil_a0247ce9",
+      "label": "Cannes *Échecs*",
+      "name": "txt_accueil_a0247ce9",
+      "type": "text",
+      "default_value": "Cannes *Échecs*",
+      "placeholder": "Cannes *Échecs*"
+    },
+    {
+      "key": "field_txt_s_27b5091b4d",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Festival International des Jeux</h3>"
+    },
+    {
+      "key": "field_txt_accueil_c77172fb",
+      "label": "Festival International\ndes *Jeux*",
+      "name": "txt_accueil_c77172fb",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Festival International\ndes *Jeux*",
+      "placeholder": "Festival International\ndes *Jeux*"
+    },
+    {
+      "key": "field_txt_accueil_5a74f896",
+      "label": "jours avant\nla ronde 1",
+      "name": "txt_accueil_5a74f896",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "jours avant\nla ronde 1",
+      "placeholder": "jours avant\nla ronde 1"
+    },
+    {
+      "key": "field_txt_s_3ee9a82e95",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Rejoignez Cannes Échecs</h3>"
+    },
+    {
+      "key": "field_txt_accueil_f7c98cd3",
+      "label": "Rejoignez\n*Cannes Échecs*",
+      "name": "txt_accueil_f7c98cd3",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Rejoignez\n*Cannes Échecs*",
+      "placeholder": "Rejoignez\n*Cannes Échecs*"
+    },
+    {
+      "key": "field_txt_s_4aba473f57",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Cannes Échecs</h3>"
+    },
+    {
+      "key": "field_txt_accueil_3741a804",
+      "label": "Club d'excellence depuis 1985",
+      "name": "txt_accueil_3741a804",
+      "type": "text",
+      "default_value": "Club d'excellence depuis 1985",
+      "placeholder": "Club d'excellence depuis 1985"
+    },
+    {
+      "key": "field_txt_accueil_eec6852f",
+      "label": "Des cours pour enfants et adultes, des tournoi…",
+      "name": "txt_accueil_eec6852f",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Des cours pour enfants et adultes, des tournois toute la saison et une équipe jeunes",
+      "placeholder": "Des cours pour enfants et adultes, des tournois toute la saison et une équipe jeunes"
+    },
+    {
+      "key": "field_txt_accueil_e5cbe099",
+      "label": "fois championne de France. Un club de plus de",
+      "name": "txt_accueil_e5cbe099",
+      "type": "text",
+      "default_value": "fois championne de France. Un club de plus de",
+      "placeholder": "fois championne de France. Un club de plus de"
+    },
+    {
+      "key": "field_txt_accueil_09705d44",
+      "label": "membres, en plein cœur de Cannes.",
+      "name": "txt_accueil_09705d44",
+      "type": "text",
+      "default_value": "membres, en plein cœur de Cannes.",
+      "placeholder": "membres, en plein cœur de Cannes."
+    },
+    {
+      "key": "field_txt_accueil_b441e8c9",
+      "label": "Rejoindre le club",
+      "name": "txt_accueil_b441e8c9",
+      "type": "text",
+      "default_value": "Rejoindre le club",
+      "placeholder": "Rejoindre le club"
+    },
+    {
+      "key": "field_txt_accueil_a8c17773",
+      "label": "Découvrir le club",
+      "name": "txt_accueil_a8c17773",
+      "type": "text",
+      "default_value": "Découvrir le club",
+      "placeholder": "Découvrir le club"
+    },
+    {
+      "key": "field_txt_accueil_7adeec60",
+      "label": "Le club en une minute",
+      "name": "txt_accueil_7adeec60",
+      "type": "text",
+      "default_value": "Le club en une minute",
+      "placeholder": "Le club en une minute"
+    },
+    {
+      "key": "field_txt_accueil_894bf915",
+      "label": "Festival International des Jeux",
+      "name": "txt_accueil_894bf915",
+      "type": "text",
+      "default_value": "Festival International des Jeux",
+      "placeholder": "Festival International des Jeux"
+    },
+    {
+      "key": "field_txt_s_71897fec19",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Festival International des Jeux</h3>"
+    },
+    {
+      "key": "field_txt_accueil_ac66d7ab",
+      "label": "Ouverture des inscriptions dans",
+      "name": "txt_accueil_ac66d7ab",
+      "type": "text",
+      "default_value": "Ouverture des inscriptions dans",
+      "placeholder": "Ouverture des inscriptions dans"
+    },
+    {
+      "key": "field_txt_accueil_d828e6c3",
+      "label": "Jours",
+      "name": "txt_accueil_d828e6c3",
+      "type": "text",
+      "default_value": "Jours",
+      "placeholder": "Jours"
+    },
+    {
+      "key": "field_txt_accueil_2618187b",
+      "label": "Heures",
+      "name": "txt_accueil_2618187b",
+      "type": "text",
+      "default_value": "Heures",
+      "placeholder": "Heures"
+    },
+    {
+      "key": "field_txt_accueil_78d811e9",
+      "label": "Min",
+      "name": "txt_accueil_78d811e9",
+      "type": "text",
+      "default_value": "Min",
+      "placeholder": "Min"
+    },
+    {
+      "key": "field_txt_accueil_7e5f04ab",
+      "label": "Découvrir le FIJ",
+      "name": "txt_accueil_7e5f04ab",
+      "type": "text",
+      "default_value": "Découvrir le FIJ",
+      "placeholder": "Découvrir le FIJ"
+    },
+    {
+      "key": "field_txt_accueil_77f10fba",
+      "label": "100 000+",
+      "name": "txt_accueil_77f10fba",
+      "type": "text",
+      "default_value": "100 000+",
+      "placeholder": "100 000+"
+    },
+    {
+      "key": "field_txt_accueil_d4862e2c",
+      "label": "visiteurs FIJ",
+      "name": "txt_accueil_d4862e2c",
+      "type": "text",
+      "default_value": "visiteurs FIJ",
+      "placeholder": "visiteurs FIJ"
+    },
+    {
+      "key": "field_txt_accueil_a30cd012",
+      "label": "A · B · C",
+      "name": "txt_accueil_a30cd012",
+      "type": "text",
+      "default_value": "A · B · C",
+      "placeholder": "A · B · C"
+    },
+    {
+      "key": "field_txt_accueil_f634bdf4",
+      "label": "tournois par Elo",
+      "name": "txt_accueil_f634bdf4",
+      "type": "text",
+      "default_value": "tournois par Elo",
+      "placeholder": "tournois par Elo"
+    },
+    {
+      "key": "field_txt_accueil_d3ea5c3e",
+      "label": "Membres actifs",
+      "name": "txt_accueil_d3ea5c3e",
+      "type": "text",
+      "default_value": "Membres actifs",
+      "placeholder": "Membres actifs"
+    },
+    {
+      "key": "field_txt_accueil_294d0e60",
+      "label": "Champion de France Jeunes",
+      "name": "txt_accueil_294d0e60",
+      "type": "text",
+      "default_value": "Champion de France Jeunes",
+      "placeholder": "Champion de France Jeunes"
+    },
+    {
+      "key": "field_txt_accueil_c799eb9b",
+      "label": "Ans d'intervention scolaire",
+      "name": "txt_accueil_c799eb9b",
+      "type": "text",
+      "default_value": "Ans d'intervention scolaire",
+      "placeholder": "Ans d'intervention scolaire"
+    },
+    {
+      "key": "field_txt_accueil_94b0470f",
+      "label": "FFE",
+      "name": "txt_accueil_94b0470f",
+      "type": "text",
+      "default_value": "FFE",
+      "placeholder": "FFE"
+    },
+    {
+      "key": "field_txt_accueil_c17bec59",
+      "label": "Label Club Formateur",
+      "name": "txt_accueil_c17bec59",
+      "type": "text",
+      "default_value": "Label Club Formateur",
+      "placeholder": "Label Club Formateur"
+    },
+    {
+      "key": "field_txt_s_c3eabf4314",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Dernières actualités</h3>"
+    },
+    {
+      "key": "field_txt_accueil_eeff7cc5",
+      "label": "Dernières actualités",
+      "name": "txt_accueil_eeff7cc5",
+      "type": "text",
+      "default_value": "Dernières actualités",
+      "placeholder": "Dernières actualités"
+    },
+    {
+      "key": "field_txt_accueil_6c313eb0",
+      "label": "Toutes les actualités",
+      "name": "txt_accueil_6c313eb0",
+      "type": "text",
+      "default_value": "Toutes les actualités",
+      "placeholder": "Toutes les actualités"
+    },
+    {
+      "key": "field_txt_s_04fd371fe0",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Festival International des Jeux</h3>"
+    },
+    {
+      "key": "field_txt_accueil_9e31b0e5",
+      "label": "Open A",
+      "name": "txt_accueil_9e31b0e5",
+      "type": "text",
+      "default_value": "Open A",
+      "placeholder": "Open A"
+    },
+    {
+      "key": "field_txt_accueil_87a930e3",
+      "label": "Open B",
+      "name": "txt_accueil_87a930e3",
+      "type": "text",
+      "default_value": "Open B",
+      "placeholder": "Open B"
+    },
+    {
+      "key": "field_txt_accueil_92b83ccd",
+      "label": "Open C",
+      "name": "txt_accueil_92b83ccd",
+      "type": "text",
+      "default_value": "Open C",
+      "placeholder": "Open C"
+    },
+    {
+      "key": "field_txt_accueil_d1996828",
+      "label": "Rondes",
+      "name": "txt_accueil_d1996828",
+      "type": "text",
+      "default_value": "Rondes",
+      "placeholder": "Rondes"
+    },
+    {
+      "key": "field_txt_accueil_bce431d0",
+      "label": "Cadence",
+      "name": "txt_accueil_bce431d0",
+      "type": "text",
+      "default_value": "Cadence",
+      "placeholder": "Cadence"
+    },
+    {
+      "key": "field_txt_accueil_95bf130c",
+      "label": "Programme, tarifs et inscrits sur la page du FIJ",
+      "name": "txt_accueil_95bf130c",
+      "type": "text",
+      "default_value": "Programme, tarifs et inscrits sur la page du FIJ",
+      "placeholder": "Programme, tarifs et inscrits sur la page du FIJ"
+    },
+    {
+      "key": "field_txt_accueil_29d88d1c",
+      "label": "S'inscrire",
+      "name": "txt_accueil_29d88d1c",
+      "type": "text",
+      "default_value": "S'inscrire",
+      "placeholder": "S'inscrire"
+    },
+    {
+      "key": "field_txt_accueil_f4f2f9ff",
+      "label": "Apprendre, jouer, progresser",
+      "name": "txt_accueil_f4f2f9ff",
+      "type": "text",
+      "default_value": "Apprendre, jouer, progresser",
+      "placeholder": "Apprendre, jouer, progresser"
+    },
+    {
+      "key": "field_txt_s_9196093bf2",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Apprendre, jouer, progresser</h3>"
+    },
+    {
+      "key": "field_txt_accueil_cf69f3d9",
+      "label": "Des cours pour tous",
+      "name": "txt_accueil_cf69f3d9",
+      "type": "text",
+      "default_value": "Des cours pour tous",
+      "placeholder": "Des cours pour tous"
+    },
+    {
+      "key": "field_txt_accueil_eb1fbb72",
+      "label": "Du Pitchounet de 4 ans à l'adulte confirmé, un…",
+      "name": "txt_accueil_eb1fbb72",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Du Pitchounet de 4 ans à l'adulte confirmé, un groupe adapté à chaque âge et chaque niveau.",
+      "placeholder": "Du Pitchounet de 4 ans à l'adulte confirmé, un groupe adapté à chaque âge et chaque niveau."
+    },
+    {
+      "key": "field_txt_s_a498a5c3a9",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Des cours pour tous</h3>"
+    },
+    {
+      "key": "field_txt_accueil_7778f81d",
+      "label": "Voir les cours",
+      "name": "txt_accueil_7778f81d",
+      "type": "text",
+      "default_value": "Voir les cours",
+      "placeholder": "Voir les cours"
+    },
+    {
+      "key": "field_txt_accueil_a1132cd7",
+      "label": "Les échecs à l'école",
+      "name": "txt_accueil_a1132cd7",
+      "type": "text",
+      "default_value": "Les échecs à l'école",
+      "placeholder": "Les échecs à l'école"
+    },
+    {
+      "key": "field_txt_accueil_9fb99af7",
+      "label": "Plus de trente ans d'interventions dans les éc…",
+      "name": "txt_accueil_9fb99af7",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Plus de trente ans d'interventions dans les écoles, en partenariat avec l'Éducation nationale.",
+      "placeholder": "Plus de trente ans d'interventions dans les écoles, en partenariat avec l'Éducation nationale."
+    },
+    {
+      "key": "field_txt_s_8c7c469d89",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Les échecs à l'école</h3>"
+    },
+    {
+      "key": "field_txt_accueil_ef28bb9d",
+      "label": "Voir le scolaire",
+      "name": "txt_accueil_ef28bb9d",
+      "type": "text",
+      "default_value": "Voir le scolaire",
+      "placeholder": "Voir le scolaire"
+    },
+    {
+      "key": "field_txt_accueil_87846032",
+      "label": "La compétition",
+      "name": "txt_accueil_87846032",
+      "type": "text",
+      "default_value": "La compétition",
+      "placeholder": "La compétition"
+    },
+    {
+      "key": "field_txt_accueil_d6dcb60a",
+      "label": "Tournois PICO, rapides, compétitions FFE : nos…",
+      "name": "txt_accueil_d6dcb60a",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Tournois PICO, rapides, compétitions FFE : nos jeunes visent les titres nationaux.",
+      "placeholder": "Tournois PICO, rapides, compétitions FFE : nos jeunes visent les titres nationaux."
+    },
+    {
+      "key": "field_txt_s_64a1ab67db",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">La compétition</h3>"
+    },
+    {
+      "key": "field_txt_accueil_e8c8cb61",
+      "label": "Voir le palmarès",
+      "name": "txt_accueil_e8c8cb61",
+      "type": "text",
+      "default_value": "Voir le palmarès",
+      "placeholder": "Voir le palmarès"
+    },
+    {
+      "key": "field_txt_accueil_7df358c5",
+      "label": "Le Festival International des Jeux",
+      "name": "txt_accueil_7df358c5",
+      "type": "text",
+      "default_value": "Le Festival International des Jeux",
+      "placeholder": "Le Festival International des Jeux"
+    },
+    {
+      "key": "field_txt_s_d1c6d07243",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Le Festival International des Jeux</h3>"
+    },
+    {
+      "key": "field_txt_accueil_196d4b21",
+      "label": "Chaque février, le club organise les tournois…",
+      "name": "txt_accueil_196d4b21",
+      "type": "textarea",
+      "rows": 1,
+      "new_lines": "",
+      "default_value": "Chaque février, le club organise les tournois d'échecs du FIJ au Palais des Festivals.",
+      "placeholder": "Chaque février, le club organise les tournois d'échecs du FIJ au Palais des Festivals."
+    },
+    {
+      "key": "field_txt_accueil_7e5f04ab_2",
+      "label": "Découvrir le FIJ",
+      "name": "txt_accueil_7e5f04ab_2",
+      "type": "text",
+      "default_value": "Découvrir le FIJ",
+      "placeholder": "Découvrir le FIJ"
+    },
+    {
+      "key": "field_txt_accueil_01fd6600",
+      "label": "Inscription en ligne sécurisée via HelloAsso.…",
+      "name": "txt_accueil_01fd6600",
+      "type": "text",
+      "default_value": "Inscription en ligne sécurisée via HelloAsso. Dès",
+      "placeholder": "Inscription en ligne sécurisée via HelloAsso. Dès"
+    },
+    {
+      "key": "field_txt_accueil_606d8902",
+      "label": "/an, licence FFE incluse. Tous niveaux, tous â…",
+      "name": "txt_accueil_606d8902",
+      "type": "text",
+      "default_value": "/an, licence FFE incluse. Tous niveaux, tous âges.",
+      "placeholder": "/an, licence FFE incluse. Tous niveaux, tous âges."
+    },
+    {
+      "key": "field_txt_s_48476c5163",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<h3 style=\"margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F\">Rejoignez Cannes Échecs</h3>"
+    },
+    {
+      "key": "field_txt_accueil_220e1ede",
+      "label": "S'inscrire maintenant",
+      "name": "txt_accueil_220e1ede",
+      "type": "text",
+      "default_value": "S'inscrire maintenant",
+      "placeholder": "S'inscrire maintenant"
+    },
+    {
+      "key": "field_txt_accueil_a8c17773_2",
+      "label": "Découvrir le club",
+      "name": "txt_accueil_a8c17773_2",
+      "type": "text",
+      "default_value": "Découvrir le club",
+      "placeholder": "Découvrir le club"
+    },
+    {
+      "key": "field_txt_accueil_c3a33f0a",
+      "label": "Paiement sécurisé, confirmation immédiate, ann…",
+      "name": "txt_accueil_c3a33f0a",
+      "type": "text",
+      "default_value": "Paiement sécurisé, confirmation immédiate, annulation possible.",
+      "placeholder": "Paiement sécurisé, confirmation immédiate, annulation possible."
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "options_page",
+        "operator": "==",
+        "value": "textes-pages"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "seamless",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true,
+  "modified": 1796975523
+}

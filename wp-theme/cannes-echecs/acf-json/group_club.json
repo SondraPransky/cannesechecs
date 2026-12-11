@@ -12,6 +12,66 @@
       "esc_html": 0
     },
     {
+      "key": "field_tab_coord",
+      "label": "📞 Coordonnées",
+      "name": "",
+      "type": "tab",
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_club_tel",
+      "label": "Téléphone",
+      "name": "club_tel",
+      "type": "text",
+      "placeholder": "04 93 39 41 39",
+      "default_value": "04 93 39 41 39",
+      "wrapper": {
+        "width": "50"
+      },
+      "instructions": "Affiché dans le pied de page, Contact et Horaires."
+    },
+    {
+      "key": "field_club_email",
+      "label": "E-mail",
+      "name": "club_email",
+      "type": "email",
+      "placeholder": "info@cannes-echecs.fr",
+      "default_value": "info@cannes-echecs.fr",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_club_facebook",
+      "label": "Page Facebook",
+      "name": "club_facebook",
+      "type": "url",
+      "default_value": "https://www.facebook.com/canneschessclub",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_club_instagram",
+      "label": "Compte Instagram",
+      "name": "club_instagram",
+      "type": "url",
+      "default_value": "https://www.instagram.com/cannes_echecs",
+      "wrapper": {
+        "width": "50"
+      }
+    },
+    {
+      "key": "field_coord_aide",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "new_lines": "",
+      "esc_html": 0,
+      "message": "<p>L'adresse se modifie dans <strong>Réglages CE › 📝 Textes des pages</strong> (pages Contact, Horaires, Tournois et Pied de page).</p>"
+    },
+    {
       "key": "field_club_tab_horaires",
       "label": "🕐 Horaires",
       "name": "",
@@ -211,5 +271,6 @@
   "style": "default",
   "label_placement": "top",
   "instruction_placement": "label",
-  "active": true
+  "active": true,
+  "modified": 1
 }

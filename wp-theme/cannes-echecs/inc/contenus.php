@@ -349,3 +349,34 @@ function ce_html_partenaires(): string {
     }
     return $h;
 }
+
+// ══════════════════════════════════════════════════════════
+// TEXTES DES PAGES (Réglages CE › 📝 Textes des pages) et COORDONNÉES (Infos club)
+// ══════════════════════════════════════════════════════════
+/** Texte n°$k d'une page : valeur saisie dans l'admin, sinon texte d'origine. */
+function ce_txt(string $k): string {
+    static $def = null;
+    if ($def === null) { $f = get_template_directory() . '/inc/textes-defaut.php'; $def = is_readable($f) ? (array) include $f : []; }
+    static $saisis = null;
+    if ($saisis === null) {   // tous les textes saisis en une seule requête
+        global $wpdb;
+        $saisis = [];
+        foreach ((array) $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'options\\_txt\\_%'") as $r) {
+            $saisis[substr($r->option_name, 12)] = $r->option_value;
+        }
+    }
+    $v = trim((string) ($saisis[$k] ?? ''));
+    return esc_html($v !== '' ? $v : (string) ($def[$k] ?? ''));
+}
+function ce_club_email(): string { $v = trim((string) ce_opt('club_email', '')); return is_email($v) ? $v : 'info@cannes-echecs.fr'; }
+function ce_club_tel(): string { $v = trim((string) ce_opt('club_tel', '')); return $v !== '' ? $v : '04 93 39 41 39'; }
+function ce_club_tel_lien(): string { $n = preg_replace('/[^0-9+]/', '', ce_club_tel()); return strpos($n, '0') === 0 ? '+33' . substr($n, 1) : $n; }
+function ce_club_facebook(): string { $v = trim((string) ce_opt('club_facebook', '')); return $v !== '' ? $v : 'https://www.facebook.com/canneschessclub'; }
+function ce_club_instagram(): string { $v = trim((string) ce_opt('club_instagram', '')); return $v !== '' ? $v : 'https://www.instagram.com/cannes_echecs'; }
+/** Texte avec mise en forme simple : **gras**, *en valeur*, retours à la ligne. */
+function ce_txt_riche(string $k): string {
+    $t = ce_txt($k);
+    $t = preg_replace('/\*\*(.+?)\*\*/su', '<strong>$1</strong>', $t);
+    $t = preg_replace('/\*(.+?)\*/su', '<em>$1</em>', $t);
+    return nl2br($t, false);
+}

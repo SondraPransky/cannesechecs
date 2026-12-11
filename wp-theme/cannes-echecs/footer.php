@@ -16,44 +16,44 @@
           <div id="footer-logo-fallback" style="display:none;width:88px;height:88px;background:var(--gold);border-radius:12px;align-items:center;justify-content:center;font-size:40px;color:var(--noir)">♟</div>
         </div>
         <ul class="footer-brand-info">
-          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-pin"/></svg></span> 3 Av. du Petit Juas, 06400 Cannes</li>
-          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-mail"/></svg></span> <a href="mailto:info@cannes-echecs.fr" style="color:inherit;text-decoration:none">info@cannes-echecs.fr</a></li>
-          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-phone"/></svg></span> <a href="tel:+33493394139" style="color:inherit;text-decoration:none">04 93 39 41 39</a></li>
+          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-pin"/></svg></span> <?php echo ce_txt('pied_274ef178'); ?></li>
+          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-mail"/></svg></span> <a href="mailto:<?php echo esc_attr(ce_club_email()); ?>" style="color:inherit;text-decoration:none"><?php echo esc_html(ce_club_email()); ?></a></li>
+          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-phone"/></svg></span> <a href="tel:<?php echo esc_attr(ce_club_tel_lien()); ?>" style="color:inherit;text-decoration:none"><?php echo esc_html(ce_club_tel()); ?></a></li>
         </ul>
         <div class="footer-social">
-          <a href="https://www.facebook.com/canneschessclub" target="_blank" rel="noopener noreferrer" aria-label="Cannes Échecs sur Facebook"><svg class="ic-social" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-facebook"/></svg></a>
-          <a href="https://www.instagram.com/cannes_echecs" target="_blank" rel="noopener noreferrer" aria-label="Cannes Échecs sur Instagram"><svg class="ic-social" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-instagram"/></svg></a>
+          <a href="<?php echo esc_url(ce_club_facebook()); ?>" target="_blank" rel="noopener noreferrer" aria-label="Cannes Échecs sur Facebook"><svg class="ic-social" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-facebook"/></svg></a>
+          <a href="<?php echo esc_url(ce_club_instagram()); ?>" target="_blank" rel="noopener noreferrer" aria-label="Cannes Échecs sur Instagram"><svg class="ic-social" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-instagram"/></svg></a>
           <a href="https://x.com/CannesChessClub" target="_blank" rel="noopener noreferrer" aria-label="Cannes Échecs sur X (Twitter)"><svg class="ic-social" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-x"/></svg></a>
         </div>
       </div>
       <div class="footer-col">
-        <div class="footer-col-title">Le Club</div>
+        <div class="footer-col-title"><?php echo ce_txt('pied_918cb771'); ?></div>
         <ul>
-          <li><a href="<?php echo esc_url(home_url('/club/')); ?>">Présentation</a></li>
-          <li><a href="<?php echo esc_url(home_url('/actualites/')); ?>">Actualités</a></li>
-          <li><a href="<?php echo esc_url(home_url('/agenda/')); ?>">Agenda</a></li>
-          <li><a href="<?php echo esc_url(home_url('/adhesion/')); ?>">Adhésion</a></li>
-          <li><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a></li>
+          <li><a href="<?php echo esc_url(home_url('/club/')); ?>"><?php echo ce_txt('pied_eba846fb'); ?></a></li>
+          <li><a href="<?php echo esc_url(home_url('/actualites/')); ?>"><?php echo ce_txt('pied_d07c9d65'); ?></a></li>
+          <li><a href="<?php echo esc_url(home_url('/agenda/')); ?>"><?php echo ce_txt('pied_49098c06'); ?></a></li>
+          <li><a href="<?php echo esc_url(home_url('/adhesion/')); ?>"><?php echo ce_txt('pied_60fcabfa'); ?></a></li>
+          <li><a href="<?php echo esc_url(home_url('/contact/')); ?>"><?php echo ce_txt('pied_bbaff128'); ?></a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <div class="footer-col-title">Activités</div>
+        <div class="footer-col-title"><?php echo ce_txt('pied_76868c4f'); ?></div>
         <ul>
-          <li><a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-cours">Cours & Formation</a></li>
-          <li><a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-stages">Stages</a></li>
-          <li><a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-scolaire">Scolaire</a></li>
-          <li><a href="<?php echo esc_url(home_url('/tournois/')); ?>">Tournois</a></li>
-          <?php if (ce_fij_visible()) : ?><li><a href="<?php echo esc_url(home_url('/fij/')); ?>">FIJ <?php echo ce_fij_annee(); ?></a></li><?php endif; ?>
+          <li><a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-cours"><?php echo ce_txt('pied_fbafacc3'); ?></a></li>
+          <li><a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-stages"><?php echo ce_txt('pied_8a59e368'); ?></a></li>
+          <li><a href="<?php echo esc_url(home_url('/activites/')); ?>#activites-scolaire"><?php echo ce_txt('pied_090777b0'); ?></a></li>
+          <li><a href="<?php echo esc_url(home_url('/tournois/')); ?>"><?php echo ce_txt('pied_9d78f066'); ?></a></li>
+          <?php if (ce_fij_visible()) : ?><li><a href="<?php echo esc_url(home_url('/fij/')); ?>"><?php echo ce_txt('pied_54924189'); ?> <?php echo ce_fij_annee(); ?></a></li><?php endif; ?>
         </ul>
       </div>
     </div>
   </div>
   <div class="container footer-bottom">
     <div style="max-width:900px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-      <p class="footer-copy">© <?php echo date('Y'); ?> Cannes Échecs. Tous droits réservés.</p>
+      <p class="footer-copy">© <?php echo date('Y'); ?> <?php echo ce_txt('pied_90b91e65'); ?></p>
       <div class="footer-links">
-        <a onclick="showLegal('mentions')">Mentions légales</a>
-        <a onclick="showLegal('confidentialite')">Confidentialité</a>
+        <a onclick="showLegal('mentions')"><?php echo ce_txt('pied_6ba68484'); ?></a>
+        <a onclick="showLegal('confidentialite')"><?php echo ce_txt('pied_3db25c95'); ?></a>
       </div>
     </div>
   </div>

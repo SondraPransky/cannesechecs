@@ -365,6 +365,111 @@ for (const id of PAGES) {
 // ─────────────────────────────────────────────────────────────
 // 4. Écriture des fichiers
 // ─────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────
+// TOUT LE TEXTE MODIFIABLE : chaque texte visible des pages devient un champ de
+// Réglages CE › 📝 Textes des pages (valeur par défaut = texte d'index.html).
+// Clé = page + empreinte du texte : modifier index.html crée un nouveau champ,
+// sans jamais appliquer un ancien texte au mauvais endroit.
+// ─────────────────────────────────────────────────────────────
+const crypto = require('crypto');
+const TEXTES = {};          // page → [{ k, def, sect }]
+const TEXTES_DEF = {};      // clé → texte par défaut
+const ENT = { nbsp: '\u00a0', amp: '&', quot: '"', lt: '<', gt: '>', apos: "'", rsquo: '’', laquo: '«', raquo: '»', hellip: '…', ndash: '–', mdash: '—', middot: '·' };
+function decodeEnt(t) {
+  return t.replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCharCode(parseInt(n, 16)))
+          .replace(/&([a-z]+);/gi, (m, n) => ENT[n] !== undefined ? ENT[n] : m);
+}
+function coordonnees(code) {
+  // Coordonnées du club centralisées dans Réglages CE › Infos club
+  return code
+    .replace(/mailto:info@cannes-echecs\.fr/g, 'mailto:<?php echo esc_attr(ce_club_email()); ?>')
+    .replace(/tel:\+33493394139/g, 'tel:<?php echo esc_attr(ce_club_tel_lien()); ?>')
+    .replace(/https:\/\/www\.facebook\.com\/canneschessclub/g, '<?php echo esc_url(ce_club_facebook()); ?>')
+    .replace(/https:\/\/www\.instagram\.com\/cannes_echecs/g, '<?php echo esc_url(ce_club_instagram()); ?>')
+    .replace(/>(\s*)info@cannes-echecs\.fr(\s*)</g, '>$1<?php echo esc_html(ce_club_email()); ?>$2<')
+    .replace(/>(\s*)04 93 39 41 39(\s*)</g, '>$1<?php echo esc_html(ce_club_tel()); ?>$2<');
+}
+function textesModifiables(code, page) {
+  code = coordonnees(code);
+  const keep = [];
+  const hold = m => { keep.push(m); return '\u0001' + (keep.length - 1) + '\u0002'; };
+  // jamais touchés : PHP, scripts, styles, SVG, commentaires, boutons de filtre (leur libellé sert au tri)
+  let c = code.replace(/<\?php[\s\S]*?\?>/g, hold)
+              .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<!--[\s\S]*?-->/g, hold)
+              .replace(/<button class="filtre-btn[^"]*"[^>]*>[^<]*<\/button>/g, hold)
+              .replace(/<div class="breadcrumb">[\s\S]*?<\/div>/g, hold);
+  const titres = [];
+  c.replace(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g, (m, t, off) => {
+    const txt = decodeEnt(t.replace(/\u0001\d+\u0002/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    if (txt) titres.push([off, txt]);
+    return m;
+  });
+  const vus = {}; TEXTES[page] = TEXTES[page] || [];
+  const enregistre = (def, off) => {
+    const h = crypto.createHash('md5').update(def).digest('hex').slice(0, 8);
+    vus[h] = (vus[h] || 0) + 1;
+    const k = page + '_' + h + (vus[h] > 1 ? '_' + vus[h] : '');
+    let sect = ''; for (const [o, t] of titres) { if (o <= off) sect = t; else break; }
+    TEXTES[page].push({ k, def, sect }); TEXTES_DEF[k] = def;
+    return k;
+  };
+  // Phrases avec mots en valeur (<em>, <strong>, <br>) : un seul champ, mise en forme par repères *…* / **…**
+  c = c.replace(/(<(h[1-6]|p|li|a|span|div|button|td|th|label|small)\b[^>]*>)((?:[^<\u0001]|<(?:em|strong|br)\s*\/?>|<\/(?:em|strong)>)*)(<\/\2>)/g, (m, open, tag, inner, close, off) => {
+    if (!/<(em|strong|br)\b/.test(inner)) return m;
+    const def = decodeEnt(inner.replace(/<br\s*\/?>\s*/g, '\n').replace(/<\/?strong>/g, '**').replace(/<\/?em>/g, '*')).replace(/[ \t\r]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
+    if (!/[A-Za-zÀ-ÿ0-9]/.test(def)) return m;
+    const k = enregistre(def, off);
+    return open + hold("<?php echo ce_txt_riche('" + k + "'); ?>") + close;
+  });
+  c = c.replace(/>([^<>]+)</g, (m, inner, off) => {
+    const out = inner.split(/(\u0001\d+\u0002)/).map(seg => {
+      if (/^\u0001\d+\u0002$/.test(seg)) return seg;
+      const lead = seg.match(/^\s*/)[0], trail = seg.match(/\s*$/)[0];
+      const raw = seg.trim();
+      const def = decodeEnt(raw).replace(/\s+/g, ' ');
+      if (!raw || !/[A-Za-zÀ-ÿ0-9]/.test(def) || def.length < 2) return seg;
+      const k = enregistre(def, off);
+      return lead + "<?php echo ce_txt('" + k + "'); ?>" + trail;
+    }).join('');
+    return '>' + out + '<';
+  });
+  for (let i = 0; i < 3; i++) c = c.replace(/\u0001(\d+)\u0002/g, (m, n) => keep[+n]);
+  return c;
+}
+
+// Écrit inc/textes-defaut.php + acf-json/group_textes.json (appelé en fin de build)
+function ecrireTextes() {
+  const NOMS = { accueil: 'Accueil', club: 'Le Club', activites: 'Activités', horaires: 'Horaires & Tarifs', adhesion: 'Adhésion', contact: 'Contact',
+                 tournois: 'Tournois', fij: 'FIJ', partenaires: 'Partenaires', agenda: 'Agenda', direct: 'En direct', pied: 'Pied de page (toutes les pages)' };
+  const phpStr = t => "'" + t.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+  let php = "<?php\n/** Textes par défaut des pages (générés depuis index.html par build-wp-theme.js — ne pas éditer). */\nreturn [\n";
+  for (const [k, d] of Object.entries(TEXTES_DEF)) php += '    ' + phpStr(k) + ' => ' + phpStr(d) + ',\n';
+  fs.writeFileSync(path.join(THEME, 'inc', 'textes-defaut.php'), php + '];\n');
+  const fields = [{ key: 'field_txt_aide', label: '', name: '', type: 'message', new_lines: '', esc_html: 0,
+    message: "<p>Tous les textes du site, page par page et dans l'ordre de la page. Modifiez un texte puis cliquez sur <strong>Mettre à jour</strong>. Un champ vidé reprend le texte d'origine. Mise en forme : <code>*mots*</code> = mots en valeur (italique doré dans les titres), <code>**mots**</code> = gras, retour à la ligne = saut de ligne. Les tarifs, horaires, dates, l'équipe, le palmarès, le calendrier et les partenaires se modifient dans leurs propres pages de Réglages CE.</p>" }];
+  for (const [page, items] of Object.entries(TEXTES)) {
+    if (!items.length) continue;
+    fields.push({ key: 'field_txt_tab_' + page, label: NOMS[page] || page, name: '', type: 'tab', placement: 'left', endpoint: 0 });
+    let sect = null; const deja = new Set();
+    for (const it of items) {
+      if (deja.has(it.k)) continue; deja.add(it.k);
+      if (it.sect !== sect) {
+        sect = it.sect;
+        if (sect) fields.push({ key: 'field_txt_s_' + crypto.createHash('md5').update(page + '|' + sect + '|' + it.k).digest('hex').slice(0, 10), label: '', name: '', type: 'message', new_lines: '', esc_html: 0,
+          message: '<h3 style="margin:18px 0 0;padding-top:10px;border-top:1px solid #ddd;color:#1E3A5F">' + sect.replace(/</g, '&lt;') + '</h3>' });
+      }
+      const long = it.def.length > 70 || it.def.includes('\n');
+      fields.push({ key: 'field_txt_' + it.k, label: it.def.length > 48 ? it.def.slice(0, 46).trim() + '…' : it.def, name: 'txt_' + it.k,
+        type: long ? 'textarea' : 'text', rows: long ? Math.min(6, Math.ceil(it.def.length / 90)) : undefined, new_lines: long ? '' : undefined,
+        default_value: it.def, placeholder: it.def });
+    }
+  }
+  const group = { key: 'group_textes', title: 'Textes des pages', fields, location: [[{ param: 'options_page', operator: '==', value: 'textes-pages' }]],
+    menu_order: 0, position: 'normal', style: 'seamless', label_placement: 'top', instruction_placement: 'label', active: true, modified: Math.floor(Date.now() / 1000) };
+  fs.writeFileSync(path.join(THEME, 'acf-json', 'group_textes.json'), JSON.stringify(group, null, 2) + '\n');
+  console.log('✓ Textes modifiables : ' + Object.keys(TEXTES_DEF).length + ' champs (' + Object.entries(TEXTES).map(([p, a]) => p + ' ' + new Set(a.map(x => x.k)).size).join(', ') + ')');
+}
+
 fs.mkdirSync(path.join(THEME, 'assets', 'css'), { recursive: true });
 fs.mkdirSync(path.join(THEME, 'assets', 'js'), { recursive: true });
 fs.mkdirSync(DEV, { recursive: true });
@@ -406,7 +511,7 @@ const footerPhp = `<?php
 ?>
 </main>
 
-` + footer + `
+` + textesModifiables(footer, 'pied') + `
 
 ` + lightbox + `
 
@@ -433,7 +538,7 @@ for (const slug of STATIC_PAGES) {
  */
 get_header(); ?>
 
-${pageFragments[slug].replace(/<!-- PARTENAIRES:DEBUT -->[\s\S]*?<!-- PARTENAIRES:FIN -->/, '<?php echo ce_html_partenaires(); ?>').replace(/src="logos\//g, 'src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/logos/')}
+${textesModifiables(pageFragments[slug].replace(/<!-- PARTENAIRES:DEBUT -->[\s\S]*?<!-- PARTENAIRES:FIN -->/, '<?php echo ce_html_partenaires(); ?>'), slug).replace(/src="logos\//g, 'src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/logos/')}
 
 <?php get_footer(); ?>
 `;
@@ -453,7 +558,7 @@ const ACTUS_LOOP = `<div class="actu-grid" id="home-actus-grid">
       </div>`;
 const homeGrid = '<div class="actu-grid" id="home-actus-grid"></div>';
 if (!pageFragments.home.includes(homeGrid)) throw new Error("Grille des actus de l'accueil introuvable dans index.html");
-const homeFrag = pageFragments.home
+const homeFrag = textesModifiables(pageFragments.home, 'accueil')
   .replace(homeGrid, ACTUS_LOOP)
   .replace(/(src|poster)="video\//g, '$1="<?php echo esc_url(get_template_directory_uri()); ?>/assets/video/')
   .replace(/src="accueil\/accueil-(\w+)\.jpg"/g, 'src="<?php echo esc_url(ce_photo_accueil(\'$1\')); ?>"');
@@ -526,6 +631,8 @@ console.log('✓ 3 fragments dans _dev/ (home, actualites, article)');
 const residual = (js.match(/ARTICLES|ARCHIVE_ORDER|EXTRAITS\b/g) || []).length;
 console.log(residual === 0 ? '✓ Aucune référence résiduelle à ARTICLES/EXTRAITS dans main.js'
                            : '⚠ ' + residual + ' références résiduelles ARTICLES/EXTRAITS à vérifier dans main.js');
+
+ecrireTextes();
 
 // ── Garde-fou : chaque bloc modifiable dans l'admin doit être branché (sinon le texte reste figé en dur) ──
 {

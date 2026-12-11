@@ -174,6 +174,7 @@ add_action('acf/init', function () {
     acf_add_options_sub_page(['page_title' => 'Open de Pâques',   'menu_title' => '🐣 Open de Pâques',  'menu_slug' => 'open-paques',     'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
     acf_add_options_sub_page(['page_title' => 'Partenaires',      'menu_title' => '🤝 Partenaires',     'menu_slug' => 'partenaires-ce',  'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
     acf_add_options_sub_page(['page_title' => 'Scolaire',         'menu_title' => '🏫 Scolaire',        'menu_slug' => 'scolaire',        'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
+    acf_add_options_sub_page(['page_title' => 'Textes des pages', 'menu_title' => '📝 Textes des pages', 'menu_slug' => 'textes-pages',  'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
     acf_add_options_sub_page(['page_title' => 'Nouvelle saison',  'menu_title' => '🍂 Nouvelle saison', 'menu_slug' => 'nouvelle-saison', 'parent_slug' => 'reglages-ce', 'capability' => 'edit_posts']);
 }, 20);
 add_action('acf/input/admin_footer', function () {
@@ -298,3 +299,15 @@ function ce_fij_nb_inscrits(string $url): int {
     set_transient($cle, $n, 6 * HOUR_IN_SECONDS);
     return $n;
 }
+
+// Menu Réglages CE rangé par usage : contenu du quotidien d'abord, réglages techniques à la fin
+add_action('admin_menu', function () {
+    global $submenu;
+    if (empty($submenu['reglages-ce'])) return;
+    $ordre = ['reglages-ce', 'encart-accueil', 'calendrier', 'textes-pages', 'tarifs-cours', 'infos-club',
+              'reglages-fij', 'open-paques', 'scolaire', 'partenaires-ce', 'liens-helloasso', 'nouvelle-saison'];
+    usort($submenu['reglages-ce'], function ($x, $y) use ($ordre) {
+        $i = array_search($x[2], $ordre, true); $j = array_search($y[2], $ordre, true);
+        return ($i === false ? 99 : $i) <=> ($j === false ? 99 : $j);
+    });
+}, 999);
