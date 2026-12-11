@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Suivi tournoi — Cannes Échecs
  * Description:       Suit en direct les joueurs du club sur les tournois FFE et chess-results.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Cannes Échecs

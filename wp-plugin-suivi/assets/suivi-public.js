@@ -106,6 +106,7 @@
   function adoucir(m, tout) {
     if (!/[A-ZÀ-Ý]{2}/.test(m) || /[a-zà-ÿ]/.test(m)) return m;
     if (/^[IVXLC]+\.?$/.test(m)) return m;
+    if (/^[A-Z]{2}$/.test(m)) return m;   // sigles courts : GM, IM, U8…
     if (!tout && m.replace(/[^A-ZÀ-Ý]/g, '').length < 5) return m;
     return m.toLowerCase().replace(/(^|[-'’.(])([a-zà-ÿ])/g, function (x, a, b) { return a + b.toUpperCase(); });
   }
@@ -120,7 +121,19 @@
     s = s.replace(/\s*[-–]\s*$/, '');
     s = s.replace(/\s+\S*_\S*.*$/, '');
     s = s.replace(new RegExp('\\s+\\d{1,2}\\s+(' + MOIS_FR + ')\\s+\\d{2,4}\\b', 'i'), '');
-    s = s.replace(/\s+([A-F])$/, ' – Tournoi $1');
+    // Raccourcir : année / saison, dates, numéro d'édition, « International », parenthèses, « Group(e) »
+    s = s.replace(/\s*\([^)]*\)/g, '');
+    s = s.replace(/\s+\d{1,2}[./]\d{1,2}[./]\d{2,4}\b/g, '');
+    s = s.replace(/(^|\s)(?:19|20)\d{2}(?:\s*[-/]\s*(?:19|20)?\d{2})?(?=\s|$|[,–|-])/g, '$1');
+    s = s.replace(/^(?:[IVXLC]+|\d{1,3}(?:st|nd|rd|th|e|è|ème|eme|er|ère|°|º)?\.?)\s+(?=\S)/i, '');
+    s = s.replace(/\b(?:International(?:e|es)?|Internacional|Internazionale|Internationale[sn]?)\b\s*/gi, '');
+    s = s.replace(/\bGroup(?:e|o)?\b\s*/gi, '');
+    s = s.replace(/\bChess\b(?!\s+(?:club|academy|school|center|centre)\b)\s*/gi, '');   // « Chess » est implicite (sauf nom de club)
+    s = s.replace(/\s*\|\s*/g, ' – ').replace(/,\s+/g, ' – ');
+    s = s.replace(/(\s*[-–]\s*)+(?=[-–]|$)/g, '').replace(/\s+[-–]\s+[-–]\s+/g, ' – ');
+    s = s.replace(/\s{2,}/g, ' ').replace(/^\s*[-–]\s*/, '').trim();
+    s = s.replace(/^([a-zà-ÿ])/, function (c) { return c.toUpperCase(); });
+    if (!/Tournoi\s+[A-F]$/i.test(s)) s = s.replace(/\s*[-–]?\s+([A-F])$/, ' – Tournoi $1');
     var seg = s.split(/\s+[-–]\s+/);
     if (seg.length > 2 && seg[0].toLowerCase() === seg[seg.length - 1].toLowerCase()) s = seg.slice(0, -1).join(' - ');
     var tout = !/[a-zà-ÿ]/.test(s);
@@ -246,8 +259,8 @@
       var jouees = Math.max.apply(null, eng.map(function (e) { return e.rondeJouee || 0; }));
       rondeTxt = active ? 'ronde ' + active + ' sur ' + nb : jouees ? jouees + (jouees > 1 ? ' rondes jouées' : ' ronde jouée') + ' sur ' + nb : '';
     }
-    var meta = [joliVille(t.ville), periode(t), rondeTxt].filter(Boolean);
-    return '<' + niveau + ' class="sd-t-nom"' + (t.nomOriginal ? ' title="' + esc(t.nomOriginal) + '"' : '') + '>' + esc(joliNom(t.nom)) + '</' + niveau + '>'
+    var meta = [joliVille(t.ville), periode(t)].filter(Boolean);   // la ronde se lit déjà sur chaque ligne joueur
+    return '<' + niveau + ' class="sd-t-nom"' + ' title="' + esc(t.nomOriginal || t.nom) + '"' + '>' + esc(joliNom(t.nom)) + '</' + niveau + '>'
       + '<p class="sd-t-meta">' + esc(meta.join(' · ')) + (lien ? '<span class="sd-t-lien">' + lien + '</span>' : '') + '</p>';
   }
 
@@ -296,25 +309,14 @@
       self.rendre();
       if (b.dataset.ouvrir) { var n = self.corps.querySelector('[data-ouvrir="' + b.dataset.ouvrir + '"]'); if (n) n.focus(); }
     });
-    // Carte « ronde par ronde » : survol (souris), clic ou Entrée pour la garder ouverte, Échap pour fermer.
+    // Détail « ronde par ronde » : se déplie sous la ligne au clic (ou Entrée / Espace), Échap pour refermer.
     this.figee = null;
-    var souris = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
     function poser(li, on) { if (!li) return; li.classList.toggle('sd-ouvert', on); li.setAttribute('aria-expanded', on); }
     function basculer(li) {
       var on = !(li.classList.contains('sd-ouvert') && self.figee === li.dataset.cle);
       self.corps.querySelectorAll('.sd-jl.sd-ouvert').forEach(function (x) { if (x !== li) poser(x, false); });
       self.figee = on ? li.dataset.cle : null;
       poser(li, on);
-    }
-    if (souris) {
-      racine.addEventListener('mouseover', function (ev) {
-        var li = ev.target.closest('.sd-jl');
-        if (li && !li.classList.contains('sd-ouvert') && !self.figee) poser(li, true);
-      });
-      racine.addEventListener('mouseout', function (ev) {
-        var li = ev.target.closest('.sd-jl');
-        if (li && !li.contains(ev.relatedTarget) && self.figee !== li.dataset.cle) poser(li, false);
-      });
     }
     racine.addEventListener('click', function (ev) {
       var li = ev.target.closest('.sd-jl');
@@ -392,6 +394,22 @@
       h += '</div></section>';
     }
 
+    // 1 bis. Derniers résultats (parties terminées des 3 derniers jours)
+    var fil = (d.fil || []).filter(function (f) { return self.filtre(f.joueur) && f.a && maintenant() - new Date(f.a).getTime() < 3 * 864e5; });
+    if (fil.length) {
+      h += '<section class="sd-bloc sd-bloc-fil"><h3 class="sd-titre">Derniers résultats</h3><ol class="sd-fil">';
+      fil.slice(0, 8).forEach(function (f) {
+        h += '<li class="sd-f-l">' + caseRes(f.resultat)
+          + '<span class="sd-f-txt"><span class="sd-f-qui">' + prenomNom(f.joueur) + '</span> '
+          + '<span class="sd-f-contre">' + (f.resultat === 'gagne' ? 'bat' : f.resultat === 'perdu' ? 'perd contre' : 'nulle contre') + ' ' + adversaire(f.adversaire) + '</span>'
+          + '<span class="sd-f-ou">Ronde ' + esc(f.ronde) + ' · ' + esc(joliNom(f.tournoi)) + '</span></span>'
+          + '<span class="sd-f-quand">' + esc(ilya(f.a)) + '</span>'
+          + (f.lien ? '<a class="sd-f-lien" href="' + esc(f.lien) + '" target="_blank" rel="noopener" aria-label="Voir la partie sur le site du tournoi (nouvel onglet)">' + FLECHE + '</a>' : '')
+          + '</li>';
+      });
+      h += '</ol></section>';
+    }
+
     // 2. Prochainement
     if (aVenir.length) {
       aVenir.sort(function (a, b) { return (par[a][0].tournoi.dateDebut || par[a][0].tournoi.dateFin || '') < (par[b][0].tournoi.dateDebut || par[b][0].tournoi.dateFin || '') ? -1 : 1; });
@@ -400,9 +418,10 @@
         var eng = par[r], t = eng[0].tournoi;
         var plusieursJours = t.dateDebut && t.dateFin && t.dateDebut !== t.dateFin;
         var meta = [joliVille(t.ville), plusieursJours || !t.dateDebut ? periode(t) : ''].filter(Boolean).join(' · ');
+        var dj = dansJours(t.dateDebut), quand = dj == null ? '' : dj <= 0 ? 'aujourd’hui' : dj === 1 ? 'demain' : 'dans ' + dj + ' jours';
         h += '<li class="sd-ligne"><div class="sd-ligne-fixe">' + (t.dateDebut ? dateCase(t.dateDebut) : '<span class="sd-date sd-date-vide" aria-hidden="true"></span>')
-          + '<span class="sd-l-txt"><span class="sd-t-nom">' + esc(joliNom(t.nom)) + '</span>' + (meta ? '<span class="sd-t-meta">' + esc(meta) + '</span>' : '') + '</span>'
-          + noms(eng) + '<span></span></div></li>';
+          + '<span class="sd-l-txt"><span class="sd-t-nom" title="' + esc(t.nomOriginal || t.nom) + '">' + esc(joliNom(t.nom)) + '</span>' + (meta ? '<span class="sd-t-meta">' + esc(meta) + '</span>' : '') + noms(eng) + '</span>'
+          + '<span class="sd-quand' + (dj != null && dj <= 1 ? ' sd-quand-proche' : '') + '">' + esc(quand) + '</span></div></li>';
       });
       h += '</ul></section>';
     }
@@ -412,22 +431,28 @@
       termines.sort(function (a, b) { return (par[a][0].tournoi.dateFin || '') < (par[b][0].tournoi.dateFin || '') ? 1 : -1; });
       var vus = this.tousTermines || this.q.trim() ? termines : termines.slice(0, TERMINES_MAX);
       h += '<section class="sd-bloc"><h3 class="sd-titre">Tournois terminés</h3><ul class="sd-liste">';
+      var moisCourant = '';
       vus.forEach(function (r) {
+        var dm = dateDe(par[r][0].tournoi.dateFin || par[r][0].tournoi.dateDebut || '2000-01-01');
+        var mois = dm.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+        if (mois !== moisCourant) { moisCourant = mois; h += '<li class="sd-mois" aria-hidden="true">' + esc(cap(mois)) + '</li>'; }
         var eng = trierJoueurs(par[r]), t = eng[0].tournoi, ouvert = !!self.ouverts[r];
         var avecRes = eng.some(function (e) { return e.points != null; });
-        var txt = '<span class="sd-l-txt"><span class="sd-t-nom">' + esc(joliNom(t.nom)) + '</span>' + (t.ville ? '<span class="sd-t-meta">' + esc(joliVille(t.ville)) + '</span>' : '') + '</span>';
+        var txt = '<span class="sd-l-txt"><span class="sd-t-nom" title="' + esc(t.nomOriginal || t.nom) + '">' + esc(joliNom(t.nom)) + '</span>' + (t.ville ? '<span class="sd-t-meta">' + esc(joliVille(t.ville)) + '</span>' : '') + '</span>';
         var dc = dateCase(t.dateFin || t.dateDebut || '2000-01-01');
         if (!avecRes) {
           h += '<li class="sd-ligne"><div class="sd-ligne-fixe">' + dc + txt + '<span class="sd-l-res">' + noms(eng) + liens(eng, true) + '</span><span></span></div></li>';
           return;
         }
         var m = eng[0];
-        var meilleur = prenomNom(m.joueur) + ', <span class="sd-l-chiffres">' + esc([m.place != null ? rang(m.place) : '', ptsMot(m.points)].filter(Boolean).join(', ')) + '</span>';
         var autres = eng.length - 1;
-        var resume = '<span>' + meilleur + (autres ? ' <span class="sd-l-sur">et ' + autres + ' autre' + (autres > 1 ? 's' : '') + ' joueur' + (autres > 1 ? 's' : '') + ' du club</span>' : '') + '</span>';
+        var resume = '<span class="sd-l-meil"><span class="sd-l-qui">' + prenomNom(m.joueur) + '</span>'
+          + '<span class="sd-l-chiffres">' + esc(ptsMot(m.points) + (m.place && m.nbJoueurs ? ' · sur ' + m.nbJoueurs + ' joueurs' : '')) + '</span>'
+          + (autres ? '<span class="sd-l-sur">et ' + autres + ' autre' + (autres > 1 ? 's' : '') + ' joueur' + (autres > 1 ? 's' : '') + ' du club</span>' : '') + '</span>';
+        var place = (m.place ? '<span class="sd-place' + (m.place <= 3 ? ' sd-podium' : '') + '"><b>' + Math.round(m.place) + '</b><sup>' + (m.place === 1 ? 'er' : 'e') + '</sup></span>' : '<span class="sd-place sd-place-vide"></span>');
         var id = 'sd-t-' + String(r).replace(/[^a-z0-9]/gi, '');
         h += '<li class="sd-ligne' + (ouvert ? ' sd-ouvert' : '') + '"><button type="button" class="sd-ligne-b" data-ouvrir="' + esc(r) + '" aria-expanded="' + ouvert + '" aria-controls="' + id + '">'
-          + dc + txt + '<span class="sd-l-res">' + resume + '</span><span class="sd-chev" aria-hidden="true"></span></button>';
+          + dc + txt + '<span class="sd-l-res">' + resume + '</span>' + place + '<span class="sd-chev" aria-hidden="true"></span></button>';
         if (ouvert) h += '<div class="sd-detail" id="' + id + '"><ul class="sd-joueurs">' + eng.map(ligneJoueur).join('') + '</ul>' + liens(eng) + '</div>';
         h += '</li>';
       });
