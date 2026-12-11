@@ -653,6 +653,10 @@ class Suivi_ChessResults {
 			'tnr'           => (string) $tnr,
 			'snr'           => (int) $snr,
 			'tournoi'       => '' !== $h2 ? $h2 : (string) $i( 'Name' ),
+			// Bandeau « This is a test tournament. It was not played in real life. »
+			// (vu le 2026-12-11 : faux « FIDE World Rapid Championship 2026 » de
+			// ChessPairings.org, avec Praggnanandhaa, Gukesh et Aravindh).
+			'test'          => (bool) preg_match( '/test tournament|not played in real life/i', $html ),
 			'misAJour'      => '' !== $maj ? $maj : null,
 			'dateDebut'     => $dates ? $dates[0] : null,
 			'dateFinTournoi' => $dates ? $dates[ count( $dates ) - 1 ] : null,

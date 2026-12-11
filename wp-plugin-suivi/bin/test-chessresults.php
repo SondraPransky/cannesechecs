@@ -144,6 +144,8 @@ function lire( $f ) {
 
 // -------------------------------------------------------------------------
 section( 'Lecture des pages (six dispositions rencontrées)' );
+$f = Suivi_ChessResults::fiche_depuis_html( lire( 'cr-fiche-test-banniere.html' ), '1563362', 8 );
+ok( true === $f['test'] && 'FIDE WORLD RAPID CHAMPIONSHIP 2026' === $f['tournoi'], 'bandeau « test tournament » : fiche marquée test' );
 $f = Suivi_ChessResults::fiche_depuis_html( lire( 'cr-fiche-ouvert.html' ), '1450094', 13 );
 ok( 'BHARATH SUBRAMANIYAM H,' === $f['nom'] && 2591.0 === $f['elo'] && 'Cannes Echecs' === $f['club'], 'ouvert : identité (nom, Elo 2591, club)' );
 $r1 = $f['rondes'][0];

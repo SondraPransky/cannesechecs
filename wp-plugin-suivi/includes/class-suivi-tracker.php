@@ -1215,7 +1215,7 @@ class Suivi_Tracker {
 				// avec la FFE qu'une fois le nom complet connu.
 				$complet        = $entree;
 				$complet['nom'] = '' !== $fiche['tournoi'] ? $fiche['tournoi'] : $entree['nom'];
-				if ( preg_match( self::VUE_AGREGEE, $complet['nom'] ) || Suivi_Noms::de_test( $complet['nom'] ) || self::fiche_incoherente( $joueur, $complet['nom'] )
+				if ( ! empty( $fiche['test'] ) || preg_match( self::VUE_AGREGEE, $complet['nom'] ) || Suivi_Noms::de_test( $complet['nom'] ) || self::fiche_incoherente( $joueur, $complet['nom'] )
 					|| Suivi_Appariement::est_doublon( $complet, $siens ) ) {
 					continue;
 				}
