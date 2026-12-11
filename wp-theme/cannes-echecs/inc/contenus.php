@@ -203,14 +203,14 @@ function ce_paques_ts(string $k, string $def): int {
     return strtotime(strlen($v) === 8 ? substr($v, 0, 4) . '-' . substr($v, 4, 2) . '-' . substr($v, 6, 2) : $v) ?: 0;
 }
 function ce_paques_debut(): int { return ce_paques_ts('paques_debut', '20270327'); }
-function ce_paques_fin(): int { return ce_paques_ts('paques_fin', '20270329'); }
+function ce_paques_fin(): int { return ce_paques_ts('paques_fin', '20270328'); }
 function ce_paques_passe(): bool { return time() > ce_paques_fin() + DAY_IN_SECONDS; }
 function ce_paques_lien(): string { return (string) ce_opt('ha_paques', ''); }
 function ce_paques_ouvert(): bool {
     $u = ce_paques_lien();
     return !ce_paques_passe() && $u !== '' && $u !== '#' && strpos($u, 'LIEN-') === false;
 }
-/** « Samedi 27 au lundi 29 mars 2027 », ou « Prochaine édition : dates à venir » une fois passé. */
+/** « Samedi 27 au dimanche 28 mars 2027 », ou « Prochaine édition : dates à venir » une fois passé. */
 function ce_paques_dates_txt(): string {
     if (ce_paques_passe()) return 'Prochaine édition : dates à venir';
     $d = ce_paques_debut(); $f = ce_paques_fin();
@@ -297,4 +297,55 @@ function ce_rep_defaut(callable $fonction): array {
     $d = is_array($GLOBALS['ce_capture_defaut']) ? $GLOBALS['ce_capture_defaut'] : [];
     unset($GLOBALS['ce_capture_defaut']);
     return $d;
+}
+
+// ══════════════════════════════════════════════════════════
+// PARTENAIRES (Réglages CE › 🤝 Partenaires)
+// ══════════════════════════════════════════════════════════
+/** Partenaires affichés tant que la liste de l'admin n'a jamais été enregistrée. */
+function ce_partenaires_defaut(): array {
+    return [
+        ['nom' => 'Ville de Cannes', 'etiquette' => 'Partenaire Institutionnel', 'phrase' => 'Mise à disposition des locaux et subvention annuelle', 'lien' => '', 'vedette' => false, 'fichier' => 'ville-de-cannes.png', 'alt' => "Ville de Cannes – Cannes Côte d'Azur"],
+        ['nom' => 'Fédération Française des Échecs', 'etiquette' => 'Partenaire Fédéral', 'phrase' => 'Homologation, label Club Formateur, soutien aux jeunes', 'lien' => '', 'vedette' => true, 'fichier' => 'ffe.png', 'alt' => 'Fédération Française des Échecs'],
+        ['nom' => 'Département des Alpes-Maritimes', 'etiquette' => 'Partenaire Départemental', 'phrase' => 'Soutien aux clubs sportifs et aux actions jeunesse', 'lien' => '', 'vedette' => false, 'fichier' => 'departement-06.png', 'alt' => 'Département des Alpes-Maritimes'],
+        ['nom' => 'Cannes Université', 'etiquette' => 'Partenaire Universitaire', 'phrase' => 'La culture et le savoir à portée de tous !', 'lien' => '', 'vedette' => false, 'fichier' => 'cannes-universite.png', 'alt' => 'Cannes Université'],
+        ['nom' => "Résid'Hôtel Les Coralynes", 'etiquette' => 'Partenaire Hébergement', 'phrase' => "Résidence hôtelière à Cannes, partenaire pour l'accueil des joueurs du club et des tournois", 'lien' => 'https://www.residhotel.com/cannes-les-coralynes', 'vedette' => false, 'fichier' => 'residhotel-coralynes.png', 'alt' => "Résid'Hôtel Les Coralynes"],
+    ];
+}
+
+function ce_partenaires(): array {
+    $out = [];
+    if (function_exists('have_rows') && have_rows('partenaires', 'option')) {
+        while (have_rows('partenaires', 'option')) {
+            the_row();
+            $logo = get_sub_field('logo');
+            $url = is_array($logo) ? ($logo['url'] ?? '') : (is_numeric($logo) ? (string) wp_get_attachment_url((int) $logo) : (string) $logo);
+            $nom = trim((string) get_sub_field('nom'));
+            if ($nom === '' && $url === '') continue;
+            $out[] = ['nom' => $nom, 'etiquette' => trim((string) get_sub_field('etiquette')), 'phrase' => trim((string) get_sub_field('phrase')),
+                      'lien' => trim((string) get_sub_field('lien')), 'vedette' => (bool) get_sub_field('vedette'), 'logo' => $url, 'alt' => $nom];
+        }
+    }
+    if (!$out && get_option('options_partenaires') === false) {
+        $base = get_template_directory_uri() . '/assets/logos/';
+        foreach (ce_partenaires_defaut() as $p) { $p['logo'] = $base . $p['fichier']; $out[] = $p; }
+    }
+    return $out;
+}
+
+function ce_html_partenaires(): string {
+    $h = '';
+    foreach (ce_partenaires() as $p) {
+        $v = !empty($p['vedette']);
+        $nom = esc_html($p['nom']);
+        if ($p['lien'] !== '') $nom = '<a href="' . esc_url($p['lien']) . '" target="_blank" rel="noopener" style="color:inherit">' . $nom . '</a>';
+        $h .= '<div class="partner-card" style="background:' . ($v ? 'var(--bleu)' : 'var(--ivoire)') . ';border-radius:14px;padding:34px 28px;text-align:center;border:1px solid ' . ($v ? 'var(--bleu)' : 'var(--border)') . ';display:flex;flex-direction:column;align-items:center;gap:13px' . ($v ? ';box-shadow:var(--sh-gold)' : '') . '">'
+            . ($p['logo'] !== '' ? '<div class="p-logo"><img src="' . esc_url($p['logo']) . '" alt="' . esc_attr($p['alt'] ?: $p['nom']) . '" loading="lazy"></div>' : '')
+            . '<div style="width:26px;height:2px;background:var(--gold);border-radius:2px"></div>'
+            . '<div style="font-family:\'Cormorant Garamond\',serif;font-size:20px;font-weight:700;color:' . ($v ? '#fff' : 'var(--bleu)') . '">' . $nom . '</div>'
+            . ($p['etiquette'] !== '' ? '<div style="font-family:\'Montserrat\',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:' . ($v ? 'var(--gold-pale)' : 'var(--gold-text)') . '">' . esc_html($p['etiquette']) . '</div>' : '')
+            . ($p['phrase'] !== '' ? '<p style="font-size:13px;color:' . ($v ? 'rgba(255,255,255,.62)' : 'var(--muted)') . ';line-height:1.6">' . esc_html($p['phrase']) . '</p>' : '')
+            . '</div>';
+    }
+    return $h;
 }

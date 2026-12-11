@@ -301,6 +301,14 @@ function ce_calendrier(): array {
     foreach (['pico', 'rapide', 'evenements'] as $k) {
         if (!$calendrier[$k]) $calendrier[$k] = $cal_defaut[$k] ?? [];
     }
+    // L'Open de Pâques de l'agenda prend toujours les dates de Réglages CE › Open de Pâques
+    foreach ($calendrier['evenements'] as &$ce_ev) {
+        if (($ce_ev['lien'] ?? '') === 'tournois/t-paques' && function_exists('ce_paques_debut') && ce_paques_debut()) {
+            $ce_ev['date'] = date('Y-m-d', ce_paques_debut());
+            $ce_ev['fin']  = ce_paques_fin() > ce_paques_debut() ? date('Y-m-d', ce_paques_fin()) : '';
+        }
+    }
+    unset($ce_ev);
     // + événements publics lus sur HelloAsso (si activé dans l'onglet HelloAsso)
     $calendrier = ce_cal_fusion($calendrier, ce_ha_evenements());
     return $cache = $calendrier;
@@ -567,6 +575,14 @@ foreach (['cal_pico' => 'pico', 'cal_rapide' => 'rapide', 'cal_evenements' => 'e
     }, 10, 3);
 }
 
+// Open de Pâques : tant que la page n'a jamais été enregistrée, l'admin montre les dates affichées par le site
+foreach (['paques_debut' => '20270327', 'paques_fin' => '20270328'] as $ce_champ => $ce_def) {
+    add_filter('acf/load_value/name=' . $ce_champ, function ($value, $post_id) use ($ce_champ, $ce_def) {
+        if (!empty($value) || $post_id !== 'options' || get_option('options_' . $ce_champ) !== false) return $value;
+        return $ce_def;
+    }, 10, 2);
+}
+
 /** Équipe affichée quand Réglages CE › Infos club › Équipe est vide. */
 function ce_equipe_defaut(): array {
     return [
@@ -630,6 +646,9 @@ add_action('init', function () {
         'scolaire_bilan' => function () { return ce_rep_defaut('ce_html_scolaire_bilan'); },
         'equipe'         => function () {
             return array_map(function ($m) { $m['photo'] = ce_media_du_theme('assets/img/equipe/' . $m['fichier']) ?: ''; return $m; }, ce_equipe_defaut());
+        },
+        'partenaires'    => function () {
+            return array_map(function ($p) { $p['logo'] = ce_media_du_theme('assets/logos/' . $p['fichier']) ?: ''; return $p; }, ce_partenaires_defaut());
         },
         'horaires'       => function () {
             return array_map(function ($h) { $h['horaires'] = $h['h']; return $h; }, ce_horaires_defaut());

@@ -105,7 +105,7 @@ function transformLinks(frag) {
              .replace('<div class="fij-talon-d">22 – 28 février 2027<br><span>Palais des Festivals</span></div>', "<div class=\"fij-talon-d\"><?php echo esc_html(ce_fij_dates_court()); ?><br><span><?php echo esc_html(ce_opt('fij_lieu_court', 'Palais des Festivals')); ?></span></div>")
              .replace('alt="Affiche du Festival International des Jeux de Cannes 2027"', 'alt="Affiche du Festival International des Jeux de Cannes <?php echo ce_fij_annee(); ?>"');
   // Open de Pâques
-  frag = frag.replace('Samedi 27 au lundi 29 mars 2027', '<?php echo esc_html(ce_paques_dates_txt()); ?>')
+  frag = frag.replace('Samedi 27 au dimanche 28 mars 2027', '<?php echo esc_html(ce_paques_dates_txt()); ?>')
              .replace('<button class="btn btn-gold" onclick="haOpen(HELLOASSO.paques,\'_blank\',\'noopener,noreferrer\')">S\'inscrire via HelloAsso</button>', '<?php echo ce_html_paques_bouton(); ?>');
   // ── États du site : années et dates tirées des Réglages CE (inc/club-admin.php) ──
   frag = frag.replace('Merci à tous les participants.<br>Rendez-vous pour le FIJ 2028 !', '<?php echo ce_fij_bilan_html(); ?>');
@@ -433,7 +433,7 @@ for (const slug of STATIC_PAGES) {
  */
 get_header(); ?>
 
-${pageFragments[slug].replace(/src="logos\//g, 'src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/logos/')}
+${pageFragments[slug].replace(/<!-- PARTENAIRES:DEBUT -->[\s\S]*?<!-- PARTENAIRES:FIN -->/, '<?php echo ce_html_partenaires(); ?>').replace(/src="logos\//g, 'src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/logos/')}
 
 <?php get_footer(); ?>
 `;

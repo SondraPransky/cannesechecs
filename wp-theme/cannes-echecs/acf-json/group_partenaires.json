@@ -1,0 +1,103 @@
+{
+    "key": "group_partenaires",
+    "title": "Partenaires",
+    "fields": [
+        {
+            "key": "field_part_msg",
+            "label": "Comment ça marche",
+            "name": "",
+            "type": "message",
+            "message": "<p>Les cartes de la page <strong>Partenaires</strong>, dans cet ordre (glissez une ligne pour la déplacer). Pour un nouveau partenaire : <em>Ajouter un partenaire</em>, choisissez son logo (fond transparent ou blanc de préférence) et remplissez les textes. Pour en retirer un : le signe − au bout de sa ligne.</p>",
+            "new_lines": "",
+            "esc_html": 0
+        },
+        {
+            "key": "field_part_liste",
+            "label": "Partenaires",
+            "name": "partenaires",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Ajouter un partenaire",
+            "min": 0,
+            "max": 0,
+            "sub_fields": [
+                {
+                    "key": "field_part_logo",
+                    "label": "Logo",
+                    "name": "logo",
+                    "type": "image",
+                    "return_format": "array",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "wrapper": {
+                        "width": "30"
+                    }
+                },
+                {
+                    "key": "field_part_nom",
+                    "label": "Nom",
+                    "name": "nom",
+                    "type": "text",
+                    "required": 1,
+                    "wrapper": {
+                        "width": "35"
+                    }
+                },
+                {
+                    "key": "field_part_etiquette",
+                    "label": "Petite étiquette",
+                    "name": "etiquette",
+                    "type": "text",
+                    "instructions": "ex. Partenaire Hébergement",
+                    "wrapper": {
+                        "width": "35"
+                    }
+                },
+                {
+                    "key": "field_part_phrase",
+                    "label": "Phrase",
+                    "name": "phrase",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_part_lien",
+                    "label": "Site du partenaire (facultatif)",
+                    "name": "lien",
+                    "type": "url",
+                    "wrapper": {
+                        "width": "70"
+                    }
+                },
+                {
+                    "key": "field_part_vedette",
+                    "label": "Carte bleue (mise en avant)",
+                    "name": "vedette",
+                    "type": "true_false",
+                    "ui": 1,
+                    "wrapper": {
+                        "width": "30"
+                    }
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "partenaires-ce"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1796973268
+}
