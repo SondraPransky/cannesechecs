@@ -66,7 +66,7 @@ function transformLinks(frag) {
   frag = frag.replace(/src="photos\/FIJ2027\.jpg"/g, 'src="<?php echo esc_url(ce_fij_affiche_url()); ?>"');
   // ── Contenus modifiables (inc/contenus.php) : remplacés AVANT les années ci-dessous ──
   frag = frag.replace('<strong style="color:var(--bleu)">Pour tous les membres :</strong> accès libre au club et à la bibliothèque, participation gratuite aux tournois PICO, licence FFE incluse.</p>', '<strong style="color:var(--bleu)">Pour tous les membres :</strong> <?php echo esc_html(ce_opt(\'tous_membres\', \'accès libre au club et à la bibliothèque, participation gratuite aux tournois PICO, licence FFE incluse.\')); ?></p>');
-  frag = frag.replace(/<!-- Pitchounets -->[\s\S]*?(\n      <\/div>\n      <!-- Cours particuliers -->)/, '<?php echo ce_html_formules(); ?>$1');
+  frag = frag.replace(/<!-- Pitchounets -->[\s\S]*?(\n      <\/div>\n      (?:<p class="tous-membres"[\s\S]*?<\/p>\n      )?<!-- Cours particuliers -->)/, '<?php echo ce_html_formules(); ?>$1');
   frag = frag.replace(/>40€<\/div>(<div style="font-size:12px;color:var\(--muted\)">\/ heure \(adhérents\))/, '><?php echo esc_html(ce_cours_part(\'adh\')); ?></div>$1');
   frag = frag.replace(/>50€<\/div>(<div style="font-size:12px;color:var\(--muted\)">\/ heure \(non-adhérents\))/, '><?php echo esc_html(ce_cours_part(\'ext\')); ?></div>$1');
   frag = frag.replace(/(<div class="cours-creneaux"[^>]*>)[\s\S]*?(\n      <\/div>\n\n      <div style="background:var\(--bleu\))/, '$1<?php echo ce_html_creneaux(); ?>$2');
@@ -526,3 +526,16 @@ console.log('✓ 3 fragments dans _dev/ (home, actualites, article)');
 const residual = (js.match(/ARTICLES|ARCHIVE_ORDER|EXTRAITS\b/g) || []).length;
 console.log(residual === 0 ? '✓ Aucune référence résiduelle à ARTICLES/EXTRAITS dans main.js'
                            : '⚠ ' + residual + ' références résiduelles ARTICLES/EXTRAITS à vérifier dans main.js');
+
+// ── Garde-fou : chaque bloc modifiable dans l'admin doit être branché (sinon le texte reste figé en dur) ──
+{
+  const attendus = [
+    ['page-adhesion.php', 'ce_html_formules()'], ['page-adhesion.php', "ce_cours_part('adh')"], ['page-adhesion.php', "ce_opt('tous_membres'"],
+    ['page-activites.php', 'ce_html_creneaux()'], ['page-partenaires.php', 'ce_html_partenaires()'],
+    ['page-tournois.php', 'ce_paques_dates_txt()'], ['page-fij.php', 'ce_html_fij_tarifs()'], ['page-fij.php', "ce_opt('fij_cadence'"],
+    ['page-club.php', 'ce_html_palmares()'], ['front-page.php', 'ce_membres()'],
+  ];
+  const manquants = attendus.filter(([f, n]) => !fs.readFileSync(path.join(THEME, f), 'utf8').includes(n));
+  if (manquants.length) { console.error('✗ Blocs NON branchés sur l\'admin :'); manquants.forEach(([f, n]) => console.error('   ' + f + ' : ' + n)); process.exit(1); }
+  console.log('✓ Garde-fou : ' + attendus.length + ' blocs modifiables bien branchés');
+}
