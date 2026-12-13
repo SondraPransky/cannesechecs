@@ -283,7 +283,8 @@ window.addEventListener('hashchange', ceOngletDuHash);
   // Auto (choix de Mathilde, 2026-12-10) :
   //   15 juin → reprise des cours : Rentrée
   //   reprise → ouverture des inscriptions FIJ : prochain événement
-  //   ouverture → fin du FIJ : FIJ, sauf la semaine d'un PICO (du lundi au samedi) : ce PICO
+  //   ouverture → fin du FIJ : FIJ
+  //   dès 12 jours avant un PICO : ce PICO (Mathilde, 2026-12-13), quelle que soit la période
   //   fin du FIJ → fin avril : Open de Pâques s'il a son lien d'inscription, sinon prochain événement
   //   mai → 14 juin : prochain événement
   var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1;
@@ -292,14 +293,11 @@ window.addEventListener('hashchange', ceOngletDuHash);
   var finEte = (rep && rep > debEte) ? rep : new Date(y, 8, 15);
   var ouvFij = typeof FIJ_OPEN !== 'undefined' ? FIJ_OPEN : null, finFij = typeof FIJ_FIN !== 'undefined' ? FIJ_FIN : null;
   var cle = 'evenement', data;
-  if (now >= debEte && now < finEte) cle = 'rentree';
-  else if (ouvFij && finFij && now >= ouvFij && now <= finFij) {
-    cle = 'fij';
-    var lundi = calAujourdhui(); lundi.setDate(lundi.getDate() - ((lundi.getDay() + 6) % 7));
-    var dim = new Date(lundi); dim.setDate(dim.getDate() + 6);
-    var pico = aVenir.filter(function (e) { return e.type === 'pico' && e.d >= lundi && e.d <= dim; })[0];
-    if (pico) { cle = 'evenement'; data = { cle: 'p|' + isoDe(pico.d) }; }
-  }
+  var limitePico = calAujourdhui(); limitePico.setDate(limitePico.getDate() + 12);
+  var pico = aVenir.filter(function (e) { return e.type === 'pico' && e.d <= limitePico; })[0];
+  if (pico) { cle = 'evenement'; data = { cle: 'p|' + isoDe(pico.d) }; }
+  else if (now >= debEte && now < finEte) cle = 'rentree';
+  else if (ouvFij && finFij && now >= ouvFij && now <= finFij) cle = 'fij';
   else if (finFij && now > finFij && m <= 4 && window.PAQUES_OUVERT) cle = 'paques';
   setHeroWidget(HERO_WIDGETS[cle] ? cle : 'fij', data);
 })();

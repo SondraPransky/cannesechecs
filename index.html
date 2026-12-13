@@ -5983,7 +5983,7 @@ const HERO_WIDGETS = {
 };
 
 // Pastille « N jeunes déjà inscrits » de l'encart PICO : CE_PICO_INSCRITS est fourni par WordPress
-// (nombre lu sur HelloAsso, seulement la semaine du PICO et à partir de 30 inscrits) ; absent sur le site statique.
+// (nombre lu sur HelloAsso, dès 12 jours avant le PICO et à partir de 30 inscrits) ; absent sur le site statique.
 function heroInscritsPico(ev) {
   var pi = window.CE_PICO_INSCRITS;
   if (!pi || !pi.n || ev.type !== 'pico') return '';

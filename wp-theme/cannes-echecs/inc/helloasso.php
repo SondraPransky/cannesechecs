@@ -261,11 +261,11 @@ function ce_ha_nb_inscrits(string $lien): ?int {
     return $n;
 }
 
-/** Prochain PICO (aujourd'hui → 6 jours) avec son lien d'inscription : ['date' => 'Y-m-d', 'n' => int] ou null. */
+/** Prochain PICO (aujourd'hui → 12 jours, comme l'encart d'accueil) avec son lien d'inscription : ['date' => 'Y-m-d', 'n' => int] ou null. */
 function ce_pico_inscrits_semaine(): ?array {
     if (!function_exists('ce_calendrier')) return null;
     $auj = wp_date('Y-m-d');
-    $limite = wp_date('Y-m-d', strtotime('+6 days', current_time('timestamp')));
+    $limite = wp_date('Y-m-d', strtotime('+12 days', current_time('timestamp')));
     foreach (ce_calendrier()['pico'] ?? [] as $p) {
         $d = (string) ($p['date'] ?? '');
         if ($d < $auj || $d > $limite || empty($p['lien'])) continue;
@@ -291,14 +291,14 @@ add_filter('acf/load_field/key=field_cal_ha_statut', function ($field) {
         $field['message'] = 'Pas encore de lecture : enregistrez la page, puis ouvrez l\'Agenda du site.';
     } else {
         $field['message'] = ($s['ok'] ? '✅ ' : '⚠️ ') . esc_html($s['message']) . '<br><small>Dernière tentative : ' . esc_html($s['quand']) . '</small>';
-        // Inscrits du prochain PICO (affichés sur l'accueil la semaine du PICO, à partir de CE_PICO_SEUIL)
+        // Inscrits du prochain PICO (affichés sur l'accueil dès 12 jours avant le PICO, à partir de CE_PICO_SEUIL)
         $auj = wp_date('Y-m-d');
         foreach (function_exists('ce_calendrier') ? (ce_calendrier()['pico'] ?? []) : [] as $p) {
             if (($p['date'] ?? '') < $auj || empty($p['lien'])) continue;
             $n = ce_ha_nb_inscrits((string) $p['lien']);
             $field['message'] .= '<br>👥 PICO du ' . esc_html(wp_date('j/m', strtotime($p['date']))) . ' : '
                 . ($n === null ? 'nombre d\'inscrits non lu (lien d\'inscription hors HelloAsso ?)' : $n . ' inscrit' . ($n > 1 ? 's' : '') . ' sur HelloAsso')
-                . ' <small>(affiché sur l\'accueil la semaine du PICO, à partir de ' . CE_PICO_SEUIL . ')</small>';
+                . ' <small>(affiché sur l\'accueil dès 12 jours avant le PICO, à partir de ' . CE_PICO_SEUIL . ')</small>';
             break;
         }
     }
