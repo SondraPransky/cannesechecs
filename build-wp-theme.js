@@ -536,7 +536,9 @@ const footerPhp = `<?php
 ?>
 </main>
 
-` + textesModifiables(footer, 'pied') + `
+` + textesModifiables(footer, 'pied')
+  .replace(`<a onclick="showLegal('mentions')">`, `<a href="<?php echo esc_url(home_url('/mentions-legales/')); ?>">`)
+  .replace(`<a onclick="showLegal('confidentialite')">`, `<a href="<?php echo esc_url(home_url('/confidentialite/')); ?>">`) + `
 
 ` + lightbox + `
 

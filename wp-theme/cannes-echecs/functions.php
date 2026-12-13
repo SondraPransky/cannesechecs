@@ -134,6 +134,7 @@ require_once get_template_directory() . '/inc/helloasso.php';
 require_once get_template_directory() . '/inc/actus-complement.php';
 require_once get_template_directory() . '/inc/club-admin.php';
 require_once get_template_directory() . '/inc/contenus.php';
+require_once get_template_directory() . '/inc/pages-legales.php';
 
 function ce_register_options_pages() {
     if (!function_exists('acf_add_options_page')) return;

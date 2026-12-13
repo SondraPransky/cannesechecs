@@ -52,8 +52,8 @@
     <div style="max-width:900px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
       <p class="footer-copy">© <?php echo date('Y'); ?> <?php echo ce_txt('pied_90b91e65'); ?></p>
       <div class="footer-links">
-        <a onclick="showLegal('mentions')"><?php echo ce_txt('pied_6ba68484'); ?></a>
-        <a onclick="showLegal('confidentialite')"><?php echo ce_txt('pied_3db25c95'); ?></a>
+        <a href="<?php echo esc_url(home_url('/mentions-legales/')); ?>"><?php echo ce_txt('pied_6ba68484'); ?></a>
+        <a href="<?php echo esc_url(home_url('/confidentialite/')); ?>"><?php echo ce_txt('pied_3db25c95'); ?></a>
       </div>
     </div>
   </div>
