@@ -462,6 +462,7 @@ function ce_site_data_js(): string {
          . 'var CE_URLS = ' . $json($urls) . ';'
         . 'var CE_HERO_MODE = ' . $json($hero_mode ?: null) . ';'
         . 'var CE_HERO_DATA = ' . $json($hero_data) . ';'
+        . 'var CE_PICO_INSCRITS = ' . $json((function () { $p = function_exists('ce_pico_inscrits_semaine') ? ce_pico_inscrits_semaine() : null; return ($p && $p['n'] >= CE_PICO_SEUIL) ? $p : null; })()) . ';'
         . 'const SAISON = ' . $json(ce_saison()) . ';'
         . 'var FIJ_ANNEE = ' . ce_fij_annee() . ';'
         . 'var SAISON_AN2 = ' . ce_saison_an2() . ';'

@@ -1213,6 +1213,7 @@ const HERO_WIDGETS = {
     <div class="fij-hero-card-label">${calEsc(ev.label)}</div>
     <h2 style="font-size:24px;margin-bottom:6px">${calEsc(ev.titre)}</h2>
     <div style="font-size:15px;font-weight:600;color:var(--gold-pale);margin-bottom:14px">${calEsc(date)}${ev.heure ? ' · ' + calEsc(ev.heure) : ''}</div>
+    ${heroInscritsPico(ev)}
     <p style="font-size:14px;color:rgba(255,255,255,.75);margin:0 0 20px;line-height:1.6;text-wrap:pretty">${calEsc(ev.desc || '')}${ev.lieu ? '<br>' + calEsc(ev.lieu) : ''}</p>
     ${ev.type === 'rapide' ? '' : ok ? '<button class="btn btn-gold btn-full btn-sm" onclick="calOuvrir(window.__heroLien)">S\'inscrire</button>' : '<button class="btn btn-gold btn-full btn-sm" disabled style="opacity:.6;cursor:default">Inscriptions à venir</button>'}
     <button class="btn btn-full btn-sm" style="margin-top:8px;background:none;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2)" onclick="goTo('agenda')">Voir l'agenda</button>`;
@@ -1224,6 +1225,18 @@ const HERO_WIDGETS = {
     <div style="font-size:12px;font-family:\'Montserrat\',sans-serif;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">${d.date || 'Janvier 2026'}</div>
     <button class="btn btn-gold btn-full btn-sm" onclick="goTo('${d.lien || 'actualites'}')">${d.cta || 'Lire l\'article'}</button>`
 };
+
+// Pastille « N jeunes déjà inscrits » de l'encart PICO : CE_PICO_INSCRITS est fourni par WordPress
+// (nombre lu sur HelloAsso, seulement la semaine du PICO et à partir de 30 inscrits) ; absent sur le site statique.
+function heroInscritsPico(ev) {
+  var pi = window.CE_PICO_INSCRITS;
+  if (!pi || !pi.n || ev.type !== 'pico') return '';
+  var iso = ev.d.getFullYear() + '-' + ('0' + (ev.d.getMonth() + 1)).slice(-2) + '-' + ('0' + ev.d.getDate()).slice(-2);
+  if (pi.date !== iso) return '';
+  var pion = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3.3"/><path d="M8.6 11h6.8l-.9 2.1c1.8 1.5 2.9 3.6 3.1 5.9H6.4c.2-2.3 1.3-4.4 3.1-5.9z"/><rect x="5" y="19.6" width="14" height="2.6" rx="1.3"/></svg>';
+  return '<div class="hero-inscrits"><span class="pions" aria-hidden="true"><span>' + pion + '</span><span>' + pion + '</span><span>' + pion + '</span></span>'
+    + '<span><strong>' + (+pi.n) + '</strong> jeunes déjà inscrits</span></div>';
+}
 
 function setHeroWidget(mode, data) {
   const w = document.getElementById('hero-widget');

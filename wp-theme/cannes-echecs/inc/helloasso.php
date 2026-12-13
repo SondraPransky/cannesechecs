@@ -21,6 +21,7 @@ if (!defined('ABSPATH') && !defined('CE_TEST')) exit;
 const CE_HA_API      = 'https://api.helloasso.com';
 const CE_HA_CACHE_S  = 3600;          // liste des événements relue au plus une fois par heure
 const CE_HA_TZ       = 'Europe/Paris';
+const CE_PICO_SEUIL  = 30;            // l'accueil n'affiche « N jeunes déjà inscrits » qu'à partir de ce nombre
 
 /* ───────────────────────── Fonctions pures (testées) ───────────────────────── */
 
@@ -221,6 +222,59 @@ function ce_ha_evenements(): array {
     return ce_ha_normaliser(is_array($forms) ? $forms : [], new DateTimeImmutable('now'));
 }
 
+/**
+ * Nombre de billets valides d'une billetterie HelloAsso (lien https://www.helloasso.com/…/evenements/{slug}).
+ * null si la synchronisation est coupée, le lien n'est pas une billetterie du club, ou HelloAsso ne répond pas.
+ * Gardé 15 min en cache : une visite de l'accueil ne déclenche pas un appel à chaque fois.
+ */
+function ce_ha_nb_inscrits(string $lien): ?int {
+    $cfg = ce_ha_config();
+    if (!$cfg['actif'] || $cfg['id'] === '' || $cfg['secret'] === '' || $cfg['slug'] === '') return null;
+    if (!preg_match('~helloasso\.com/associations/([^/?#]+)/evenements/([^/?#]+)~i', $lien, $m)) return null;
+    if (strtolower($m[1]) !== strtolower($cfg['slug'])) return null;
+    $cle = 'ce_ha_nb_' . md5(strtolower($m[2]));
+    $cache = get_transient($cle);
+    if (is_array($cache)) return $cache['n'];
+    $jeton = ce_ha_jeton($cfg);
+    if (!$jeton) return null;
+    $exclus = ['Canceled', 'Refunded', 'Contested', 'Abandoned'];
+    $n = 0; $token = ''; $pages = 0;
+    do {
+        $url = CE_HA_API . '/v5/organizations/' . rawurlencode($cfg['slug']) . '/forms/Event/' . rawurlencode($m[2])
+             . '/items?tierTypes=Registration&pageSize=100' . ($token !== '' ? '&continuationToken=' . rawurlencode($token) : '');
+        $r = wp_remote_get($url, ['timeout' => 8, 'headers' => ['Authorization' => 'Bearer ' . $jeton]]);
+        $code = is_wp_error($r) ? 0 : wp_remote_retrieve_response_code($r);
+        $json = $code === 200 ? json_decode(wp_remote_retrieve_body($r), true) : null;
+        if (!is_array($json) || !isset($json['data']) || !is_array($json['data'])) {
+            if ($code === 401) delete_transient('ce_ha_jeton');
+            set_transient($cle, ['n' => null], 600);              // panne : on n'affiche rien, nouvel essai dans 10 min
+            return null;
+        }
+        foreach ($json['data'] as $it) {
+            if (!in_array($it['state'] ?? '', $exclus, true)) $n++;
+        }
+        $suivant = (string) ($json['pagination']['continuationToken'] ?? '');
+        $fini = count($json['data']) < 100 || $suivant === '' || $suivant === $token;
+        $token = $suivant;
+    } while (!$fini && ++$pages < 10);
+    set_transient($cle, ['n' => $n], 900);
+    return $n;
+}
+
+/** Prochain PICO (aujourd'hui → 6 jours) avec son lien d'inscription : ['date' => 'Y-m-d', 'n' => int] ou null. */
+function ce_pico_inscrits_semaine(): ?array {
+    if (!function_exists('ce_calendrier')) return null;
+    $auj = wp_date('Y-m-d');
+    $limite = wp_date('Y-m-d', strtotime('+6 days', current_time('timestamp')));
+    foreach (ce_calendrier()['pico'] ?? [] as $p) {
+        $d = (string) ($p['date'] ?? '');
+        if ($d < $auj || $d > $limite || empty($p['lien'])) continue;
+        $n = ce_ha_nb_inscrits((string) $p['lien']);
+        return $n === null ? null : ['date' => $d, 'n' => $n];
+    }
+    return null;
+}
+
 // Enregistrement de la page Calendrier : relire HelloAsso tout de suite
 add_action('acf/save_post', function ($post_id) {
     if ($post_id !== 'options') return;
@@ -237,6 +291,16 @@ add_filter('acf/load_field/key=field_cal_ha_statut', function ($field) {
         $field['message'] = 'Pas encore de lecture : enregistrez la page, puis ouvrez l\'Agenda du site.';
     } else {
         $field['message'] = ($s['ok'] ? '✅ ' : '⚠️ ') . esc_html($s['message']) . '<br><small>Dernière tentative : ' . esc_html($s['quand']) . '</small>';
+        // Inscrits du prochain PICO (affichés sur l'accueil la semaine du PICO, à partir de CE_PICO_SEUIL)
+        $auj = wp_date('Y-m-d');
+        foreach (function_exists('ce_calendrier') ? (ce_calendrier()['pico'] ?? []) : [] as $p) {
+            if (($p['date'] ?? '') < $auj || empty($p['lien'])) continue;
+            $n = ce_ha_nb_inscrits((string) $p['lien']);
+            $field['message'] .= '<br>👥 PICO du ' . esc_html(wp_date('j/m', strtotime($p['date']))) . ' : '
+                . ($n === null ? 'nombre d\'inscrits non lu (lien d\'inscription hors HelloAsso ?)' : $n . ' inscrit' . ($n > 1 ? 's' : '') . ' sur HelloAsso')
+                . ' <small>(affiché sur l\'accueil la semaine du PICO, à partir de ' . CE_PICO_SEUIL . ')</small>';
+            break;
+        }
     }
     return $field;
 });
