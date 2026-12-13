@@ -285,7 +285,8 @@ window.addEventListener('hashchange', ceOngletDuHash);
   //   reprise → ouverture des inscriptions FIJ : prochain événement
   //   ouverture → fin du FIJ : FIJ
   //   dès 12 jours avant un PICO : ce PICO (Mathilde, 2026-12-13), quelle que soit la période
-  //   fin du FIJ → fin avril : Open de Pâques s'il a son lien d'inscription, sinon prochain événement
+  //   fin du FIJ → reprise : le prochain stage (Mathilde, 2026-12-13), sinon Open de Pâques
+  //   jusqu'à fin avril s'il a son lien d'inscription, sinon prochain événement
   //   mai → 14 juin : prochain événement
   var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1;
   var debEte = new Date(y, 5, 15);
@@ -298,6 +299,12 @@ window.addEventListener('hashchange', ceOngletDuHash);
   if (pico) { cle = 'evenement'; data = { cle: 'p|' + isoDe(pico.d) }; }
   else if (now >= debEte && now < finEte) cle = 'rentree';
   else if (ouvFij && finFij && now >= ouvFij && now <= finFij) cle = 'fij';
+  else if (finFij && now > finFij && (function () {
+    var stages = aVenir.filter(function (e) { return e.cat === 'stages'; });
+    var st = stages.filter(function (e) { return calLienOk(e.inscription); })[0] || stages[0];
+    if (st) data = { cle: 'e|' + isoDe(st.d) + '|' + st.titre };
+    return !!st;
+  })()) cle = 'evenement';
   else if (finFij && now > finFij && m <= 4 && window.PAQUES_OUVERT) cle = 'paques';
   setHeroWidget(HERO_WIDGETS[cle] ? cle : 'fij', data);
 })();
