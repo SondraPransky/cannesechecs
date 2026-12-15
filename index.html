@@ -1122,6 +1122,11 @@ dd,dt,th,td,button,.btn,.badge,figcaption,.t-infos>div>div,.eq,[class*="titre"],
 @media(max-width:480px){.fij-affiche{margin:0 0 24px}.fij-affiche img{border-radius:10px}}
 .fij-open{display:flex;flex-direction:column}
 .fij-open > div:last-child{flex:1}
+.fij-entre{margin-top:16px;padding:14px 18px;border-radius:10px;background:var(--ivoire2);font-size:14px;line-height:1.5}
+.fij-entre-t{font-weight:700;color:var(--bleu);margin-bottom:6px}
+.fij-entre-l{display:grid;grid-template-columns:7.5em 1fr;gap:12px;align-items:baseline;padding:3px 0;color:var(--text)}
+.fij-entre-l b{color:var(--gold-text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fij-tarif-per .ord{text-transform:none;font-size:.8em;vertical-align:.3em;letter-spacing:0}
 .fij-tarifs{margin-top:28px;border:1px solid var(--border);border-radius:14px;padding:22px 24px;background:#fff}
 .fij-tarifs-titre{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--bleu);margin-bottom:16px}
 .fij-tarifs-titre span{display:block;font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
@@ -1155,8 +1160,8 @@ dd,dt,th,td,button,.btn,.badge,figcaption,.t-infos>div>div,.eq,[class*="titre"],
   .fij-lien-prog{display:block;text-align:center;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--gold-pale);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .fij-tarifs{padding:18px 16px}
   .fij-tarifs-grille{grid-template-columns:1fr}
-  .fij-tarif{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:baseline;padding:12px 14px}
-  .fij-tarif-per{margin:0}
+  .fij-tarif{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;padding:14px 16px}
+  .fij-tarif-per{grid-column:1/-1;margin:0 0 2px}
 }
 /* ═══ Passe mobile (2026-12-05) ═══ */
 @media(max-width:768px){
@@ -2563,12 +2568,12 @@ button,a,[role="button"],.tab-btn,.filtre-btn{touch-action:manipulation}
 
           </div>
           <p class="fij-bonus"><a class="cs-lien" href="https://chessstalker.com/" target="_blank" rel="noopener" aria-label="ChessStalker"><span class="cs-logo"><svg viewBox="0 0 115 115" fill="currentColor" aria-hidden="true"><path d="M92.18,99.11c-7.44-4.37-12.86-10.71-16.5-19.31,8.8-5.4,14.61-12.77,14.99-13.25l1.14-1.47-1.14-1.47c-.42-.54-7.43-9.41-17.76-14.82.26-7.840,1.95-15.47,5.06-22.72l3.43-7.99c.49-1.14.17-2.43-.78-3.21-.96-.78-2.29-.84-3.31-.14l-12.48,8.59-4.33-5.12,3.06-4.570c1.75-2.61,1.89-6.08.09-8.66-1.42-2.04-3.7-3.22-6.15-3.22-2.68,0-5.16,1.42-6.53,3.82-1.42,2.5-1.16,5.63.44,8.03l3.09,4.61-4.33,5.12-12.48-8.59c-1.02-.7-2.35-.65-3.31.14-.96.78-1.27,2.08-.78,3.21l3.43,7.99c3.11,7.25,4.8,14.88,5.06,22.72-10.33,5.4-17.34,14.28-17.75,14.82l-1.23,1.58,1.34,1.49c.14.15,3.47,3.84,8.89,7.68,6.89,4.9,16.21,3.73,21.67-2.71l-3.66-3.1c-3.78,4.45-10.47,5.29-15.24,1.910-2.95-2.1-5.25-4.16-6.63-5.49,3.78-4.24,15.04-15.48,28.02-15.48s24.43,11.45,28.12,15.6c-3.69,4.15-15.06,15.61-28.13,15.61-12.71.07-21.42,3.43-27.4,10.57-2.68,3.2-5.570,6.2-7.73,8.01l-1.54,1.3,7.39,12.7h58.89l7.09-12.97-2-1.18ZM55.43,7.52c1.03-1.26,3.14-1.26,4.17,0,.75.92.81,2.2.15,3.19l-2.23,3.34-2.23-3.34c-.66-.99-.6-2.27.15-3.19ZM46.8,46.7c-.48-7.76-2.25-15.32-5.35-22.53l-.64-1.49,10.23,7.04,6.47-7.65,6.47,7.65,10.23-7.04-.64,1.49c-3.09,7.21-4.87,14.76-5.35,22.53-3.35-1.24-6.94-2.02-10.71-2.02s-7.36.78-10.71,2.02ZM84.25,108.47H30.96l-4-6.88c2.09-1.94,4.49-4.5,6.81-7.26,5.01-5.98,12.56-8.8,23.74-8.85,5.01,0,9.72-1.37,13.930-3.37,3.72,8.6,9.09,15.15,16.33,19.91l-3.52,6.45Z"/><path d="M57.51,74.91c-5.42,0-9.83-4.41-9.83-9.83s4.41-9.83,9.83-9.83,9.83,4.41,9.83,9.83-4.41,9.83-9.83,9.83ZM57.51,60.05c-2.770,0-5.03,2.26-5.03,5.03s2.26,5.03,5.03,5.03,5.03-2.26,5.03-5.03-2.26-5.03-5.03-5.03Z"/></svg><span><span class="cs-c">chess</span><span class="cs-s">stalker</span></span></span></a><span><strong>En plus des prix :</strong> <a href="https://chessstalker.com/" target="_blank" rel="noopener">10 abonnements PRO offerts par notre partenaire ChessStalker</a></span></p>
-          <p style="font-size:13px;color:var(--muted);margin-top:14px">Entre 2 100 et 2 200 Elo, vous choisissez entre les tournois A et B. Entre 1 600 et 1 700 Elo, entre les tournois B et C.</p>
+          <div class="fij-entre"><div class="fij-entre-t">Votre Elo est entre deux tournois ?</div><div class="fij-entre-l"><b>2 100 à 2 200</b><span>Tournoi A ou B, au choix</span></div><div class="fij-entre-l"><b>1 600 à 1 700</b><span>Tournoi B ou C, au choix</span></div></div>
           <div class="fij-tarifs" id="fij-tarifs">
             <h3 class="fij-tarifs-titre">Inscription <span>Mêmes tarifs pour les tournois A, B et C</span></h3>
             <div class="fij-tarifs-grille">
               <div class="fij-tarif" data-jusqua="2027-01-01T00:00:00"><div class="fij-tarif-per">Jusqu'au 31 décembre</div><div class="fij-tarif-prix"><b>45 €</b> junior</div><div class="fij-tarif-prix"><b>75 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
-              <div class="fij-tarif" data-jusqua="2027-02-22T00:00:00"><div class="fij-tarif-per">À partir du 1er janvier</div><div class="fij-tarif-prix"><b>55 €</b> junior</div><div class="fij-tarif-prix"><b>85 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
+              <div class="fij-tarif" data-jusqua="2027-02-22T00:00:00"><div class="fij-tarif-per">À partir du 1<span class="ord">er</span> janvier</div><div class="fij-tarif-prix"><b>55 €</b> junior</div><div class="fij-tarif-prix"><b>85 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
               <div class="fij-tarif" data-jusqua="2027-03-01T00:00:00"><div class="fij-tarif-per">Sur place</div><div class="fij-tarif-prix"><b>60 €</b> junior</div><div class="fij-tarif-prix"><b>95 €</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>
             </div>
             <p class="fij-tarifs-pied">MI et GMI : participation gratuite · <a onclick="haOpen(HELLOASSO.fij,'_blank','noopener,noreferrer')">S'inscrire sur HelloAsso</a></p>

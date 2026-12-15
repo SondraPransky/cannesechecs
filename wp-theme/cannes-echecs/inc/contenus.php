@@ -190,7 +190,7 @@ function ce_html_fij_tarifs(): string {
         $j = ce_euros((string) ce_opt("fij_tarif_{$n}_junior", $def[$n][0]));
         $s = ce_euros((string) ce_opt("fij_tarif_{$n}_senior", $def[$n][1]));
         $j = str_replace('€', ' €', $j); $s = str_replace('€', ' €', $s);
-        $h .= ($n > 1 ? "\n              " : '') . '<div class="fij-tarif" data-jusqua="' . ce_fij_tarif_date($n) . '"><div class="fij-tarif-per">' . esc_html($lib) . '</div><div class="fij-tarif-prix"><b>' . esc_html($j) . '</b> junior</div><div class="fij-tarif-prix"><b>' . esc_html($s) . '</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>';
+        $h .= ($n > 1 ? "\n              " : '') . '<div class="fij-tarif" data-jusqua="' . ce_fij_tarif_date($n) . '"><div class="fij-tarif-per">' . preg_replace('/\b1er\b/u', '1<span class="ord">er</span>', esc_html($lib)) . '</div><div class="fij-tarif-prix"><b>' . esc_html($j) . '</b> junior</div><div class="fij-tarif-prix"><b>' . esc_html($s) . '</b> senior</div><div class="fij-tarif-badge">Tarif actuel</div></div>';
     }
     return $h;
 }
