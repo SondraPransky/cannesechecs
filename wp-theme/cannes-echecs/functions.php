@@ -566,6 +566,10 @@ function ce_meta_tags() {
                 'postalCode'      => '06400',
                 'addressCountry'  => 'FR',
             ],
+            // Position exacte de la fiche Google Maps du club
+            'geo'         => ['@type' => 'GeoCoordinates', 'latitude' => 43.5553674, 'longitude' => 7.015033],
+            'hasMap'      => 'https://maps.google.com/?cid=3316013370213024653',
+            'image'       => $img,
             'openingHoursSpecification' => [
                 ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Thursday', 'Friday'], 'opens' => '13:30', 'closes' => '18:30'],
                 ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => 'Tuesday',   'opens' => '17:00', 'closes' => '19:00'],
