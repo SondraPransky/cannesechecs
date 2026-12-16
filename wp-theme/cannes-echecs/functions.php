@@ -135,6 +135,8 @@ require_once get_template_directory() . '/inc/actus-complement.php';
 require_once get_template_directory() . '/inc/club-admin.php';
 require_once get_template_directory() . '/inc/contenus.php';
 require_once get_template_directory() . '/inc/pages-legales.php';
+require_once get_template_directory() . '/inc/anciennes-adresses.php';
+remove_action('wp_head', 'rel_canonical'); // le thème écrit déjà la balise canonical (ce_meta_tags)
 
 function ce_register_options_pages() {
     if (!function_exists('acf_add_options_page')) return;
@@ -510,7 +512,11 @@ function ce_meta_tags() {
     $title = wp_get_document_title();
 
     echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
-    echo '<link rel="canonical" href="' . esc_url($url) . '">' . "\n";
+    // Adresse officielle : une seule balise (celle de WordPress est retirée plus bas),
+    // et seulement sur les pages dont on connaît l'adresse (pas sur les 404 ni la recherche).
+    if (is_front_page() || is_singular() || is_post_type_archive('actualite')) {
+        echo '<link rel="canonical" href="' . esc_url($url) . '">' . "\n";
+    }
     echo '<meta property="og:type" content="' . esc_attr($og_type) . '">' . "\n";
     echo '<meta property="og:url" content="' . esc_url($url) . '">' . "\n";
     echo '<meta property="og:title" content="' . esc_attr($title) . '">' . "\n";
