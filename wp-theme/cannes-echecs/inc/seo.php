@@ -103,3 +103,22 @@ add_filter('acf/load_field/name=seo_description', function ($f) {
 });
 add_filter('acf/load_field/name=seo_accueil_titre', function ($f) { $f['placeholder'] = ce_seo_defauts()['accueil'][0]; return $f; });
 add_filter('acf/load_field/name=seo_accueil_description', function ($f) { $f['placeholder'] = ce_seo_defauts()['accueil'][1]; return $f; });
+
+/**
+ * Adresses des articles et des pages sans emojis ni signes bizarres.
+ * WordPress fabrique l'adresse à partir du titre : « ♟️ CANNES ÉCHECS RECRUTE ! » donnait
+ * /actualites/%e2%99%9f-cannes-echecs-recrute/. On ne garde que lettres sans accents, chiffres et tirets.
+ */
+function ce_slug_propre(string $slug): string {
+    $s = rawurldecode($slug);
+    $s = function_exists('remove_accents') ? remove_accents($s) : $s;
+    $s = strtolower($s);
+    $s = preg_replace('/[^a-z0-9]+/', '-', $s);
+    return trim(preg_replace('/-+/', '-', $s), '-');
+}
+add_filter('wp_insert_post_data', function ($data) {
+    if (!in_array($data['post_type'], ['actualite', 'page', 'post'], true) || $data['post_name'] === '') return $data;
+    $propre = ce_slug_propre($data['post_name']);
+    if ($propre !== '' && $propre !== $data['post_name']) $data['post_name'] = $propre;
+    return $data;
+}, 20);
