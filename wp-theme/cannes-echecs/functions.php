@@ -135,7 +135,6 @@ require_once get_template_directory() . '/inc/actus-complement.php';
 require_once get_template_directory() . '/inc/club-admin.php';
 require_once get_template_directory() . '/inc/contenus.php';
 require_once get_template_directory() . '/inc/pages-legales.php';
-require_once get_template_directory() . '/inc/anciennes-adresses.php';
 remove_action('wp_head', 'rel_canonical'); // le thème écrit déjà la balise canonical (ce_meta_tags)
 
 function ce_register_options_pages() {
