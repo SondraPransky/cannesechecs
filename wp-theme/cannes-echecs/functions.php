@@ -135,6 +135,7 @@ require_once get_template_directory() . '/inc/actus-complement.php';
 require_once get_template_directory() . '/inc/club-admin.php';
 require_once get_template_directory() . '/inc/contenus.php';
 require_once get_template_directory() . '/inc/pages-legales.php';
+require_once get_template_directory() . '/inc/seo.php';
 remove_action('wp_head', 'rel_canonical'); // le thème écrit déjà la balise canonical (ce_meta_tags)
 
 function ce_register_options_pages() {
@@ -497,7 +498,7 @@ function ce_meta_tags() {
 
     if (is_singular('actualite')) {
         $p       = get_queried_object();
-        $desc    = wp_trim_words(wp_strip_all_tags($p->post_content), 30, '…');
+        $desc    = ce_seo_desc_article($p);
         $og_type = 'article';
         $img     = ce_actu_image_url($p->ID) ?: $img;
         $url     = get_permalink($p);
@@ -507,6 +508,7 @@ function ce_meta_tags() {
     } elseif (is_page()) {
         $url = get_permalink();
     }
+    if ($seo = ce_seo_page()) $desc = $seo[1] ?: $desc;
 
     $title = wp_get_document_title();
 
@@ -531,6 +533,20 @@ function ce_meta_tags() {
 
     if (is_singular('actualite')) {
         echo '<meta property="article:published_time" content="' . esc_attr(get_the_date('c')) . '">' . "\n";
+        // Données structurées « article d'actualité » (date, photo, éditeur) pour Google
+        $ld_art = [
+            '@context'      => 'https://schema.org',
+            '@type'         => 'NewsArticle',
+            'headline'      => wp_strip_all_tags(get_the_title()),
+            'description'   => $desc,
+            'image'         => [$img],
+            'datePublished' => get_the_date('c'),
+            'dateModified'  => get_the_modified_date('c'),
+            'mainEntityOfPage' => $url,
+            'author'        => ['@type' => 'Organization', 'name' => 'Cannes Échecs', 'url' => home_url('/')],
+            'publisher'     => ['@type' => 'Organization', 'name' => 'Cannes Échecs', 'logo' => ['@type' => 'ImageObject', 'url' => $logo]],
+        ];
+        echo '<script type="application/ld+json">' . wp_json_encode($ld_art, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
     }
 
     if (is_front_page()) {

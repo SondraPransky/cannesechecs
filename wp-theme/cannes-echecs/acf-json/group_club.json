@@ -255,6 +255,37 @@
       "wrapper": {
         "width": "50"
       }
+    },
+    {
+      "key": "field_seo_accueil_tab",
+      "label": "Google (accueil)",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_seo_accueil_msg",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "Ce que Google affiche pour la page d'accueil. <b>Laisser vide</b> : le texte proposé (en gris) est utilisé. Les autres pages ont leur propre encadré « Google » dans Pages › (la page).",
+      "new_lines": ""
+    },
+    {
+      "key": "field_seo_accueil_titre",
+      "label": "Titre dans Google",
+      "name": "seo_accueil_titre",
+      "type": "text",
+      "maxlength": 70
+    },
+    {
+      "key": "field_seo_accueil_description",
+      "label": "Description dans Google",
+      "name": "seo_accueil_description",
+      "type": "textarea",
+      "rows": 3,
+      "maxlength": 170,
+      "new_lines": ""
     }
   ],
   "location": [
@@ -272,5 +303,5 @@
   "label_placement": "top",
   "instruction_placement": "label",
   "active": true,
-  "modified": 1
+  "modified": 2
 }

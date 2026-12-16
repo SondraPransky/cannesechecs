@@ -1,0 +1,46 @@
+{
+  "key": "group_seo_page",
+  "title": "Google : titre et description",
+  "fields": [
+    {
+      "key": "field_seo_msg",
+      "label": "",
+      "name": "",
+      "type": "message",
+      "message": "Ce que Google affiche dans ses résultats pour cette page. <b>Laisser vide</b> : le texte proposé (en gris) est utilisé. Titre : 60 signes au plus. Description : 155 signes au plus, une phrase qui donne envie de cliquer.",
+      "new_lines": ""
+    },
+    {
+      "key": "field_seo_titre",
+      "label": "Titre dans Google",
+      "name": "seo_titre",
+      "type": "text",
+      "maxlength": 70
+    },
+    {
+      "key": "field_seo_description",
+      "label": "Description dans Google",
+      "name": "seo_description",
+      "type": "textarea",
+      "rows": 3,
+      "maxlength": 170,
+      "new_lines": ""
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "page"
+      }
+    ]
+  ],
+  "menu_order": 90,
+  "position": "side",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true,
+  "modified": 1797400000
+}
