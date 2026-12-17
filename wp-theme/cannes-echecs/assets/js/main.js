@@ -863,12 +863,23 @@ function renderAgendaNext() {
   if (!infos.length) { bloc.style.display = 'none'; return; }
   var a = infos[0];
   titre.textContent = a.titre;
-  document.getElementById('ag-next-date').textContent = calLong(a.d) + (a.fin && a.fin > a.d ? ' au ' + calLong(a.fin).toLowerCase() : '') + (a.heure ? ' · ' + a.heure : '');
-  document.getElementById('ag-next-desc').textContent = a.desc;
+  // Date courte : « Lun. 21 déc. », « Du 21 au 24 déc. », « Du 28 déc. au 2 janv. »
+  function jm(d) { return d.getDate() + ' ' + MCOURT[d.getMonth()]; }
+  function plage(e, long) {
+    if (!e.fin || +e.fin <= +e.d) return long ? calMaj(CAL_JOURS[e.d.getDay()]).slice(0, 3) + '. ' + jm(e.d) : jm(e.d);
+    var memeMois = e.d.getMonth() === e.fin.getMonth();
+    if (!long) return e.d.getDate() + (memeMois ? '' : ' ' + MCOURT[e.d.getMonth()]) + '–' + jm(e.fin);
+    return 'Du ' + e.d.getDate() + (memeMois ? '' : ' ' + MCOURT[e.d.getMonth()]) + ' au ' + jm(e.fin);
+  }
+  document.getElementById('ag-next-date').textContent = plage(a, true) + (a.heure ? ' · ' + a.heure : '');
+  var bouton = document.getElementById('ag-next-desc');
+  bouton.innerHTML = calLienOk(a.inscription)
+    ? '<button class="btn btn-gold btn-sm btn-full" data-lien="' + calEsc(a.inscription) + '" onclick="calOuvrir(this.dataset.lien)">S\'inscrire sur HelloAsso</button>' : '';
+  bouton.style.display = bouton.innerHTML ? '' : 'none';
   var puis = document.getElementById('ag-next-puis');
   if (infos.length < 2) { puis.style.display = 'none'; return; }
   var lignesPuis = infos.slice(1).map(function (x) {
-    return '<div style="font-size:13px;color:rgba(255,255,255,.75);margin-bottom:4px">' + calMaj(CAL_JOURS[x.d.getDay()]).slice(0, 3) + '. ' + x.d.getDate() + ' ' + MCOURT[x.d.getMonth()] + ' — ' + calEsc(x.titre) + (x.heure ? ' · ' + calEsc(x.heure) : '') + '</div>';
+    return '<div style="display:grid;grid-template-columns:74px 1fr;gap:10px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.78);margin-bottom:6px"><span style="color:#fff;font-weight:600">' + plage(x, false) + '</span><span>' + calEsc(x.titre) + (x.heure ? ' · ' + calEsc(x.heure) : '') + '</span></div>';
   }).join('');
   puis.innerHTML = puis.firstElementChild.outerHTML + lignesPuis;
 }
