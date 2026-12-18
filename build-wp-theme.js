@@ -570,7 +570,9 @@ for (const slug of STATIC_PAGES) {
  */
 get_header(); ?>
 
-${textesModifiables(pageFragments[slug].replace(/<!-- PARTENAIRES:DEBUT -->[\s\S]*?<!-- PARTENAIRES:FIN -->/, '<?php echo ce_html_partenaires(); ?>'), slug).replace(/src="logos\//g, 'src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/logos/')}
+${textesModifiables(pageFragments[slug].replace(/<!-- PARTENAIRES:DEBUT -->[\s\S]*?<!-- PARTENAIRES:FIN -->/, '<?php echo ce_html_partenaires(); ?>'), slug).replace(/src="logos\//g, 'src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/logos/')
+  // lien vers la vraie page WordPress (dans index.html : fenêtre showLegal)
+  .replace(/href="#confidentialite" data-lien-legal="confidentialite" onclick="showLegal\('confidentialite'\);return false"/g, `href="<?php echo esc_url(home_url('/confidentialite/')); ?>"`)}
 
 <?php get_footer(); ?>
 `;

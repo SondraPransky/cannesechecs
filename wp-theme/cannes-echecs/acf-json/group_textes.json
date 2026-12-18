@@ -2078,6 +2078,15 @@
       "instructions": ""
     },
     {
+      "key": "field_txt_contact_d52ee99f",
+      "label": "Notre politique de confidentialité",
+      "name": "txt_contact_d52ee99f",
+      "type": "text",
+      "default_value": "Notre politique de confidentialité",
+      "placeholder": "Notre politique de confidentialité",
+      "instructions": ""
+    },
+    {
       "key": "field_txt_contact_20c37d48",
       "label": "Envoyer mon message",
       "name": "txt_contact_20c37d48",
@@ -4588,5 +4597,5 @@
   "label_placement": "top",
   "instruction_placement": "label",
   "active": true,
-  "modified": 1797496372
+  "modified": 1797587016
 }
