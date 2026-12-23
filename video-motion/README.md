@@ -14,4 +14,4 @@ Projet de la vidéo de présentation du club. Hors site : rien ici n'est publié
 2. `node src/render_scene.js src/edf.html DOSSIER_EDF 169`, idem `src/scenes/elite.html` et `src/scenes/fij.html` (113 images chacune)
 3. `python src/assembler.py DOSSIER_EDF DOSSIER_ELITE DOSSIER_FIJ cannes-echecs-motion-56s.mp4`
 
-`cannes-echecs-1-minute-site-720p.mp4` = version légère pour le site. (`src/compose.sh` = ancien montage, remplacé.)
+`pour-le-site/cannes-echecs-1-minute.mp4` = version légère pour le site. (`src/compose.sh` = ancien montage, remplacé.)
