@@ -1,0 +1,30 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link href="../fonts.css" rel="stylesheet"><link href="commun.css" rel="stylesheet"><style>
+.cadre{position:absolute;border:7px solid #C9B06A;box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden}
+.cadre img{width:100%;height:100%;object-fit:cover;display:block}
+.t{left:110px;font-size:106px;line-height:104px}
+</style></head><body><div id="st">
+<img id="bg" class="abs" style="left:-60px;top:-900px;width:2040px;filter:blur(26px) brightness(.55)">
+<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(20,31,67,.9),rgba(20,31,67,.72))"></div>
+<div id="frame"></div>
+<div class="cadre" id="big" style="left:1150px;top:75px;width:552px;height:936px"><img id="v"></div>
+<div class="cadre" id="sm" style="left:868px;top:640px;width:300px;height:400px;border-width:6px"><img id="w"></div>
+<div class="k" id="k" style="left:110px;top:300px;font-size:26px;padding:12px 20px 12px 26px">Festival International des Jeux</div>
+<div class="abs h t" id="l1" style="top:388px">L’un des plus</div>
+<div class="abs h t" id="l2" style="top:492px"><span class="g">grands opens</span></div>
+<div class="abs h t" id="l3" style="top:596px"><span class="g">de France</span></div>
+<div class="abs" id="s" style="left:110px;top:728px;font-weight:700;font-size:34px;letter-spacing:.02em">Palais des Festivals · Cannes</div>
+<div id="logo"></div><div id="out"></div><div id="fl"></div></div>
+<script src="commun.js"></script><script>
+// images extraites par preparer.py : pages/fij (salle) et pages/inset (petite vignette)
+const pad=i=>String(i).padStart(4,'0');
+async function render(t){
+ const i=Math.min(112,Math.round(t*30));
+ await Promise.all([['#v','fij'],['#w','inset'],['#bg','fij']].map(a=>{const e=$(a[0]);e.src='pages/'+a[1]+'/'+pad(i)+'.jpg';return e.decode()}));
+ let p=back(lin(t,.1,.55)); $('#big').style.opacity=lin(t,.1,.25); $('#big').style.transform=`translateY(${(1-p)*90}px) rotate(${2+(1-p)*4}deg)`;
+ p=back(lin(t,.85,1.25)); $('#sm').style.opacity=lin(t,.85,1); $('#sm').style.transform=`translateY(${(1-p)*70}px) rotate(-4deg) scale(${.85+.15*p})`;
+ p=eo(lin(t,.15,.42)); $('#k').style.opacity=p; $('#k').style.transform=`translateX(${(1-p)*-40}px)`;
+ ['#l1','#l2','#l3'].forEach((s,j)=>{const a=.36+j*.12,e=$(s);e.style.opacity=lin(t,a,a+.2);e.style.transform=`translateX(${(1-eo(lin(t,a,a+.4)))*-60}px)`});
+ $('#s').style.opacity=eo(lin(t,1.2,1.5)); cadre(t);
+}
+window.render=render;
+</script></body></html>

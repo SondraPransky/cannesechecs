@@ -1,0 +1,28 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link href="../fonts.css" rel="stylesheet"><link href="commun.css" rel="stylesheet"><style>
+.p{position:absolute;top:0;height:1080px;width:634px;overflow:hidden;background:#0D1530}
+.p div{position:absolute;background-size:cover}
+.lab{top:901px;font-size:40px;padding:14px 26px 14px 34px}
+</style></head><body><div id="st">
+<div class="p" style="left:0"><div class="im" style="left:-88px;top:40px;width:810px;height:1080px;background-image:url(../../../photos/top16.jpg)"></div></div>
+<div class="p" style="left:640px"><div style="inset:-60px;background-image:url(../../../photos/topféminin_2.jpg);background-position:50% 50%;filter:blur(28px) brightness(.45)"></div>
+<div class="im" style="left:-152px;top:350px;width:930px;height:524px;background-image:url(../../../photos/topféminin_2.jpg);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 82%,transparent 100%)"></div></div>
+<div class="p" style="left:1280px;width:640px"><div class="im" style="left:-85px;top:20px;width:810px;height:1080px;background-image:url(../../../photos/topjeunes_18.jpg)"></div></div>
+<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(13,21,48,.97) 0,rgba(13,21,48,.94) 250px,rgba(13,21,48,.6) 330px,rgba(13,21,48,0) 430px,rgba(13,21,48,0) 640px,rgba(13,21,48,.9) 960px,#0D1530 100%)"></div>
+<div id="frame"></div>
+<div class="k" id="k" style="left:50%;top:50px;font-size:26px;padding:12px 22px 12px 28px">Par équipes</div>
+<div class="abs h" id="l1" style="left:0;right:0;top:124px;text-align:center;font-size:96px;line-height:96px">Trois équipes dans</div>
+<div class="abs h" id="l2" style="left:0;right:0;top:222px;text-align:center;font-size:96px;line-height:104px"><span class="g">l’élite nationale</span></div>
+<div class="k lab" style="left:320px">Top 16</div>
+<div class="k lab" style="left:960px">Top 16 Féminin</div>
+<div class="k lab" style="left:1600px">Top Jeunes</div>
+<div id="logo"></div><div id="out"></div><div id="fl"></div></div>
+<script src="commun.js"></script><script>
+function render(t){
+ $$('.im').forEach(e=>{e.style.transform=`scale(${1+.035*t/D})`});
+ const p=eo(lin(t,.12,.4)); $('#k').style.opacity=p; $('#k').style.transform=`translate(-50%,${(1-p)*-22}px)`;
+ ['#l1','#l2'].forEach((s,i)=>{const a=.36+i*.14,e=$(s);e.style.opacity=lin(t,a,a+.2);e.style.transform=`translateY(${(1-eo(lin(t,a,a+.4)))*34}px)`});
+ $$('.lab').forEach((e,i)=>{const a=BEAT*(2+i)-.02;e.style.opacity=lin(t,a,a+.14);e.style.transform=`translateX(-50%) scale(${.8+.2*back(lin(t,a,a+.35))})`});
+ cadre(t);
+}
+window.render=render;render(0);
+</script></body></html>

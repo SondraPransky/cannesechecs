@@ -70,7 +70,8 @@ for k, (u, fn, ln, d) in enumerate(P):
   <div class="enm" style="text-align:center;margin:10px -60px 0;line-height:1.1"><div style="font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.06em">{fn}</div><div class="g" style="font-weight:900;font-size:20px;text-transform:uppercase;white-space:nowrap">{ln}</div></div>
 </div>
 '''
-oth = ' <span class="dot">·</span> '.join(f'<span class="on">{n}</span>' for n in OTH)
+ligne = lambda L: ' <span class="dot">·</span> '.join(f'<span class="on">{n}</span>' for n in L)
+oth = ligne(OTH[:5]) + '<br>' + ligne(OTH[5:])
 
 # étincelles dorées (positions fixes, tirées une fois pour toutes)
 import random
